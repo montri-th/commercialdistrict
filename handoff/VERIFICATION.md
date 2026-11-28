@@ -1,5 +1,21 @@
 # CityMETER Commercial District — verification
 
+## Release 0.9.1 — live (2026-11-29)
+
+- Merged as pull request #62, merge commit `1509715`, 05:05.
+- GitHub Pages: deployment 8136308852 of `1509715`, success 05:05:55. `npm run verify:live` against a manifest made at
+  `1509715` (4,235 files): 4,150 ok, 0 failed.
+- Cloudflare: run 46195290087 (workflow_dispatch, publish, 05:10–05:11): Commercial District at `1509715`, 15,909 files,
+  release SHA-256 `5afa9c13…`; the family check passed staged and live (19 demos, shell 0.6.6); 120 / 120 live checks.
+- Playwright Chromium on the live GitHub Pages site: Thai at 1,440 × 900 and English at 393 × 740 — ตลาดตาคลี–สถานีบ้านตาคลี
+  (new in r02), ปุณณวิถี and สยาม: cache tag `20261129-r3`, release 0.9.1, the rule's words “(ไม่นับเรือข้ามฟาก)” / “ferries not
+  counted”, สยาม's cinemas and theatres 6, sections 370 / 365 px, `#panel` not scrolling sideways, English harvest empty, no
+  page error (the basemap cannot load from this sandbox; the panel reads without it).
+- Not verified by Claude: citymeter.pages.dev in the owner's Chrome (the extension could not reach his computer from 04:10;
+  this sandbox's network refuses that host), Safari, a real phone.
+- The methods tab (AGENTS.md 0.8.2): not yet brought to 0.9.0 and 0.9.1 — the ChatGPT chat is reached only through the owner's
+  Chrome; the instruction is sent when it is back (0.9.0's, typed by the other session, first).
+
 ## Release 0.9.1 — 29 พ.ย. 2569: the review's r02, the registers of 04:20 and no ferries
 
 The owner's words (VERBATIM) are in `AGENTS.md` (0.9.1) and `DATA_METHOD.md` §2g, §17, §20: 01:29 “3) 168 ร่าง ผมตอบไปแล้วในชีท
