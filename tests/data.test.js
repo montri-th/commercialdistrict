@@ -19,7 +19,7 @@ test('one row per outline: the registry\'s 358 closed outlines, the 37 lodging a
   // ticked on 27 Nov 10:44 (13 used as drawn, 11 narrow arms off, 41 cut to 1 km)
   assert.equal(t.screenDrawn, 139);
   // (0.8.0) the 184 outlines the registry's commercial outline review (round 4) delivered beyond 0.7.10's 534
-  assert.equal(t.reviewDrawn, 184);
+  assert.equal(t.reviewDrawn, 277);   // 0.9.1: the review's r02 drew 93 more (184 in 0.8.0)
   assert.equal(model.rows.filter(r => r.kind === 'review').length, t.reviewDrawn);
   assert.equal(t.outlined, t.closed + t.lodgingDrawn + t.screenDrawn + t.reviewDrawn);
   assert.equal(model.rows.filter(r => r.kind === 'registry').length, t.closed);

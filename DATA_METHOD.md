@@ -387,6 +387,16 @@ outlines, keeping every gate the review puts on its own:
   neighbourhood with peers, its people file the one of 0.7.10); คลองสาน–ไอคอนสยาม keeps the review's 426 ไร่ (`keepReview`);
   ตลาดศาลเจ้า–ตีเหล็ก–วัดไทร, which his answer does not name, keeps the review's outline. So 6 rows are `revised`, and
   `meta.review.ownerOverrides` names the file by its SHA-256. Change the file only on his word.
+- **r02** (0.9.1) — the review's second delivery of 2026-11-29 (`02-CityMETER__commercialdistrict-national-review__v2__2026-11-29.zip`,
+  SHA-256 `368cc8df…`; its `national-commercial-district-review.geojson` `e62ac46e…`), made by ChatGPT from the brief on the
+  owner's answers in the review sheet (01:29, VERBATIM: “3) 168 ร่าง ผมตอบไปแล้วในชีท ตามข้อเสนอทุกข้อ”): of the 283 codes
+  held in 0.8.0, 93 are served with every gate open — 60 drafts used as drawn (13 of them a trading site's outline) and 33
+  gated outlines cut to within 1 km of the reference point, keeping the piece joined to it — and 190 stay names (75 drafts
+  he declined, 77 still gated, 38 without an outline). 811 outlines: the 718 of 0.9.0 unchanged, byte for byte, and 93 new
+  in 41 provinces (`kind: 'review'`, marked new); the frozen reference set stays the 395 (D-8). ตลาดโรงเกลือ–บ้านคลองลึก's
+  feature in r02 is his 5,626 ไร่ outline; the page keeps serving it through `--review-overrides`, as in 0.8.2. Each outline
+  is dated by the delivery that first served it (`--review-prior` with r01: the same `geometry_sha256` served with every gate
+  open keeps 28 Nov), so the 184 and the 6 redrawn keep 28 พ.ย. 2569 and the 93 read 29 พ.ย. 2569 (`meta.review.prior`).
 - **held** — 283 codes stay searchable names (`pending`): 135 await the owner's review of a drawn outline, 38 have no outline
   yet, 110 have one the review keeps closed by a gate. Never counted or drawn.
 - **trading sites** — 124 outlines the review accepted for a trading site only (a market hall, a market's own area, a mall's
@@ -1139,7 +1149,7 @@ side only for 35 (on the other side no crossing in the window reaches that bank)
   count through the crossings, the distance of 15,494 of them measured through เรือข้ามฟากวัดบางน้ำผึ้งนอก - วัดบางนานอก
   (way 40346702) — how far they live by that way, not how many the ferry carries — so the figure is 451,583. Without ferries it would be 434,994 (built for the owner's question, not published).
 
-**Without ferries (D-19, owner 2026-11-29 00:41 and his answer «ไม่นับเรือ (แนะนำ)»; pending).** His item 4, VERBATIM: “heatmap
+**Without ferries (D-19, owner 2026-11-29 00:41 and his answer «ไม่นับเรือ (แนะนำ)»; done in 0.9.1).** His item 4, VERBATIM: “heatmap
 แผนที่รอบย่านต้องคิดผลของแม่น้ำ, physical barrier ด้วย เคยทำใน dataset อื่นไปแล้วนี่ครับ ทำไมไม่จัดการให้เรียบร้อย บางกระเจ้าจะข้ามมาฝั่งนี้ได้
 ยังไง หรืออย่างน้อยๆก็ต้องอ้อมไกลมาก หรือพี่เห็นต่างช่วยอธิบายหน่อย”. The maps and figures already take the river (above); Bang
 Krachao counted for ปุณณวิถี through its ferries (D-18). Without ferries the crossings are the bridges, tunnels, footways and
@@ -1148,6 +1158,14 @@ Bang Krachao falls beyond 5 km (434,994 residents within 5 km instead of 451,583
 OpenStreetMap file of D-14, the residents run, the people, surroundings, character and profile files — waits for that file:
 this session could not reach it (the Drive connector stops at 10 MB, Geofabrik is outside its network, no folder of the
 owner's computer is connected). Until then the page keeps D-18 and says ferries count.
+Done in 0.9.1, from the same file by SHA-256 (`62b496bf…`) and its rivers cache: every builder with `--crossing-kinds
+no-ferry`. Residents were run again (production, the register of October 2026) for the 132 outlines with a ferry crossing
+within 5.3 km of their edge — a place counts through a crossing within 5 km only when that crossing lies within 5 km of the
+edge, so no other outline can change — and the 93 new ones; the 592 others keep their figures, equal by construction, which
+`scripts/build-people.py` checks before it takes them from the previous run (`meta.residents.carriedFromKinds`; it stops if a
+carried outline has a ferry within reach). People files: 5 km and 3 km figures moved in 109 of them, the maps' distances in
+124; «รอบย่านนี้» 245 of 23,056 figure pairs in 27 neighbourhoods; the profile measures its 800 m the same way. ปุณณวิถี within
+5 km: 434,994 residents (451,583 with the ferries); its three nearest crossings are ferries, so its map draws no crossing.
 
 **0.7.8 (Observed fact, against main).** With the 65 outlines of §2f, from the same OpenStreetMap file and river cache:
 227 of the 534 neighbourhoods have land across a barrier river in their 5 km map (19 of the 65), 207 people files have a
@@ -1285,6 +1303,15 @@ not private, one per place (a node or a smaller outline inside the outline of an
 complete everywhere, so a 0 reads as counted on that map. Matching the register by name and province (4,914 unique pairs)
 is a candidate list for the register's owners, never a point of this page.
 
+**The exports of 29 November, 04:20 (0.9.1).** All 18 registers exported again after ChatGPT's readiness work and built
+with the readiness statuses of 0.9.0 (§22, item 5): cinemas and theatres 237 of 358 placed — 64 their own point (A: a point
+with its source, `published_point_cited` · `osm_element_matched` · `address_point_matched`) and 173 at the centre's point by
+its venue id (B: `host_venue_linked`, a branch the brand's official page puts in a centre; owner 2026-11-29 01:29, VERBATIM:
+“ใช้ได้ อนุญาต พี่สั่ง ChatGPT ไปแก้ชีทเลย ผมสั่งแก้ไปแล้วนะ ทำไมยังไม่หาย”), 121 not yet (115 the register still checks, 6
+at a centre the pinned Shopping Center file has no point for); still under 90 %, so starred (D-4): counts and the records
+without a point, never a level or a highlight. A centre's point is not the cinema's door. Nail salons 50 of 132 (0.9.0's
+export placed 51). The 16 others give the same counts inside every outline of 0.9.0.
+
 **Where the page names them** (0.8.2). Every provenance line that reads parks or places of worship names OpenStreetMap,
 the Geofabrik extract's day (24 พ.ย. 2569) and its licence (© ผู้ร่วมให้ข้อมูล OpenStreetMap, ODbL), and counts the CityMETER
 datasets apart (36 and these 2); a lens on either names it the same way and gives the extract's day as the data's date.
@@ -1340,10 +1367,9 @@ icon เยอะๆ คือผมดูไม่รู้เรื่อง�
 repository, as §20); `js/personas.js` reads it, loaded once (`partial('profile')`: without it the three parts stay away and
 the rest of the panel is whole).
 
-**Near** = inside the outline and within 800 m of its edge (the walkable edge of §12), straight line in 0.9.0: the rivers
-cache of §17 is built from the OpenStreetMap file of D-14, which this release's build could not reach (the build takes
-`--crossing` and then measures across a river through the crossings, without ferries — D-19). People figures are the
-people file's at 1 km (§15).
+**Near** = inside the outline and within 800 m of its edge (the walkable edge of §12), straight line in 0.9.0; since 0.9.1
+on the neighbourhood's bank straight and across a river through the crossings without ferries (`--crossing`, D-19), as
+every other figure of the page. People figures are the people file's at 1 km (§15).
 
 **The price level (Inference).** Seven readings, each from records that carry a price or a kind that sets one, each in its
 own unit, each read as its mid-rank percentile (`100 × (below + ½ equal) / n`) among every neighbourhood that has it:
@@ -1359,7 +1385,7 @@ own unit, each read as its mid-rank percentile (`100 × (below + ½ equal) / n`)
 | แบรนด์หรู | points of sale of the luxury brands dataset | 1 |
 
 The level is the mean of the percentiles of the readings a neighbourhood has, given only with at least 2 (427 of 718 in
-0.9.0), in five words: ประหยัด (under 20) · ค่อนข้างประหยัด · กลาง · ค่อนข้างสูง · สูง (80 and over). Never a price, an income, a
+0.9.0; 465 of 811 in 0.9.1), in five words: ประหยัด (under 20) · ค่อนข้างประหยัด · กลาง · ค่อนข้างสูง · สูง (80 and over). Never a price, an income, a
 spend or a land value. Housing estates carry no price in their data (plots and house types only) and tuition is known for
 a few international schools only: the fold says so. A trading site (`peer: false`) has its readings and level but is
 nobody's peer in a percentile.
@@ -1398,7 +1424,7 @@ for both (at least 8, and at least 3 present in both), above 0; scale — the th
 scale, 1 − the mean gap (a tenfold gap = 0), required; price — 1 − the gap of the price levels ÷ 40, dropped when either has
 no level. Alike = the geometric mean of the likenesses there are, so one far facet pulls it down and a facet at 0 leaves the
 pair out; the five most alike nationwide. Trading sites (`peer: false`) take no list and are nobody's alike (444 lists in
-0.9.0). ศูนย์ฯ สิริกิติ์–พระราม 4 in 0.9.0: ราชดำริ–หลังสวน 79 % · ลุมพินี 73 % · สาทร–ช่องนนทรี 70 %, where 0.8.1's mix alone gave market towns of
+0.9.0; 493 in 0.9.1). ศูนย์ฯ สิริกิติ์–พระราม 4 in 0.9.0: ราชดำริ–หลังสวน 79 % · ลุมพินี 73 % · สาทร–ช่องนนทรี 70 %, where 0.8.1's mix alone gave market towns of
 another scale. «เทียบกับย่านเหล่านี้» opens the comparison with this one and the first three.
 
 **The head in words (item 3).** The fingerprint of pictogram cells (§14) is no longer drawn: the head reads the price level

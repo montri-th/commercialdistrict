@@ -114,7 +114,7 @@ test('the price level: five steps in words, what it rests on with every reading�
     for (const [id, x] of Object.entries(rec.pr.c)) assert.ok(x[2] >= 0 && x[2] <= 100, `${r.id} ${id}`);
     assert.match(det, /ไม่ใช่ราคาวันนี้ รายได้ หรือการใช้จ่าย/);
   }
-  assert.equal(withLevel, 427, 'a level in 427 of 718 (0.9.0)');
+  assert.equal(withLevel, 465, 'a level in 465 of 811 (0.9.1; 427 of 718 in 0.9.0)');
 });
 
 test('the head reads in words: the price level and the people who stand out, each a button to its section', () => {

@@ -1,5 +1,33 @@
 # CityMETER Commercial District — verification
 
+## Release 0.9.1 — 29 พ.ย. 2569: the review's r02, the registers of 04:20 and no ferries
+
+The owner's words (VERBATIM) are in `AGENTS.md` (0.9.1) and `DATA_METHOD.md` §2g, §17, §20: 01:29 “3) 168 ร่าง ผมตอบไปแล้วในชีท
+ตามข้อเสนอทุกข้อ”, “2) ใช้ได้ อนุญาต …” on the cinema register's host links, and «ไม่นับเรือ (แนะนำ)» (D-19). Built on 0.9.0 (#59,
+#60), which another session released while this one had built the same data on 0.8.2 (#61, closed unmerged).
+
+- Review r02: `02-CityMETER__commercialdistrict-national-review__v2__2026-11-29.zip` from Drive, SHA-256 `368cc8df…`, every file
+  of its `SHA256SUMS.txt` checked; `national-commercial-district-review.geojson` `e62ac46e…` (1,001 features, 811 served).
+- Registers: the 18 masters exported from Drive at 04:20 and built with 0.9.0's `scripts/build-registry-points.py`: cinemas and
+  theatres 237 of 358 (64 own, 173 at a centre's point; 63 provinces, 74 inside 61 outlines), nail salons 50 of 132, the 16
+  others with the inside counts of 0.9.0 in every outline.
+- Data: the delivered build (`--base`, r02 with `--review-prior` r01 `7d329907…`, the owner's overrides, the OpenStreetMap file,
+  the registers): 811 outlines, 190 held, 137 trading sites; the 718 outlines of 0.9.0 byte for byte; against 0.9.0 their rows
+  differ only where cinemas (545) and nail salons (12) count, and in the ranks, highlights and pairs that follow.
+- D-19 without ferries, from the rivers cache of `thailand-261124.osm.pbf` (`62b496bf…`): residents within 5 km run again from
+  production (population month 2026-10; 988 subdistricts compared with the register, 0 differ) for 219 outlines — the 132 with
+  a ferry crossing within 5.3 km and the 93 new; the 87 new ones without a ferry give the same figures and cells as the run
+  with ferries. The people build took the 592 others from 0.9.0 after its check that none has a ferry within reach (it stops
+  on ปุณณวิถี when that one is left out). Context of the round maps for all 811: the 718 equal to their people files'.
+  ปุณณวิถี within 5 km: 434,994 residents (451,583 with the ferries), no crossing drawn.
+- `data/around.json` without ferries: 24,119 figure pairs; 245 of 23,056 (cinemas and nail aside) differ from the build with
+  ferries, in 27 neighbourhoods. `data/profile.json` with the river rule: a price level for 465 of 811, 493 alike lists.
+- Figures that moved (tests updated): count highlights 810, 644 shared by at least 3; 397 without a highlight; highlights
+  1,059 in the build's rule, 944 on the page, 414 neighbourhoods with one; centres inside 186, near 441; luxury points inside
+  249 of 345; the neighbourhoods' share of Thailand's area 0.07 %; the screen's codes drawn by the review 43, without an outline
+  45; lodging codes without an outline 39.
+- `npm test` 253 / 253 · `check:lds` (LDS 0.9.7 `d3085cbc…`) 145 ok.
+
 ## Release 0.9.0 — live (2026-11-29)
 
 The owner's words (VERBATIM) are in `AGENTS.md` (0.9.0) and `DATA_METHOD.md` §22: 00:41, five items; his answers
@@ -25,6 +53,26 @@ The owner's words (VERBATIM) are in `AGENTS.md` (0.9.0) and `DATA_METHOD.md` §2
   Project 02 CityMETER «เขียนแท็บวิธีทำ Dataviz», not sent: this session's guard refused to send a message on the owner's
   behalf, so the owner sends it (or a session allowed to); the tab still names 0.8.2 until then. (2) D-19, ferries no
   longer counted: needs the rivers cache from the OpenStreetMap file of D-14, which this session could not reach.
+- Not verified by Claude: Safari, a real phone.
+
+## Release 0.8.2 — live (2026-11-29)
+
+- Merged on the owner's words of 01:29: pull request #58, merge commit `4bbe09a`, 02:25.
+- GitHub Pages: deployment 8134483312 of `4bbe09a`, success 02:26:29. `npm run verify:live` against a manifest made at
+  `4bbe09a` (3,858 files): 3,775 ok, 0 failed.
+- Cloudflare: run 46181538293 (workflow_dispatch, publish, 02:30–02:31): Commercial District at `4bbe09a`, 15,532 files,
+  release SHA-256 `b01ac6cd…`; the family check passed staged and live (19 demos, shell 0.6.6); 120 / 120 live checks.
+- citymeter.pages.dev in the owner's Chrome (desktop, ตลาดโรงเกลือ–บ้านคลองลึก with คลองสาน–ไอคอนสยาม in the comparison):
+  cache tag `20261129-r1`, the panel naming release 0.8.2, the outline drawn at 5,626 ไร่ “ปรับเพิ่ม 24 พ.ย. 2569”, the last
+  line counting 36 CityMETER datasets and naming OpenStreetMap (Geofabrik 24 พ.ย. 2569), the comparison's own line; English:
+  `__citymeterI18n.missing` empty; no console error after a reload; `#panel` not scrolling sideways.
+- Playwright Chromium on the live GitHub Pages site at 393 × 740: sections 365 px, `#panel` not scrolling sideways, the
+  comparison's line 373 px wide and on screen, no page error.
+- The methods tab (AGENTS.md 0.8.2, the standing rule): ChatGPT brought the registry's `30_DEMO_DATAVIZ_METHODS` to 0.8.2 ·
+  `4bbe09a` (64 cells in 14 rows; A1:T27 read back, SHA-256 `b7c1022c…`; `00_README` B133); Claude read it back from an
+  export of the registry: 14 rows name `4bbe09a`, all 26 dated 2026-11-29. Its two remaining notes — §14's fingerprint
+  paragraph still counting 16 datasets, and the spending section's line naming OpenStreetMap without the extract's day —
+  concern views 0.9.0 took off the panel (the fingerprint, and «ใคร ใช้จ่ายกับอะไร» for «ใครคือคนหลักของย่าน»).
 - Not verified by Claude: Safari, a real phone.
 
 ## Release 0.8.2 — 29 พ.ย. 2569: the owner's outline choice, OpenStreetMap named, the comparison's provenance

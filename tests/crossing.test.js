@@ -105,7 +105,7 @@ test('through the crossings never counts more than the straight line, and the in
   assert.ok(differ > 0);
 });
 
-test('ปุณณวิถี: the river line names the Chao Phraya and the ferry, the fold compares, the map hatches by the distance', () => {
+test('ปุณณวิถี: the river line names the Chao Phraya, no ferry (D-19), the fold compares, the map hatches by the distance', () => {
   const {model} = load();
   const around = decodeAround(readJSON('data/around.json'));
   const meta = readJSON('data/people/meta.json');
@@ -116,7 +116,12 @@ test('ปุณณวิถี: the river line names the Chao Phraya and the fer
   const html5 = at('5000');
   const sec = html5.slice(html5.indexOf('id="nb-people"'), html5.indexOf('id="nb-map"'));
   assert.match(text(sec), /อีกฝั่ง ?แม่น้ำเจ้าพระยา 4\.1% ของคนอยู่ใน 5 กม\./);
-  assert.match(text(sec), /วัดระยะผ่าน เรือข้ามฟากวัดบางน้ำผึ้งนอก - วัดบางนานอก \(2\.1 กม\.\)/);
+  // (0.9.1, D-19: owner 2026-11-29 «ไม่นับเรือ (แนะนำ)») without ferries no part of Bang Krachao is within 5 km through a
+  // crossing: no crossing is named, and the 5 km figure is the one without it (451,583 with the ferries of D-18)
+  assert.doesNotMatch(text(sec), /วัดระยะผ่าน/);
+  assert.match(text(sec), /และรถไฟฟ้า \(ไม่นับเรือข้ามฟาก\)/, 'the rule says ferries are not counted');
+  assert.equal(p.s['5000'].res, 434994);
+  assert.equal(p.st['5000'].res, 453771, 'the straight figure the fold compares');
   assert.doesNotMatch(text(sec), /· ข้ามที่ |พาคน|crossing at /, 'a distance measured through a crossing, never people it carries (owner 2026-11-27 08:57)');
   assert.match(sec, /<summary>ข้ามแม่น้ำ: เทียบกับนับแบบเส้นตรง<\/summary>/);
   assert.match(sec, /<th scope="col">ผ่านทางข้าม<\/th><th scope="col">เส้นตรง<\/th>/);
@@ -134,9 +139,10 @@ test('ปุณณวิถี: the river line names the Chao Phraya and the fer
   assert.equal(crossOutPath(p.map, 'in'), crossOutPath(p.map, '5000'), 'inside reads the map’s own 5 km');
   const map5 = html5.slice(html5.indexOf('id="nb-map"'));
   assert.match(map5, /class="pm-cross-out"/);
-  assert.match(map5, /class="pm-crossings"/);
+  // (0.9.1, D-19) the crossings within 5 km of ปุณณวิถี's edge are ferries only: none is drawn or keyed without them
+  assert.doesNotMatch(map5, /class="pm-crossings"/);
   assert.match(text(map5), /อีกฝั่งแม่น้ำ เกิน 5 กม\. เมื่อนับผ่านทางข้าม/);
-  assert.match(text(map5), /ทางข้ามแม่น้ำ/);
+  assert.doesNotMatch(text(map5), /ทางข้ามแม่น้ำ/);
 });
 
 test('the table and the direction line leave out what lies beyond 5 km through the crossings', () => {
