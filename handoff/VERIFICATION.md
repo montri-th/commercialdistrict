@@ -1,5 +1,47 @@
 # CityMETER Commercial District — verification
 
+## Release 0.8.3 — 29 พ.ย. 2569: the review's r02 and cinemas placed
+
+The owner's words (VERBATIM) are in `AGENTS.md` (0.8.3) and `DATA_METHOD.md` §2g, §20: 01:29 “3) 168 ร่าง ผมตอบไปแล้วในชีท
+ตามข้อเสนอทุกข้อ” and, on the cinema register's host links, “2) ใช้ได้ อนุญาต …”.
+
+- Review r02: `02-CityMETER__commercialdistrict-national-review__v2__2026-11-29.zip` from Drive, SHA-256 `368cc8df…`; every file
+  of its `SHA256SUMS.txt` checked; `national-commercial-district-review.geojson` `e62ac46e…` (1,001 features; 811 served).
+- Data: the delivered build with `--review` r02, `--review-prior` r01 (`7d329907…`, 28 Nov), the owner's overrides, the OpenStreetMap
+  file and the cinema export of 2026-11-29 (`ffd07112…`): 811 outlines, 190 held (owner 75 · outline 38 · gated 77), 137 trading
+  sites; the 718 outlines of 0.8.2 byte for byte, their rows unchanged; 93 new in 41 provinces dated 29 พ.ย. 2569, the 184 and
+  the 6 redrawn keep 28 พ.ย. 2569. Cinemas and theatres: 237 of 358 placed (64 own, 173 at a centre's point), in 63 provinces,
+  74 inside 61 outlines; 6 at a centre the pinned Shopping Center file (`3711e6e`) lacks.
+- People: residents within 5 km for the 93 (`scripts/residents/build-residents.py --reach 5000 --crossing`, production,
+  population month 2026-10, 791 subdistricts compared with the register: 0 differ; 18,690 tile × subdistrict requests), their
+  round-map context from the OpenStreetMap file, then the people files with `--previous` 0.8.2 and `--recompute` the 93: the 718
+  others byte for byte 0.8.2's; character and logos rebuilt (811).
+- Figures that moved (tests updated): figure pairs «รอบย่านนี้» 24,119 (20,641); centres inside 186 (185), near 449 (429);
+  count highlights 810, 644 shared by at least 3 (748, 584); 397 without a highlight (347); highlights 1,059 in the build's rule,
+  944 on the page, 414 neighbourhoods with one (966, 877, 371); luxury points inside 249 of 345 (248); the neighbourhoods' share
+  of Thailand's area 0.07 % (0.063 %); the screen's codes drawn by the review 43, still without an outline 45 (21, 67); lodging
+  codes without an outline 39 (41).
+
+## Release 0.8.2 — live (2026-11-29)
+
+- Merged on the owner's words of 01:29: pull request #58, merge commit `4bbe09a`, 02:25.
+- GitHub Pages: deployment 8134483312 of `4bbe09a`, success 02:26:29. `npm run verify:live` against a manifest made at
+  `4bbe09a` (3,858 files): 3,775 ok, 0 failed.
+- Cloudflare: run 46181538293 (workflow_dispatch, publish, 02:30–02:31): Commercial District at `4bbe09a`, 15,532 files,
+  release SHA-256 `b01ac6cd…`; the family check passed staged and live (19 demos, shell 0.6.6); 120 / 120 live checks.
+- citymeter.pages.dev in the owner's Chrome (desktop, ตลาดโรงเกลือ–บ้านคลองลึก with คลองสาน–ไอคอนสยาม in the comparison):
+  cache tag `20261129-r1`, the panel naming release 0.8.2, the outline drawn at 5,626 ไร่ “ปรับเพิ่ม 24 พ.ย. 2569”, the last
+  line counting 36 CityMETER datasets and naming OpenStreetMap (Geofabrik 24 พ.ย. 2569), the comparison's own line; English:
+  `__citymeterI18n.missing` empty; no console error after a reload; `#panel` not scrolling sideways.
+- Playwright Chromium on the live GitHub Pages site at 393 × 740: sections 365 px, `#panel` not scrolling sideways, the
+  comparison's line 373 px wide and on screen, no page error.
+- The methods tab (AGENTS.md 0.8.2, the standing rule): ChatGPT brought the registry's `30_DEMO_DATAVIZ_METHODS` to 0.8.2 ·
+  `4bbe09a` (64 cells in 14 rows; A1:T27 read back, SHA-256 `b7c1022c…`; `00_README` B133); Claude read it back from an
+  export of the registry: 14 rows name `4bbe09a`, all 26 dated 2026-11-29. Its two remaining notes — §14's fingerprint
+  paragraph still counting 16 datasets, and the spending section's line naming OpenStreetMap without the extract's day —
+  are fixed in 0.8.3.
+- Not verified by Claude: Safari, a real phone.
+
 ## Release 0.8.2 — 29 พ.ย. 2569: the owner's outline choice, OpenStreetMap named, the comparison's provenance
 
 The owner's words (VERBATIM) are in `AGENTS.md` (0.8.2) and `DATA_METHOD.md` §2g: 01:29 “1) คลองสานไอคอน ใช้ 426 rai,

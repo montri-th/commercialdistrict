@@ -183,7 +183,10 @@ DATASETS = {
                  rule_th='สถานที่เข้าชมอิสระในขอบเขตที่ตรวจ (รายการที่เตรียมให้ Yolk)', rule_en='independent visitor sites of the checked scope (the list prepared for Yolk)'),
     'cinema': dict(reg='research.TH.cinema_theatre', tab='02_STORES', th='โรงภาพยนตร์และโรงละคร', en='Cinemas and theatres', group='Location', unit=('แห่ง', 'sites'),
                    rule=lambda d: d['count_role'] == 'source_distinct_site_candidate' and not d['store_format'].startswith('held'),
-                   key=('outlet_id',), own=r'^$^', venue=('common_retail_venue_ids', 'citymeter_shopping_center_id'), name=('store_name',), brand='brand_name',
+                   # (0.8.3) the register's own readiness classes of 2026-11-29 (MCP_SPATIAL_POLICY): A = a point with its source
+                   # (published_point_cited · osm_element_matched · address_point_matched), placed as its own; B = host_venue_linked,
+                   # placed at the centre's point by its venue id (owner 2026-11-29 01:29: “ใช้ได้ อนุญาต …”); own before venue
+                   key=('outlet_id',), own=r'^(published_point_cited|osm_element_matched|address_point_matched)$', venue=('common_retail_venue_ids', 'citymeter_shopping_center_id'), name=('store_name',), brand='brand_name',
                    seg=('segment', G(('cinema', 'โรงภาพยนตร์', 'Cinemas', r'cinema'), ('theatre', 'โรงละครและหอแสดง', 'Theatres and halls', r'.'))),
                    rule_th='สถานที่ฉายและแสดงที่แหล่งยังระบุ หนึ่งแห่งต่อสถานที่', rule_en='screening and performance sites the source still lists, one per site'),
 }

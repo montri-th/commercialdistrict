@@ -499,8 +499,11 @@ function groupsProvenance(r, model, meta) {
   const date = [pm ? L(`ทะเบียน ${monthOf(pm)}`, `register ${monthOf(pm)}`) : '', yr ? L(`ผู้เข้าพัก พ.ศ. ${yr + 543}`, `guests ${yr}`) : '', when ? L(`ชุดข้อมูล ${when}`, `datasets ${when}`) : ''].filter(Boolean).join(' · ');
   return provLine({
     dataset: L(`CityMETER Commercial District · ใครใช้จ่ายกับอะไร รุ่น ${meta?.release || ''}`.trim(), `CityMETER Commercial District · who spends on what ${meta?.release || ''}`.trim()),
-    source: L('จำนวนคนจาก «ใครอยู่ตรงนี้» · ที่ใช้จ่ายได้จากชุดข้อมูล CityMETER ทีละชุด รวมทะเบียนวิจัยที่ยังไม่มีเดโมและสวนจาก OpenStreetMap · จังหวะเป็นสมมติฐานจากกฎของหน้านี้',
-      'People from «who is here» · places to spend from the CityMETER datasets one at a time, the research registers without a demo and parks from OpenStreetMap included · the rhythms are a hypothesis from this page’s rules'),
+    // (0.8.3) the parks name OpenStreetMap with the extract's day and licence, as every line that reads them (DV-15)
+    source: L('จำนวนคนจาก «ใครอยู่ตรงนี้» · ที่ใช้จ่ายได้จากชุดข้อมูล CityMETER ทีละชุด รวมทะเบียนวิจัยที่ยังไม่มีเดโม',
+      'People from «who is here» · places to spend from the CityMETER datasets one at a time, the research registers without a demo included')
+      + (ids.includes('park') && 'park' in (r.c || {}) && osmSourceWords(model.meta, ['park']) ? ` · ${osmSourceWords(model.meta, ['park'])}` : '')
+      + L(' · จังหวะเป็นสมมติฐานจากกฎของหน้านี้', ' · the rhythms are a hypothesis from this page’s rules'),
     date, boundary: L(`${r.name} · คนใน 1 กม. จากขอบ · ที่ใช้จ่ายในย่านและขอบเดินถึง ${num(+SPEND_REACH)} ม.`, `${r.name} · people within 1 km of the edge · places inside and within the ${num(+SPEND_REACH)} m walkable edge`), anchor: 'groups'});
 }
 const MAP_DS = {visit: ['hotel', 'shoppingcenter', 'grocery', 'restaurant', 'pharmacy', 'fitness', 'luxurybrands', 'camera'],

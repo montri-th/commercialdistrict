@@ -18,8 +18,8 @@ test('one row per outline: the registry\'s 358 closed outlines, the 37 lodging a
   // 0.6.1: the 56 of 0.5.0, 13 over 1 km the owner chose to use, 5 drawn with CityMETER Building V4 (74); 0.7.8: the 65 he
   // ticked on 27 Nov 10:44 (13 used as drawn, 11 narrow arms off, 41 cut to 1 km)
   assert.equal(t.screenDrawn, 139);
-  // (0.8.0) the 184 outlines the registry's commercial outline review (round 4) delivered beyond 0.7.10's 534
-  assert.equal(t.reviewDrawn, 184);
+  // (0.8.0) the 184 outlines the registry's commercial outline review (round 4) delivered beyond 0.7.10's 534; (0.8.3) r02: 93 more
+  assert.equal(t.reviewDrawn, 277);
   assert.equal(model.rows.filter(r => r.kind === 'review').length, t.reviewDrawn);
   assert.equal(t.outlined, t.closed + t.lodgingDrawn + t.screenDrawn + t.reviewDrawn);
   assert.equal(model.rows.filter(r => r.kind === 'registry').length, t.closed);

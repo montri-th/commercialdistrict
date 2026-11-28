@@ -387,6 +387,16 @@ outlines, keeping every gate the review puts on its own:
   neighbourhood with peers, its people file the one of 0.7.10); คลองสาน–ไอคอนสยาม keeps the review's 426 ไร่ (`keepReview`);
   ตลาดศาลเจ้า–ตีเหล็ก–วัดไทร, which his answer does not name, keeps the review's outline. So 6 rows are `revised`, and
   `meta.review.ownerOverrides` names the file by its SHA-256. Change the file only on his word.
+- **r02** (0.8.3) — the review's second delivery of 2026-11-29 (`02-CityMETER__commercialdistrict-national-review__v2__2026-11-29.zip`,
+  SHA-256 `368cc8df…`; its `national-commercial-district-review.geojson` `e62ac46e…`), made by ChatGPT from the brief on the
+  owner's answers in the review sheet (01:29, VERBATIM: “3) 168 ร่าง ผมตอบไปแล้วในชีท ตามข้อเสนอทุกข้อ”): of the 283 codes
+  held in 0.8.0, 93 are served with every gate open — 60 drafts used as drawn (13 of them a trading site's outline) and 33
+  gated outlines cut to within 1 km of the reference point, keeping the piece joined to it — and 190 stay names (75 drafts he
+  declined, 77 still gated, 38 without an outline). 811 outlines: the 718 of 0.8.2 unchanged, byte for byte, and 93 new
+  in 41 provinces (`kind: 'review'`, marked new); the frozen reference set stays the 395 (D-8). ตลาดโรงเกลือ–บ้านคลองลึก's
+  feature in r02 is his 5,626 ไร่ outline; the page keeps serving it through `--review-overrides`, as in 0.8.2. Each outline
+  is dated by the delivery that first served it (`--review-prior` with r01: the same `geometry_sha256` served with every gate
+  open keeps 28 Nov), so the 184 and the 6 redrawn keep 28 พ.ย. 2569 and the 93 read 29 พ.ย. 2569 (`meta.review.prior`).
 - **held** — 283 codes stay searchable names (`pending`): 135 await the owner's review of a drawn outline, 38 have no outline
   yet, 110 have one the review keeps closed by a gate. Never counted or drawn.
 - **trading sites** — 124 outlines the review accepted for a trading site only (a market hall, a market's own area, a mall's
@@ -836,13 +846,14 @@ then the dots and cells move to it. The map keeps `density.area` among the neigh
 colour and a dot can differ; the map key's title says so.
 
 **Cells of the fingerprint and of the matrix (§4.1).** One per dataset, in the order of the datasets (Land 4 ·
-Location 7 · Living 5, D-V7b): *ranked* (≥ 3 records of a complete dataset) — coloured by its level · *few* (1–2
+Location 7 · Living 5 in 0.6.0, D-V7b; Land · Location · Living of 38 datasets since 0.8.0, §20): *ranked* (≥ 3 records of a complete dataset) — coloured by its level · *few* (1–2
 records) and *starred* (points for under 90 %) — neutral with a dot (in the top corner where the head's cell carries
 the dataset's pictogram) · *edge* (none inside, some outside within 800 m of the edge; only with `data/around.json`) —
 a dashed edge · *zero* (none inside, and with the surroundings file none within 800 m) — a thick outline in
 `--data-zero-outline`, where a ranked cell has a hairline edge, so a light level never reads as none · *out* (no
 located record in the province) — a hatch in `--data-no-data`, never 0 · a highlight of the neighbourhood (§5, D-V2) —
-a thick ring. The fingerprint's key counts datasets in each state (they make 16), never records (INV-01): every number
+a thick ring. The fingerprint's key counts datasets in each state (they make as many as the page's datasets: 16 in
+0.6.0, 38 since 0.8.0), never records (INV-01): every number
 in it and in the image's name carries its unit (ชุด, datasets). A matrix cell reads to a screen reader as its figure and
 level (or its state); pointing at it, tapping it or focusing it writes its full words — level, peers, count rank,
 density rank — under its table (`js/app.js#matrixReadout`). A matrix is one stop of the Tab key; the arrows move from
@@ -1273,6 +1284,15 @@ not private, one per place (a node or a smaller outline inside the outline of an
 `religion` tag only: Buddhist · Muslim · Christian · the rest and places without the tag. 25,611 places; the open map is not
 complete everywhere, so a 0 reads as counted on that map. Matching the register by name and province (4,914 unique pairs)
 is a candidate list for the register's owners, never a point of this page.
+
+**Cinemas and theatres placed** (0.8.3). The register's owners classed its records on 2026-11-29 (its `MCP_SPATIAL_POLICY`,
+the readiness brief): A — a point with its source (`published_point_cited`, `osm_element_matched`, `address_point_matched`),
+placed as its own point; B — `host_venue_linked`, a branch the brand's official page puts in a centre, placed at that
+centre's point by its venue id (owner 2026-11-29 01:29, VERBATIM: “ใช้ได้ อนุญาต พี่สั่ง ChatGPT ไปแก้ชีทเลย ผมสั่งแก้ไปแล้วนะ
+ทำไมยังไม่หาย”); A before B. From the export of 2026-11-29 (SHA-256 `ffd07112…`): 237 of 358 placed (64 own, 173 at a
+centre), 121 not yet — 115 the register has still to check, 6 whose centre has no point in the pinned Shopping Center file.
+Under 90 %, so the dataset keeps its star (D-4): counts and the records without a point, never a level or a highlight. A
+centre's point is not the cinema's door.
 
 **Where the page names them** (0.8.2). Every provenance line that reads parks or places of worship names OpenStreetMap,
 the Geofabrik extract's day (24 พ.ย. 2569) and its licence (© ผู้ร่วมให้ข้อมูล OpenStreetMap, ODbL), and counts the CityMETER

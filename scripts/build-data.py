@@ -583,6 +583,19 @@ def assemble_delivered(a, prov, dopa, province_of):
     for x in ov.get('keepBase', []) + ov.get('keepReview', []):
         if x['id'] not in brow:
             sys.exit(f"{a.review_overrides}: {x['id']} is not a row of the base release")
+    # (0.8.3) the day the review served this very outline: its previous delivery's when that one served the same geometry
+    # (by the feature's geometry_sha256) with every gate open, otherwise this delivery's — so the page dates each outline
+    # by when the registry first served it, not by the latest file
+    prior = {}
+    if a.review_prior:
+        for f_ in json.load(open(a.review_prior, encoding='utf-8'))['features']:
+            q = f_['properties']
+            prior[q['canonical_id']] = (q.get('state'), q.get('geometry_sha256'), review_gates(q), bool(f_['geometry']))
+    def served_on(code, p):
+        q = prior.get(code)
+        if q and q[0] in REVIEW_SERVED_STATES and not q[2] and q[3] and q[1] and q[1] == p.get('geometry_sha256'):
+            return a.review_prior_on
+        return a.review_on
     closed, revised, served_new, mismatch = [], [], [], []
     for r in base['rows']:
         f = review[r['id']]
@@ -605,7 +618,7 @@ def assemble_delivered(a, prov, dopa, province_of):
         else:
             geom = shape(f['geometry'])
             ref = [float(v) for v in p['reference_point_lon_lat']]
-            rev_ = {'on': a.review_on, 'scope': REVIEW_SERVED_STATES[p['state']], 'prevAreaM2': r['areaM2'],
+            rev_ = {'on': served_on(r['id'], p), 'scope': REVIEW_SERVED_STATES[p['state']], 'prevAreaM2': r['areaM2'],
                     'scopeTh': (p.get('scope_th') or '').strip(),
                     **({'owner': owner_on(p, a.review_on)} if p.get('field_attested_by_owner') else {})}
             closed.append({'type': 'Feature', 'geometry': f['geometry'], 'properties': {
@@ -636,7 +649,7 @@ def assemble_delivered(a, prov, dopa, province_of):
             'neighbourhood_reference_point': ref, 'source_province_codes': [],
             'name_status': 'draft_pending_local_name_validation', 'field_verified': False, '_kind': 'review',
             '_province': pid, '_role_th': str(reg[code][7]), '_lodging': bp.get('lodging'),
-            '_review': {'on': a.review_on, 'scope': REVIEW_SERVED_STATES[p['state']], 'scopeTh': (p.get('scope_th') or '').strip(),
+            '_review': {'on': served_on(code, p), 'scope': REVIEW_SERVED_STATES[p['state']], 'scopeTh': (p.get('scope_th') or '').strip(),
                         **({'was': bp['screen']} if bp.get('screen') else {}),
                         **({'owner': owner_on(p, a.review_on)} if p.get('field_attested_by_owner') else {})}}})
         served_new.append(code)
@@ -686,6 +699,8 @@ def assemble_delivered(a, prov, dopa, province_of):
         'review': {
             'title': 'ผลตรวจขอบย่านการค้าของทะเบียน 1,001 รหัส (รอบ 4)', 'titleEn': "The registry's review of commercial neighbourhood outlines, 1,001 codes (round 4)",
             'on': a.review_on, 'file': os.path.basename(a.review), 'sha256': sha256_file(a.review),
+            **({'prior': {'file': os.path.basename(a.review_prior), 'sha256': sha256_file(a.review_prior), 'on': a.review_prior_on,
+                          'note': 'an outline the prior delivery served with the same geometry keeps its day'}} if a.review_prior else {}),
             'baseGeometrySha256': rv.get('base_geometry_sha256'), 'releaseGate': rv.get('release_gate'),
             'states': dict(sorted(states.items())), 'served': len(base['rows']) + len(served_new), 'servedNew': len(served_new),
             'revised': len(revised), 'gated': len(gated), 'gates': dict(sorted(gate_names.items())),
@@ -959,6 +974,8 @@ def main():
     ap.add_argument('--review', default='', help="(0.8.0) the registry's national review set (national-commercial-district-review.geojson)")
     ap.add_argument('--review-on', default='2026-11-28')
     ap.add_argument('--review-overrides', default='', help="(0.8.2) the owner's choices between a review's redrawn outline and the base one (amendments/review-overrides-*.json)")
+    ap.add_argument('--review-prior', default='', help="(0.8.3) the review's previous delivery: an outline it already served with the same geometry keeps that delivery's day")
+    ap.add_argument('--review-prior-on', default='2026-11-28')
     ap.add_argument('--registry-points', default='', help='(0.8.0) folder of the private points of scripts/build-registry-points.py and scripts/build-parks.py')
     ap.add_argument('--osm-file', default='', help="(0.8.2) the OpenStreetMap extract parks and places of worship were counted from (Geofabrik's thailand-YYMMDD.osm.pbf): its SHA-256 must be theirs; the page names the file's day as their date")
     ap.add_argument('--members-out', default='', help='(0.8.0) private file: the keys of those datasets inside each outline (read by scripts/build-around.py)')

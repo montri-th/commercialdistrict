@@ -158,18 +158,18 @@
   }
  },
  "issues": [],
- "shards": 718,
- "shardsWithLogo": 481,
- "files": 466,
+ "shards": 811,
+ "shardsWithLogo": 546,
+ "files": 468,
  "counts": {
   "around venues": {
-   "none: none": 397,
-   "none: role shared_chain_banner": 13,
+   "none: none": 413,
+   "none: role shared_chain_banner": 14,
    "none: role shared_department_store_banner": 4,
    "none: role-conflict": 11,
    "parent_complex": 2,
-   "venue_specific": 187,
-   "venues": 614
+   "venue_specific": 191,
+   "venues": 635
   },
   "camera": {
    "none: brand without logo": 1,
@@ -177,38 +177,38 @@
    "records": 114
   },
   "factory": {
-   "none: no logo source": 163,
-   "records": 163
+   "none: no logo source": 169,
+   "records": 169
   },
   "fitness": {
-   "own": 77,
-   "records": 77
+   "own": 78,
+   "records": 78
   },
   "governmentoffice": {
-   "none: no logo source": 680,
-   "records": 680
+   "none: no logo source": 759,
+   "records": 759
   },
   "grocery": {
-   "own": 2364,
-   "records": 2364
+   "own": 2533,
+   "records": 2533
   },
   "hospital": {
-   "none: no logo source": 234,
-   "records": 234
+   "none: no logo source": 257,
+   "records": 257
   },
   "hotel": {
    "none: brand without logo": 2,
-   "none: no brand": 5244,
+   "none: no brand": 5355,
    "own": 144,
-   "records": 5390
+   "records": 5501
   },
   "housingestate": {
-   "none: no logo source": 706,
-   "records": 706
+   "none: no logo source": 741,
+   "records": 741
   },
   "luxurybrands": {
-   "own": 248,
-   "records": 248
+   "own": 249,
+   "records": 249
   },
   "office": {
    "none: no logo": 166,
@@ -216,42 +216,42 @@
    "records": 195
   },
   "pharmacy": {
-   "none: no brand": 218,
-   "own": 160,
-   "records": 378
+   "none: no brand": 242,
+   "own": 162,
+   "records": 404
   },
   "restaurant": {
-   "none: brand without logo": 18,
-   "none: no brand": 3205,
-   "own": 577,
-   "records": 3800
+   "none: brand without logo": 19,
+   "none: no brand": 3456,
+   "own": 592,
+   "records": 4067
   },
   "school": {
-   "none: no logo source": 463,
-   "records": 463
+   "none: no logo source": 527,
+   "records": 527
   },
   "shoppingcenter": {
-   "none: none": 908,
+   "none: none": 977,
    "none: role shared_chain_banner": 7,
    "none: role shared_department_store_banner": 1,
    "none: role-conflict": 2,
    "parent_complex": 1,
-   "records": 978,
+   "records": 1047,
    "venue_specific": 59
   },
   "tourism": {
-   "none: no logo source": 584,
-   "records": 584
+   "none: no logo source": 605,
+   "records": 605
   },
   "transit": {
-   "none: no operator": 6,
+   "none: no operator": 7,
    "own": 90,
-   "records": 96
+   "records": 97
   },
   "university": {
-   "none: brand without logo": 15,
+   "none: brand without logo": 18,
    "own": 1,
-   "records": 16
+   "records": 19
   }
  },
  "logos": {
@@ -1228,6 +1228,19 @@
    "label": "",
    "origin": "montri-th/fitness brand logo",
    "sourceSha256": "2ec6bda98af2db5e6968dee71f5c95f9f4d4628009cfd195cad6022d6ed9e98f",
+   "transformation": "none"
+  },
+  "LG-2f828e23541fd125": {
+   "file": "assets/logos/2f828e23541fd12528a9.png",
+   "sha256": "2f828e23541fd12528a99bb8a3497b50d392c663081a8f5f8f8097ee23b11063",
+   "mime": "image/png",
+   "bytes": 11993,
+   "width": 295.0,
+   "height": 86.0,
+   "plate": "#E5E9E6",
+   "label": "",
+   "origin": "montri-th/luxurybrands brand logo",
+   "sourceSha256": "2f828e23541fd12528a99bb8a3497b50d392c663081a8f5f8f8097ee23b11063",
    "transformation": "none"
   },
   "LG-30743fce95df5d0e": {
@@ -3673,6 +3686,19 @@
    "origin": "montri-th/shoppingcenter venue logo (venue_specific)",
    "sourceSha256": "d4cd92657354d209a9f113598db0e1eb3725016dcc6da19ac600a5a8da47ac0d",
    "transformation": "uniform scale to 384 px longest side, WebP lossless"
+  },
+  "LG-9928001dcd4d3593": {
+   "file": "assets/logos/9928001dcd4d35930c5c.png",
+   "sha256": "9928001dcd4d35930c5c38b8697444d2b985220c165f0175f43fbe4156f40f06",
+   "mime": "image/png",
+   "bytes": 7525,
+   "width": 270.0,
+   "height": 53.0,
+   "plate": "#E5E9E6",
+   "label": "",
+   "origin": "montri-th/camera venue logo (venue_specific)",
+   "sourceSha256": "9928001dcd4d35930c5c38b8697444d2b985220c165f0175f43fbe4156f40f06",
+   "transformation": "none"
   },
   "LG-994eddc1e6898f49": {
    "file": "assets/logos/994eddc1e6898f491f73.svg",
