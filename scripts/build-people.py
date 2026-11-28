@@ -61,7 +61,7 @@ warnings.simplefilter('ignore')
 SCHEMA = 'citymeter-commercialdistrict-people/1'
 MAPS_SCHEMA = 'citymeter-commercialdistrict-maps/1'
 CONTEXT_SCHEMA = 'citymeter-commercialdistrict-context/1'
-RELEASE = '0.9.0'
+RELEASE = '0.9.1'
 SCALES = (400, 800, 1000, 3000, 5000)   # 400 · 800: the walkable edges, inside included, for the axis rows; 1 · 3 · 5 km: the service area (D-10)
 CELL_M = 250
 UNIT_M = 25                      # drawn lines in 25 m units (as «รอบศูนย์นี้»)
@@ -326,6 +326,27 @@ def main():
         missing_now = [i for i in order if i not in prev and not (residents and i in residents.get('rows', {}))]
         if residents and missing_now:
             sys.exit(f'{len(missing_now)} neighbourhoods have neither a previous people file nor residents: {missing_now[:5]}')
+        # (0.9.1, D-19) when this run's crossing kinds differ from the previous run's, a neighbourhood taken from it keeps
+        # figures that are equal by construction only when no crossing of a kind the two differ by lies within its reach:
+        # a place counts through a crossing within 5 km only when that crossing is within 5 km of the edge (+300 m margin)
+        old_kinds = ((json.load(open(os.path.join(a.previous, 'meta.json'), encoding='utf-8')).get('residents') or {}).get('crossing') or {}).get('kinds')
+        if rivers is not None and old_kinds and old_kinds != crossing_meta['kinds']:
+            import pickle
+            raw_cr = pickle.load(open(a.crossing, 'rb'))['crossings']
+            differ = {'ferry'} if {old_kinds, crossing_meta['kinds']} == {'all', 'no-ferry'} else None
+            if differ is None:
+                sys.exit(f'crossing kinds {old_kinds} → {crossing_meta["kinds"]}: no rule for which neighbourhoods may be carried')
+            tf_u = pyproj.Transformer.from_crs('EPSG:4326', 'EPSG:32647', always_xy=True)
+            proj_u = lambda g_: shapely.transform(g_, lambda c: np.column_stack(tf_u.transform(c[:, 0], c[:, 1])))
+            lines_u = [proj_u(shapely.LineString(c[3])) for c in raw_cr if c[0] in differ]
+            tree_u = shapely.STRtree(lines_u) if lines_u else None
+            near = [i for i in prev if tree_u is not None and len(tree_u.query(proj_u(outl[i]), predicate='dwithin', distance=5300))]
+            if near:
+                sys.exit(f'{len(near)} neighbourhoods taken from the previous run have a {"/".join(sorted(differ))} crossing within 5.3 km '
+                         f'and must be in --recompute: {near[:5]}')
+            carried_check = {'from': old_kinds, 'neighbourhoods': len(prev), 'check': f'no {"/".join(sorted(differ))} crossing within 5,300 m of their outlines'}
+        else:
+            carried_check = None
     people, maps, maps_written = {}, {}, 0
     straight_of = {}
     check = defaultdict(int)
@@ -617,7 +638,10 @@ def main():
                               'runs': [{'builtOn': base_r.get('builtOn'), 'neighbourhoods': len(prev), 'counts': base_r.get('counts'), 'responses': base_r.get('responses'), 'responseCount': base_r.get('responseCount')},
                                        {'builtOn': residents_meta.get('builtOn'), 'neighbourhoods': len(residents.get('rows', {})), 'counts': residents_meta.get('counts'),
                                         'responses': residents_meta.get('responses'), 'responseCount': residents_meta.get('responseCount'), 'populationMonth': residents_meta.get('populationMonth')}],
-                              'populationMonth': residents_meta.get('populationMonth') or base_r.get('populationMonth')}
+                              'populationMonth': residents_meta.get('populationMonth') or base_r.get('populationMonth'),
+                              # (0.9.1) the crossing of this run; the carried neighbourhoods are equal by construction (checked above)
+                              **({'crossing': residents_meta['crossing']} if residents_meta.get('crossing') else {}),
+                              **({'carriedFromKinds': carried_check} if prev and carried_check else {})}
         if context_meta:
             context_meta = {**{k: v for k, v in base_c.items()}, 'runs': [{'asOf': base_c.get('asOf'), 'neighbourhoods': len(prev)}, {'asOf': context_meta.get('asOf'), 'neighbourhoods': len(context.get('rows', {}))}]}
         elif base_c:
