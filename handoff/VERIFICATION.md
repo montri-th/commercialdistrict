@@ -13,8 +13,16 @@
   page error (the basemap cannot load from this sandbox; the panel reads without it).
 - Not verified by Claude: citymeter.pages.dev in the owner's Chrome (the extension could not reach his computer from 04:10;
   this sandbox's network refuses that host), Safari, a real phone.
-- The methods tab (AGENTS.md 0.8.2): not yet brought to 0.9.0 and 0.9.1 — the ChatGPT chat is reached only through the owner's
-  Chrome; the instruction is sent when it is back (0.9.0's, typed by the other session, first).
+- The methods tab (AGENTS.md 0.8.2), 29 Nov 09:4x, once the owner's Chrome was back (the 0.9.0 instruction the other session
+  had typed was no longer in the composer, so one instruction covered 0.9.0 and 0.9.1): ChatGPT brought
+  `30_DEMO_DATAVIZ_METHODS` to 0.9.1 · `1509715` — 16 rows changed, DV-27 «ใครคือคนหลักของย่าน» and DV-28 «ระดับราคาในย่าน»
+  added (rows 28–29), DV-09, DV-15 and DV-21 kept and marked retired in 0.9.0; A1:T29 read back, 580 cells, SHA-256
+  `ad48bddc…`. Claude read it back from an export of the registry at 09:57: 28 rows, 14 naming `1509715` and 14 `7d6f165`,
+  the last change 0.9.1 on 14 rows and 0.9.0 on 4; `00_README` B133 names 0.9.1 (commit `1509715`). Its notes, to fix in the
+  next release: §2g's held paragraph still counts 283; the alike list says «คล้ายทั้งสามด้าน» where a pair without a price
+  level is alike on two; «ใครคือคนหลักของย่าน»'s provenance line calls the weeks «อนุมาน» where §22 and the cards call them a
+  hypothesis, and its words say «มากกว่า 80%» where «ชัดมาก» starts at 80; the price level names no date for the lodging
+  prices it reads.
 
 ## Release 0.9.1 — 29 พ.ย. 2569: the review's r02, the registers of 04:20 and no ferries
 
