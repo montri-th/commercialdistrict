@@ -1,5 +1,31 @@
 # CityMETER Commercial District — verification
 
+## Release 0.10.3 — live (2026-11-30)
+
+- Merged as pull request #73, merge commit `e24c4e0`, 01:03.
+- GitHub Pages: 0.10.3 served by 01:04. `npm run verify:live` against a manifest made at `e24c4e0` (4,638 files): 4,550
+  ok and 3 answered 503 (two logo files and one people file), each fetched again and equal byte for byte.
+- Cloudflare: run 46293629403 (workflow_dispatch, publish, 01:09–01:10): Commercial District at `e24c4e0`, 16,396 files,
+  release SHA-256 `17bb1d36…`; the family check passed staged and live (19 demos, shell 0.6.6); 120 / 120 live checks.
+- Per code, against the ledger of 261 items (the 66, PR #69 with the 3 old codes that lead into it, the 16 cases, the 160
+  codes still held from earlier rounds): GitHub Pages read from this sandbox, citymeter.pages.dev in the owner's Chrome
+  (its `data/neighborhoods.json` the same bytes, `87c7ed4e…`, 907 rows, 182 held); on both, every coded item as the
+  ledger has it — 70 served with their name and area in ไร่, 6 aliases leading to their code, 182 held. The ledger is the
+  Google Sheet `02-CityMETER__commercialdistrict-0-10-3-per-code-ledger__v1__2026-11-30` (Drive, 03_OUTPUTS_AND_EXAMPLES),
+  read back cell for cell.
+- citymeter.pages.dev in the owner's Chrome (1,531 × 784, dark), cache tag `20261129-r7`: `?at=BKK&f.neighborhood=CMN-TH-0011`
+  opens ช่องนนทรี, area tile “331 ไร่”; CMN-TH-36E117BB01 opens สาทร, 116 ไร่, «ใหม่ในรุ่นนี้»; CMN-TH-CE16AB755E rewrites
+  the address to CMN-TH-BAA1364947 and opens สีลม–มเหสักข์, 83 ไร่; CMN-TH-3E5C526AF0 opens สามยอด, 58 ไร่; CMN-TH-8595659CB9
+  opens เสาชิงช้า, 104 ไร่. Searched in the box: «สาทร–ช่องนนทรี» → ช่องนนทรี, «มเหสักข์–สีลม» → สีลม–มเหสักข์,
+  «เสาชิงช้า–ราชดำเนิน» → เสาชิงช้า, «ท่าเตียน–ปากคลองตลาด» → ปากคลองตลาด, «ผ่านฟ้าลีลาศ» → ผ่านฟ้า, each one neighbourhood;
+  CMN-TH-8BC5AC59E3 (held) → no outline, listed under «ชื่อที่ยังไม่มีขอบบนแผนที่». English (`lang=en`, สาทร): «New in this
+  release», the price level “High 85/100”, the English harvest empty. The national line: luxury brands 253 of 345 inside
+  907 neighbourhoods, 0.071 % of the country.
+- Playwright Chromium on the live GitHub Pages site at 393 × 852: ช่องนนทรี in Thai (dark) and สามยอด in English (light),
+  the outline, its records and the sheet's head; MapLibre 5.6.2 from its npm package (this sandbox refuses unpkg and the
+  basemap, so the page reports the basemap missing).
+- Not verified by Claude: Safari, a real phone.
+
 ## Release 0.10.3 — 30 พ.ย. 2569: the 66 admitted, PR #69 and the 16 cases (the review's r26–r28)
 
 The owner's words (VERBATIM) are in `AGENTS.md` (0.10.3): 22:52, “รับครับ” (admit the 66) and the attached request.
