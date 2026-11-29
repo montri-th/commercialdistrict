@@ -1,5 +1,36 @@
 # CityMETER Commercial District — verification
 
+## Release 0.10.3 — 30 พ.ย. 2569: the 66 admitted, PR #69 and the 16 cases (the review's r26–r28)
+
+The owner's words (VERBATIM) are in `AGENTS.md` (0.10.3): 22:52, “รับครับ” (admit the 66) and the attached request.
+
+- Review: three core zips from ChatGPT, every file of each `SHA256SUMS.txt` checked. r26 (`43b9a5ab…`, 1,087 features): the
+  66 written to `01_NEIGHBOURHOODS` rows 1100–1165 and the crosswalk 371–436, 3 codes of the cases in 1166–1168, read back
+  cell by cell (`registry-readback-r26.json`, the rows before untouched); 36 of the 66 and 10 cases drawn. r27
+  (`2d8f2c73…`, 1,092): PR #69 whole — 4 new codes (rows 1169–1172), สามยอด on CMN-TH-3E5C526AF0 again, CMN-TH-CE16AB755E
+  merged, 5 renamed, the seams redrawn. r28 (zip `538e6be4…`, GeoJSON `b780b3f0…`, 1,092): 8 more of the 66; 1,084
+  features byte for byte r27's; no sheet write.
+- Claude's own checks on each round (`qa_r26.py`): added, changed and identical features against the round before, the
+  served count with every gate, overlaps over 1 m² among served outlines (none), names against the registry and start
+  points inside their outline (no issue). `check_axis_fit.py` (Geofabrik 24 Nov, `62b496bf…`) on every new or widened
+  outline gave the review's own figures (r26: 40 pass, a median of 0.77; r28: 8 pass, 0.955); PR #69's groups measured on
+  the ground they add (เสาชิงช้า 0.56 there, the group 0.61, Wat Suthat and Lan Khon Mueang taken whole). Every changed
+  outline seen on a render with the OpenStreetMap buildings, roads and the review's axes.
+- Registry: exported 23:45 (`27733d02…`) after r27's writes; 1,100 codes (1,089 principal + 10 collection names + 1
+  removed), 71 aliases. Two alias rows still name their target as it was (row 396 เซนต์หลุยส์ → «สาทร–ช่องนนทรี», row 408
+  สะพานตากสิน → «บางรัก–สะพานตากสิน»): the build reads the code, so both open the right neighbourhood; the names go to
+  ChatGPT with `10_DEMO_BOUNDARIES` (its version column, and the area of 5 codes, as of 0.10.2).
+- Data: the delivered build (`--base`, r28 with `--review-prior`, the owner's overrides, the OpenStreetMap file, the
+  registers of 21:07–21:08, `--former-names` 0.10.2, `--search-words` PR #69 at `2eeab50`, `--built-on 2026-11-29`): 907
+  outlines (534 base, 373 review; 32 revised), 182 held (75 declined, 44 gated, 63 without an outline), 80 trading sites,
+  365.67 ตร.กม.; display: no shape crosses itself, no pair overlaps by more than 0.01 m² (largest 0.0035 m²). Record files:
+  53 new, 11 changed, 1 removed (CMN-TH-CE16AB755E), the others byte for byte 0.10.2's.
+- People: residents and context for the 154 outlines whose display differs from 0.10.2, in three runs (r26 139, r27 22,
+  r28 10; 122 · 22 · 10 used), merged with each run's frame and checked against this build's frames; the people files of
+  the 753 others come from 0.10.2. Character, around, profile and logos built again (6 logo files added, 1 dropped).
+- Tests: 254 pass (a new one for PR #69: CMN-TH-0011 opens ช่องนนทรี at 331 ± 1 ไร่, สาทร its own code, the merged and
+  returned codes, the old names and PR #69's words found); LDS parity 145 ok.
+
 ## Release 0.10.2 — live (2026-11-29)
 
 - Merged as pull request #70, merge commit `bcef4d2`, 21:45.

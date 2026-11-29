@@ -44,9 +44,9 @@ test('D-V2: the build’s highlight rule, ported, gives the file’s own highlig
     assert.equal(r.strong, r.hl.filter(h => h.p >= 0.9).length);
   }
   const n = f => model.rows.reduce((s, r) => s + f(r), 0);
-  assert.equal(n(r => r.hlBuild.length), 1173); // 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (1165 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn) (1086 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (1059 in 0.9.1); 0.9.1: 811 outlines (966 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline (962 in 0.8.0); 0.8.0: 718 outlines, 38 datasets (938 with 37; 775 for 534 in 0.7.8, 639 on the 469 of 0.6.1, 599 on the 451 of 0.6.0)
-  assert.equal(n(r => r.hl.length), 1041, '1173 less the starred, plus the complete ones the cap of four had cut (0.10.2; 1035 in 0.10.1, 963 in 0.10.0, 944 in 0.9.1, 877 in 0.8.2, 873 in 0.8.0, 842 with 37 datasets; 649 in 0.7.8; 485 + 75 = 560 in 0.6.1; 459 + 70 = 529 in 0.6.0)');
-  assert.equal(model.rows.filter(r => r.hl.length).length, 481); // 0.10.2: r25 (476 in 0.10.1); 0.10.1: r22 (423 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (414 in 0.9.1); 0.9.1: 811 outlines (371 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline (370 in 0.8.0); 0.8.0 (368 with 37 datasets; 329 in 0.7.8, 271 in 0.6.1, 255 in 0.6.0)
+  assert.equal(n(r => r.hlBuild.length), 1261); // 0.10.3: the review's r28, 907 outlines (44 of the 66 proposals the owner admitted, PR #69, 10 of the 16 cases) (1173 in 0.10.2); 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (1165 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn) (1086 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (1059 in 0.9.1); 0.9.1: 811 outlines (966 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline (962 in 0.8.0); 0.8.0: 718 outlines, 38 datasets (938 with 37; 775 for 534 in 0.7.8, 639 on the 469 of 0.6.1, 599 on the 451 of 0.6.0)
+  assert.equal(n(r => r.hl.length), 1137, '1261 less the starred, plus the complete ones the cap of four had cut (0.10.3; 1041 in 0.10.2, 1035 in 0.10.1, 963 in 0.10.0, 944 in 0.9.1, 877 in 0.8.2, 873 in 0.8.0, 842 with 37 datasets; 649 in 0.7.8; 485 + 75 = 560 in 0.6.1; 459 + 70 = 529 in 0.6.0)');
+  assert.equal(model.rows.filter(r => r.hl.length).length, 525); // 0.10.3: r28 (481 in 0.10.2); 0.10.2: r25 (476 in 0.10.1); 0.10.1: r22 (423 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (414 in 0.9.1); 0.9.1: 811 outlines (371 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline (370 in 0.8.0); 0.8.0 (368 with 37 datasets; 329 in 0.7.8, 271 in 0.6.1, 255 in 0.6.0)
   const siam = model.rows.find(r => r.name === 'สยาม');
   assert.deepEqual(siam.hl.map(h => h.d), ['luxurybrands', 'camera', 'furniture', 'governmentoffice']);   // 0.8.0: furniture, a research register placed for 91 %, before transit
 });
@@ -188,7 +188,7 @@ test('the highlight cards: one per highlight of a complete dataset, in order, ea
       cards++;
     });
   }
-  assert.equal(cards, 1041, 'the highlights of D-V2 (0.10.2; 1035 in 0.10.1, 963 in 0.10.0, 944 in 0.9.1, 877 in 0.8.2, 873 in 0.8.0, 842 with 37 datasets; 649 in 0.7.8, 560 in 0.6.1, 529 in 0.6.0)');
+  assert.equal(cards, 1137, 'the highlights of D-V2 (0.10.3; 1041 in 0.10.2, 1035 in 0.10.1, 963 in 0.10.0, 944 in 0.9.1, 877 in 0.8.2, 873 in 0.8.0, 842 with 37 datasets; 649 in 0.7.8, 560 in 0.6.1, 529 in 0.6.0)');
 });
 
 test('what comes together: a role’s evidence stays visible, ✓ by its datasets, ○ by what the data shows (DATA_METHOD §7)', () => {
