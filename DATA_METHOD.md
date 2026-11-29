@@ -455,8 +455,10 @@ outlines, keeping every gate the review puts on its own:
 - **trading sites** — 124 outlines in 0.8.0, 137 since r02, 135 since r11 (โชคชัย 4 drawn as a neighbourhood, one merged), 80
   since r22 (55 widened along their streets; r25 adds none), the review accepted for a trading site only (a market hall, a market's own area, a mall's
   frontage; scope `site`): another grain than a neighbourhood. Their records are counted and read, but they are nobody's
-  peer and have none (`peer: false`): no rank, level, highlight, pair or similar mix; the matrix gives them a cell of kind
-  `site` (so did the head's fingerprint until 0.9.0 drew the head in words, §22 — the methods tab's note of 0.10.0). The
+  peer and have none (`peer: false`): no rank, level, highlight, pair or similar mix; their cells are of kind `site`,
+  which the comparison reads as counted and not ranked (`js/visual.js` `stateWords`). The matrix of §14 drew such a
+  cell, and so did the head's fingerprint, until 0.9.0 put lists in words in their place (§22 — the methods tab's notes
+  of 0.10.0 and 0.10.1). The
   frozen reference set of the glance stays the 395 of 0.4.0 (D-8).
 
 Codes: 1,027 = 1,016 principal codes (drawn or held) + 10 collection names + 1 removed by the owner (0.7.8) — 1,018 with
