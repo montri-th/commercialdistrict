@@ -1,0 +1,168 @@
+original_index_zero_based,name,lon,lat,screen_zone,classification
+0,คลาสสิค เพลซ เกสท์เฮ้าส์,100.497304,13.754798,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+1,ธนินทร แมนชั่น,100.509014,13.758856,นางเลิ้ง–หลานหลวง,candidate_cluster_or_review_target
+2,นิว วังทอง,100.503696,13.751072,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+5,บุญศิริเพลส,100.497305,13.755204,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+7,ประกอบเฮาส์,100.498276,13.748377,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+9,รอยัล (รัตนโกสินทร์),100.495626,13.757082,ราชดำเนินกลาง–ถนนตะนาวตอนเหนือ,candidate_cluster_or_review_target
+10,รื่นรมย์,100.499017,13.751249,ขอบแกนเสาชิงช้าที่ตรวจร้านหรือแนวถนนต่อได้,candidate_cluster_or_review_target
+11,วันซ์ อะเกน,100.50341,13.752891,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+13,ศิริพงษ์,100.502428,13.753417,ขอบแกนเสาชิงช้าที่ตรวจร้านหรือแนวถนนต่อได้,candidate_cluster_or_review_target
+14,สมานมิตร,100.508048,13.758422,นางเลิ้ง–หลานหลวง,candidate_cluster_or_review_target
+15,สุขนิรันดร,100.506632,13.760165,ปรินายก–ราชดำเนินนอก,candidate_cluster_or_review_target
+16,เชิญ,100.50316,13.751569,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+18,เซ็ลทรัล เกสท์เฮาส์,100.497793,13.756054,ราชดำเนินกลาง–ถนนตะนาวตอนเหนือ,candidate_cluster_or_review_target
+19,เปรมปรีย์,100.516295,13.748369,ยศเส,candidate_cluster_or_review_target
+20,เวียงสําราญ,100.497703,13.756337,ราชดำเนินกลาง–ถนนตะนาวตอนเหนือ,candidate_cluster_or_review_target
+21,เอส โฮเต็ล,100.49903,13.750375,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+22,แม้นศรี,100.509307,13.751336,ขอบสวนมะลิที่ต้องตรวจหน้าร้านต่อ,candidate_cluster_or_review_target
+23,โกลเด้น ฮอส,100.506644,13.751069,วัดสระเกศ–บ้านบาตร,candidate_cluster_or_review_target
+24,โรงแรม บ็อกแพคเกอร์ส พระนคร,100.498557,13.754717,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+25,โรงแรม วิลล่า เดอ พระนคร,100.50412,13.749864,ขอบสามยอดที่ต้องตรวจหน้าร้านต่อ,candidate_cluster_or_review_target
+26,โรงแรม ศิริ เฮอริทิจ แบงค๊อค,100.496544,13.755182,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+27,โรงแรม ศิริ โอเรียนเต็ล แบงค็อก โฮเต็ล,100.497788,13.75442,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+29,โรงแรม เอ็กเซล กรุงเทพ,100.502637,13.753942,ขอบแกนเสาชิงช้าที่ตรวจร้านหรือแนวถนนต่อได้,candidate_cluster_or_review_target
+30,โรงแรมอะลาเมดา สวีท,100.508136,13.758191,นางเลิ้ง–หลานหลวง,candidate_cluster_or_review_target
+31,โรงแรมเฟื่องนคร บัลโคนี,100.49794,13.749651,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+32,โรงแรมแบงค็อคเบดแอนด์ไบค์,100.49741,13.747452,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+33,Trok Mor Morning Market,100.499241,13.749582,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+34,Wood Market,100.508758,13.755052,รอตรวจชื่อหรือพิกัดจริง,candidate_cluster_or_review_target
+35,ตลาดนัดหลังศาลากลางฯ,100.501803,13.754672,ขอบแกนเสาชิงช้าที่ตรวจร้านหรือแนวถนนต่อได้,candidate_cluster_or_review_target
+36,ตลาดล็อตเตอรี่ศาลเจ้าพ่อเสือ,100.498147,13.754093,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+37,ตลาดสดสำราญราษฎร์,100.504023,13.752577,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+38,บริษัท เหนือเมฆจำกัด,100.49993,13.749951,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+39,บริษัท ชโลกุลพานิช จำกัด,100.4999,13.74943,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+41,บริษัท ยูไนเต็ดแมชชินเนอรี่ จำกัด,100.50883,13.75652,นางเลิ้ง–หลานหลวง,candidate_cluster_or_review_target
+42,บริษัท รุ่งเรืองรัตน์พริ้นติ้ง จำกัด,100.4979,13.74938,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+43,บริษัท หนังสือพิมพ์สากล จำกัด,100.49752,13.74743,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+44,สำนักงานคณะกรรมการส่งเสริมสวัสดิการและสวัสดิภาพครูและบุคลากรทางการศึกษา,100.4989,13.7496,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+45,ห้างหุ้นส่วนจำกัด บริพัตร์โลหะกิจ,100.50468,13.74687,คลองถม–เวิ้งนครเขษม,candidate_cluster_or_review_target
+46,ห้างหุ้นส่วนสามัญนิติบุคคล ไทยแบบเรียน,100.50353,13.7506,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+47,โรงพิมพ์สำนักงานพระพุทธศาสนาแห่งชาติ,100.50672,13.75213,วัดสระเกศ–บ้านบาตร,candidate_cluster_or_review_target
+48,7-Eleven กระทรวงมหาดไทย,100.49812,13.75014,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+49,7-Eleven กระออม,100.50817,13.75773,นางเลิ้ง–หลานหลวง,candidate_cluster_or_review_target
+51,7-Eleven ถนนดินสอ,100.50121,13.75473,ขอบแกนเสาชิงช้าที่ตรวจร้านหรือแนวถนนต่อได้,candidate_cluster_or_review_target
+53,7-Eleven ถนนมหรรณพ,100.49881,13.75398,ขอบแกนเสาชิงช้าที่ตรวจร้านหรือแนวถนนต่อได้,candidate_cluster_or_review_target
+54,7-Eleven ถนนราชดำเนินกลาง,100.49804,13.75681,ราชดำเนินกลาง–ถนนตะนาวตอนเหนือ,candidate_cluster_or_review_target
+55,7-Eleven ถนนอัษฎางค์,100.49546,13.75648,ราชดำเนินกลาง–ถนนตะนาวตอนเหนือ,candidate_cluster_or_review_target
+56,7-Eleven บุญศิริ,100.49735,13.75498,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+57,7-Eleven ยศเส,100.51546,13.74947,ยศเส,candidate_cluster_or_review_target
+58,7-Eleven วรจักร,100.50731,13.74914,วรจักร–วัดดิสานุการาม,candidate_cluster_or_review_target
+59,7-Eleven สมาคมหอการค้าไทย,100.49932,13.74964,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+61,7-Eleven สวนรมณีนาถ,100.50199,13.75131,ขอบสามยอดที่ต้องตรวจหน้าร้านต่อ,candidate_cluster_or_review_target
+62,7-Eleven สำราญราษฎร์,100.50447,13.75272,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+64,26 Braised Beef Yih Sahp Luhk,100.497265,13.747389,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+65,Absorn Thai Bistro,100.504303,13.751724,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+66,Alice Cafe,100.498037,13.748723,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+69,Asang Fish Balls,100.507994,13.750057,วรจักร–วัดดิสานุการาม,candidate_cluster_or_review_target
+70,Baan Nual,100.498123,13.750474,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+71,Bangkok Bed and Bike,100.497437,13.747472,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+72,Chaiyapram,100.514259,13.748223,ยศเส,candidate_cluster_or_review_target
+73,Ching Ki Hor Fun,100.503702,13.750307,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+74,Diamond Salmon,100.50868,13.751557,ขอบสวนมะลิที่ต้องตรวจหน้าร้านต่อ,candidate_cluster_or_review_target
+75,Elvis Suki and Seafood,100.514345,13.748973,ยศเส,candidate_cluster_or_review_target
+76,Fish Porridge by Usanee,100.514088,13.749056,ยศเส,candidate_cluster_or_review_target
+78,Hia Uan Hakka Noodle,100.515976,13.749223,ยศเส,candidate_cluster_or_review_target
+79,Hiso Curry Rice Pa Aew,100.499754,13.748139,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+80,Hua Hin Photchana,100.507908,13.757894,นางเลิ้ง–หลานหลวง,candidate_cluster_or_review_target
+81,Hump zaab Beef&friends restaurant,100.497866,13.747806,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+82,IM En Ville,100.498037,13.749807,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+83,Jack's Chicken Rice,100.501213,13.748139,ขอบสามยอดที่ต้องตรวจหน้าร้านต่อ,candidate_cluster_or_review_target
+84,Jackson,100.503874,13.752891,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+85,Jae Mali Pork Blood Soup,100.509968,13.747806,ขอบสวนมะลิที่ต้องตรวจหน้าร้านต่อ,candidate_cluster_or_review_target
+87,K. Panich Sticky Rice,100.498381,13.752141,ขอบแกนเสาชิงช้าที่ตรวจร้านหรือแนวถนนต่อได้,candidate_cluster_or_review_target
+90,Kope Hya Tai Kee Na Saranrom,100.496922,13.747472,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+93,Lion Yotse Sukiyaki Songphinong,100.514088,13.749473,ยศเส,candidate_cluster_or_review_target
+94,Lueng Pha Pad Thai,100.504818,13.752891,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+95,Luk Heng,100.516148,13.748473,ยศเส,candidate_cluster_or_review_target
+96,MaeThum Padthai,100.502329,13.753725,ขอบแกนเสาชิงช้าที่ตรวจร้านหรือแนวถนนต่อได้,candidate_cluster_or_review_target
+97,Mhong Ratchabophit Boiled Beef/Offal,100.498381,13.749557,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+98,Mit Ko Yuan Restaurant,100.501041,13.753808,ขอบแกนเสาชิงช้าที่ตรวจร้านหรือแนวถนนต่อได้,candidate_cluster_or_review_target
+99,Nai Pon Kao Seer Po,100.509024,13.747472,ขอบสวนมะลิที่ต้องตรวจหน้าร้านต่อ,candidate_cluster_or_review_target
+100,Namtaohuu Pu Pla,100.50499,13.753392,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+101,Old Town Cafe' Bangkok,100.497608,13.747639,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+102,One Thai café and restaurant,100.50602,13.760561,ปรินายก–ราชดำเนินนอก,candidate_cluster_or_review_target
+103,Phuthon Bar,100.497866,13.751891,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+104,Pien Charcoal Stove Fried Noodles,100.498724,13.748306,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+105,Pizza Hut 1150 - Bamrungmuang (พิซซ่าฮัท สาขาบำรุงเมือง),100.513573,13.750057,ขอบสวนมะลิที่ต้องตรวจหน้าร้านต่อ,candidate_cluster_or_review_target
+106,Pom Bamee Keow,100.515375,13.749557,ยศเส,candidate_cluster_or_review_target
+107,Raan Jay Fai,100.504818,13.752641,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+109,Sam shawarma with fresh bread and roti,100.504131,13.751224,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+110,Samranrat Bar สำราญราษฎร์ บาร์ ประตูผี,100.50499,13.753308,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+111,Seo Lang,100.49469,13.742136,รอตรวจชื่อหรือพิกัดจริง,candidate_cluster_or_review_target
+112,Seven Spoons,100.508852,13.759144,นางเลิ้ง–หลานหลวง,candidate_cluster_or_review_target
+115,Sung Phochana,100.497007,13.748306,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+116,Tee Yen Ta Fo ตี๋เย็นตาโฟรสเด็ด สำราญราษฎร์,100.504646,13.752391,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+117,Thai Food at Samranrat,100.504646,13.752475,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+119,Thipsamai Padthai Pratu Phi,100.504818,13.752891,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+120,Tim Mansion Bangkok Hotel,100.504732,13.752475,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+122,Toh Kway Chap,100.504646,13.751224,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+123,"Ton ton - Coffee, Eggs & Baked Goods",100.49881,13.756059,ราชดำเนินกลาง–ถนนตะนาวตอนเหนือ,candidate_cluster_or_review_target
+124,Trok khrut cafe :ตรอกครุฑ คาเฟ่,100.497093,13.753725,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+125,Uncle & Friends,100.499754,13.753808,ขอบแกนเสาชิงช้าที่ตรวจร้านหรือแนวถนนต่อได้,candidate_cluster_or_review_target
+126,Werng Crab Fried Rice,100.504045,13.744471,คลองถม–เวิ้งนครเขษม,candidate_cluster_or_review_target
+127,White Flower,100.516148,13.749223,ยศเส,candidate_cluster_or_review_target
+128,Woeng Nakhon Khasem Noodles - Khao Phad Pu Chang Phueak,100.504045,13.744471,คลองถม–เวิ้งนครเขษม,candidate_cluster_or_review_target
+129,"Wu’s Yong Tau Foo, Ghost Gate",100.504389,13.752808,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+130,Yin-Dee Noodle,100.509024,13.747973,ขอบสวนมะลิที่ต้องตรวจหน้าร้านต่อ,candidate_cluster_or_review_target
+131,cheng gong chicken rice restaurant,100.50765,13.74989,วรจักร–วัดดิสานุการาม,candidate_cluster_or_review_target
+132,the pizza company,100.499067,13.749557,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+133,ก๋วยเตี๋ยวคั่วไก่ เจ๊เค็ง เจ๊งิ้ม สาขา ยศเส,100.514088,13.748973,ยศเส,candidate_cluster_or_review_target
+136,ข้าวต้มเป็ด เป็ดอ้วน เจ้าเก่า(ประตูผี),100.503702,13.752891,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+137,ข้าวราดแกงวราภรณ์,100.513229,13.748139,ขอบสวนมะลิที่ต้องตรวจหน้าร้านต่อ,candidate_cluster_or_review_target
+138,ตงยี ตำนานหอยทอดนครปฐม สาขายศเส,100.516319,13.747722,ยศเส,candidate_cluster_or_review_target
+142,ปากหม้อ พุ-พาน สาขาตะนาว,100.498724,13.756226,ราชดำเนินกลาง–ถนนตะนาวตอนเหนือ,candidate_cluster_or_review_target
+143,ผัดไทยโอลด์ทาวน์เยาวราช สาขาไอแอมไชน่าทาวน์ - Pad Thai Old Town Yaowarat,100.507994,13.75781,นางเลิ้ง–หลานหลวง,candidate_cluster_or_review_target
+146,รสกรุง - Ros Krung Esarn Thai Cafe,100.504818,13.752475,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+147,ราดหน้าพาราเมาท์ ยศเส - Rad Nha Paramount Yotse,100.514259,13.748973,ยศเส,candidate_cluster_or_review_target
+148,ร้านขจร | Kajohn Authentic Southern Thai Cuisine,100.50971,13.756059,นางเลิ้ง–หลานหลวง,candidate_cluster_or_review_target
+149,ร้านข้าวต้มติกฮะ,100.504131,13.746639,คลองถม–เวิ้งนครเขษม,candidate_cluster_or_review_target
+150,ร้านศิริโภชนา,100.497093,13.754642,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+151,ร้านหมูปิ้ง สูตรอากง (เจ๊ฮุ้ง),100.501213,13.748056,ขอบสามยอดที่ต้องตรวจหน้าร้านต่อ,candidate_cluster_or_review_target
+152,ร้านอาหารรร.สุขนิรันดร,100.50662,13.760311,ปรินายก–ราชดำเนินนอก,candidate_cluster_or_review_target
+153,ลาภฅนเมือง @นางเลิ้ง,100.508938,13.758977,นางเลิ้ง–หลานหลวง,candidate_cluster_or_review_target
+154,ลายสอ ตามสั่ง (Lai Sor Stir Fried),100.506535,13.760311,ปรินายก–ราชดำเนินนอก,candidate_cluster_or_review_target
+155,วันวาน WanWaan.bkk,100.497093,13.752224,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+156,ศูนย์อาหารบำรุงเมือง,100.515118,13.74964,ยศเส,candidate_cluster_or_review_target
+157,สุธาทิพย์ขนมจีนไหหลำ 陳裕盛,100.509281,13.754976,รอตรวจชื่อหรือพิกัดจริง,candidate_cluster_or_review_target
+158,เกาเหลาสมองหมูไทยทำ,100.49675,13.751808,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+159,เซี้ย เกาเหลาเนื้อไร้เทียมทาน Lai Tiem Tan Beef Stews,100.504131,13.746222,คลองถม–เวิ้งนครเขษม,candidate_cluster_or_review_target
+160,เอลวิสสุกี้ by Nuch (ต้นตำหรับ),100.514688,13.749056,ยศเส,candidate_cluster_or_review_target
+161,เอี้ยย่งเฮง กุ่ยฮวด,100.509109,13.757894,นางเลิ้ง–หลานหลวง,candidate_cluster_or_review_target
+162,โตซาลาเปา Chinese Steamed Buns 包子,100.504131,13.751391,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+163,ไอติมผัด Ice Manias Cafe (The First Ice Cream Roll),100.516405,13.747973,ยศเส,candidate_cluster_or_review_target
+164,ชุมชนบ้านบาตร,100.505921,13.750906,วัดสระเกศ–บ้านบาตร,candidate_cluster_or_review_target
+165,ตลาดเช้าตรอกหม้อ,100.499221,13.74957,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+166,ตึกแถวย่าน แพร่งภูธร แพร่งนรา และแพร่งสรรพศาสตร์,100.497853,13.747782,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+168,ป้อมมหากาฬ,100.50497,13.753737,ป้อมมหากาฬ (จุดเดิมต้องตรวจพิกัด),candidate_cluster_or_review_target
+170,พิพิธภัณฑ์ปีนใหญ่โบราณ,100.493829,13.752104,รอตรวจชื่อหรือพิกัดจริง,candidate_cluster_or_review_target
+171,พิพิธภัณฑ์ปืนใหญ่โบราณ,100.493825,13.752101,รอตรวจชื่อหรือพิกัดจริง,candidate_cluster_or_review_target
+174,วัดปรินายกวรวิหาร,100.50587,13.758196,ปรินายก–ราชดำเนินนอก,candidate_cluster_or_review_target
+175,วัดมหรรณพารามวรวิหาร,100.499328,13.754736,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+176,วัดราชบพิธสถิตมหาสีมาราม ราชวรวิหาร,100.497346,13.749109,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+177,วัดเทพธิดาราม วรวิหาร,100.504239,13.753399,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+178,ศูนย์สังคีตศิลป์,100.498729,13.755693,ราชดำเนินกลาง–ถนนตะนาวตอนเหนือ,candidate_cluster_or_review_target
+180,กรมการปกครอง,100.497059,13.749867,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+181,กรมสวัสดิการและคุ้มครองแรงงาน,100.497786,13.749983,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+182,กรมเอเชียตะวันออก,100.494754,13.750955,รอตรวจชื่อหรือพิกัดจริง,candidate_cluster_or_review_target
+183,กระทรวงเกษตรและสหกรณ์,100.505999,13.759514,ปรินายก–ราชดำเนินนอก,candidate_cluster_or_review_target
+184,สถานีดับเพลิงภูเขาทอง,100.506236,13.754526,วัดสระเกศ–บ้านบาตร,candidate_cluster_or_review_target
+186,สถานีตำรวจนครบาลสำราญราษฎร์,100.503934,13.751672,สำราญราษฎร์–ประตูผี,candidate_cluster_or_review_target
+187,สำนักงานปฏิรูปที่ดินเพื่อการเกษตรกรรม,100.506066,13.75773,ปรินายก–ราชดำเนินนอก,candidate_cluster_or_review_target
+188,สำนักงานปลัดกระทรวงกลาโหม,100.494751,13.752129,รอตรวจชื่อหรือพิกัดจริง,candidate_cluster_or_review_target
+189,สำนักงานปลัดกระทรวงคมนาคม,100.507348,13.758251,ปรินายก–ราชดำเนินนอก,candidate_cluster_or_review_target
+190,สำนักงานปลัดกระทรวงมหาดไทย,100.497045,13.75072,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+191,สำนักงานปลัดกระทรวงเกษตรและสหกรณ์,100.506194,13.759462,ปรินายก–ราชดำเนินนอก,candidate_cluster_or_review_target
+192,สำนักงานมาตรฐานสินค้าเกษตรและอาหารแห่งชาติ,100.506863,13.759555,ปรินายก–ราชดำเนินนอก,candidate_cluster_or_review_target
+193,สำนักงานเลขานุการรัฐมนตรี กระทรวงกลาโหม,100.494603,13.75167,รอตรวจชื่อหรือพิกัดจริง,candidate_cluster_or_review_target
+194,ศูนย์บริการสาธารณสุข 1 สะพานมอญ,100.496594,13.747425,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+195,ศูนย์บริการสาธารณสุข 20 ธนาคารนครหลวงไทย,100.513546,13.748999,ขอบสวนมะลิที่ต้องตรวจหน้าร้านต่อ,candidate_cluster_or_review_target
+196,โรงพยาบาลกรุงเทพคริสเตียน,100.515112,13.74816,รอตรวจชื่อหรือพิกัดจริง,candidate_cluster_or_review_target
+197,ประสาทวุฒิ,100.507771,13.75002,วรจักร–วัดดิสานุการาม,candidate_cluster_or_review_target
+199,ราชบพิธ,100.499573,13.749578,ราชบพิธ–เฟื่องนคร–ตรอกหม้อ,candidate_cluster_or_review_target
+200,วัดดิสานุการาม,100.507776,13.749265,วรจักร–วัดดิสานุการาม,candidate_cluster_or_review_target
+201,วัดมหรรณพาราม ในพระราชูปถัมภ์สมเด็จพระเทพรัตนราชสุดา ฯ สยามบรมราชกุมารี,100.49876,13.754386,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+203,วิทยาลัยเทคโนโลยีพระนครพณิชยการ,100.497531,13.754644,สามแพร่ง–ศาลเจ้าพ่อเสือ,candidate_cluster_or_review_target
+204,อนุบาลบ้านบาตร,100.506435,13.750806,วัดสระเกศ–บ้านบาตร,candidate_cluster_or_review_target
+205,อนุบาลวัดปรินายก,100.505564,13.757597,ปรินายก–ราชดำเนินนอก,candidate_cluster_or_review_target
+206,เบญจมราชาลัย ในพระบรมราชูปถัมภ์,100.502327,13.751092,ขอบสามยอดที่ต้องตรวจหน้าร้านต่อ,candidate_cluster_or_review_target

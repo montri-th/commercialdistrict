@@ -1,0 +1,113 @@
+{
+  "totals": {
+    "same_id": 606,
+    "moved_to_other_id": 100,
+    "outside_preview": 174,
+    "inside_held_residual": 174,
+    "covered_by_multiple": 0
+  },
+  "sources": {
+    "CMN-TH-0011": {
+      "source_points": 144,
+      "outcomes": {
+        "same_id": 107,
+        "moved_to_other_id": 37
+      },
+      "destinations": {
+        "CMN-TH-0011": 107,
+        "REVIEW-SATHORN": 32,
+        "CMN-TH-4B23AD624F": 5
+      }
+    },
+    "CMN-TH-4B23AD624F": {
+      "source_points": 38,
+      "outcomes": {
+        "same_id": 38
+      },
+      "destinations": {
+        "CMN-TH-4B23AD624F": 38
+      }
+    },
+    "CMN-TH-38224BAB24": {
+      "source_points": 64,
+      "outcomes": {
+        "moved_to_other_id": 4,
+        "same_id": 60
+      },
+      "destinations": {
+        "REVIEW-SATHORN": 4,
+        "CMN-TH-38224BAB24": 60
+      }
+    },
+    "CMN-TH-BAA1364947": {
+      "source_points": 6,
+      "outcomes": {
+        "same_id": 6
+      },
+      "destinations": {
+        "CMN-TH-BAA1364947": 6
+      }
+    },
+    "CMN-TH-CE16AB755E": {
+      "source_points": 10,
+      "outcomes": {
+        "moved_to_other_id": 10
+      },
+      "destinations": {
+        "CMN-TH-BAA1364947": 10
+      }
+    },
+    "CMN-TH-8595659CB9": {
+      "source_points": 207,
+      "outcomes": {
+        "outside_preview": 167,
+        "moved_to_other_id": 20,
+        "same_id": 20
+      },
+      "destinations": {
+        "REVIEW-SUAN-MALI": 14,
+        "REVIEW-SAM-YOT": 2,
+        "CMN-TH-8595659CB9": 20,
+        "REVIEW-PHAN-FA": 4
+      }
+    },
+    "CMN-TH-C3D32F50C8": {
+      "source_points": 28,
+      "outcomes": {
+        "same_id": 27,
+        "moved_to_other_id": 1
+      },
+      "destinations": {
+        "CMN-TH-C3D32F50C8": 27,
+        "REVIEW-SAM-YOT": 1
+      }
+    },
+    "CMN-TH-FC3AC51F9C": {
+      "source_points": 318,
+      "outcomes": {
+        "same_id": 317,
+        "outside_preview": 1
+      },
+      "destinations": {
+        "CMN-TH-FC3AC51F9C": 317
+      }
+    },
+    "CMN-TH-0003": {
+      "source_points": 65,
+      "outcomes": {
+        "outside_preview": 6,
+        "moved_to_other_id": 28,
+        "same_id": 31
+      },
+      "destinations": {
+        "REVIEW-THA-TIAN": 28,
+        "CMN-TH-0003": 31
+      }
+    }
+  },
+  "baseline_release": "0.10.1",
+  "baseline_commit": "aefccf5e39cb04e1a2e87306a2b4b928d16e432f",
+  "preview_sha256": "4fbc787d7ec349af359b18ee1434360a81adb177fed6c21b3babbc1fd6f99a15",
+  "sources_url": "https://github.com/montri-th/commercialdistrict/tree/aefccf5/data/records",
+  "scope": "Published coordinate rows for the nine old district IDs changed or merged in the delta; no count-only sources or new POIs."
+}
