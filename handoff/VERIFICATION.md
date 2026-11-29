@@ -1,5 +1,22 @@
 # CityMETER Commercial District — verification
 
+## Release 0.10.1 — live (2026-11-29)
+
+- Merged as pull request #67, merge commit `aefccf5`, 14:07.
+- GitHub Pages: 0.10.1 served by 14:08. `npm run verify:live` against a manifest made at `aefccf5` (4,376 files): 4,291
+  ok, 0 failed.
+- Cloudflare: run 46237067595 (workflow_dispatch, publish, 14:14–14:15): Commercial District at `aefccf5`, 16,130 files,
+  release SHA-256 `6bbda31b…`; the family check passed staged and live (19 demos, shell 0.6.6); 120 / 120 live checks.
+- citymeter.pages.dev in the owner's Chrome (read through the page and its data; the window gave no screenshot): cache tag
+  `20261129-r5`; 843 rows, 173 held; ตลาดบางปะกอก 29.7 ไร่ and a neighbourhood with peers (its head: price level 25/100,
+  people), ถนนรางน้ำ–ราชเทวี 37.5 ไร่, กิ่งแก้ว–บางนาตราด กม.12 revised 29 Nov at 22.8 ไร่, วชิรา–ถนนทะเลหลวง 27.4 ไร่;
+  พระตำหนัก ซอย 5–6 a held name in ชลบุรี, not under the review's kind. English: ประตูน้ำ at 400 m names สวนราชเทวีภิรมย์ and
+  สวนรมย์ราชเทวี in Thai (`lang="th"`) with “(about 21 rai in all)”; ประตูน้ำ and ตลาดบางปะกอก with an empty harvest.
+- Playwright Chromium on the live GitHub Pages site at 393 × 852: ตลาดบางปะกอก in Thai (dark) and สวนพลู–สาทร 3 in English
+  (light), the outline along its street and the sheet's head; MapLibre 5.6.2 from its npm package (this sandbox refuses
+  unpkg and the basemap).
+- Not verified by Claude: Safari, a real phone.
+
 ## Release 0.10.1 — 29 พ.ย. 2569: the single-market outlines along their streets, held codes drawn
 
 The owner's words (VERBATIM) are in `AGENTS.md` (0.10.0 and 0.10.1) and `DATA_METHOD.md` §2g: 09:47 (the single-market
