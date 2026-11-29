@@ -1,0 +1,122 @@
+{
+  "preview_repo_commit": "fd4d673c806f55bf91d31cffa7e17fcb5456c622",
+  "base_sha256": "2e795df18db09c78f114964b0b87edc0c5b1148fa53715b2b5d981c90e857a81",
+  "before_source_count": 843,
+  "parent_id": "CMN-TH-8595659CB9",
+  "original_display_area_m2": 1472244.47,
+  "original_components": 22,
+  "prior_invalid_display_geometries": [
+    "CMN-TH-0011",
+    "CMN-TH-A145EA9C63",
+    "CMN-TH-7797A8CFCD",
+    "CMN-TH-C09709898B",
+    "CMN-TH-0F1E6500E1",
+    "CMN-TH-D1A1DC0261",
+    "CMN-TH-9775D37CD3",
+    "CMN-TH-94ACCC1BDF",
+    "CMN-TH-97A745AEEC"
+  ],
+  "osm_extract": {
+    "pbf_sha256": "62b496bf2383ddd266cfcd3456cd03064db1887399f2a4c869bbf953bfd12d24",
+    "extract_sha256": "9418594e280f8fb63a21b90fbf41d119565fd0c28496c04b7722d729ae9dd409",
+    "bounds_lon_lat": [
+      100.491,
+      13.742,
+      100.518,
+      13.764
+    ],
+    "counts": {
+      "point": 2807,
+      "line": 4462,
+      "area": 10984
+    },
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "candidates": [
+    {
+      "id": "CMN-TH-8595659CB9",
+      "name_th": "เสาชิงช้า",
+      "area_m2": 150803.39,
+      "components": 1,
+      "overlapping_original_parent_m2": 95855.75,
+      "covered_point_count": 2,
+      "whole_footprint_count": 5,
+      "whole_frontage_footprint_count": 164
+    },
+    {
+      "id": "REVIEW-SAM-YOT",
+      "name_th": "สามยอด",
+      "area_m2": 93393.45,
+      "components": 1,
+      "overlapping_original_parent_m2": 9891.89,
+      "covered_point_count": 4,
+      "whole_footprint_count": 4,
+      "whole_frontage_footprint_count": 0
+    },
+    {
+      "id": "REVIEW-PHAN-FA",
+      "name_th": "ผ่านฟ้า",
+      "area_m2": 64264.27,
+      "components": 1,
+      "overlapping_original_parent_m2": 42386.23,
+      "covered_point_count": 2,
+      "whole_footprint_count": 4,
+      "whole_frontage_footprint_count": 0
+    },
+    {
+      "id": "REVIEW-SUAN-MALI",
+      "name_th": "สวนมะลิ",
+      "area_m2": 158987.28,
+      "components": 1,
+      "overlapping_original_parent_m2": 155685.7,
+      "covered_point_count": 4,
+      "whole_footprint_count": 2,
+      "whole_frontage_footprint_count": 0
+    },
+    {
+      "id": "CMN-TH-C3D32F50C8",
+      "name_th": "พาหุรัด",
+      "area_m2": 138357.1,
+      "area_transferred_to_new_core_m2": 14550.35,
+      "area_set_aside_m2": 0,
+      "previous_components": 4,
+      "components": 2
+    },
+    {
+      "id": "CMN-TH-FC3AC51F9C",
+      "name_th": "บางลำพู–ข้าวสาร",
+      "area_m2": 1255185.39,
+      "area_transferred_to_new_core_m2": 14487.07,
+      "area_set_aside_m2": 6161.03,
+      "previous_components": 5,
+      "components": 5
+    }
+  ],
+  "residual_m2": 1168424.84,
+  "residual_components": 35,
+  "new_candidate_positive_area_overlap_tolerance_m2": 0.1,
+  "base_non_candidate_features_edited": [
+    "CMN-TH-C3D32F50C8",
+    "CMN-TH-FC3AC51F9C"
+  ],
+  "status": "evidence_grounded_candidate",
+  "residual_followup": [
+    {
+      "name_th": "วัดสระเกศ–บ้านบาตร",
+      "source_url": "https://webportal.bangkok.go.th/public/user_files_editor/354/%E0%B8%B7study/68/6.%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%8A%E0%B8%B8%E0%B8%A1%E0%B8%8A%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7.pdf",
+      "source_location": "บท 3 หน้า 3-50",
+      "next": "source defines both distinct cores and their connecting road network"
+    },
+    {
+      "name_th": "สำราญราษฎร์–ประตูผี",
+      "source_url": "https://api.tat.or.th/upload/multimedia/ebrochure/file/live/-1489980347.pdf",
+      "next": "check named food storefront and fresh-market cluster at the Maha Chai crossing"
+    },
+    {
+      "name_th": "ราชดำเนินกลาง",
+      "source_url": "https://webportal.bangkok.go.th/public/user_files_editor/354/%E0%B8%B7study/68/6.%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%8A%E0%B8%B8%E0%B8%A1%E0%B8%8A%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7.pdf",
+      "source_location": "บท 3 หน้า 3-28",
+      "next": "check corridor separately from the Phan Fa bridge landing"
+    }
+  ]
+}

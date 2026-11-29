@@ -1,0 +1,190 @@
+{
+  "unique_flagged_features": 164,
+  "neighbor_pairs_le_35m": 91,
+  "geometry_file": "boundaries.geojson",
+  "geometry_sha256": "2e795df18db09c78f114964b0b87edc0c5b1148fa53715b2b5d981c90e857a81",
+  "rows_file": "citymeter-release-readonly-neighborhoods.json",
+  "rows_sha256": "09642279e3b2b8723e89dbb606441b3c84871dbfbdd9b00803d457d726f7c672",
+  "total_features": 843,
+  "unshaped": 0,
+  "display_flag_counts": {
+    "possible_named_intervenor": 7,
+    "shortest_gap_crosses_other_outline": 4,
+    "fragment_candidate": 31,
+    "broad_area": 118,
+    "long_corridor": 11,
+    "invalid_display_geometry": 9,
+    "reference_outside": 1
+  },
+  "geometry_types": {
+    "Polygon": 758,
+    "MultiPolygon": 85
+  },
+  "provinces_with_geometry": 77,
+  "pending_demo_records": 183,
+  "invalid": [
+    {
+      "id": "CMN-TH-0011",
+      "message": "Self-intersection[100.5433198 13.7256918]"
+    },
+    {
+      "id": "CMN-TH-A145EA9C63",
+      "message": "Ring Self-intersection[102.825145 16.388334]"
+    },
+    {
+      "id": "CMN-TH-7797A8CFCD",
+      "message": "Self-intersection[100.543101293493 13.7770194373617]"
+    },
+    {
+      "id": "CMN-TH-C09709898B",
+      "message": "Ring Self-intersection[100.516259 13.72541]"
+    },
+    {
+      "id": "CMN-TH-0F1E6500E1",
+      "message": "Self-intersection[100.53804142923 13.7204891497313]"
+    },
+    {
+      "id": "CMN-TH-D1A1DC0261",
+      "message": "Self-intersection[99.86302196875 17.16638978125]"
+    },
+    {
+      "id": "CMN-TH-9775D37CD3",
+      "message": "Self-intersection[100.622029121495 13.6000256168224]"
+    },
+    {
+      "id": "CMN-TH-94ACCC1BDF",
+      "message": "Self-intersection[100.543572110272 13.7822979037622]"
+    },
+    {
+      "id": "CMN-TH-97A745AEEC",
+      "message": "Self-intersection[100.591701 13.824167]"
+    }
+  ],
+  "positive_overlaps": 47,
+  "overlaps_over_0_01_m2": 43,
+  "overlaps_over_1_m2": 13,
+  "overlaps_largest": [
+    {
+      "left": "CMN-TH-8981C7862B",
+      "right": "CMN-TH-ED7DC87DB9",
+      "area_m2": 13.926972943233146
+    },
+    {
+      "left": "CMN-TH-19929EBB6D",
+      "right": "CMN-TH-38B24C00C4",
+      "area_m2": 6.935584883378003
+    },
+    {
+      "left": "CMN-TH-937CE29547",
+      "right": "CMN-TH-D39A6592FC",
+      "area_m2": 4.757124172070689
+    },
+    {
+      "left": "CMN-TH-6285FB668D",
+      "right": "CMN-TH-979899FD38",
+      "area_m2": 4.287076694006054
+    },
+    {
+      "left": "CMN-TH-6A80113BA5",
+      "right": "CMN-TH-998EB8889B",
+      "area_m2": 4.1447227000709495
+    },
+    {
+      "left": "CMN-TH-05CB339D1E",
+      "right": "CMN-TH-D39A6592FC",
+      "area_m2": 3.618918601051944
+    },
+    {
+      "left": "CMN-TH-66458DD640",
+      "right": "CMN-TH-B994F81A89",
+      "area_m2": 3.4558141644896523
+    },
+    {
+      "left": "CMN-TH-0002",
+      "right": "CMN-TH-0011",
+      "area_m2": 2.817943684597425
+    }
+  ],
+  "target_or_proxies": [
+    {
+      "id": "CMN-TH-0011",
+      "name": "สาทร–ช่องนนทรี",
+      "province": "BKK",
+      "shape": "MultiPolygon",
+      "valid": false,
+      "flags": "fragment_candidate|possible_named_intervenor|shortest_gap_crosses_other_outline|invalid_display_geometry",
+      "area_m2": 783801.9,
+      "area_rai": 489.88,
+      "release_counting_area_m2": 783653.76,
+      "length_m": 3367.27,
+      "width_m": 975.33,
+      "aspect": 3.452,
+      "parts": 6,
+      "material_parts": 2,
+      "largest_share": 0.8988,
+      "secondary_area_m2": 79300.16,
+      "material_gap_max_m": 311.11,
+      "separated_material_area_m2": 71114.13,
+      "foreign_refs": "",
+      "reference_distance_outside_m": 0.0,
+      "actual_intervenors": "CMN-TH-13E8791B6A",
+      "intervenors": "CMN-TH-13E8791B6A"
+    },
+    {
+      "id": "CMN-TH-13E8791B6A",
+      "name": "สุรศักดิ์",
+      "province": "BKK",
+      "shape": "Polygon",
+      "valid": true,
+      "flags": "",
+      "area_m2": 189434.22,
+      "area_rai": 118.4,
+      "release_counting_area_m2": 189386.31,
+      "length_m": 577.58,
+      "width_m": 491.76,
+      "aspect": 1.175,
+      "parts": 1,
+      "material_parts": 1,
+      "largest_share": 1.0,
+      "secondary_area_m2": 0.0,
+      "material_gap_max_m": 0,
+      "separated_material_area_m2": 0,
+      "foreign_refs": "",
+      "reference_distance_outside_m": 0.0,
+      "actual_intervenors": "",
+      "intervenors": ""
+    },
+    {
+      "id": "CMN-TH-BAA1364947",
+      "name": "มเหสักข์",
+      "province": "BKK",
+      "shape": "Polygon",
+      "valid": true,
+      "flags": "",
+      "area_m2": 19762.57,
+      "area_rai": 12.35,
+      "release_counting_area_m2": 19763.28,
+      "length_m": 321.76,
+      "width_m": 133.87,
+      "aspect": 2.403,
+      "parts": 1,
+      "material_parts": 1,
+      "largest_share": 1.0,
+      "secondary_area_m2": 0.0,
+      "material_gap_max_m": 0,
+      "separated_material_area_m2": 0,
+      "foreign_refs": "",
+      "reference_distance_outside_m": 0.0,
+      "actual_intervenors": "",
+      "intervenors": ""
+    }
+  ],
+  "review_flags_meaning": "Commercial identity, street continuity or area suitability require sources. Counts describe supplied geometry only.",
+  "material_component": [
+    "1,600 m2 minimum",
+    "2% of polygon area minimum",
+    "50m gap for fragment candidate"
+  ],
+  "shape_length": "Minimum oriented rectangle long side. Extended shapes with 1.2 km long side and aspect >=3.5 are review candidates.",
+  "projection": "WGS84 topology before local UTM 47N/48N area measurement."
+}

@@ -1,0 +1,28 @@
+{
+  "base_outline_count": 843,
+  "neighbor_comparisons": 845,
+  "prior_area_m2": 150803.39,
+  "new_area_m2": 165847.59,
+  "area_added_m2": 15044.2,
+  "components": 1,
+  "positive_overlap_limit_m2": 0.1,
+  "newly_covered_public_points": [
+    {
+      "name": "Sister Ni's Glazed Taro",
+      "lon": 100.498552,
+      "lat": 13.753392
+    },
+    {
+      "name": "นายอ้วนเย็นตาโฟบะเต็งเสาชิงช้า สาขาเสาชิงช้า",
+      "lon": 100.499239,
+      "lat": 13.752808
+    }
+  ],
+  "source_urls": [
+    "https://www.naiuanyentafo.com/branch/",
+    "https://webportal.bangkok.go.th/public/user_files_editor/354/%E0%B8%B7study/68/6.%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%8A%E0%B8%B8%E0%B8%A1%E0%B8%8A%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7.pdf",
+    "https://www.openstreetmap.org/way/1456680881"
+  ],
+  "baseline_sha256": "2e795df18db09c78f114964b0b87edc0c5b1148fa53715b2b5d981c90e857a81",
+  "status": "optional_evidence_grounded_candidate"
+}
