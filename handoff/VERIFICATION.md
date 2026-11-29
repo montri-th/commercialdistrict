@@ -1,5 +1,32 @@
 # CityMETER Commercial District — verification
 
+## Release 0.10.2 — 29 พ.ย. 2569: held codes along their trading streets (the review's r25)
+
+The owner's words (VERBATIM) are in `AGENTS.md` (0.10.2): 21:04, update the page with ChatGPT's further work.
+
+- Review r25: the full zip (12.7 MB) is over the Drive connector's 10 MB; ChatGPT packed the core files byte for byte into
+  `02-CityMETER__commercialdistrict-national-review-core__v25__2026-11-29.zip` (SHA-256 `cba6d325…`, 4.45 MB), every file of
+  its `SHA256SUMS.txt` checked; `national-commercial-district-review.geojson` `49edfcc9…` (1,018 features), the receipt's
+  own hash. Against r22: 9 features added (the codes the registry admitted on 29 Nov, all held), 17 changed (gated
+  physical drafts drawn again along their trading streets), the other 992 the same in geometry and properties.
+- Claude's run of `check_axis_fit.py` (Geofabrik 24 Nov, `62b496bf…`) with the 17 held shapes taken out of the baseline,
+  so the whole outline is measured: all pass; the 12 the review opened at 0.68–0.98, a median of 0.85, no overlap over
+  1 m² (the sliver of 0.022 m² in จันทบุรี as before); each of the 12 seen on a render with the OpenStreetMap buildings,
+  roads and the review's axes. The same figures as ChatGPT's `axis-check-r24.txt` and `axis-check-r25.txt`.
+- Registry: exported 21:07 (`621717e7…`), no code added since 13:13; 26 rows of `01_NEIGHBOURHOODS` changed their outline
+  status (r23–r25) and 98 notes of `10_DEMO_BOUNDARIES`.
+- Registers: the 18 masters exported from Drive at 21:07–21:08: salon and barber 298 of 667 placed (249 at 12:51), massage
+  125 of 508 (126); the 16 others place the same records as at 12:51.
+- Data: the delivered build (`--base`, r25 with `--review-prior`, the owner's overrides, the OpenStreetMap file, the
+  registers; no `--allow-unreviewed`, 0 unreviewed): 855 outlines (534 base, 321 review; 22 revised), 161 held (75
+  declined, 44 gated, 42 without an outline), 80 trading sites, 365.49 ตร.กม. No outline of 0.10.1 moved; its 843 record
+  files and 843 people files are byte for byte 0.10.1's.
+- People: residents within 5 km run from production for the 12 new outlines only (population month 2026-10; 194
+  subdistricts compared with the register, 0 differ; without ferries), after the dry people build drew their frames; the
+  context map for the same 12. Character (855), around (855 rings; 505 centres, 582 near pairs), profile (price level in
+  503 of 855), logos (855 shards, 641 with a logo).
+- Not on the page: ChatGPT's 66 new proposals (its set new-66 after r25), REVIEW codes not in the registry.
+
 ## Release 0.10.1 — live (2026-11-29)
 
 - Merged as pull request #67, merge commit `aefccf5`, 14:07.
