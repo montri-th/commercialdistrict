@@ -25,6 +25,11 @@
   the outline, its records and the sheet's head; MapLibre 5.6.2 from its npm package (this sandbox refuses unpkg and the
   basemap, so the page reports the basemap missing).
 - Not verified by Claude: Safari, a real phone.
+- Registry after the release (the owner's 22:52 request: differences go to ChatGPT to write and read back): ChatGPT
+  wrote at 01:28 `10_DEMO_BOUNDARIES` to 0.10.3 (B 5 rows, D 119, E 146, K 1,019; 74 codes appended, rows 1021–1094),
+  `01_NEIGHBOURHOODS` K396 «ช่องนนทรี» and K408 «บางรัก», and `30_DEMO_DATAVIZ_METHODS` (9 rows, 43 cells) with
+  `00_README` B133. Claude's own read-back on the export of 01:30 against the one of 23:45: every written cell as briefed,
+  no other cell of `01_NEIGHBOURHOODS` or of the 1,019 existing rows changed, the tabs the same.
 
 ## Release 0.10.3 — 30 พ.ย. 2569: the 66 admitted, PR #69 and the 16 cases (the review's r26–r28)
 
