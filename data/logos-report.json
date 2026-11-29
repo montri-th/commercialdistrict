@@ -158,90 +158,90 @@
   }
  },
  "issues": [],
- "shards": 811,
- "shardsWithLogo": 546,
- "files": 468,
+ "shards": 819,
+ "shardsWithLogo": 555,
+ "files": 478,
  "counts": {
   "around venues": {
-   "none: none": 407,
+   "none: none": 466,
    "none: role shared_chain_banner": 14,
    "none: role shared_department_store_banner": 4,
-   "none: role-conflict": 11,
+   "none: role-conflict": 12,
    "parent_complex": 2,
-   "venue_specific": 189,
-   "venues": 627
+   "venue_specific": 205,
+   "venues": 703
   },
   "camera": {
    "none: brand without logo": 1,
-   "own": 113,
-   "records": 114
+   "own": 115,
+   "records": 116
   },
   "factory": {
-   "none: no logo source": 169,
-   "records": 169
+   "none: no logo source": 177,
+   "records": 177
   },
   "fitness": {
    "own": 78,
    "records": 78
   },
   "governmentoffice": {
-   "none: no logo source": 759,
-   "records": 759
+   "none: no logo source": 766,
+   "records": 766
   },
   "grocery": {
-   "own": 2533,
-   "records": 2533
+   "own": 2602,
+   "records": 2602
   },
   "hospital": {
-   "none: no logo source": 257,
-   "records": 257
+   "none: no logo source": 258,
+   "records": 258
   },
   "hotel": {
    "none: brand without logo": 2,
-   "none: no brand": 5355,
-   "own": 144,
-   "records": 5501
+   "none: no brand": 5377,
+   "own": 155,
+   "records": 5534
   },
   "housingestate": {
-   "none: no logo source": 741,
-   "records": 741
+   "none: no logo source": 744,
+   "records": 744
   },
   "luxurybrands": {
-   "own": 249,
-   "records": 249
+   "own": 250,
+   "records": 250
   },
   "office": {
-   "none: no logo": 166,
-   "own": 29,
-   "records": 195
+   "none: no logo": 189,
+   "own": 30,
+   "records": 219
   },
   "pharmacy": {
-   "none: no brand": 242,
-   "own": 162,
-   "records": 404
+   "none: no brand": 243,
+   "own": 165,
+   "records": 408
   },
   "restaurant": {
-   "none: brand without logo": 19,
-   "none: no brand": 3456,
-   "own": 592,
-   "records": 4067
+   "none: brand without logo": 24,
+   "none: no brand": 3768,
+   "own": 605,
+   "records": 4397
   },
   "school": {
-   "none: no logo source": 527,
-   "records": 527
+   "none: no logo source": 534,
+   "records": 534
   },
   "shoppingcenter": {
-   "none: none": 977,
+   "none: none": 1009,
    "none: role shared_chain_banner": 7,
    "none: role shared_department_store_banner": 1,
    "none: role-conflict": 2,
    "parent_complex": 1,
-   "records": 1047,
+   "records": 1079,
    "venue_specific": 59
   },
   "tourism": {
-   "none: no logo source": 605,
-   "records": 605
+   "none: no logo source": 610,
+   "records": 610
   },
   "transit": {
    "none: no operator": 7,
@@ -1503,6 +1503,19 @@
    "sourceSha256": "3b8801ba2390a6aa905c87cecf6c78a81ec43df383b0bb8e38a966e15a20baac",
    "transformation": "none"
   },
+  "LG-3cdc1090966d3691": {
+   "file": "assets/logos/3cdc1090966d3691ca90.png",
+   "sha256": "3cdc1090966d3691ca9064a7198a1d4a7c94adfdc872dcf3992b70f58eac6723",
+   "mime": "image/png",
+   "bytes": 55499,
+   "width": 384.0,
+   "height": 158.0,
+   "plate": "#FFFFFF",
+   "label": "",
+   "origin": "montri-th/restaurant brand logo",
+   "sourceSha256": "3cdc1090966d3691ca9064a7198a1d4a7c94adfdc872dcf3992b70f58eac6723",
+   "transformation": "none"
+  },
   "LG-3d8ebbfda50df323": {
    "file": "assets/logos/3d8ebbfda50df32331fc.webp",
    "sha256": "3d8ebbfda50df32331fc255b0531e034038ce0d977c5ad8c385130be38a8449a",
@@ -1774,6 +1787,19 @@
    "label": "",
    "origin": "montri-th/camera brand logo",
    "sourceSha256": "42d37e4b4f577c1d8148533ae2191daf100508ceb66b8e0a281f0d945ccd21c3",
+   "transformation": "none"
+  },
+  "LG-44a6f9d3ea7b4298": {
+   "file": "assets/logos/44a6f9d3ea7b4298027f.svg",
+   "sha256": "44a6f9d3ea7b4298027f1857a329352ed4f958a03769af77418e351a8d4a0a43",
+   "mime": "image/svg+xml",
+   "bytes": 5062,
+   "width": 322.0,
+   "height": 72.0,
+   "plate": "#E5E9E6",
+   "label": "",
+   "origin": "montri-th/hotel brand logo",
+   "sourceSha256": "44a6f9d3ea7b4298027f1857a329352ed4f958a03769af77418e351a8d4a0a43",
    "transformation": "none"
   },
   "LG-4567da9da69a9f8e": {
@@ -2074,6 +2100,19 @@
    "origin": "montri-th/luxurybrands brand logo",
    "sourceSha256": "6906ee4c57cdc1e4407e2d755babfd284e6850acee659596213b2c961a03859f",
    "transformation": "uniform scale to 384 px longest side, WebP lossless"
+  },
+  "LG-4e941061020d015b": {
+   "file": "assets/logos/4e941061020d015b51f2.webp",
+   "sha256": "4e941061020d015b51f2ba35eeb404e7944e2856daf0ccb60a65074416812848",
+   "mime": "image/webp",
+   "bytes": 6366,
+   "width": 384.0,
+   "height": 384.0,
+   "plate": "#FFFFFF",
+   "label": "",
+   "origin": "montri-th/camera brand logo",
+   "sourceSha256": "929399b09556ddc70671decfe0a7c4c8a8660c37461dd725724f37cea7e42a07",
+   "transformation": "uniform scale to 384 px longest side, WebP quality 90"
   },
   "LG-500616062e02a34c": {
    "file": "assets/logos/500616062e02a34c4841.png",
@@ -2894,6 +2933,19 @@
    "sourceSha256": "c912f33c179598d80993a27063507fea46769ca06f750774fb61e990509fcec0",
    "transformation": "uniform scale to 384 px longest side, WebP lossless"
   },
+  "LG-788c8ceb763501b1": {
+   "file": "assets/logos/788c8ceb763501b1a9b6.svg",
+   "sha256": "788c8ceb763501b1a9b629b315b583cf2fd5bac0b8547019101a52ff9d8a5d91",
+   "mime": "image/svg+xml",
+   "bytes": 8286,
+   "width": 90.0,
+   "height": 76.0,
+   "plate": "#E5E9E6",
+   "label": "",
+   "origin": "montri-th/hotel brand logo",
+   "sourceSha256": "788c8ceb763501b1a9b629b315b583cf2fd5bac0b8547019101a52ff9d8a5d91",
+   "transformation": "none"
+  },
   "LG-78b37a72f3a7258e": {
    "file": "assets/logos/78b37a72f3a7258eba30.svg",
    "sha256": "78b37a72f3a7258eba307eb30292dde94a2d5c256e2614650d7d2f244905118e",
@@ -3477,6 +3529,19 @@
    "label": "",
    "origin": "montri-th/hotel brand logo",
    "sourceSha256": "8ee8a83de0221e5a2e9de0829914e2583e236a8121e50b25c9d81510421767af",
+   "transformation": "none"
+  },
+  "LG-8fc9fddac1a9a1a8": {
+   "file": "assets/logos/8fc9fddac1a9a1a89cb8.svg",
+   "sha256": "8fc9fddac1a9a1a89cb86a78f6df96468e3d411b5e0b21f69b64bea8ab69e546",
+   "mime": "image/svg+xml",
+   "bytes": 5881,
+   "width": 1170.9,
+   "height": 449.53,
+   "plate": "#E5E9E6",
+   "label": "",
+   "origin": "montri-th/grocery brand logo",
+   "sourceSha256": "8fc9fddac1a9a1a89cb86a78f6df96468e3d411b5e0b21f69b64bea8ab69e546",
    "transformation": "none"
   },
   "LG-9011a0ae384a48d8": {
@@ -4740,6 +4805,32 @@
    "sourceSha256": "c441c49fbc9cad9ff084911a1dd0ae6e909a8bcca878cf4c4ce20c88bbc3317a",
    "transformation": "none"
   },
+  "LG-c4cdd694b15d07e6": {
+   "file": "assets/logos/c4cdd694b15d07e68294.png",
+   "sha256": "c4cdd694b15d07e682943f308adcb60c445ae22b50674f22e8c61d1b0721f2ec",
+   "mime": "image/png",
+   "bytes": 21732,
+   "width": 400.0,
+   "height": 100.0,
+   "plate": "#FFFFFF",
+   "label": "",
+   "origin": "montri-th/hotel brand logo",
+   "sourceSha256": "c4cdd694b15d07e682943f308adcb60c445ae22b50674f22e8c61d1b0721f2ec",
+   "transformation": "none"
+  },
+  "LG-c5c6d65609ddd3c9": {
+   "file": "assets/logos/c5c6d65609ddd3c990b3.webp",
+   "sha256": "c5c6d65609ddd3c990b3dbacf1ddc7a983ecc48ae8515854c5f11c058127e19a",
+   "mime": "image/webp",
+   "bytes": 2172,
+   "width": 384.0,
+   "height": 384.0,
+   "plate": "#FFFFFF",
+   "label": "",
+   "origin": "montri-th/shoppingcenter venue logo (venue_specific)",
+   "sourceSha256": "79f49229288f0dbd46bec9a34e292d050afab730f788d14b107316fa6a3aa513",
+   "transformation": "uniform scale to 384 px longest side, WebP quality 90"
+  },
   "LG-c5d8824e7ffca293": {
    "file": "assets/logos/c5d8824e7ffca293a6a6.jpg",
    "sha256": "c5d8824e7ffca293a6a6d308fdc4b0cea7f2e8d270baba759d1b911bde410949",
@@ -5076,6 +5167,19 @@
    "label": "",
    "origin": "montri-th/grocery brand logo",
    "sourceSha256": "d36f8c5e4418d041279991646070715bc6ab7671d31f56d37a6ebda67127fe81",
+   "transformation": "none"
+  },
+  "LG-d3921b13aa66a828": {
+   "file": "assets/logos/d3921b13aa66a828977c.png",
+   "sha256": "d3921b13aa66a828977c19f4a0b341f8fb4427cdbc1679dff37704232b2f3fa3",
+   "mime": "image/png",
+   "bytes": 5735,
+   "width": 71.0,
+   "height": 71.0,
+   "plate": "#FFFFFF",
+   "label": "Skulthai Surawong Tower",
+   "origin": "montri-th/office building logo",
+   "sourceSha256": "d3921b13aa66a828977c19f4a0b341f8fb4427cdbc1679dff37704232b2f3fa3",
    "transformation": "none"
   },
   "LG-d3f7e5b3bd295357": {
@@ -5557,6 +5661,19 @@
    "label": "Spring Tower",
    "origin": "montri-th/office building logo",
    "sourceSha256": "e29bd629a105d00f4fa5a766e66ff69ee21e7affa03a9e924485f018e7efcbc0",
+   "transformation": "none"
+  },
+  "LG-e29e39c6d7defca4": {
+   "file": "assets/logos/e29e39c6d7defca46325.svg",
+   "sha256": "e29e39c6d7defca4632576bd78e17929ffda9102b0ff9ba78c87c88ebf415cd3",
+   "mime": "image/svg+xml",
+   "bytes": 12914,
+   "width": 100.0,
+   "height": 66.0,
+   "plate": "#182327",
+   "label": "",
+   "origin": "montri-th/hotel brand logo",
+   "sourceSha256": "e29e39c6d7defca4632576bd78e17929ffda9102b0ff9ba78c87c88ebf415cd3",
    "transformation": "none"
   },
   "LG-e2b6bcd01b770267": {
@@ -6064,6 +6181,19 @@
    "label": "",
    "origin": "montri-th/restaurant brand logo",
    "sourceSha256": "f1ffb0e2298acd11be6203db60a0e12b6a70929027fbde8d058571329e5f9d85",
+   "transformation": "none"
+  },
+  "LG-f27845ed716ffa5a": {
+   "file": "assets/logos/f27845ed716ffa5a98b9.jpg",
+   "sha256": "f27845ed716ffa5a98b95168d994f53d95b88d0ed351776ceb997db653bbb485",
+   "mime": "image/jpeg",
+   "bytes": 26758,
+   "width": 400.0,
+   "height": 100.0,
+   "plate": "#FFFFFF",
+   "label": "",
+   "origin": "montri-th/hotel brand logo",
+   "sourceSha256": "f27845ed716ffa5a98b95168d994f53d95b88d0ed351776ceb997db653bbb485",
    "transformation": "none"
   },
   "LG-f2eb5bef496d9a42": {

@@ -45,7 +45,7 @@ test('every neighbourhood: a figure pair for every dataset in scope and none out
       assert.ok(v[0] >= 0 && v[0] <= v[1], `${r.id} ${ds}: the 800 m figure holds the 400 m one`);
     }
   }
-  assert.equal(cells, 24119); // 0.9.1: 811 outlines, cinemas placed 237 (in scope in 63 provinces) — 24,119; 0.9.0: cinema gains points (0 → 4) and so a scope in 131 outlines, nail a province (12 more) — 20,784; 0.8.0: 718 outlines × the 38 datasets in their provinces (20,641; 19,923 with 37 · 6,478 for 534 × 16 in 0.7.8; 5,747 for the 469 of 0.6.1; 5,533 for the 451 of 0.5.0; 4,806 for the 395 of 0.4.0)
+  assert.equal(cells, 25125); // 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones), cinemas placed 293 — 25,125; 0.9.1: 811 outlines, cinemas placed 237 (in scope in 63 provinces) — 24,119; 0.9.0: cinema gains points (0 → 4) and so a scope in 131 outlines, nail a province (12 more) — 20,784; 0.8.0: 718 outlines × the 38 datasets in their provinces (20,641; 19,923 with 37 · 6,478 for 534 × 16 in 0.7.8; 5,747 for the 469 of 0.6.1; 5,533 for the 451 of 0.5.0; 4,806 for the 395 of 0.4.0)
   assert.ok(!/"total"|"sum"/i.test(JSON.stringify(rows)), 'no total or sum anywhere');
 });
 
@@ -147,18 +147,22 @@ test('centres with a «รอบศูนย์นี้» page: one outline at 
     const keys = new Set(readJSON(`data/records/${id}.json`).rows.map(rec => String(rec[4])));
     assert.ok(keys.has(v) || notPinned.has(v), `${v} listed inside ${id} but not counted there`);
   }
-  assert.equal(seen.size, 186); // 0.9.1: 811 outlines (185 in 0.8.0); 0.8.0: 718 outlines (181 for 534 in 0.7.8, 180 in 0.6.1, 176 in 0.5.0, 166 in 0.4.0)
+  assert.equal(seen.size, 193); // 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones); 0.9.1: 811 outlines (185 in 0.8.0); 0.8.0: 718 outlines (181 for 534 in 0.7.8, 180 in 0.6.1, 176 in 0.5.0, 166 in 0.4.0)
   // 0.7.5: across a river through the crossings — บางพลัด no longer has ศูนย์การค้าสุพรีม and ไฮมอลล์ สามเสน (across the
   // Chao Phraya) within 800 m; 363 in a straight line (0.6.1), 361 in 0.5.0, 356 in 0.4.0
-  assert.equal(Object.values(A.rows).reduce((s, x) => s + (x.v?.near.length || 0), 0), 441); // 0.9.1: 811 outlines, without ferries (D-19; 449 with them; 429 in 0.8.0); 0.8.0: 718 outlines (363 for 534 in 0.7.8, 361 for the 469 of 0.7.5)
-  assert.equal(A.meta.venues.n, 492);
+  assert.equal(Object.values(A.rows).reduce((s, x) => s + (x.v?.near.length || 0), 0), 510); // 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) — most in Bangkok's new outlines (สุขุมวิท 24–26 11, สี่พระยา 7, สุรวงศ์ 6) — and the Shopping Center demo's 1c15945, 505 centres (441 in 0.9.1); 0.9.1: 811 outlines, without ferries (D-19; 449 with them; 429 in 0.8.0); 0.8.0: 718 outlines (363 for 534 in 0.7.8, 361 for the 469 of 0.7.5)
+  assert.equal(A.meta.venues.n, 505); // 0.10.0: the Shopping Center demo's 1c15945 (492 at 3711e6e)
 });
 
 test('the lines of the map: one file per neighbourhood, 400 m inside 800 m, both round the outline', () => {
   const {model} = load();
   const box = g => { let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity; const walk = c => { if (typeof c[0] === 'number') { w = Math.min(w, c[0]); e = Math.max(e, c[0]); s = Math.min(s, c[1]); n = Math.max(n, c[1]); } else c.forEach(walk); }; walk(g.coordinates); return [w, s, e, n]; };
+  // (0.10.0) the rings are the buffer of the drawn (display) outline, so they are measured from its box: the row's bbox is
+  // the counting outline's, which the display copy may move by a few metres (เซนต์หลุยส์ 12 m on its west edge)
+  const drawn = new Map(readJSON('data/boundaries.geojson').features.map(f => [f.properties.id, box(f.geometry)]));
   for (const r of model.rows) {
     const path = `data/rings/${r.id}.json`;
+    const rb = drawn.get(r.id);
     assert.ok(existsSync(join(ROOT, path)), path);
     const f = readJSON(path);
     assert.equal(f.id, r.id);
@@ -166,19 +170,19 @@ test('the lines of the map: one file per neighbourhood, 400 m inside 800 m, both
     assert.ok(['Polygon', 'MultiPolygon'].includes(f.rings['400'].type) && ['Polygon', 'MultiPolygon'].includes(f.rings['800'].type), r.id);
     const kx = 111320 * Math.cos((r.ref[1] * Math.PI) / 180), ky = 110574;
     // about 400 m beyond the outline's box on every side (the buffer of the drawn outline), and the 800 m line beyond it
-    assert.ok(Math.abs((r.bbox[0] - b4[0]) * kx - 400) < 12 && Math.abs((b4[2] - r.bbox[2]) * kx - 400) < 12, `${r.id} 400 m east-west`);
-    assert.ok(Math.abs((r.bbox[1] - b4[1]) * ky - 400) < 12 && Math.abs((b4[3] - r.bbox[3]) * ky - 400) < 12, `${r.id} 400 m north-south`);
+    assert.ok(Math.abs((rb[0] - b4[0]) * kx - 400) < 12 && Math.abs((b4[2] - rb[2]) * kx - 400) < 12, `${r.id} 400 m east-west`);
+    assert.ok(Math.abs((rb[1] - b4[1]) * ky - 400) < 12 && Math.abs((b4[3] - rb[3]) * ky - 400) < 12, `${r.id} 400 m north-south`);
     assert.ok(b8[0] < b4[0] && b8[1] < b4[1] && b8[2] > b4[2] && b8[3] > b4[3], `${r.id}: 800 m outside 400 m`);
   }
 });
 
-test('ties: a count highlight says how many neighbourhoods share its rank (644 of 810 have at least 3)', () => {
+test('ties: a count highlight says how many neighbourhoods share its rank (0.10.0: 662 of 823 have at least 3)', () => {
   const {model} = load();
   // the file's own highlights (hlBuild); since 0.6.0 the page draws them again without the starred datasets (D-V2)
   let count = 0, three = 0;
   for (const r of model.rows) for (const h of r.hlBuild || []) if (h.k === 'count') { count++; if (sharedBy(model, r, h) >= 3) three++; }
-  assert.equal(count, 810); // 0.9.1: 811 outlines (748 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline, 5,626 ไร่ (745 in 0.8.0); 0.8.0: 718 outlines, 38 datasets (places of worship joined: 721 with 37) (558 for 534 in 0.7.8, 467 for the 469 of 0.6.1, 437 in 0.5.0 and 0.6.0, 390 in 0.4.0)
-  assert.equal(three, 644); // 0.9.1: 811 outlines (584 in 0.8.2); 0.8.2 (581 in 0.8.0); 0.8.0 (563 with 37 datasets; 454 in 0.7.8, 363 in 0.6.1, 336 in 0.5.0 and 0.6.0, 289 in 0.4.0)
+  assert.equal(count, 823); // 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (810 in 0.9.1); 0.9.1: 811 outlines (748 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline, 5,626 ไร่ (745 in 0.8.0); 0.8.0: 718 outlines, 38 datasets (places of worship joined: 721 with 37) (558 for 534 in 0.7.8, 467 for the 469 of 0.6.1, 437 in 0.5.0 and 0.6.0, 390 in 0.4.0)
+  assert.equal(three, 662); // 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (644 in 0.9.1); 0.9.1: 811 outlines (584 in 0.8.2); 0.8.2 (581 in 0.8.0); 0.8.0 (563 with 37 datasets; 454 in 0.7.8, 363 in 0.6.1, 336 in 0.5.0 and 0.6.0, 289 in 0.4.0)
   // (0.8.0) สยาม's four now include furniture; the first neighbourhood whose file keeps a fitness count highlight stands in
   const siam = model.rows.find(r => (r.hlBuild || []).some(h => h.d === 'fitness' && h.k === 'count' && h.v > 1 && sharedBy(model, r, h) > 1)), fit = siam.hlBuild.find(h => h.d === 'fitness');
   assert.ok(!siam.hl.some(h => h.d === 'fitness'), 'fitness, a starred dataset, is no highlight on the page (D-V2)');
@@ -262,7 +266,7 @@ test('a neighbourhood with no highlight says what there is in words (0.9.0: the 
   const A = around();
   const profile = decodeProfile(readJSON('data/profile.json'));
   const thin = model.rows.filter(r => !(r.hl || []).length);
-  assert.equal(thin.length, 397); // 0.9.1: 811 outlines, 137 trading sites (347 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline (348 in 0.8.0); 0.8.0 (350 before places of worship joined): 718 outlines, of which 124 are trading sites without peers (205 for 534 in 0.7.8) (198 for the 469 of 0.6.1, 196 in 0.6.0), D-V2: highlights only on datasets with points for ≥ 90 % (183 with every dataset in 0.5.0)
+  assert.equal(thin.length, 396); // 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones), 135 trading sites (397 in 0.9.1); 0.9.1: 811 outlines, 137 trading sites (347 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline (348 in 0.8.0); 0.8.0 (350 before places of worship joined): 718 outlines, of which 124 are trading sites without peers (205 for 534 in 0.7.8) (198 for the 469 of 0.6.1, 196 in 0.6.0), D-V2: highlights only on datasets with points for ≥ 90 % (183 with every dataset in 0.5.0)
   for (const r of thin) {
     const html = renderNeighborhood(buildNeighborhood(model, r), model, {ctx: ctx(), around: A, profile});
     const head = html.slice(0, html.indexOf('</section>'));

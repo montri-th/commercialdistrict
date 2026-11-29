@@ -113,8 +113,12 @@ test('the price level: five steps in words, what it rests on with every reading�
     assert.ok(!holes.test(text(det)), r.id);
     for (const [id, x] of Object.entries(rec.pr.c)) assert.ok(x[2] >= 0 && x[2] <= 100, `${r.id} ${id}`);
     assert.match(det, /ไม่ใช่ราคาวันนี้ รายได้ หรือการใช้จ่าย/);
+    // (0.10.0, the methods tab's note on DV-28) the fold names the day of each reading's data when the page gives it
+    assert.ok(!det.includes('pd-dates'), `${r.id}: no dates line without dates`);
+    const dated = priceDetails(rec, p.meta, Object.fromEntries(Object.keys(rec.pr.c).map(k => [k, '1 ม.ค. 2569'])));
+    assert.equal((dated.match(/1 ม\.ค\. 2569/g) || []).length, Object.keys(rec.pr.c).length, `${r.id}: one day a reading`);
   }
-  assert.equal(withLevel, 465, 'a level in 465 of 811 (0.9.1; 427 of 718 in 0.9.0)');
+  assert.equal(withLevel, 473, 'a level in 473 of 819 (0.10.0; 465 of 811 in 0.9.1, 427 of 718 in 0.9.0)');
 });
 
 test('the head reads in words: the price level and the people who stand out, each a button to its section', () => {

@@ -513,6 +513,7 @@ def share_rank(items, key):
 REVIEW_SERVED_STATES = {'published_draft': 'base', 'qa_outline_accepted': 'outline', 'qa_site_outline_accepted': 'site',
                         'qa_physical_draft_needs_scope': 'physical'}
 REVIEW_HELD_STATES = {'pending_owner_review_commercial_polygon': 'owner', 'reference_ready_pending_outline': 'outline'}
+MERGED_STATE = 'merged_into_other_code'   # (0.10.0) rule MERGE of the registry: the code joined another, its alias
 REVIEW_GATES_FALSE = ('production_count_eligible', 'count_eligible', 'counts_within_boundary_eligible', 'release_eligible',
                       'commercial_counts_eligible', 'operational_boundary_eligible')
 REVIEW_GATES_SET = ('release_gate', 'publication_gate', 'source_publication_gate', 'publication_state')
@@ -521,7 +522,9 @@ REVIEW_OVERLAP_M2 = 1.0   # a seam sliver below this is the registry's own round
 # names one ('อื่น' names none)
 FORMS = {'ตลาด': 'market', 'ถนนการค้า': 'street', 'ถนนคนเดิน': 'walking', 'ไนท์มาร์เก็ต': 'night', 'ย่านศูนย์การค้า': 'centre'}
 CODE_STATUS = {'รหัสย่านหลักใช้งาน': 'principal', 'รหัสเดิมอ้างย่านหลัก ไม่วาดรูปซ้ำ': 'alias', 'ชื่อกว้าง/มุมมองรวม': 'collection',
-               'คัดออกตามคำตัดสินเจ้าของ': 'removed'}
+               'คัดออกตามคำตัดสินเจ้าของ': 'removed',
+               # (0.10.0) rule MERGE of the review's r11: the code joined the active code in column «รหัสหลัก», like an alias
+               'รวมเข้ารหัสย่านใช้งาน': 'alias'}
 
 
 def owner_on(p, default):
@@ -565,8 +568,18 @@ def assemble_delivered(a, prov, dopa, province_of):
     collections = [c for c in reg if status[c] == 'collection']
     removed = [c for c in reg if status[c] == 'removed']
     alias_codes = {c: str(reg[c][9]).strip() for c in reg if status[c] == 'alias'}
-    if set(review) != set(principal):
-        sys.exit(f'{a.review}: {len(set(review) - set(principal))} codes not principal in the registry, '
+    # (0.10.0) a code the review merged into another (rule MERGE: state merged_into_other_code, merged_into the code that
+    # stays) keeps its feature in the review and becomes an alias of that code: never principal, never drawn or counted
+    merged = {c: str(f['properties'].get('merged_into') or '').strip() for c, f in review.items()
+              if f['properties'].get('state') == MERGED_STATE}
+    for c, into in merged.items():
+        if into not in review or into in merged:
+            sys.exit(f'{c}: merged into {into!r}, which is not a code the review keeps')
+        if c in alias_codes and alias_codes[c] != into:
+            sys.exit(f'{c}: merged into {into} by the review but an alias of {alias_codes[c]} in the registry')
+        alias_codes[c] = into
+    if set(review) - set(merged) != set(principal) - set(merged):
+        sys.exit(f'{a.review}: {len(set(review) - set(merged) - set(principal))} codes not principal in the registry, '
                  f'{len(set(principal) - set(review))} principal codes missing')
     bad_alias = [c for c, p in alias_codes.items() if p not in review]
     if bad_alias:
@@ -596,10 +609,19 @@ def assemble_delivered(a, prov, dopa, province_of):
         if q and q[0] in REVIEW_SERVED_STATES and not q[2] and q[3] and q[1] and q[1] == p.get('geometry_sha256'):
             return a.review_prior_on
         return a.review_on
-    closed, revised, served_new, mismatch = [], [], [], []
+    closed, revised, served_new, mismatch, base_merged, base_held = [], [], [], [], [], []
     for r in base['rows']:
         f = review[r['id']]
         p = f['properties']
+        if r['id'] in merged:
+            base_merged.append(r['id'])
+            continue
+        if r['id'] not in keep_base and (p['state'] not in REVIEW_SERVED_STATES or review_gates(p) or not f['geometry']):
+            if not a.allow_base_held:
+                sys.exit(f"{r['id']}: an outline of the base release is {p['state']} in the review {review_gates(p)} "
+                         f"(--allow-base-held makes it a held name)")
+            base_held.append(r['id'])
+            continue
         if r['id'] in keep_base:
             p = {**p, 'state': 'published_draft'}   # served as the base release served it, on the owner's word
         gates = review_gates(p)
@@ -624,16 +646,19 @@ def assemble_delivered(a, prov, dopa, province_of):
             closed.append({'type': 'Feature', 'geometry': f['geometry'], 'properties': {
                 **props, 'area_m2': utm_area(geom), 'neighbourhood_reference_point': ref, '_revised': rev_}})
             revised.append(r['id'])
-    held, gated = [], {}
+    held, gated = [(c, 'base') for c in base_held], {}
     for code, f in review.items():
-        if code in brow:
+        if code in brow or code in merged:
             continue
         p = f['properties']
         if p['state'] in REVIEW_HELD_STATES:
             held.append((code, REVIEW_HELD_STATES[p['state']]))
             continue
         if p['state'] not in REVIEW_SERVED_STATES or not f['geometry']:
-            sys.exit(f"{code}: state {p['state']!r} without an outline the build reads")
+            if p['state'] in REVIEW_SERVED_STATES or not a.allow_base_held:
+                sys.exit(f"{code}: state {p['state']!r} without an outline the build reads")
+            held.append((code, p['state']))
+            continue
         gates = review_gates(p)
         if gates:
             held.append((code, 'gated'))
@@ -657,7 +682,7 @@ def assemble_delivered(a, prov, dopa, province_of):
     shp = [shape(f['geometry']) for f in closed]
     tree = STRtree(shp)
     over, worst = 0, 0.0
-    first_new = len(base['rows'])
+    first_new = len(base['rows']) - len(base_merged) - len(base_held)   # the base rows the page still draws come first
     for i in range(len(closed)):
         if i < first_new and closed[i]['properties'].get('_revised') is None:
             continue
@@ -677,32 +702,36 @@ def assemble_delivered(a, prov, dopa, province_of):
     # the held codes: the base release's pending entries first (as they were), then the review's other codes
     pend, still = [], {c for c, _ in held}
     why = dict(held)
+    for code in base_held:
+        r_ = brow[code]
+        pend.append({'id': code, 'name': name_of(code), 'province': r_['province'], 'status': 'held', 'related': [], 'review': 'base'})
     for p_ in base['pending']:
         if p_['status'] == 'collection':
             pend.append({**p_, 'name': name_of(p_['id'])})
         elif p_['id'] in still:
             pend.append({**p_, 'name': name_of(p_['id']), 'review': why[p_['id']]})
     for code in principal:
-        if code in still and code not in bpend:
+        if code in still and code not in bpend and code not in base_held:
             pend.append({'id': code, 'name': name_of(code), 'province': prov_of_reg(code) or province_of(*review[code]['properties']['reference_point_lon_lat']),
                          'status': 'held', 'related': [], 'review': why[code]})
     lodging = {r['id']: r['lodging'] for r in base['rows'] if r.get('lodging')}
     lodging.update({p_['id']: p_['lodging'] for p_ in base['pending'] if p_.get('lodging')})
     states = Counter(f['properties']['state'] for f in review.values())
     gate_names = Counter(g.split('=')[0] for gs in gated.values() for g in gs)
-    print(f"review            base={len(base['rows'])} revised={len(revised)} new={len(served_new)} held={len(held)} "
+    print(f"review            base={len(base['rows'])} (merged {len(base_merged)} · held {len(base_held)}) merged={len(merged)} revised={len(revised)} new={len(served_new)} held={len(held)} "
           f"(owner {sum(1 for _, w in held if w == 'owner')} · outline {sum(1 for _, w in held if w == 'outline')} · gated {len(gated)}) "
           f"slivers={over} max={worst:.3f} m2 provinceMismatch={len(mismatch)}", file=sys.stderr)
     extra = {
         'principal': len(principal), 'collections': len(collections), 'removed': len(removed), 'aliasCodes': dict(sorted(alias_codes.items())),
         'base': len(base['rows']), 'revised': revised, 'new': served_new, 'held': held, 'baseMeta': base['meta'],
+        'merged': dict(sorted(merged.items())), 'baseMerged': base_merged, 'baseHeld': base_held,
         'review': {
             'title': 'ผลตรวจขอบย่านการค้าของทะเบียน 1,001 รหัส (รอบ 4)', 'titleEn': "The registry's review of commercial neighbourhood outlines, 1,001 codes (round 4)",
             'on': a.review_on, 'file': os.path.basename(a.review), 'sha256': sha256_file(a.review),
             **({'prior': {'file': os.path.basename(a.review_prior), 'sha256': sha256_file(a.review_prior), 'on': a.review_prior_on,
                           'note': 'an outline the prior delivery served with the same geometry keeps its day'}} if a.review_prior else {}),
             'baseGeometrySha256': rv.get('base_geometry_sha256'), 'releaseGate': rv.get('release_gate'),
-            'states': dict(sorted(states.items())), 'served': len(base['rows']) + len(served_new), 'servedNew': len(served_new),
+            'states': dict(sorted(states.items())), 'served': first_new + len(served_new), 'servedNew': len(served_new),
             'revised': len(revised), 'gated': len(gated), 'gates': dict(sorted(gate_names.items())),
             'heldOwner': sum(1 for _, w in held if w == 'owner'), 'heldOutline': sum(1 for _, w in held if w == 'outline'),
             'baseOutlines': {'file': os.path.basename(a.base_outlines), 'sha256': sha256_file(a.base_outlines),
@@ -723,7 +752,8 @@ def assemble_delivered(a, prov, dopa, province_of):
         by_review = sum(1 for f in closed if (f['properties'].get('_review') or {}).get('was') == 'commercial')
         screen_meta['drawnByReview'] = by_review
         screen_meta['undrawn'] = screen_meta.get('undrawn', 0) - by_review
-    return SimpleNamespace(closed=closed, pending=[], feats=[], n_registry=sum(1 for r in base['rows'] if (r.get('kind') or 'registry') == 'registry'),
+    gone = set(base_merged) | set(base_held)
+    return SimpleNamespace(closed=closed, pending=[], feats=[], n_registry=sum(1 for r in base['rows'] if (r.get('kind') or 'registry') == 'registry' and r['id'] not in gone),
                            lodging=lodging, lod_pending=[], lod_meta=m.get('lodging'), admit=(m.get('lodging') or {}).get('aliases') or {},
                            admitted_sha=((m.get('registry') or {}).get('admitted') or {}).get('rowsSha256', ''),
                            scr_pending=[], scr_meta=screen_meta or None, scr_codes=[], amendments=((m.get('amendments') or {}).get('items') or []),
@@ -1007,6 +1037,8 @@ def main():
     ap.add_argument('--review-overrides', default='', help="(0.8.2) the owner's choices between a review's redrawn outline and the base one (amendments/review-overrides-*.json)")
     ap.add_argument('--review-prior', default='', help="(0.9.1) the review's previous delivery: an outline it already served with the same geometry keeps that delivery's day")
     ap.add_argument('--review-prior-on', default='2026-11-28')
+    ap.add_argument('--allow-base-held', action='store_true', help="(0.10.0) a base outline the review holds, or a code in a state the build "
+                    "does not read, becomes a held name instead of stopping the build (report it to the owner)")
     ap.add_argument('--registry-points', default='', help='(0.8.0) folder of the private points of scripts/build-registry-points.py and scripts/build-parks.py')
     ap.add_argument('--osm-file', default='', help="(0.8.2) the OpenStreetMap extract parks and places of worship were counted from (Geofabrik's thailand-YYMMDD.osm.pbf): its SHA-256 must be theirs; the page names the file's day as their date")
     ap.add_argument('--members-out', default='', help='(0.8.0) private file: the keys of those datasets inside each outline (read by scripts/build-around.py)')
