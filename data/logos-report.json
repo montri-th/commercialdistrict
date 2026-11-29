@@ -158,18 +158,18 @@
   }
  },
  "issues": [],
- "shards": 843,
- "shardsWithLogo": 629,
+ "shards": 855,
+ "shardsWithLogo": 641,
  "files": 481,
  "counts": {
   "around venues": {
-   "none: none": 513,
+   "none: none": 520,
    "none: role shared_chain_banner": 15,
    "none: role shared_department_store_banner": 4,
    "none: role-conflict": 13,
    "parent_complex": 2,
-   "venue_specific": 224,
-   "venues": 771
+   "venue_specific": 227,
+   "venues": 781
   },
   "camera": {
    "none: brand without logo": 1,
@@ -189,8 +189,8 @@
    "records": 773
   },
   "grocery": {
-   "own": 2805,
-   "records": 2805
+   "own": 2830,
+   "records": 2830
   },
   "hospital": {
    "none: no logo source": 261,
@@ -198,9 +198,9 @@
   },
   "hotel": {
    "none: brand without logo": 2,
-   "none: no brand": 5469,
+   "none: no brand": 5483,
    "own": 157,
-   "records": 5628
+   "records": 5642
   },
   "housingestate": {
    "none: no logo source": 798,
@@ -211,32 +211,32 @@
    "records": 253
   },
   "office": {
-   "none: no logo": 191,
+   "none: no logo": 194,
    "own": 30,
-   "records": 221
+   "records": 224
   },
   "pharmacy": {
-   "none: no brand": 265,
+   "none: no brand": 268,
    "own": 171,
-   "records": 436
+   "records": 439
   },
   "restaurant": {
    "none: brand without logo": 26,
-   "none: no brand": 4206,
+   "none: no brand": 4229,
    "own": 634,
-   "records": 4866
+   "records": 4889
   },
   "school": {
-   "none: no logo source": 539,
-   "records": 539
+   "none: no logo source": 540,
+   "records": 540
   },
   "shoppingcenter": {
-   "none: none": 1039,
+   "none: none": 1041,
    "none: role shared_chain_banner": 7,
    "none: role shared_department_store_banner": 1,
    "none: role-conflict": 2,
    "parent_complex": 1,
-   "records": 1109,
+   "records": 1111,
    "venue_specific": 59
   },
   "tourism": {

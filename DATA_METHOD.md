@@ -430,20 +430,37 @@ outlines, keeping every gate the review puts on its own:
   admitted after the review was cut has no feature in it; with `--allow-unreviewed` it is a held name, the registry's
   own (not filed under the review's kind), until a delivery carries it — 9 codes of 29 Nov (ชุดขยายย่าน; ตรวจย่าน
   กรุงเทพฯ และเทศบาลนคร).
+- **r23–r25** (0.10.2) — the review's deliveries of 2026-11-29 up to 13:25 (r25: `review-receipt.json`; its GeoJSON
+  `49edfcc9…`; the full zip is 12.7 MB, over the Drive connector's 10 MB, so ChatGPT packed the same files byte for byte
+  without the cohort, the roads and the pictures, `cba6d325…`): 855 outlines. **Held codes along their trading streets**
+  (G3): r24–r25 drew 17 codes the review had held as gated physical drafts again along their trading streets (a stretch
+  with independent businesses in separate buildings, within the 3W band of the street). 12 open (`qa_outline_accepted`, no
+  gate): ถนนเจ้าฟ้าตะวันตก–เมืองภูเก็ต, ถนนเจ้าฟ้า–เมืองภูเก็ต, ถนน เวียงบัว–เมืองเชียงใหม่, ถนนรัตนโกสินทร์–เมืองเชียงใหม่,
+  ถนนมหิดล–เมืองเชียงใหม่, ถนนทัพพระยา–บางละมุง, ถนนพัทยาใต้–บางละมุง, ถนนศรีอยุธยา–ดุสิต, ซอยสุขุมวิท 42–คลองเตย,
+  ซอยนวมินทร์ 14–บางกะปิ, ถนนยูงทอง–คลองหลวง, ถนนสุขุมวิท 53–เมืองระยอง. 5 pass their shape but stay gated until their
+  counts are certified (`release_gate` `internal_review_only`): ซอยวิภาวดีรังสิต 2–ดินแดง, ถนนศิริมังคลาจารย์ ซอย 13–เมืองเชียงใหม่,
+  ซอยวิภาวดีรังสิต 38–จตุจักร, ซอยลาดพร้าว 130–บางกะปิ, พัทยาใต้ 16–บางละมุง. Claude ran `check_axis_fit.py` on the Geofabrik
+  file with the held shapes taken out, so the whole outline is measured: all 17 pass, the 12 drawn at 0.68 or more (a
+  median of 0.85, no overlap over 1 m²), each seen on a render. The other 992 features of r22 are unchanged in geometry and
+  properties (the build: no outline of 0.10.1 moved, their record files byte for byte 0.10.1's). **The 9 unreviewed codes**
+  of 0.10.1 are in the review since r23: 4 without an outline (`reference_ready_pending_outline`), 5 with a shape the review
+  gates; all held, none unreviewed. **Not on the page**: ChatGPT's 66 new proposals (its test set new-66 after r25) carry
+  REVIEW codes — none is in `01_NEIGHBOURHOODS` or in r25. A proposal reaches the page once the owner admits it to the
+  registry (a `CMN-TH-` code) and a delivery of the review carries it.
 - **held** — searchable names (`pending`), never counted or drawn: 283 codes in 0.8.0 (135 awaiting the owner's review of a
   drawn outline, 38 without an outline, 110 with one the review keeps closed by a gate); 190 since r02 (0.9.1: 75 drafts he
   declined, 77 gated, 38 without an outline) — the methods tab's note on DV-03 found this line still at 283; 188 since r11
   (0.10.0: 75 declined, 75 gated, 38 without an outline); 173 since r18 (0.10.1: 75 declined, 51 gated, 38 without
-  an outline, 9 unreviewed).
+  an outline, 9 unreviewed); 161 since r25 (0.10.2: 75 declined, 44 gated, 42 without an outline).
 - **trading sites** — 124 outlines in 0.8.0, 137 since r02, 135 since r11 (โชคชัย 4 drawn as a neighbourhood, one merged), 80
-  since r22 (55 widened along their streets), the review accepted for a trading site only (a market hall, a market's own area, a mall's
+  since r22 (55 widened along their streets; r25 adds none), the review accepted for a trading site only (a market hall, a market's own area, a mall's
   frontage; scope `site`): another grain than a neighbourhood. Their records are counted and read, but they are nobody's
   peer and have none (`peer: false`): no rank, level, highlight, pair or similar mix; the matrix gives them a cell of kind
   `site` (so did the head's fingerprint until 0.9.0 drew the head in words, §22 — the methods tab's note of 0.10.0). The
   frozen reference set of the glance stays the 395 of 0.4.0 (D-8).
 
 Codes: 1,027 = 1,016 principal codes (drawn or held) + 10 collection names + 1 removed by the owner (0.7.8) — 1,018 with
-1,007 principal in 0.10.0, the 9 unreviewed since 0.10.1; 71 older codes now point to a principal one and open it
+1,007 principal in 0.10.0, the 9 admitted on 29 Nov since 0.10.1 (unreviewed then, in the review since 0.10.2); 71 older codes now point to a principal one and open it
 (`model.canonicalId`) — 69 until 0.9.1, the two merged in r11 since 0.10.0. The commercial screen's codes the review drew (21) and the
 lodging code it drew (1) are counted apart, so the screen's and the lodging screen's codes still add up (`meta.screen.drawnByReview`).
 
@@ -1362,6 +1379,10 @@ the host ids are read against is 1c15945's (`scripts/build-around.py` `SC_PINNED
 **The exports of 29 November, 12:51 (0.10.1).** The 18 exported again while ChatGPT's readiness work went on: massage,
 spa and onsen 126 of 508 placed (75 own, 51 at a centre's point; 49 at 11:07), pets 153 of 359 (61 · 92; 107), nail salons
 65 of 131 (4 · 61; 51 of 132 at 11:07); the 15 others place the same records as at 11:07.
+
+**The exports of 29 November, 21:07–21:08 (0.10.2).** The 18 exported again with the registry: salon and barber 298 of 667
+placed (168 own, 130 at a centre's point; 249 at 12:51), massage, spa and onsen 125 of 508 (74 · 51; 126 at 12:51); the 16
+others place the same records as at 12:51. Each is still under 90 %, so starred (D-4).
 
 **Where the page names them** (0.8.2). Every provenance line that reads parks or places of worship names OpenStreetMap,
 the Geofabrik extract's day (24 พ.ย. 2569) and its licence (© ผู้ร่วมให้ข้อมูล OpenStreetMap, ODbL), and counts the CityMETER

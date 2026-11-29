@@ -74,9 +74,9 @@ test('the kind filter: registry, lodging, screen, added; pending names follow it
   const {model} = load();
   assert.equal(scopeRows(model, {kind: 'registry'}).length, 358);
   assert.equal(scopeRows(model, {kind: 'lodging'}).length, 37);
-  assert.equal(scopeRows(model, {kind: 'added'}).length, 500);   // 15 + 37 + 139 + the review's 309 (0.10.0: 476 with its 285 · 0.9.1: 468 with its 277 · 0.8.0: 375 with its 184 · 0.7.10: 191 · 0.6.1: 126)
-  assert.equal(scopeRows(model, {kind: 'review'}).length, 309);   // 0.10.1: r22 (285 in 0.10.0); 0.10.0: r11 (277 in 0.9.1's r02, 184 in 0.8.0)
-  assert.equal(scopeRows(model).length, 843);   // 0.10.1 (819 in 0.10.0 · 811 in 0.9.1 · 718 in 0.8.0 · 0.7.10: 534 · 0.6.1: 469)
+  assert.equal(scopeRows(model, {kind: 'added'}).length, 512);   // 15 + 37 + 139 + the review's 321 (0.10.1: 500 with its 309 · 0.10.0: 476 with its 285 · 0.9.1: 468 with its 277 · 0.8.0: 375 with its 184 · 0.7.10: 191 · 0.6.1: 126)
+  assert.equal(scopeRows(model, {kind: 'review'}).length, 321);   // 0.10.2: r25 (309 in 0.10.1); 0.10.1: r22 (285 in 0.10.0); 0.10.0: r11 (277 in 0.9.1's r02, 184 in 0.8.0)
+  assert.equal(scopeRows(model).length, 855);   // 0.10.2: r25 (843 in 0.10.1); 0.10.1 (819 in 0.10.0 · 811 in 0.9.1 · 718 in 0.8.0 · 0.7.10: 534 · 0.6.1: 469)
   assert.ok(model.rows.every(r => kindMatch(r, '')));
   const lp = model.pending.find(p => p.screen === 'lodging');
   assert.deepEqual(scopePending(model, {search: lp.name, kind: 'registry'}).filter(p => p.id === lp.id), []);

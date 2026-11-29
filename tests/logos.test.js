@@ -51,7 +51,7 @@ test('one shard per records shard; every link points at a record of that neighbo
     venues += Object.keys(shard.venues).length;
   }
   // snapshot of the 2026-11-27 build (fixtures, never UI constants)
-  assert.equal(report.shards, 843); // 0.10.1 (819 in 0.10.0, 811 in 0.9.1, 718 in 0.8.0, 534 in 0.7.8, 469 in 0.6.1, 451 in 0.5.1)
+  assert.equal(report.shards, 855); // 0.10.2: r25 (843 in 0.10.1); 0.10.1 (819 in 0.10.0, 811 in 0.9.1, 718 in 0.8.0, 534 in 0.7.8, 469 in 0.6.1, 451 in 0.5.1)
   assert.equal(report.counts.grocery.own, report.counts.grocery.records, 'every grocery record is a brand with a logo');
   assert.equal(report.counts.shoppingcenter.venue_specific + report.counts.shoppingcenter.parent_complex, 60); // 0.8.0: the review's new outlines take in 2 more (58 in 0.6.1, 56 in 0.5.1)
   assert.ok(!report.counts.shoppingcenter.shared_chain_banner && !report.counts.shoppingcenter.shared_department_store_banner, 'a shared banner is never a centre\'s logo here');
