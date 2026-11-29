@@ -397,15 +397,31 @@ outlines, keeping every gate the review puts on its own:
   feature in r02 is his 5,626 ไร่ outline; the page keeps serving it through `--review-overrides`, as in 0.8.2. Each outline
   is dated by the delivery that first served it (`--review-prior` with r01: the same `geometry_sha256` served with every gate
   open keeps 28 Nov), so the 184 and the 6 redrawn keep 28 พ.ย. 2569 and the 93 read 29 พ.ย. 2569 (`meta.review.prior`).
-- **held** — 283 codes stay searchable names (`pending`): 135 await the owner's review of a drawn outline, 38 have no outline
-  yet, 110 have one the review keeps closed by a gate. Never counted or drawn.
-- **trading sites** — 124 outlines the review accepted for a trading site only (a market hall, a market's own area, a mall's
+- **r11** (0.10.0) — the review's eleventh delivery of 2026-11-29 (`review-receipt.json` 10:58; its
+  `national-commercial-district-review.geojson` `eaf16f9a…`, the zip `374ca5ef…`), drawn by ChatGPT on the owner's areas of
+  09:38 (VERBATIM in `AGENTS.md`): 819 outlines. 8 new codes — สี่พระยา, มเหสักข์, เจริญกรุง, รัชดาภิเษก–สุทธิสาร, วังหิน,
+  สุขุมวิท 24–26, เจริญกรุง–วัดยานนาวา–ตรอกจันทน์, ตรอกจันทน์–สะพาน 3 (formula `CMN-TH-` + the first 10 hex of SHA-256 of
+  `owner-2026-11-29:<key>`); เซนต์หลุยส์ and ซอยเฉลิมพระเกียรติ 21–บางละมุง drawn from held; สาทร–ช่องนนทรี (`CMN-TH-0011`, 287.7 →
+  489.8 ไร่, both sides of สาทรเหนือ–สาทรใต้ from พระรามที่ 4 to เจริญกรุง, its neighbours' edges kept), โชคชัย 4 (1.4 → 143.8 ไร่,
+  apart from วังหิน) and สุรวงศ์ (12.0 → 87.2 ไร่) drawn again — the owner's 10:55 kept `CMN-TH-0011`'s name and สุรศักดิ์ apart
+  (VERBATIM: “การเปลี่ยนชื่อเป็น «สาทร» ไม่เปลี่ยน / และการรวมสุรศักดิ์ร ไม่รวม”). Two codes are **merged** (state
+  `merged_into_other_code`, the code it went into in `merged_into`): ซอยลาดพร้าววังหิน 48–ลาดพร้าว into วังหิน and
+  รัชดาภิเษก 17–ดินแดง into รัชดาภิเษก–สุทธิสาร. The build drops a merged row with its people, rings and logos files, counts it
+  among the aliases (71), and its address opens the code it went into (`model.canonicalId`); the registry status
+  «รวมเข้ารหัสย่านใช้งาน» reads the same. ซอยรัชดาภิเษก 3 and 36 keep their own codes and states (the review found no stretch
+  of the kind he named on their axis). 805 outlines keep 0.9.1's counting area; 11 others moved by under 0.4 ไร่ each in the
+  review's rounds r03–r10. The single-market outlines of his 09:47 come in r12 and later, outside 0.10.0.
+- **held** — searchable names (`pending`), never counted or drawn: 283 codes in 0.8.0 (135 awaiting the owner's review of a
+  drawn outline, 38 without an outline, 110 with one the review keeps closed by a gate); 190 since r02 (0.9.1: 75 drafts he
+  declined, 77 gated, 38 without an outline) — the methods tab's note on DV-03 found this line still at 283; 188 since r11
+  (0.10.0: 75 declined, 75 gated, 38 without an outline).
+- **trading sites** — 124 outlines in 0.8.0, 137 since r02, 135 since r11 (โชคชัย 4 drawn as a neighbourhood, one merged), the review accepted for a trading site only (a market hall, a market's own area, a mall's
   frontage; scope `site`): another grain than a neighbourhood. Their records are counted and read, but they are nobody's
   peer and have none (`peer: false`): no rank, level, highlight, pair or similar mix, and a cell of kind `site` in the
   fingerprint. The frozen reference set of the glance stays the 395 of 0.4.0 (D-8).
 
-Codes: 1,012 = 1,001 principal codes (drawn or held) + 10 collection names + 1 removed by the owner (0.7.8); 69 older codes
-now point to a principal one and open it (`model.canonicalId`). The commercial screen's codes the review drew (21) and the
+Codes: 1,018 = 1,007 principal codes (drawn or held) + 10 collection names + 1 removed by the owner (0.7.8); 71 older codes
+now point to a principal one and open it (`model.canonicalId`) — 69 until 0.9.1, the two merged in r11 since 0.10.0. The commercial screen's codes the review drew (21) and the
 lodging code it drew (1) are counted apart, so the screen's and the lodging screen's codes still add up (`meta.screen.drawnByReview`).
 
 ## 3. Datasets and their default scope
@@ -414,8 +430,8 @@ lodging code it drew (1) are counted apart, so the screen's and the lodging scre
 |---|---|---|---|---:|---:|---|---|
 | Land | ที่พัก (Hotel) | แห่ง | ทุกรายการที่พักในชุดข้อมูล | 30,729 / 29,149 | 77 | 2026-11-08 | `montri-th/hotel` `data/hotels.json` @`7fde352` |
 | Land | นิคมอุตสาหกรรม (Industrial Estate) | แห่ง | นิคม สวน และเขตอุตสาหกรรมที่มีขอบในเดโม ใช้จุดภายในขอบ | 106 / 69 | 18 | 2026-10-26 | `montri-th/factory` (industrialestate) @`2c206d1` |
-| Land | สำนักงาน (Office) | รายการ | ทุกรายการสำนักงาน หนึ่งรายการอาจเป็นบางชั้นของอาคาร | 608 / 427 | 19 | 2026-11-02 | `montri-th/office` @`d3bcf6b` |
-| Land | ศูนย์การค้าและตลาด (Shopping Center) | แห่ง | สถานที่ค้าปลีกที่นับได้และแหล่งยังระบุว่าเปิด | 6,153 / 6,141 | 77 | 2026-11-07 | `montri-th/shoppingcenter` @`3711e6e` |
+| Land | สำนักงาน (Office) | รายการ | ทุกรายการสำนักงาน หนึ่งรายการอาจเป็นบางชั้นของอาคาร | 608 / 427 | 19 | 2026-11-20 | `montri-th/office` @`e3eb5ce` |
+| Land | ศูนย์การค้าและตลาด (Shopping Center) | แห่ง | สถานที่ค้าปลีกที่นับได้และแหล่งยังระบุว่าเปิด | 6,523 / 6,254 | 77 | 2026-11-25 | `montri-th/shoppingcenter` @`1c15945` |
 | Location | ร้านกล้อง (Camera Shops) | สาขา | สาขาขายปลีกตามค่าเริ่มต้นของเดโม | 252 / 236 | 63 | 2026-10-23 | `montri-th/camera` @`a7d211f` |
 | Location | โรงงาน (Factory) | ทะเบียน | ทะเบียนโรงงานทุกขนาด วางได้เฉพาะทะเบียนที่มีพิกัด | 74,047 / 15,654 | 70 | 2026-11-16 | `montri-th/factory` @`2c206d1` |
 | Location | ฟิตเนส (Fitness) | สาขา | สาขาที่แหล่งยังระบุ ณ วันตรวจ | 358 / 149 | 21 | 2026-10-26 | `montri-th/fitness` @`8e74768` |
@@ -780,7 +796,7 @@ count and density, never a rank or a level. Their highlights elsewhere on the pa
 (reviewing them is a task of its own).
 
 **Shopping centres with a «รอบศูนย์นี้» page.** The centres of Shopping Center's own set — countable, status supply, group
-mall, community or outlet, with a point (`js/venue-locale.js#inLocaleSet`; 492 in `montri-th/shoppingcenter` @ `dfcc6cd`)
+mall, community or outlet, with a point (`js/venue-locale.js#inLocaleSet`; 492 in `montri-th/shoppingcenter` @ `dfcc6cd`, 505 @ `1c15945` since 0.10.0)
 — inside the outline only as the data build counted them (a centre the pinned Shopping Center file has no point for:
 inside the outline the drawn line covers it in; 4 in release 0.4.0, `meta.venues.notInPinnedFile`), and outside it
 within 800 m, nearest first (a centre of the pinned file the build did not count inside is near, at its distance:
@@ -1311,6 +1327,14 @@ its venue id (B: `host_venue_linked`, a branch the brand's official page puts in
 at a centre the pinned Shopping Center file has no point for); still under 90 %, so starred (D-4): counts and the records
 without a point, never a level or a highlight. A centre's point is not the cinema's door. Nail salons 50 of 132 (0.9.0's
 export placed 51). The 16 others give the same counts inside every outline of 0.9.0.
+
+**The exports of 29 November, 11:07 (0.10.0).** All 18 registers exported again after ChatGPT's next readiness rounds and
+built with the same rules: cinemas and theatres 293 of 358 placed (91 their own point, 202 at the centre's point by its
+venue id), play and family entertainment 269 of 438 (39 · 230; 4 in 0.9.1), museums, arts and learning 53 of 88 (47 · 6; 6 in
+0.9.1), nail salons 51 of 132 (8 · 43). Each is still under 90 %, so starred (D-4). The 14 others place the same records as
+the export of 04:20; their counts inside an outline change only where r11 changed or added it. The Shopping Center file
+the host ids are read against is 1c15945's (`scripts/build-around.py` `SC_PINNED`: `venues.json` `ea22d6d7…`,
+`locale/meta.json` `36a1c012…`).
 
 **Where the page names them** (0.8.2). Every provenance line that reads parks or places of worship names OpenStreetMap,
 the Geofabrik extract's day (24 พ.ย. 2569) and its licence (© ผู้ร่วมให้ข้อมูล OpenStreetMap, ODbL), and counts the CityMETER

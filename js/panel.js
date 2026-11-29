@@ -17,6 +17,7 @@
  * writes them.
  */
 import {LANG} from './shell/i18n.js';
+import {keepNames} from './lang.js';
 import {DEMOS, demoUrl} from './shell/datasets.js';
 import {demoHref} from './shell/header.js';
 import {PILLARS, PILLAR_SERIES, num, one, rai, km2Text, provinceName, dsName, dsUnit, dsUnitN} from './model.js';
@@ -494,8 +495,8 @@ function personaProvenance(r, model, profile, meta) {
   const osm = osmHere.length ? ` · ${osmSourceWords(model.meta, osmHere)}` : '';
   return provLine({
     dataset: L(`CityMETER Commercial District · คนหลักของย่าน รุ่น ${profile?.meta?.release || ''}`.trim(), `CityMETER Commercial District · who stands out ${profile?.meta?.release || ''}`.trim()),
-    source: L('ชุดข้อมูล CityMETER (ที่พักและราคาที่บันทึก ห้องชุดและราคาประเมิน สำนักงานและค่าเช่า สถานศึกษา ร้านอาหาร ร้านค้าปลีก แบรนด์หรู ศูนย์การค้าและตลาด บ้านจัดสรร สถานพยาบาล มหาวิทยาลัย หน่วยงานรัฐ โรงงาน แหล่งท่องเที่ยว) และตัวเลขคนจาก «ใครอยู่ตรงนี้» · กลุ่มคนและช่วงเวลาเป็นการอนุมานของหน้านี้',
-      'CityMETER datasets (lodging and recorded prices, condominiums and appraisals, offices and rents, schools, restaurants, retail, luxury brands, centres and markets, housing estates, health, universities, government offices, factories, attractions) and the people figures of «who is here» · the profiles and their hours are this page’s inference') + osm,
+    source: L('ชุดข้อมูล CityMETER (ที่พักและราคาที่บันทึก ห้องชุดและราคาประเมิน สำนักงานและค่าเช่า สถานศึกษา ร้านอาหาร ร้านค้าปลีก แบรนด์หรู ศูนย์การค้าและตลาด บ้านจัดสรร สถานพยาบาล มหาวิทยาลัย หน่วยงานรัฐ โรงงาน แหล่งท่องเที่ยว) และตัวเลขคนจาก «ใครอยู่ตรงนี้» · กลุ่มคนเป็นการอนุมานของหน้านี้ ช่วงเวลาเป็นสมมติฐาน',
+      'CityMETER datasets (lodging and recorded prices, condominiums and appraisals, offices and rents, schools, restaurants, retail, luxury brands, centres and markets, housing estates, health, universities, government offices, factories, attractions) and the people figures of «who is here» · the profiles are this page’s inference, their hours a hypothesis') + osm,
     date, boundary: L(`${r.name} · ${near} · คนใน 1 กม. จากขอบ`, `${r.name} · ${near} · people within 1 km of the edge`), anchor: 'personas'});
 }
 const MAP_DS = {visit: ['hotel', 'shoppingcenter', 'grocery', 'restaurant', 'pharmacy', 'fitness', 'luxurybrands', 'camera'],
@@ -583,7 +584,10 @@ function aroundVenues(r, around, distance, venueLogo) {
   const vs = venuesOf(r, around, distance);
   const count = n => nw(esc(L(`${num(n)} แห่ง`, `${num(n)} ${n === 1 ? 'center' : 'centers'}`)));
   const metres = m => nw(esc(m < 1 ? L('ไม่ถึง 1 ม.', 'under 1 m') : L(`${num(m)} ม.`, `${num(m)} m`)));
-  const vlink = v => `<a class="source-link" data-venue="${esc(v.id)}" href="${esc(venueHref(v.id))}" title="${esc(L(`เปิด «รอบศูนย์นี้» ของ${v.name} ในเดโม Shopping Center`, `Open “Around this center” of ${v.nameEn || v.name} in the Shopping Center demo`))}">${logoPlate(venueLogo(v.id), {height: 16, cls: 'inline-logo'})}${esc(EN && v.nameEn ? v.nameEn : v.name)}</a>`;
+  // (0.10.0) a centre the Shopping Center file names only in Thai keeps its Thai name on the English page; the link's
+  // title then says “this center” rather than carry the Thai inside an English sentence
+  keepNames([...vs.inside, ...vs.near].filter(v => !v.nameEn).map(v => v.name));
+  const vlink = v => `<a class="source-link" data-venue="${esc(v.id)}" href="${esc(venueHref(v.id))}" title="${esc(L(`เปิด «รอบศูนย์นี้» ของ${v.name} ในเดโม Shopping Center`, v.nameEn ? `Open “Around this center” of ${v.nameEn} in the Shopping Center demo` : 'Open “Around this center” of this center in the Shopping Center demo'))}">${logoPlate(venueLogo(v.id), {height: 16, cls: 'inline-logo'})}${esc(EN && v.nameEn ? v.nameEn : v.name)}</a>`;
   const venues = vs.inside.length || vs.near.length ? `<div class="around-venues"><p class="pillar-label">${esc(L('ศูนย์การค้าที่มีหน้า «รอบศูนย์นี้»', 'Shopping centers with an “Around this center” page'))}</p><ul class="plain-list venue-links">
     ${vs.inside.length ? `<li><span class="hint">${esc(distanceWords('in'))} ${count(vs.inside.length)}</span> ${vs.inside.map(vlink).join(' · ')}</li>` : ''}
     ${vs.near.length ? `<li><span class="hint">${esc(distanceWords(distance))} ${count(vs.near.length)}</span> ${vs.near.map(v => `${vlink(v)} <small class="hint">${metres(v.m)}</small>`).join(' · ')}</li>` : ''}
@@ -737,10 +741,22 @@ function registryDetails(d, model) {
  * (0.9.0, owner 2026-11-29 item 3: “ส่วนลายมือย่านที่เป็น icon เยอะๆ คือผมดูไม่รู้เรื่องเลย”) The head reads in words: the price
  * level with what it rests on (folded) and the people who stand out — in the place of the fingerprint of pictogram cells.
  */
-function headSummary(r, profile, state) {
+/** (0.10.0) The day of the data each price reading comes from (the dataset's own date; the condominium register's read day). */
+const PRICE_DS = {hotel: 'hotel', rest: 'restaurant', office: 'office', school: 'school', grocery: 'grocery', lux: 'luxurybrands'};
+function priceDates(model) {
+  const out = {};
+  for (const [k, id] of Object.entries(PRICE_DS)) {
+    const ds = model?.dsById?.get(id);
+    const d = ds ? dsDate(ds) : '';
+    if (d) out[k] = thaiDate(d);
+  }
+  if (model?.meta?.condo?.readOn) out.condo = thaiDate(model.meta.condo.readOn);
+  return out;
+}
+function headSummary(r, profile, state, model) {
   const prof = profile?.rows.get(r.id);
   if (!prof) return state === 'error' ? '' : `<p class="pl-line is-loading hint">${esc(L('กำลังโหลดระดับราคาและคนหลักของย่าน…', 'Loading the price level and who stands out…'))}</p>`;
-  return `<div class="pl-head">${priceLine(prof)}${personaLine(prof)}${priceDetails(prof, profile.meta)}</div>`;
+  return `<div class="pl-head">${priceLine(prof)}${personaLine(prof)}${priceDetails(prof, profile.meta, priceDates(model))}</div>`;
 }
 
 /**
@@ -759,7 +775,7 @@ export function renderNeighborhood(d, model, {inCompare = false, compareFull = f
   const aha = `<section class="aha is-auto detail-head" aria-label="${L('ข้อค้นพบ', 'Finding')}"><p class="eyebrow">${esc(r.kind === 'lodging' ? L(`ย่านที่พัก · ${province}`, `Lodging area · ${province}`) : r.kind === 'screen' ? L(`ย่านจากผลคัดย่านการค้า · ${province}`, `Commercial screen · ${province}`) : r.kind === 'review' ? L(`ย่านจากผลตรวจขอบของทะเบียน · ${province}`, `Registry outline review · ${province}`) : L(`ย่าน · ${province}`, `Neighbourhood · ${province}`))}</p>
     <h2 class="nb-title" tabindex="-1">${esc(r.name)}</h2>${kindBadges(r)}
     ${top ? `<p class="aha-lead">${L('เด่นเรื่อง', 'Stands out for')}</p><p class="hl-chips is-large">${names}</p>` : ''}
-    ${headSummary(r, profile, profileState)}
+    ${headSummary(r, profile, profileState, model)}
     <div class="aha-actions">${cmp}</div></section>`;
   const metrics = `<section class="metrics compact" aria-label="${L('ตัวเลขของย่าน', 'Neighbourhood figures')}">
     ${metricTile(rai(r.areaM2), L('ไร่', 'rai'), 'area', r.revised ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบจากผลตรวจของทะเบียน`, `${km2Text(r.km2)} km² per the outline of the registry's review`) : r.kind === 'lodging' && !am ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบร่างของผลคัดย่านที่พัก`, `${km2Text(r.km2)} km² per the lodging screen's draft outline`) : r.kind === 'screen' ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบร่างที่วาดตามหลักของเจ้าของ`, `${km2Text(r.km2)} km² per the draft outline drawn by the owner's rule`) : r.kind === 'review' || r.revised ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบจากผลตรวจของทะเบียน`, `${km2Text(r.km2)} km² per the outline of the registry's review`) : am ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบที่ปรับเพิ่ม ${thaiDate(am.on)}`, `${km2Text(r.km2)} km² per the outline extended on ${thaiDate(am.on)}`) : L(`${km2Text(r.km2)} ตร.กม. ตามทะเบียน`, `${km2Text(r.km2)} km² per the registry`))}

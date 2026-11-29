@@ -74,7 +74,7 @@ export function priceLine(prof) {
 }
 
 /** The readings behind the level, folded: each with its value, its records and its place among neighbourhoods. */
-export function priceDetails(prof, meta) {
+export function priceDetails(prof, meta, dates = {}) {
   const pr = prof?.pr;
   if (!pr || !Object.keys(pr.c || {}).length) return '';
   const order = meta?.price?.order || Object.keys(pr.c);
@@ -83,9 +83,13 @@ export function priceDetails(prof, meta) {
     const p = pr.c[id][2];
     return `<li><span class="pd-label">${esc(label)}</span> <span class="pd-value">${esc(value)}</span>${recs ? ` <span class="hint">(${esc(recs)})</span>` : ''} <span class="pd-place">${esc(L(`สูงกว่า ${num(Math.round(p))}% ของย่าน`, `above ${num(Math.round(p))}% of neighbourhoods`))}</span></li>`;
   }).join('');
+  // (0.10.0, the methods tab's note on DV-28) the day of each reading's data, as its dataset gives it: the lodging prices
+  // themselves carry no period, so the day is the dataset's, never a price's
+  const when = order.filter(id => pr.c[id] && dates[id]).map(id => `${readingWords(id, pr.c[id])[0]} ${dates[id]}`).join(' · ');
   const gaps = L('ยังไม่มีราคาในชุดข้อมูล: บ้านจัดสรร (มีจำนวนแปลงและแบบบ้าน ไม่มีราคา) · ค่าเล่าเรียนมีเฉพาะโรงเรียนนานาชาติบางแห่ง', 'No price in the data yet: housing estates (plots and house types, no price) · tuition only for some international schools');
   return `<details class="scope-details pd-fold"><summary>${esc(L('ระดับราคามาจากอะไร', 'What the price level rests on'))}</summary>
-    <ul class="pd-list">${items}</ul>
+    <ul class="pd-list">${items}</ul>${when ? `
+    <p class="hint pd-dates">${esc(L('วันที่ข้อมูล', 'Data as of'))}: ${esc(when)}</p>` : ''}
     <p class="hint">${esc(L(`ในย่านและขอบเดินถึง 800 ม. · ระดับ = ค่าเฉลี่ยของอันดับร้อยละแต่ละด้านเทียบทุกย่านที่มีด้านนั้น (ต้องมีอย่างน้อย 2 ด้าน) · อนุมานจากราคาที่บันทึกและสัดส่วนประเภทร้าน ไม่ใช่ราคาวันนี้ รายได้ หรือการใช้จ่าย · ราคาห้องพักเป็นราคาที่แหล่งบันทึก ไม่ทราบช่วงเวลา · ราคาห้องชุดเป็นราคาประเมินในทะเบียนวิจัย ไม่ใช่ราคาซื้อขาย`,
       `Inside and within the 800 m walkable edge · level = the mean of each reading’s percentile among every neighbourhood that has it (at least 2 readings) · inferred from recorded prices and shares of kinds of store, not today’s prices, incomes or spending · lodging prices are the source’s recorded prices, period unknown · condominium prices are the research register’s appraisal, not sale prices`))} · ${esc(gaps)}</p></details>`;
 }
@@ -292,7 +296,7 @@ export function personaSection(row, model, prof, rec, {prov = ''} = {}) {
   const legend = `<ul class="dp-legend" aria-label="${esc(L('คำอธิบายสัญลักษณ์', 'Legend'))}">${GRID_LEVELS.slice(1).map((l, i) => `<li><i class="g${i + 1}" aria-hidden="true"></i>${esc(L(l[0], l[1]))}</li>`).join('')}</ul>`;
   const method = `<details class="scope-details"><summary>${esc(L('คิดอย่างไร', 'How this is read'))}</summary><ul class="prior-targets">
     <li>${esc(L('แต่ละกลุ่มคนมีกติกาจากสิ่งที่นับได้ในย่านและขอบเดินถึง 800 ม. (เช่น ห้องชุดและราคาประเมิน ที่พักตามระดับราคา สำนักงานและค่าเช่า โรงเรียนเอกชน) และตัวเลขคนใน 1 กม. ย่านที่ผ่านกติกาจะถูกเรียงตามความชัดเทียบย่านอื่นที่ผ่านกติกาเดียวกัน', 'Each group has a rule on what is counted inside and within the 800 m walkable edge (condominiums and their appraisal, lodging by price, offices and rents, private schools) and on the people figures within 1 km; the neighbourhoods that meet it are ranked by how clearly they do'))}</li>
-    <li>${esc(L('ชัดมาก = มากกว่า 80% ของย่านที่มีคนกลุ่มนี้ · ชัด = มากกว่าครึ่ง · กลุ่มที่สองและสามแสดงเมื่อชัดตั้งแต่ครึ่งหนึ่ง', 'Very clear = more than in 80% of the neighbourhoods with this group · clear = more than in half · a second and third group show when at least clear'))}</li>
+    <li>${esc(L('ชัดมาก = อันดับร้อยละตั้งแต่ 80 ในย่านที่มีคนกลุ่มนี้ · ชัด = ตั้งแต่ 50 · แบบที่สองและสามแสดงเมื่อชัดขึ้นไป', 'Very clear = a percentile of 80 or more among the neighbourhoods with this group · clear = 50 or more · a second and third profile show when at least clear'))}</li>
     <li>${esc(L('ช่วงเวลาเป็นสมมติฐานที่เขียนไว้ต่อกลุ่ม ไม่มีชั่วโมงใดที่วัดจริง · ไม่ใช่จำนวนคน ลูกค้า หรือยอดขาย · สามกลุ่มไม่รวมกัน', 'The hours are a hypothesis written for each group; no hour is measured · not people counts, customers or sales · the three groups are never added'))}</li>
     <li>${esc(L('* = ชุดข้อมูลที่มีพิกัดไม่ถึง 90% ของรายการ: จำนวนที่พบจริงอาจมากกว่านี้', '* = a dataset with points for under 90% of its records: there may be more than counted'))}</li></ul></details>`;
   return `<section class="panel-section persona-section" id="nb-personas" aria-labelledby="nb-personas-title"><div class="section-heading"><h3 id="nb-personas-title">${pic('students')}${esc(L('ใครคือคนหลักของย่าน', 'Who stands out here'))}<span class="prior-badge">${esc(L('อนุมานจากข้อมูล', 'Inferred from the data'))}</span></h3></div>
@@ -339,11 +343,11 @@ export function similarSection(row, model, profile) {
   if (!items) return '';
   const mine = `${esc(scaleText(me.sc))}${me.pr?.lv != null ? esc(L(` · ระดับราคา ${num(Math.round(me.pr.lv))}/100 (${priceWord(me.pr.lv)})`, ` · price level ${num(Math.round(me.pr.lv))}/100 (${priceWord(me.pr.lv)})`)) : ''}`;
   return `<section class="panel-section sm-section" id="nb-similar" aria-labelledby="nb-similar-title"><div class="section-heading"><h3 id="nb-similar-title">${pic('compare')}${esc(L('ย่านที่คล้ายกัน', 'Neighbourhoods alike'))}<span class="prior-badge">${esc(L('ทั่วประเทศ · อนุมาน', 'nationwide · inferred'))}</span></h3></div>
-    <p class="section-lead">${esc(L('คล้ายทั้งสามด้าน: ส่วนผสมของร้านและสถานที่ ขนาดคน และระดับราคา', 'Alike on all three: the mix of places, the scale of people and the price level'))}</p>
+    <p class="section-lead">${esc(L('คล้ายในด้านที่มีข้อมูล: ส่วนผสมของร้านและสถานที่ ขนาดคน และระดับราคา (คู่ที่ฝั่งใดไม่มีระดับราคาเทียบสองด้าน)', 'Alike on the facets there are: the mix of places, the scale of people and the price level (a pair where either has no price level is compared on two)'))}</p>
     <p class="hint sm-me">${esc(L('ย่านนี้', 'This one'))}: ${mine}</p>
     <ol class="sm-list">${items}</ol>
     <div class="aha-actions"><button type="button" class="btn quiet" data-action="cmp-similar" data-id="${esc(row.id)}">${esc(L('เทียบกับย่านเหล่านี้', 'Compare with these'))}</button></div>
     <details class="scope-details"><summary>${esc(L('คล้ายคิดอย่างไร', 'How likeness is read'))}</summary><p class="hint">${esc(L(
-      'ส่วนผสม = ความหนาแน่นของแต่ละชุดข้อมูลขึ้นลงไปทางเดียวกันแค่ไหน (โคไซน์ของ log ความหนาแน่นที่หักค่าเฉลี่ยของชุด) · ขนาดคน = คนอยู่ ผู้มาเยือนค้างคืน และคนมาทำงานและเรียนใน 1 กม. ห่างกันกี่เท่า (ต่างกัน 10 เท่า = 0) · ระดับราคา = ห่างกันกี่คะแนน (ห่าง 40 = 0) · คล้ายรวม = ค่าเฉลี่ยเรขาคณิตของทั้งสามด้าน ด้านใดห่างมากจะดึงลงมาก · เป็นจุดตั้งต้นสำหรับเทียบ ไม่ได้บอกว่าขายดีเท่ากัน',
-      'Mix = how alike the densities of the datasets rise and fall (cosine of centred log density) · scale = how many times apart the residents, overnight guests and people who come to work and study within 1 km are (10 times = 0) · price = how many points apart the price levels are (40 = 0) · alike = the geometric mean of the three, so one far facet pulls it down · a starting point for a comparison, not a claim that two places sell alike'))}</p></details></section>`;
+      'ส่วนผสม = ความหนาแน่นของแต่ละชุดข้อมูลขึ้นลงไปทางเดียวกันแค่ไหน (โคไซน์ของ log ความหนาแน่นที่หักค่าเฉลี่ยของชุด) · ขนาดคน = คนอยู่ ผู้มาเยือนค้างคืน และคนมาทำงานและเรียนใน 1 กม. ห่างกันกี่เท่า (ต่างกัน 10 เท่า = 0) · ระดับราคา = ห่างกันกี่คะแนน (ห่าง 40 = 0) · คล้ายรวม = ค่าเฉลี่ยเรขาคณิตของด้านที่มี (ไม่มีระดับราคาใช้สองด้าน) ด้านใดห่างมากจะดึงลงมาก · เป็นจุดตั้งต้นสำหรับเทียบ ไม่ได้บอกว่าขายดีเท่ากัน',
+      'Mix = how alike the densities of the datasets rise and fall (cosine of centred log density) · scale = how many times apart the residents, overnight guests and people who come to work and study within 1 km are (10 times = 0) · price = how many points apart the price levels are (40 = 0) · alike = the geometric mean of the facets there are (two without a price level), so one far facet pulls it down · a starting point for a comparison, not a claim that two places sell alike'))}</p></details></section>`;
 }

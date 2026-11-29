@@ -44,6 +44,13 @@ export function registerPlaceNames(rec) {
   if (thai.length) keepThai(thai);
 }
 
+/** (0.10.0) Names a source gives only in Thai (a centre of the Shopping Center file without an English name): they stay Thai. */
+export function keepNames(list) {
+  if (LANG !== 'en') return;
+  const thai = (list || []).filter(v => v && THAI.test(v));
+  if (thai.length) keepThai(thai);
+}
+
 /** Register the English the data carries (model = js/model.js#decodeData, after setProvinces). */
 export function registerDataNames(model) {
   if (LANG !== 'en') return;

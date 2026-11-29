@@ -19,7 +19,7 @@ test('one row per outline: the registry\'s 358 closed outlines, the 37 lodging a
   // ticked on 27 Nov 10:44 (13 used as drawn, 11 narrow arms off, 41 cut to 1 km)
   assert.equal(t.screenDrawn, 139);
   // (0.8.0) the 184 outlines the registry's commercial outline review (round 4) delivered beyond 0.7.10's 534
-  assert.equal(t.reviewDrawn, 277);   // 0.9.1: the review's r02 drew 93 more (184 in 0.8.0)
+  assert.equal(t.reviewDrawn, 285);   // 0.10.0: the review's r11 — 8 new codes for the owner's areas and 2 held codes drawn, less 2 merged into new ones (277 in 0.9.1); 0.9.1: the review's r02 drew 93 more (184 in 0.8.0)
   assert.equal(model.rows.filter(r => r.kind === 'review').length, t.reviewDrawn);
   assert.equal(t.outlined, t.closed + t.lodgingDrawn + t.screenDrawn + t.reviewDrawn);
   assert.equal(model.rows.filter(r => r.kind === 'registry').length, t.closed);
@@ -130,8 +130,8 @@ test('metadata names the registry read, its export and the bundle by SHA-256, an
   // the one he took off the screen (“ไม่นับเป็นย่านการค้า ลบทิ้ง”): still a code of the registry, not on the page
   // (0.8.0) and the outlines of the registry's review: every principal code drawn or held, its collection names, the one removed
   assert.equal(m.totals.closed + m.totals.lodgingDrawn + m.totals.screenDrawn + m.totals.reviewDrawn + m.totals.held + m.totals.collections + m.totals.screenHeld + m.totals.screenRemoved, m.totals.codes);
-  assert.equal(m.totals.codes, 1012);   // 0.8.0: 1,001 principal codes, 10 collection names, 1 removed (677 in 0.7.8)
-  assert.equal(m.totals.principal, 1001);
+  assert.equal(m.totals.codes, 1018);   // 0.10.0: 8 new codes for the owner's areas, 1,007 principal (2 merged into new ones, now aliases: 71), 10 collection names, 1 removed; 0.8.0: 1,001 principal codes, 10 collection names, 1 removed (677 in 0.7.8)
+  assert.equal(m.totals.principal, 1007); // 0.10.0: 8 new codes, 2 merged into them (1,001 in 0.8.0–0.9.1)
   assert.equal(m.totals.admitted, 79);
   assert.equal(m.registry.admitted.codes, 79);
   assert.equal(m.registry.admitted.on, '2026-11-18');
