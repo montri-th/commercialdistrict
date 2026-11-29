@@ -118,7 +118,7 @@ test('the price level: five steps in words, what it rests on with every reading�
     const dated = priceDetails(rec, p.meta, Object.fromEntries(Object.keys(rec.pr.c).map(k => [k, '1 ม.ค. 2569'])));
     assert.equal((dated.match(/1 ม\.ค\. 2569/g) || []).length, Object.keys(rec.pr.c).length, `${r.id}: one day a reading`);
   }
-  assert.equal(withLevel, 473, 'a level in 473 of 819 (0.10.0; 465 of 811 in 0.9.1, 427 of 718 in 0.9.0)');
+  assert.equal(withLevel, 493, 'a level in 493 of 843 (0.10.1; 473 of 819 in 0.10.0, 465 of 811 in 0.9.1, 427 of 718 in 0.9.0)');
 });
 
 test('the head reads in words: the price level and the people who stand out, each a button to its section', () => {

@@ -48,7 +48,7 @@ from shapely.geometry import shape
 warnings.simplefilter('ignore')
 
 SCHEMA = 'citymeter-commercialdistrict-profile/1'
-RELEASE = '0.10.0'
+RELEASE = '0.10.1'
 NEAR = 800                    # the walkable edge «ขอบเดินถึง»: inside and within 800 m of the drawn outline
 PAD_DEG = 0.012               # candidate box round an outline (more than 800 m at every latitude of Thailand)
 SCALE_AT = '1000'             # «ใครอยู่ตรงนี้» reads 1 km by default; the scale reads the same figures

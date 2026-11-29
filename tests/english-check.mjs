@@ -20,6 +20,8 @@ const {renderNeighborhood, renderOverview, renderCompare} = await import('../js/
 if (LANG !== 'en') throw new Error('the page did not read English');
 
 const {model} = load();
+// (0.10.1) the park names the page loads (js/app.js, data/parks.json): the topic rows name up to three, some only in Thai
+model.parks = readJSON('data/parks.json').parks;
 registerDataNames(model);
 const around = decodeAround(readJSON('data/around.json'));
 const ctx = {meta: model.meta, datasetCount: model.datasets.length};

@@ -578,9 +578,12 @@ def assemble_delivered(a, prov, dopa, province_of):
         if c in alias_codes and alias_codes[c] != into:
             sys.exit(f'{c}: merged into {into} by the review but an alias of {alias_codes[c]} in the registry')
         alias_codes[c] = into
-    if set(review) - set(merged) != set(principal) - set(merged):
+    # (0.10.1) a principal code the registry admitted after the review was cut has no feature in it yet: with
+    # --allow-unreviewed it is a held name (searchable, never drawn or counted) until a delivery carries it
+    unreviewed = sorted(set(principal) - set(review))
+    if set(review) - set(merged) - set(principal) or (unreviewed and not a.allow_unreviewed):
         sys.exit(f'{a.review}: {len(set(review) - set(merged) - set(principal))} codes not principal in the registry, '
-                 f'{len(set(principal) - set(review))} principal codes missing')
+                 f'{len(unreviewed)} principal codes missing' + (' (--allow-unreviewed holds them as names)' if unreviewed else ''))
     bad_alias = [c for c, p in alias_codes.items() if p not in review]
     if bad_alias:
         sys.exit(f'{bad_alias[0]}: an alias code points to {alias_codes[bad_alias[0]]!r}, not a principal code')
@@ -646,7 +649,7 @@ def assemble_delivered(a, prov, dopa, province_of):
             closed.append({'type': 'Feature', 'geometry': f['geometry'], 'properties': {
                 **props, 'area_m2': utm_area(geom), 'neighbourhood_reference_point': ref, '_revised': rev_}})
             revised.append(r['id'])
-    held, gated = [(c, 'base') for c in base_held], {}
+    held, gated = [(c, 'base') for c in base_held] + [(c, 'unreviewed') for c in unreviewed], {}
     for code, f in review.items():
         if code in brow or code in merged:
             continue
@@ -712,15 +715,19 @@ def assemble_delivered(a, prov, dopa, province_of):
             pend.append({**p_, 'name': name_of(p_['id']), 'review': why[p_['id']]})
     for code in principal:
         if code in still and code not in bpend and code not in base_held:
-            pend.append({'id': code, 'name': name_of(code), 'province': prov_of_reg(code) or province_of(*review[code]['properties']['reference_point_lon_lat']),
-                         'status': 'held', 'related': [], 'review': why[code]})
+            pv = prov_of_reg(code) or (province_of(*review[code]['properties']['reference_point_lon_lat']) if code in review else '')
+            if not pv:
+                sys.exit(f'{code}: a held code without a province the build can name')
+            # an unreviewed code is the registry's own held name, not the review's (the kind filter reads `review`)
+            pend.append({'id': code, 'name': name_of(code), 'province': pv, 'status': 'held', 'related': [],
+                         **({} if why[code] == 'unreviewed' else {'review': why[code]})})
     lodging = {r['id']: r['lodging'] for r in base['rows'] if r.get('lodging')}
     lodging.update({p_['id']: p_['lodging'] for p_ in base['pending'] if p_.get('lodging')})
     states = Counter(f['properties']['state'] for f in review.values())
     gate_names = Counter(g.split('=')[0] for gs in gated.values() for g in gs)
     print(f"review            base={len(base['rows'])} (merged {len(base_merged)} · held {len(base_held)}) merged={len(merged)} revised={len(revised)} new={len(served_new)} held={len(held)} "
           f"(owner {sum(1 for _, w in held if w == 'owner')} · outline {sum(1 for _, w in held if w == 'outline')} · gated {len(gated)}) "
-          f"slivers={over} max={worst:.3f} m2 provinceMismatch={len(mismatch)}", file=sys.stderr)
+          f"slivers={over} max={worst:.3f} m2 provinceMismatch={len(mismatch)} unreviewed={len(unreviewed)}", file=sys.stderr)
     extra = {
         'principal': len(principal), 'collections': len(collections), 'removed': len(removed), 'aliasCodes': dict(sorted(alias_codes.items())),
         'base': len(base['rows']), 'revised': revised, 'new': served_new, 'held': held, 'baseMeta': base['meta'],
@@ -734,6 +741,7 @@ def assemble_delivered(a, prov, dopa, province_of):
             'states': dict(sorted(states.items())), 'served': first_new + len(served_new), 'servedNew': len(served_new),
             'revised': len(revised), 'gated': len(gated), 'gates': dict(sorted(gate_names.items())),
             'heldOwner': sum(1 for _, w in held if w == 'owner'), 'heldOutline': sum(1 for _, w in held if w == 'outline'),
+            'unreviewed': len(unreviewed),
             'baseOutlines': {'file': os.path.basename(a.base_outlines), 'sha256': sha256_file(a.base_outlines),
                              'release': base['meta'].get('release') or '0.7.10',
                              'check': 'the base release\'s counts, subgroups, figures and records shards recounted on these outlines: equal byte for byte'},
@@ -1037,6 +1045,8 @@ def main():
     ap.add_argument('--review-overrides', default='', help="(0.8.2) the owner's choices between a review's redrawn outline and the base one (amendments/review-overrides-*.json)")
     ap.add_argument('--review-prior', default='', help="(0.9.1) the review's previous delivery: an outline it already served with the same geometry keeps that delivery's day")
     ap.add_argument('--review-prior-on', default='2026-11-28')
+    ap.add_argument('--allow-unreviewed', action='store_true', help="(0.10.1) a principal code of the registry the review does not carry "
+                    "yet (admitted after the review was cut) becomes a held name instead of stopping the build")
     ap.add_argument('--allow-base-held', action='store_true', help="(0.10.0) a base outline the review holds, or a code in a state the build "
                     "does not read, becomes a held name instead of stopping the build (report it to the owner)")
     ap.add_argument('--registry-points', default='', help='(0.8.0) folder of the private points of scripts/build-registry-points.py and scripts/build-parks.py')

@@ -10,6 +10,7 @@
  * and are never added (INV-01); placing a topic on an axis is this demo's reading (an Inference, DATA_METHOD.md §15).
  */
 import {LANG} from './shell/i18n.js';
+import {keepNames} from './lang.js';
 import {num, dsName, dsUnitN, lowLocated} from './model.js';
 import {cellsOf} from './levels.js';
 import {aboutPeople, atLeastPeople} from './people.js';
@@ -97,7 +98,11 @@ export function topicsOf(axisId, {row, model, around, people = null, peopleMeta 
     if (v == null) return '';
     const pk = (around?.rows.get(row.id)?.pk || []).filter(x => (distance === 'in' ? x[1] > 0 : x[1] + x[2] > 0));
     const list = model.parks || [];
-    const names = pk.slice(0, 3).map(x => list[x[0]]).filter(Boolean).map(p => nw(`${esc(EN && p[1] ? p[1] : p[0])} ${esc(L(`(ทั้งสวนราว ${num(Math.round(p[2]))} ไร่)`, `(about ${num(Math.round(p[2]))} rai in all)`))}`));
+    // (0.10.1) a park the open map names only in Thai keeps its Thai name on the English page: the name stands in an
+    // element of its own, so the words after it are not taken for part of it (the live harvest of 0.10.0 found one)
+    const parks = pk.slice(0, 3).map(x => list[x[0]]).filter(Boolean);
+    keepNames(parks.filter(p => !p[1]).map(p => p[0]));
+    const names = parks.map(p => nw(`<span>${esc(EN && p[1] ? p[1] : p[0])}</span> ${esc(L(`(ทั้งสวนราว ${num(Math.round(p[2]))} ไร่)`, `(about ${num(Math.round(p[2]))} rai in all)`))}`));
     const park = cells.get('park');
     const lvl = park?.kind === 'ranked' && distance === 'in' ? `${esc(L('ระดับพื้นที่สวน', 'park ground level'))} ${nw(`<b class="data-number">${num(Math.round(park.level))}</b>/100`)} ${esc(L('เทียบ', 'among'))} ${fig(park.n, L('ย่าน', 'neighbourhoods'))}` : '';
     // a measured 0 reads 0 with its unit (the open map may not have mapped every park: the provenance line names it)

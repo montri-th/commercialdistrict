@@ -1,5 +1,41 @@
 # CityMETER Commercial District — verification
 
+## Release 0.10.1 — 29 พ.ย. 2569: the single-market outlines along their streets, held codes drawn
+
+The owner's words (VERBATIM) are in `AGENTS.md` (0.10.0 and 0.10.1) and `DATA_METHOD.md` §2g: 09:47 (the single-market
+outlines), and 12:4x on how ChatGPT reads the map's roads.
+
+- Claude's check of r12–r17 (the review's first widening of 166 single-market outlines): `check_axis_fit.py` on the
+  Geofabrik file of 24 Nov (`62b496bf…`) — a median of 0.34 of the added ground inside the 3W band of named streets, 22
+  pass and 144 fail; 18 renders, most of them discs of about 400 m round the market; the owner's areas of r11, 0.88. Not
+  used: r18 took them back to r11 byte for byte. The pack ChatGPT checks with,
+  `02-CityMETER__commercialdistrict-r04-g1-axis-check__v1__2026-11-29.zip` (Drive, SHA-256 `e0bd460d…`, read back byte for
+  byte); its first form with the roads (3.6 MB) was over the connector's limit and was not sent — the owner's 12:4x
+  answer: ChatGPT reads OpenStreetMap from its own split files.
+- Review r22: the zip from Drive, SHA-256 `075cfed3…`, every file of its `SHA256SUMS.txt` checked;
+  `national-commercial-district-review.geojson` `3795e11b…`; against r18, 119 outlines changed (55 trading sites, 42
+  outlines, 15 of 0.7.10, 7 gated drafts), and against r11 the 24 held codes of r16–r17 and วชิรา–ถนนทะเลหลวง (row 82 of the
+  tick tab: «ตามข้อเสนอ»). Claude's run of `check_axis_fit.py` on the 119: all pass, a median of 0.99, no overlap over 1 m²
+  (one sliver of 0.022 m² between two outlines of 0.7.10 in จันทบุรี); 27 renders and the 24 held codes on renders.
+- Registry: exported 13:13 (`f11f3819…`); rows 2 and 84 of the tick tab carry the owner's 10:55 words VERBATIM
+  («ไม่เปลี่ยน», «ไม่รวม»); 9 principal codes admitted after the review was cut (rows 1091–1099) are held names
+  (`--allow-unreviewed`).
+- Registers: the 18 masters exported from Drive at 12:51: massage 126 of 508, pets 153 of 359, nail salons 65 of 131; the
+  15 others place the same records as at 11:07.
+- Data: the delivered build (`--base`, r22 with `--review-prior` r01, the owner's overrides, the OpenStreetMap file, the
+  registers, `--allow-unreviewed`): 843 outlines (534 base, 309 review; 22 revised), 173 held (75 declined, 51 gated, 38
+  without an outline, 9 unreviewed), 80 trading sites, 365.08 ตร.กม.
+- People: residents within 5 km run again from production for the 144 outlines added or changed (population month
+  2026-10; 681 subdistricts compared with the register, 0 differ; without ferries), on the frames of their new people
+  files (a first run before the dry people build drew วชิรา's grid on its old frame; `scripts/build-people.py` refused it),
+  the context map for the same 144; the other 699 keep 0.10.0's residents. Character (843), around (843 rings; 505 centres,
+  572 near pairs), profile (price level in 493 of 843), logos (843 shards).
+- The methods tab of 0.10.0, read back from the registry's export of 12:52: 12 rows at 0.10.0 naming `756d3e7`
+  (DV-03, 04, 06, 08, 11, 13, 17, 20, 23, 25, 27, 28), `00_README` B133 naming 0.10.0; its note on §2g's trading-site
+  sentence (the fingerprint the page stopped drawing in 0.9.0) is fixed in this release.
+- `npm test` 253 / 253 (the English harvest now loads the park names: 30 Thai strings before the fix, 0 after);
+  `npm run check:lds` against LDS 0.9.7 (`d3085cbc…`) 145 ok, 0 failed.
+
 ## Release 0.10.0 — live (2026-11-29)
 
 - Merged as pull request #65, merge commit `756d3e7`, 12:09.
