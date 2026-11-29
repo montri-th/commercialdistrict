@@ -158,18 +158,18 @@
   }
  },
  "issues": [],
- "shards": 855,
- "shardsWithLogo": 641,
- "files": 481,
+ "shards": 907,
+ "shardsWithLogo": 677,
+ "files": 486,
  "counts": {
   "around venues": {
-   "none: none": 520,
-   "none: role shared_chain_banner": 15,
+   "none: none": 599,
+   "none: role shared_chain_banner": 16,
    "none: role shared_department_store_banner": 4,
-   "none: role-conflict": 13,
+   "none: role-conflict": 14,
    "parent_complex": 2,
-   "venue_specific": 227,
-   "venues": 781
+   "venue_specific": 265,
+   "venues": 900
   },
   "camera": {
    "none: brand without logo": 1,
@@ -177,30 +177,30 @@
    "records": 116
   },
   "factory": {
-   "none: no logo source": 189,
-   "records": 189
+   "none: no logo source": 181,
+   "records": 181
   },
   "fitness": {
-   "own": 80,
-   "records": 80
+   "own": 82,
+   "records": 82
   },
   "governmentoffice": {
-   "none: no logo source": 773,
-   "records": 773
+   "none: no logo source": 761,
+   "records": 761
   },
   "grocery": {
-   "own": 2830,
-   "records": 2830
+   "own": 2860,
+   "records": 2860
   },
   "hospital": {
-   "none: no logo source": 261,
-   "records": 261
+   "none: no logo source": 260,
+   "records": 260
   },
   "hotel": {
-   "none: brand without logo": 2,
-   "none: no brand": 5483,
-   "own": 157,
-   "records": 5642
+   "none: brand without logo": 3,
+   "none: no brand": 5508,
+   "own": 158,
+   "records": 5669
   },
   "housingestate": {
    "none: no logo source": 798,
@@ -211,42 +211,42 @@
    "records": 253
   },
   "office": {
-   "none: no logo": 194,
-   "own": 30,
-   "records": 224
+   "none: no logo": 199,
+   "own": 31,
+   "records": 230
   },
   "pharmacy": {
-   "none: no brand": 268,
-   "own": 171,
-   "records": 439
+   "none: no brand": 269,
+   "own": 175,
+   "records": 444
   },
   "restaurant": {
    "none: brand without logo": 26,
-   "none: no brand": 4229,
-   "own": 634,
-   "records": 4889
+   "none: no brand": 4256,
+   "own": 644,
+   "records": 4926
   },
   "school": {
-   "none: no logo source": 540,
-   "records": 540
+   "none: no logo source": 532,
+   "records": 532
   },
   "shoppingcenter": {
-   "none: none": 1041,
+   "none: none": 1042,
    "none: role shared_chain_banner": 7,
    "none: role shared_department_store_banner": 1,
    "none: role-conflict": 2,
    "parent_complex": 1,
-   "records": 1111,
+   "records": 1112,
    "venue_specific": 59
   },
   "tourism": {
-   "none: no logo source": 620,
-   "records": 620
+   "none: no logo source": 609,
+   "records": 609
   },
   "transit": {
-   "none: no operator": 8,
-   "own": 92,
-   "records": 100
+   "none: no operator": 9,
+   "own": 94,
+   "records": 103
   },
   "university": {
    "none: brand without logo": 18,
@@ -527,6 +527,19 @@
    "origin": "montri-th/shoppingcenter venue logo (venue_specific)",
    "sourceSha256": "78aa8dee50d6faf9570506f13826cd10c93d5cc1b0a67b3c8af05a2973cf050b",
    "transformation": "uniform scale to 384 px longest side, WebP quality 90"
+  },
+  "LG-0e281cb24f087aa5": {
+   "file": "assets/logos/0e281cb24f087aa5e362.webp",
+   "sha256": "0e281cb24f087aa5e362c20a189a4d74d73939a6c36b9f690a752b63ed3e904c",
+   "mime": "image/webp",
+   "bytes": 3676,
+   "width": 384.0,
+   "height": 216.0,
+   "plate": "#FFFFFF",
+   "label": "",
+   "origin": "montri-th/fitness brand logo",
+   "sourceSha256": "0e281cb24f087aa5e362c20a189a4d74d73939a6c36b9f690a752b63ed3e904c",
+   "transformation": "none"
   },
   "LG-0e52c0a06463de3e": {
    "file": "assets/logos/0e52c0a06463de3e29f7.svg",
@@ -2881,19 +2894,6 @@
    "sourceSha256": "7543525841ea514ac950e739c8c0f0d1e7706ecea5f6cf63e20a914b2eb719c5",
    "transformation": "none"
   },
-  "LG-755239f32c0d8767": {
-   "file": "assets/logos/755239f32c0d8767dacc.png",
-   "sha256": "755239f32c0d8767dacce834510a1fa60a3aaac7e40cdd512808abca2dba57f9",
-   "mime": "image/png",
-   "bytes": 24155,
-   "width": 300.0,
-   "height": 300.0,
-   "plate": "#FFFFFF",
-   "label": "",
-   "origin": "montri-th/restaurant brand logo",
-   "sourceSha256": "755239f32c0d8767dacce834510a1fa60a3aaac7e40cdd512808abca2dba57f9",
-   "transformation": "none"
-  },
   "LG-75a466a63461428b": {
    "file": "assets/logos/75a466a63461428b17e0.svg",
    "sha256": "75a466a63461428b17e028ac69a1296a38e77f5946d887b3eda9bad6ca5dcb27",
@@ -3568,6 +3568,19 @@
    "label": "",
    "origin": "montri-th/grocery brand logo",
    "sourceSha256": "8fc9fddac1a9a1a89cb86a78f6df96468e3d411b5e0b21f69b64bea8ab69e546",
+   "transformation": "none"
+  },
+  "LG-8fd4ea0ad812ff41": {
+   "file": "assets/logos/8fd4ea0ad812ff4169a2.jpg",
+   "sha256": "8fd4ea0ad812ff4169a24fbec9e2d0ff9c9702189d8b4cf44f150cf1a9ea44d5",
+   "mime": "image/jpeg",
+   "bytes": 5278,
+   "width": 200.0,
+   "height": 200.0,
+   "plate": "#182327",
+   "label": "",
+   "origin": "montri-th/fitness brand logo",
+   "sourceSha256": "8fd4ea0ad812ff4169a24fbec9e2d0ff9c9702189d8b4cf44f150cf1a9ea44d5",
    "transformation": "none"
   },
   "LG-9011a0ae384a48d8": {
@@ -4740,6 +4753,19 @@
    "sourceSha256": "aec3daf50bb5aa943abba31f791792878a463769fe1c75d16621937511861b2c",
    "transformation": "uniform scale to 384 px longest side, WebP lossless"
   },
+  "LG-c17dd33ce8df782c": {
+   "file": "assets/logos/c17dd33ce8df782c1725.png",
+   "sha256": "c17dd33ce8df782c1725b4d774195d77b1cd371a37ea155fda8b9340d5d5b469",
+   "mime": "image/png",
+   "bytes": 4886,
+   "width": 183.0,
+   "height": 70.0,
+   "plate": "#E5E9E6",
+   "label": "",
+   "origin": "montri-th/shoppingcenter venue logo (venue_specific)",
+   "sourceSha256": "c17dd33ce8df782c1725b4d774195d77b1cd371a37ea155fda8b9340d5d5b469",
+   "transformation": "none"
+  },
   "LG-c1aa205e740f0d7e": {
    "file": "assets/logos/c1aa205e740f0d7e6d0e.svg",
    "sha256": "c1aa205e740f0d7e6d0ebd578809dda056da9f22855345e914af093d3671650a",
@@ -5220,6 +5246,19 @@
    "origin": "montri-th/camera venue logo (parent_complex)",
    "sourceSha256": "bf56403c653a14f82c29d60026129c2be38f075085ac864fd5d0b157de2ac7d9",
    "transformation": "uniform scale to 384 px longest side, WebP lossless"
+  },
+  "LG-d40104605bcc3e18": {
+   "file": "assets/logos/d40104605bcc3e18ddb8.svg",
+   "sha256": "d40104605bcc3e18ddb8f4fed962b5f02213c854341cb77c195b4e4758250a7d",
+   "mime": "image/svg+xml",
+   "bytes": 6341,
+   "width": 500.0,
+   "height": 245.0,
+   "plate": "#E5E9E6",
+   "label": "",
+   "origin": "montri-th/hotel brand logo",
+   "sourceSha256": "d40104605bcc3e18ddb8f4fed962b5f02213c854341cb77c195b4e4758250a7d",
+   "transformation": "none"
   },
   "LG-d4d01e2b66394e38": {
    "file": "assets/logos/d4d01e2b66394e38c2a0.svg",
@@ -6118,6 +6157,19 @@
    "sourceSha256": "508892f6673341d426bf97e729a7f125a13c363a45be22623c80516cddf7f39c",
    "transformation": "uniform scale to 384 px longest side, WebP quality 90"
   },
+  "LG-ee8edf59e90596dd": {
+   "file": "assets/logos/ee8edf59e90596ddf60b.png",
+   "sha256": "ee8edf59e90596ddf60b6de367bc88ce16765e6430be09c95f32355643ddb9ca",
+   "mime": "image/png",
+   "bytes": 2375,
+   "width": 249.0,
+   "height": 68.0,
+   "plate": "#FFFFFF",
+   "label": "Bhiraj Tower at Bitec",
+   "origin": "montri-th/office building logo",
+   "sourceSha256": "ee8edf59e90596ddf60b6de367bc88ce16765e6430be09c95f32355643ddb9ca",
+   "transformation": "none"
+  },
   "LG-eef48faabfb11506": {
    "file": "assets/logos/eef48faabfb115067174.webp",
    "sha256": "eef48faabfb115067174d793eeab2ed385e1710d3f3f7d836c0b57fda7558c10",
@@ -6390,6 +6442,19 @@
    "origin": "montri-th/shoppingcenter venue logo (venue_specific)",
    "sourceSha256": "f86ebc95925309ea07c132d3e87d81d2798d78bfa1e6557391c415b37f0a12aa",
    "transformation": "none"
+  },
+  "LG-fa00b9a7402f1335": {
+   "file": "assets/logos/fa00b9a7402f13352202.webp",
+   "sha256": "fa00b9a7402f13352202ff36f89acc6e78a57e223d6382d4908734ef1b24ab85",
+   "mime": "image/webp",
+   "bytes": 41522,
+   "width": 384.0,
+   "height": 168.0,
+   "plate": "#E5E9E6",
+   "label": "",
+   "origin": "montri-th/restaurant brand logo",
+   "sourceSha256": "c0ece7ae12a1857c4df3c39775be0c7b31b3c530cef0128b64c74e5c3298950a",
+   "transformation": "uniform scale to 384 px longest side, WebP lossless"
   },
   "LG-faea4b8549af5786": {
    "file": "assets/logos/faea4b8549af5786f5a6.jpg",

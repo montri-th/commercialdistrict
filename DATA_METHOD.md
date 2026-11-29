@@ -105,8 +105,11 @@ count inside the outline is the separate figure of §3. Not published: the start
 links, reviewers, dates of review, field questions and notes.
 
 The display outlines (`data/boundaries.geojson`) are the delivered outlines simplified with mapshaper
-(`-simplify interval=1.5 keep-shapes`, shared edges kept, 6 decimals). Every count uses the delivered outline, never the
-display copy. The outlines are drafts pending local confirmation — not an administrative boundary, a legal line or a
+(`-simplify interval=1.5 keep-shapes`, shared edges kept, 6 decimals) and, since 0.10.3, cleaned in a second pass
+(`-clean gap-fill-area=0`, 6 decimals again): rounding to 6 decimals could leave two neighbours overlapping by a sliver or
+a shape crossing itself, and the build now stops unless no display shape crosses itself and no pair overlaps by more than
+0.01 m² (`meta.simplification.check`; 0.10.3: none, the largest shared sliver 0.0035 m²). Every count uses the delivered
+outline, never the display copy. The outlines are drafts pending local confirmation — not an administrative boundary, a legal line or a
 title — and the page says “ขอบย่านฉบับร่าง” in its provenance line.
 
 ## 2b. An outline extended on the owner's word (0.2.4)
@@ -447,13 +450,36 @@ outlines, keeping every gate the review puts on its own:
   gates; all held, none unreviewed. **Not on the page**: ChatGPT's 66 new proposals (its test set new-66 after r25) carry
   REVIEW codes — none is in `01_NEIGHBOURHOODS` or in r25. A proposal reaches the page once the owner admits it to the
   registry (a `CMN-TH-` code) and a delivery of the review carries it.
+- **r26–r28** (0.10.3) — the review's deliveries of 2026-11-29, 23:15–23:48 (r28: core zip `538e6be4…`, 1,092 features),
+  after the owner admitted the 66 proposals (22:52, “รับครับ”) and asked for PR #69 whole and the 16 cases of his proposals
+  page (`AGENTS.md` keeps his words). **r26** wrote the 66 into `01_NEIGHBOURHOODS` (rows 1100–1165, the crosswalk
+  371–436) with 3 codes of the cases (1166–1168: สุขุมวิท 47–49, ซอยวัดโพธิ์แมน, บิ๊กซีพระราม 2 สาขา 2–กรีนเวลท์) and drew
+  36 of the 66 and 10 cases: สะพานเหลือง (case 2) is the 66's own code, สุขุมวิท 29–สวัสดี opens (its leftover gate
+  cleared), อ่อนนุช, ห้าแยกลาดพร้าว–พหลโยธิน and บางยี่ขัน lose the deep housing behind their shopfronts (no ground added),
+  บางนา–ไบเทค takes the BITEC site, ราชวินิตบางแก้ว–เดอะกลาส มาร์เก็ต its shopfronts (a neighbourhood now, no longer a trading
+  site). **r27** took PR #69 whole: สาทร, ผ่านฟ้า, สวนมะลิ and ท่าเตียน new (rows 1169–1172); CMN-TH-0011 renamed
+  ช่องนนทรี (331 ไร่; สาทร its own code), CMN-TH-4B23AD624F บางรัก, CMN-TH-BAA1364947 สีลม–มเหสักข์ (CMN-TH-CE16AB755E merged
+  into it), CMN-TH-8595659CB9 เสาชิงช้า (920 → 104 ไร่, its start point moved to the Giant Swing), CMN-TH-0003 ปากคลองตลาด;
+  CMN-TH-3E5C526AF0 สามยอด a principal code again (it pointed to พาหุรัด); the seams of ลุมพินี, พาหุรัด and บางลำพู–ข้าวสาร
+  redrawn with them, สุรวงศ์ checked and unchanged. **r28** drew 8 more of the 66 (a median of 0.955 in the 3W band).
+  Claude reran `check_axis_fit.py` (Geofabrik roads, r04's checker) on every new or widened outline — the same results as
+  the review's, each seen on a render; PR #69's groups are partitions of ground already served, so they are measured on the
+  ground they add. **Held with reasons**: 22 of the 66 (their drafts fall short of the 3W band), and 6 cases: อโศก–สุขุมวิท
+  to คลองแสนแสบ (frontage and entrances on both sides of Asok Montri still to match), เซ็นทรัลปิ่นเกล้า–เมเจอร์ (the market's
+  plan and the walk), โลตัสพระราม 2–ปากซอย 69 (a real crossing), หน้าเก๋ง (an independent pin and a footprint), and the pair
+  หาดบางแสน–แหลมแท่น / หาดวอนนภา (their reach). 907 outlines. **Names**: a code the registry renamed keeps its 0.10.2 name
+  searchable (`--former-names`, the registry's CD-ID-04, `meta.renamed`), and the search words PR #69 gave its outlines,
+  keyed by the central code the registry issued (`amendments/search-words-2026-11-29.json`, pinned to the PR's commit,
+  `meta.searchWords`) — searchable, never a name.
 - **held** — searchable names (`pending`), never counted or drawn: 283 codes in 0.8.0 (135 awaiting the owner's review of a
   drawn outline, 38 without an outline, 110 with one the review keeps closed by a gate); 190 since r02 (0.9.1: 75 drafts he
   declined, 77 gated, 38 without an outline) — the methods tab's note on DV-03 found this line still at 283; 188 since r11
   (0.10.0: 75 declined, 75 gated, 38 without an outline); 173 since r18 (0.10.1: 75 declined, 51 gated, 38 without
-  an outline, 9 unreviewed); 161 since r25 (0.10.2: 75 declined, 44 gated, 42 without an outline).
+  an outline, 9 unreviewed); 161 since r25 (0.10.2: 75 declined, 44 gated, 42 without an outline); 182 since r28 (0.10.3:
+  75 declined, 44 gated, 63 without an outline — 22 of them of the 66).
 - **trading sites** — 124 outlines in 0.8.0, 137 since r02, 135 since r11 (โชคชัย 4 drawn as a neighbourhood, one merged), 80
-  since r22 (55 widened along their streets; r25 adds none), the review accepted for a trading site only (a market hall, a market's own area, a mall's
+  since r22 (55 widened along their streets; r25 adds none; r26–r28 add บิ๊กซีพระราม 2 สาขา 2–กรีนเวลท์ and make
+  ราชวินิตบางแก้ว–เดอะกลาส มาร์เก็ต a neighbourhood, so 80 still), the review accepted for a trading site only (a market hall, a market's own area, a mall's
   frontage; scope `site`): another grain than a neighbourhood. Their records are counted and read, but they are nobody's
   peer and have none (`peer: false`): no rank, level, highlight, pair or similar mix; their cells are of kind `site`,
   which the comparison reads as counted and not ranked (`js/visual.js` `stateWords`). The matrix of §14 drew such a
@@ -461,9 +487,11 @@ outlines, keeping every gate the review puts on its own:
   of 0.10.0 and 0.10.1). The
   frozen reference set of the glance stays the 395 of 0.4.0 (D-8).
 
-Codes: 1,027 = 1,016 principal codes (drawn or held) + 10 collection names + 1 removed by the owner (0.7.8) — 1,018 with
+Codes: 1,100 = 1,089 principal codes (drawn or held) + 10 collection names + 1 removed by the owner (0.7.8) — 1,027 with
+1,016 principal in 0.10.2, the 73 the registry admitted on 29 Nov since 0.10.3 (the 66, 3 cases, 4 of PR #69); 1,018 with
 1,007 principal in 0.10.0, the 9 admitted on 29 Nov since 0.10.1 (unreviewed then, in the review since 0.10.2); 71 older codes now point to a principal one and open it
-(`model.canonicalId`) — 69 until 0.9.1, the two merged in r11 since 0.10.0. The commercial screen's codes the review drew (21) and the
+(`model.canonicalId`) — 69 until 0.9.1, the two merged in r11 since 0.10.0; still 71 in 0.10.3 (CMN-TH-CE16AB755E merged
+into สีลม–มเหสักข์, CMN-TH-3E5C526AF0 principal again). The commercial screen's codes the review drew (21) and the
 lodging code it drew (1) are counted apart, so the screen's and the lodging screen's codes still add up (`meta.screen.drawnByReview`).
 
 ## 3. Datasets and their default scope
@@ -1384,7 +1412,7 @@ spa and onsen 126 of 508 placed (75 own, 51 at a centre's point; 49 at 11:07), p
 
 **The exports of 29 November, 21:07–21:08 (0.10.2).** The 18 exported again with the registry: salon and barber 298 of 667
 placed (168 own, 130 at a centre's point; 249 at 12:51), massage, spa and onsen 125 of 508 (74 · 51; 126 at 12:51); the 16
-others place the same records as at 12:51. Each is still under 90 %, so starred (D-4).
+others place the same records as at 12:51. Each is still under 90 %, so starred (D-4). 0.10.3 reads the same exports.
 
 **Where the page names them** (0.8.2). Every provenance line that reads parks or places of worship names OpenStreetMap,
 the Geofabrik extract's day (24 พ.ย. 2569) and its licence (© ผู้ร่วมให้ข้อมูล OpenStreetMap, ODbL), and counts the CityMETER

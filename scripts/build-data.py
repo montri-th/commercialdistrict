@@ -518,6 +518,25 @@ REVIEW_GATES_FALSE = ('production_count_eligible', 'count_eligible', 'counts_wit
                       'commercial_counts_eligible', 'operational_boundary_eligible')
 REVIEW_GATES_SET = ('release_gate', 'publication_gate', 'source_publication_gate', 'publication_state')
 REVIEW_OVERLAP_M2 = 1.0   # a seam sliver below this is the registry's own rounding (its file: none over 0.000001 m²)
+
+
+def check_display(fc):
+    """(0.10.3) The display outlines as the map draws them: shapes that cross themselves, and pairs that overlap by more
+    than 0.01 m² (UTM 47N)."""
+    import shapely, pyproj, numpy as np
+    from shapely.geometry import shape
+    tf = pyproj.Transformer.from_crs('EPSG:4326', 'EPSG:32647', always_xy=True)
+    geoms = [shapely.transform(shape(f['geometry']), lambda c: np.column_stack(tf.transform(c[:, 0], c[:, 1]))) for f in fc['features']]
+    invalid = sum(1 for g in geoms if not g.is_valid)
+    fixed = [shapely.make_valid(g) for g in geoms]
+    tree, pairs, worst = shapely.STRtree(fixed), 0, 0.0
+    for i, g in enumerate(fixed):
+        for j in tree.query(g, predicate='intersects'):
+            if j > i:
+                ov = g.intersection(fixed[j]).area
+                worst = max(worst, ov)
+                pairs += ov > 0.01
+    return {'invalid': invalid, 'pairsOver001m2': int(pairs), 'maxOverlapM2': round(worst, 4)}
 # the registry's column «role_check» (01_NEIGHBOURHOODS, 2026-11-27/28): the form of the commercial place, read where it
 # names one ('อื่น' names none)
 FORMS = {'ตลาด': 'market', 'ถนนการค้า': 'street', 'ถนนคนเดิน': 'walking', 'ไนท์มาร์เก็ต': 'night', 'ย่านศูนย์การค้า': 'centre'}
@@ -1042,6 +1061,9 @@ def main():
     ap.add_argument('--base-outlines', default='', help='(0.8.0) the exact counting outlines of that release, one feature per row (checked: they reproduce its counts)')
     ap.add_argument('--review', default='', help="(0.8.0) the registry's national review set (national-commercial-district-review.geojson)")
     ap.add_argument('--review-on', default='2026-11-28')
+    ap.add_argument('--former-names', default='', help="(0.10.3) the previous release's data/neighborhoods.json: a code the registry renamed since keeps its former name as a search term")
+    ap.add_argument('--built-on', default='', help='(0.10.3) the day the build stamps (default: today), as the other build scripts')
+    ap.add_argument('--search-words', default='', help="(0.10.3) the owner's search words by central code (amendments/search-words-<date>.json): searchable only, never a name")
     ap.add_argument('--review-overrides', default='', help="(0.8.2) the owner's choices between a review's redrawn outline and the base one (amendments/review-overrides-*.json)")
     ap.add_argument('--review-prior', default='', help="(0.9.1) the review's previous delivery: an outline it already served with the same geometry keeps that delivery's day")
     ap.add_argument('--review-prior-on', default='2026-11-28')
@@ -1139,6 +1161,37 @@ def main():
                     aliases[code].append(ln)
             if FORMS.get(str(r[lcol['role_check']]).strip()):
                 form[code] = FORMS[str(r[lcol['role_check']]).strip()]
+    # (0.10.3) a neighbourhood the registry renamed keeps the name it had in the previous release searchable (registry rule
+    # CD-ID-04: the old name stays a search term, its code and links unchanged); --former-names is that release's
+    # data/neighborhoods.json
+    renamed = {}
+    if a.former_names and not a.current:
+        fm = json.load(open(a.former_names, encoding='utf-8'))
+        before = {r['id']: r['name'] for r in fm['rows']}
+        before.update({p_['id']: p_['name'] for p_ in fm['pending']})
+        for r in central:
+            code, now_name = str(r[0]).strip(), str(r[1]).strip()
+            old = before.get(code)
+            if code.startswith('CMN-TH-') and old and old != now_name and str(r[11]).strip() == 'รหัสย่านหลักใช้งาน':
+                renamed[code] = [old, now_name]
+                if old not in aliases[code]:
+                    aliases[code].append(old)
+        print(f"renamed           {len(renamed)} " + ' · '.join(f'{c}: {o} → {n}' for c, (o, n) in sorted(renamed.items())))
+    # (0.10.3) the search words of the owner's own proposal (PR #69's name_aliases_th), keyed by the central code the registry
+    # issued for each outline: searchable beside the registry's alias names, local names and former names, never a name
+    search_words, sw_source = {}, None
+    if a.search_words and not a.current:
+        sw = json.load(open(a.search_words, encoding='utf-8'))
+        principal_codes = {str(r[0]).strip() for r in central if str(r[11]).strip() == 'รหัสย่านหลักใช้งาน'}
+        for code, words in sorted(sw['codes'].items()):
+            if code not in principal_codes:
+                sys.exit(f'{a.search_words}: {code} is not a principal code of the registry')
+            for w in words:
+                if w not in aliases[code]:
+                    aliases[code].append(w)
+            search_words[code] = list(words)
+        sw_source = sw['source']
+        print(f"search words      {sum(len(v) for v in search_words.values())} on {len(search_words)} codes · {sw_source['url']} @ {sw_source['commit'][:7]}")
     if not a.current:
         _, roles_ev = rows('หลักฐานบทบาท')
         proposed = defaultdict(list)
@@ -1469,14 +1522,26 @@ def main():
                 {'type': 'Feature', 'properties': {'id': f['properties']['canonical_id'], 'kind': f['properties']['_kind']}, 'geometry': f['geometry']} for f in closed]},
                 open(src, 'w', encoding='utf-8'))
             dst = os.path.join(tmp, 'out.geojson')
-            subprocess.run([a.mapshaper, src, '-simplify', 'interval=1.5', 'keep-shapes', '-o', 'precision=0.000001', dst],
+            # (0.10.3) -clean after -simplify: a shape simplified on its own could cross itself or a neighbour's edge (0.10.2:
+            # 9 invalid shapes, 13 pairs over 1 m², found by the review of 29 Nov, PR #69); clean resolves both, gaps kept
+            # rounded to 6 decimals first, then cleaned: rounding after the clean brings crossings back
+            mid = os.path.join(tmp, 'mid.geojson')
+            subprocess.run([a.mapshaper, src, '-simplify', 'interval=1.5', 'keep-shapes', '-o', 'precision=0.000001', mid],
+                           check=True, capture_output=True)
+            subprocess.run([a.mapshaper, mid, '-clean', 'gap-fill-area=0', '-o', 'precision=0.000001', dst],
                            check=True, capture_output=True)
             display = json.load(open(dst, encoding='utf-8'))
+        display_check = check_display(display)
+        print(f"display           invalid={display_check['invalid']} pairsOver001m2={display_check['pairsOver001m2']} "
+              f"maxOverlapM2={display_check['maxOverlapM2']}")
+        if display_check['invalid'] or display_check['pairsOver001m2']:
+            sys.exit(f'the display outlines are not clean: {display_check}')
         display['metadata'] = {
             'source': 'CityMETER central neighbourhood registry — national-gis/canonical-boundaries.geojson of the owner bundle; kind=lodging: review drafts of its lodging screen (boundaries/current-all268-review-drafts.geojson); the registry admitted these areas as central codes on ' + a.admitted_on + ' (tab ' + registry_tab_on('ชื่อกลาง', a.admitted_on) + '), the outlines stay drafts' if admit else 'CityMETER central neighbourhood registry — national-gis/canonical-boundaries.geojson of the owner bundle; kind=lodging: review drafts of its lodging screen (boundaries/current-all268-review-drafts.geojson), not admitted by the registry',
             'features': len(display['features']),
             **({'amended': {'ids': [x['id'] for x in amendments], 'note': "owner's amendments of outlines (amendments/outline-amendments.geojson): drawn by the registry's rules (0.2.4) or redrawn by the owner's rule from the basemap (0.3.0, `rule`); every count uses them"}} if amendments else {}),
-            'simplification': 'mapshaper -simplify interval=1.5 keep-shapes (display only; shared edges kept); every count uses the delivered outline',
+            'simplification': 'mapshaper -simplify interval=1.5 keep-shapes -clean gap-fill-area=0 (display only; shared edges kept, no shape crosses itself or a neighbour); every count uses the delivered outline',
+            'check': display_check,
             'status': 'draft outlines pending local confirmation; not an administrative boundary or a title',
             'license': '© OpenStreetMap contributors, ODbL 1.0 (roads, waterways and footprints used to draw the outlines)',
         }
@@ -1586,7 +1651,7 @@ def main():
     elif totals['closed'] + totals['lodgingDrawn'] + totals['screenDrawn'] + totals['held'] + totals['collections'] + totals['screenHeld'] + totals['screenRemoved'] != totals['codes']:
         sys.exit(f'totals do not add up: {totals}')
     meta = {
-        'dataset': 'CityMETER Commercial District', 'datasetTh': 'ย่านกลางและสิ่งที่อยู่ในย่าน', 'builtOn': date.today().isoformat(),
+        'dataset': 'CityMETER Commercial District', 'datasetTh': 'ย่านกลางและสิ่งที่อยู่ในย่าน', 'builtOn': a.built_on or date.today().isoformat(),
         # Owner 2026-11-16: the registry's internal working fields (field questions, source ids, merge notes, outline
         # policy versions) are not published — the registry is known here by its read date and export hash only.
         'registry': {'title': 'ทะเบียนย่านกลาง CityMETER', 'kind': 'Google Sheet (internal)', 'readOn': a.read_on,
@@ -1628,6 +1693,12 @@ def main():
         meta['added'] = bm.get('added')
         meta['review'] = E['review']
         meta['aliasCodes'] = E['aliasCodes']
+        if renamed:
+            meta['renamed'] = {'note': "codes the registry renamed since the previous release; the former name stays searchable (CD-ID-04)",
+                               'codes': dict(sorted(renamed.items()))}
+        if search_words:
+            meta['searchWords'] = {'note': "search words of the owner's proposal by central code; searchable only, the name and outline stay the registry's",
+                                   'source': sw_source, 'codes': search_words}
     roles = [{'id': rid, 'th': th, 'en': en, 'datasets': ds} for rid, th, en, ds in ROLES]
     doc = {'meta': meta, 'datasets': datasets, 'roles': roles, 'pairs': pairs, 'rows': out_rows, 'pending': pend}
 

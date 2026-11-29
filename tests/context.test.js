@@ -65,7 +65,8 @@ test('every round map carries its context in the map’s own 25 m units, names w
     for (const [k, n] of Object.entries(per)) assert.ok(n <= KINDS[k], `${r.id}: ${n} ${k} names`);
     if (c.c) sea++;
   }
-  assert.ok(sea > 100 && sea < 200, `${sea} maps reach the sea`);
+  // 0.10.3: 218 of 907 (198 of 855 in 0.10.2); the 20 more are all on the coast, in Pattaya, Phuket and Hua Hin
+  assert.ok(sea > 100 && sea < 260, `${sea} maps reach the sea`);
   assert.ok(named > 1500, `${named} names`);
 });
 

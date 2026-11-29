@@ -1,0 +1,37 @@
+{
+  "_readme": "Search words of the owner's PR #69 (name_aliases_th of amendments/review-2026-11-29/boundary-delta.geojson at the commit below), keyed by the central code the registry issued for each outline (01_NEIGHBOURHOODS, read back by the review's r27 on 29 Nov 2026). Searchable only: the name, code, outline and status stay the registry's and its review's. Read by scripts/build-data.py --search-words.",
+  "source": {
+    "title": "PR #69 · Review district boundaries: Sathorn, Si Lom and Rattanakosin",
+    "url": "https://github.com/montri-th/commercialdistrict/pull/69",
+    "commit": "2eeab50e69ec2e8cab3739e477c542843bea4483",
+    "file": "amendments/review-2026-11-29/boundary-delta.geojson",
+    "fileSha256": "03ba1d5a5ff788a643c616fdf98f048b85e599d3322e4bee46cb3c270731db39",
+    "owner": "29 พ.ย. 2569 22:52 น.: «PR #69 ครบทั้งชุด»"
+  },
+  "codes": {
+    "CMN-TH-0003": [
+      "ท่าเตียน–ปากคลองตลาด"
+    ],
+    "CMN-TH-0011": [
+      "สาทร–ช่องนนทรี"
+    ],
+    "CMN-TH-4B23AD624F": [
+      "บางรัก–สะพานตากสิน",
+      "สะพานตากสิน"
+    ],
+    "CMN-TH-8595659CB9": [
+      "เสาชิงช้า–ราชดำเนิน"
+    ],
+    "CMN-TH-BAA1364947": [
+      "มเหสักข์",
+      "ซอยสีลม 19–บางรัก",
+      "มเหสักข์–สีลม"
+    ],
+    "CMN-TH-F9B085BDD5": [
+      "ผ่านฟ้าลีลาศ"
+    ]
+  },
+  "reviewIds": {
+    "REVIEW-PHAN-FA": "CMN-TH-F9B085BDD5"
+  }
+}

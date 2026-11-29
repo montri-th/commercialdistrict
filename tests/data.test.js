@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './helpers.js';
 import {readFileSync} from 'node:fs';
-import {cell, rai, km2Text} from '../js/model.js';
+import {cell, rai, km2Text, scopeRows} from '../js/model.js';
 
 test('one row per outline: the registry\'s 358 closed outlines, the 37 lodging areas with a draft and the outlines of the commercial screen (0.5.0: 56; 0.6.1: 74; 0.7.8: 139), unique codes, a display outline and a province each', () => {
   const {model, outlines} = load();
@@ -19,7 +19,7 @@ test('one row per outline: the registry\'s 358 closed outlines, the 37 lodging a
   // ticked on 27 Nov 10:44 (13 used as drawn, 11 narrow arms off, 41 cut to 1 km)
   assert.equal(t.screenDrawn, 139);
   // (0.8.0) the 184 outlines the registry's commercial outline review (round 4) delivered beyond 0.7.10's 534
-  assert.equal(t.reviewDrawn, 321);   // 0.10.2: r25 — 12 held codes drawn along their trading streets (r24–r25) (309 in 0.10.1); 0.10.1: r22 — 24 held codes drawn (285 in 0.10.0); 0.10.0: the review's r11 — 8 new codes for the owner's areas and 2 held codes drawn, less 2 merged into new ones (277 in 0.9.1); 0.9.1: the review's r02 drew 93 more (184 in 0.8.0)
+  assert.equal(t.reviewDrawn, 373);   // 0.10.3: r28 — 44 of the 66 admitted proposals, 4 new codes of PR #69 with สามยอด, 4 new codes of the cases (52 more) (321 in 0.10.2); 0.10.2: r25 — 12 held codes drawn along their trading streets (r24–r25) (309 in 0.10.1); 0.10.1: r22 — 24 held codes drawn (285 in 0.10.0); 0.10.0: the review's r11 — 8 new codes for the owner's areas and 2 held codes drawn, less 2 merged into new ones (277 in 0.9.1); 0.9.1: the review's r02 drew 93 more (184 in 0.8.0)
   assert.equal(model.rows.filter(r => r.kind === 'review').length, t.reviewDrawn);
   assert.equal(t.outlined, t.closed + t.lodgingDrawn + t.screenDrawn + t.reviewDrawn);
   assert.equal(model.rows.filter(r => r.kind === 'registry').length, t.closed);
@@ -130,8 +130,8 @@ test('metadata names the registry read, its export and the bundle by SHA-256, an
   // the one he took off the screen (“ไม่นับเป็นย่านการค้า ลบทิ้ง”): still a code of the registry, not on the page
   // (0.8.0) and the outlines of the registry's review: every principal code drawn or held, its collection names, the one removed
   assert.equal(m.totals.closed + m.totals.lodgingDrawn + m.totals.screenDrawn + m.totals.reviewDrawn + m.totals.held + m.totals.collections + m.totals.screenHeld + m.totals.screenRemoved, m.totals.codes);
-  assert.equal(m.totals.codes, 1027);   // 0.10.1: 9 principal codes the registry admitted after the review was cut (1,018 in 0.10.0); 0.10.0: 8 new codes for the owner's areas, 1,007 principal (2 merged into new ones, now aliases: 71), 10 collection names, 1 removed; 0.8.0: 1,001 principal codes, 10 collection names, 1 removed (677 in 0.7.8)
-  assert.equal(m.totals.principal, 1016); // 0.10.2: the same codes; the 9 of 0.10.1 now in the review (r23), held by it, none unreviewed; 0.10.1: the 9 unreviewed, held as names (1,007 in 0.10.0); 0.10.0: 8 new codes, 2 merged into them (1,001 in 0.8.0–0.9.1)
+  assert.equal(m.totals.codes, 1100);   // 0.10.3: 73 principal codes the registry admitted on 29 Nov (66 proposals, 3 cases, 4 of PR #69); CE16AB755E merged and 3E5C526AF0 principal again (1027 in 0.10.2); 0.10.1: 9 principal codes the registry admitted after the review was cut (1,018 in 0.10.0); 0.10.0: 8 new codes for the owner's areas, 1,007 principal (2 merged into new ones, now aliases: 71), 10 collection names, 1 removed; 0.8.0: 1,001 principal codes, 10 collection names, 1 removed (677 in 0.7.8)
+  assert.equal(m.totals.principal, 1089); // 0.10.3: the 73 codes the registry admitted on 29 Nov (66 proposals, 3 cases, 4 of PR #69) (1016 in 0.10.2); 0.10.2: the same codes; the 9 of 0.10.1 now in the review (r23), held by it, none unreviewed; 0.10.1: the 9 unreviewed, held as names (1,007 in 0.10.0); 0.10.0: 8 new codes, 2 merged into them (1,001 in 0.8.0–0.9.1)
   assert.equal(m.totals.admitted, 79);
   assert.equal(m.registry.admitted.codes, 79);
   assert.equal(m.registry.admitted.on, '2026-11-18');
@@ -175,4 +175,30 @@ test('areas read in ไร่ (owner 2026-11-18: hectares mean nothing to a Thai
     const src = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
     assert.doesNotMatch(src, /เฮกตาร์|hectares\(|, 'ha'\)/, f);
   }
+});
+
+test('0.10.3: PR #69 in full — every code in its own outline, the old links and names lead to the right one (owner 29 Nov 2569 22:52)', () => {
+  const {model} = load();
+  const row = id => model.byId.get(model.canonicalId(id));
+  const raiOf = id => Number(row(id).areaM2) / 1600;
+  // «สำหรับ CMN-TH-0011 ลิงก์เดิมต้องเปิด «ช่องนนทรี» ประมาณ 331 ไร่ ส่วน «สาทร» ต้องเปิดเป็นย่านแยกด้วยรหัสทะเบียนของตัวเอง»
+  assert.equal(row('CMN-TH-0011').name, 'ช่องนนทรี');
+  assert.ok(Math.abs(raiOf('CMN-TH-0011') - 331) < 1, `${raiOf('CMN-TH-0011')} ไร่`);
+  assert.equal(row('CMN-TH-36E117BB01').name, 'สาทร');
+  assert.equal(row('CMN-TH-36E117BB01').id, 'CMN-TH-36E117BB01', 'สาทร under its own registry code');
+  // the merged and returned codes
+  assert.equal(row('CMN-TH-CE16AB755E').id, 'CMN-TH-BAA1364947', 'ซอยสีลม 19–บางรัก opens สีลม–มเหสักข์');
+  assert.equal(row('CMN-TH-3E5C526AF0').name, 'สามยอด', 'the code of สามยอด opens สามยอด again, no longer พาหุรัด');
+  for (const [alias, to] of [['CMN-TH-F1DE127D86', 'CMN-TH-0003'], ['CMN-TH-F33ED30CC7', 'CMN-TH-0003'], ['CMN-TH-1484662567', 'CMN-TH-4B23AD624F'], ['CMN-TH-FE091CCEF1', 'CMN-TH-0011']]) {
+    assert.equal(row(alias).id, to, alias);
+  }
+  // the names before, and the words of PR #69, still find each neighbourhood (search is by whitespace-separated words)
+  const finds = (words, id) => assert.ok(scopeRows(model, {search: words}).some(r => r.id === id), `«${words}» finds ${id}`);
+  for (const [words, id] of [['สาทร–ช่องนนทรี', 'CMN-TH-0011'], ['บางรัก–สะพานตากสิน', 'CMN-TH-4B23AD624F'], ['สะพานตากสิน', 'CMN-TH-4B23AD624F'],
+    ['มเหสักข์', 'CMN-TH-BAA1364947'], ['ซอยสีลม 19–บางรัก', 'CMN-TH-BAA1364947'], ['มเหสักข์–สีลม', 'CMN-TH-BAA1364947'],
+    ['เสาชิงช้า–ราชดำเนิน', 'CMN-TH-8595659CB9'], ['ท่าเตียน–ปากคลองตลาด', 'CMN-TH-0003'], ['ผ่านฟ้าลีลาศ', 'CMN-TH-F9B085BDD5'],
+    ['สาทร', 'CMN-TH-36E117BB01'], ['ท่าเตียน', 'CMN-TH-D07F7BB961'], ['สวนมะลิ', 'CMN-TH-4E758167A5']]) finds(words, id);
+  const m = model.meta;
+  assert.deepEqual(Object.keys(m.renamed.codes).sort(), ['CMN-TH-0003', 'CMN-TH-0011', 'CMN-TH-4B23AD624F', 'CMN-TH-8595659CB9', 'CMN-TH-BAA1364947']);
+  assert.equal(m.searchWords.source.commit, '2eeab50e69ec2e8cab3739e477c542843bea4483', 'PR #69 pinned by commit');
 });
