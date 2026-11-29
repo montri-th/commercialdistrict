@@ -411,17 +411,40 @@ outlines, keeping every gate the review puts on its own:
   «รวมเข้ารหัสย่านใช้งาน» reads the same. ซอยรัชดาภิเษก 3 and 36 keep their own codes and states (the review found no stretch
   of the kind he named on their axis). 805 outlines keep 0.9.1's counting area; 11 others moved by under 0.4 ไร่ each in the
   review's rounds r03–r10. The single-market outlines of his 09:47 come in r12 and later, outside 0.10.0.
+- **r18–r22** (0.10.1) — the review's deliveries of 2026-11-29 afternoon (r22: `review-receipt.json`; its GeoJSON
+  `3795e11b…`, the zip `075cfed3…`): 843 outlines. **The single-market outlines** (G1, the owner's 09:47): ChatGPT's first
+  widening (r12–r17, 166 codes) was not used — Claude's check found most of them discs of about 400 m round the market,
+  the building fabric joined across 90 m gaps (CD-EXTENT-01) running on to a distance cap, where CD-EXTENT-02 keeps the
+  registry's outline in a town's continuous fabric. The measure: the share of the added ground inside the 3W band (ROAD3W,
+  half-width 1.5 W + 10 m from the centre line) of the named OpenStreetMap streets near it — a median of 34 % for the 166
+  (22 at 60 % or more), 88 % for the owner's areas of r11, drawn along their streets. r18 took them back to r11 byte for
+  byte; r19–r22 drew all 288 again from their commercial streets (CD-METHOD-03, ROAD3W, BRANCH, WALK50, WHOLE): 119
+  widened by the brief's rule (a kept stretch has at least two independent businesses beyond the market, CD-METHOD-01), 164 kept
+  as in r11 with their reasons in the owner's tick tab, 5 kept as the owner's areas or his ticks drew them. Claude ran
+  `check_axis_fit.py` (60 % per code, a median of 75 % per round, no overlap over 1 m²) on the 119 with the Geofabrik file:
+  all pass, a median of 0.99; 27 checked on renders. 15 of the 119 are outlines of 0.7.10, so they read as revised (22 in
+  all); three of them had been drawn by the owner's rule of 24 Nov on his ticks (§2c: กิ่งแก้ว–บางนาตราด กม.12,
+  บ้านใต้–เกาะพะงัน, สายลวด) — the page follows r22, as his 09:47 asked, `amended` is dropped, and it was reported to
+  him; `keepBase` in the overrides file restores one on his word. **Held codes** (G3): 24 drawn along their streets and blocks (r16–r17). **The owner's tick**: วชิรา–ถนนทะเลหลวง
+  takes three blocks of ถนนทะเลหลวง (row 82 of the tick tab). **Unreviewed** (0.10.1): a principal code the registry
+  admitted after the review was cut has no feature in it; with `--allow-unreviewed` it is a held name, the registry's
+  own (not filed under the review's kind), until a delivery carries it — 9 codes of 29 Nov (ชุดขยายย่าน; ตรวจย่าน
+  กรุงเทพฯ และเทศบาลนคร).
 - **held** — searchable names (`pending`), never counted or drawn: 283 codes in 0.8.0 (135 awaiting the owner's review of a
   drawn outline, 38 without an outline, 110 with one the review keeps closed by a gate); 190 since r02 (0.9.1: 75 drafts he
   declined, 77 gated, 38 without an outline) — the methods tab's note on DV-03 found this line still at 283; 188 since r11
-  (0.10.0: 75 declined, 75 gated, 38 without an outline).
-- **trading sites** — 124 outlines in 0.8.0, 137 since r02, 135 since r11 (โชคชัย 4 drawn as a neighbourhood, one merged), the review accepted for a trading site only (a market hall, a market's own area, a mall's
+  (0.10.0: 75 declined, 75 gated, 38 without an outline); 173 since r18 (0.10.1: 75 declined, 51 gated, 38 without
+  an outline, 9 unreviewed).
+- **trading sites** — 124 outlines in 0.8.0, 137 since r02, 135 since r11 (โชคชัย 4 drawn as a neighbourhood, one merged), 80
+  since r22 (55 widened along their streets), the review accepted for a trading site only (a market hall, a market's own area, a mall's
   frontage; scope `site`): another grain than a neighbourhood. Their records are counted and read, but they are nobody's
-  peer and have none (`peer: false`): no rank, level, highlight, pair or similar mix, and a cell of kind `site` in the
-  fingerprint. The frozen reference set of the glance stays the 395 of 0.4.0 (D-8).
+  peer and have none (`peer: false`): no rank, level, highlight, pair or similar mix; the matrix gives them a cell of kind
+  `site` (so did the head's fingerprint until 0.9.0 drew the head in words, §22 — the methods tab's note of 0.10.0). The
+  frozen reference set of the glance stays the 395 of 0.4.0 (D-8).
 
-Codes: 1,018 = 1,007 principal codes (drawn or held) + 10 collection names + 1 removed by the owner (0.7.8); 71 older codes
-now point to a principal one and open it (`model.canonicalId`) — 69 until 0.9.1, the two merged in r11 since 0.10.0. The commercial screen's codes the review drew (21) and the
+Codes: 1,027 = 1,016 principal codes (drawn or held) + 10 collection names + 1 removed by the owner (0.7.8) — 1,018 with
+1,007 principal in 0.10.0, the 9 unreviewed since 0.10.1; 71 older codes now point to a principal one and open it
+(`model.canonicalId`) — 69 until 0.9.1, the two merged in r11 since 0.10.0. The commercial screen's codes the review drew (21) and the
 lodging code it drew (1) are counted apart, so the screen's and the lodging screen's codes still add up (`meta.screen.drawnByReview`).
 
 ## 3. Datasets and their default scope
@@ -1335,6 +1358,10 @@ venue id), play and family entertainment 269 of 438 (39 · 230; 4 in 0.9.1), mus
 the export of 04:20; their counts inside an outline change only where r11 changed or added it. The Shopping Center file
 the host ids are read against is 1c15945's (`scripts/build-around.py` `SC_PINNED`: `venues.json` `ea22d6d7…`,
 `locale/meta.json` `36a1c012…`).
+
+**The exports of 29 November, 12:51 (0.10.1).** The 18 exported again while ChatGPT's readiness work went on: massage,
+spa and onsen 126 of 508 placed (75 own, 51 at a centre's point; 49 at 11:07), pets 153 of 359 (61 · 92; 107), nail salons
+65 of 131 (4 · 61; 51 of 132 at 11:07); the 15 others place the same records as at 11:07.
 
 **Where the page names them** (0.8.2). Every provenance line that reads parks or places of worship names OpenStreetMap,
 the Geofabrik extract's day (24 พ.ย. 2569) and its licence (© ผู้ร่วมให้ข้อมูล OpenStreetMap, ODbL), and counts the CityMETER
