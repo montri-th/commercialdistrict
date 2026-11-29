@@ -1,0 +1,69 @@
+{
+  "สาทร": {
+    "area_rai": 116.11,
+    "max_untouched_yard_overlap_m2": 0.0,
+    "max_other_proposed_yard_overlap_m2": 0.0
+  },
+  "ช่องนนทรี": {
+    "area_rai": 330.91,
+    "max_untouched_yard_overlap_m2": 0.0,
+    "max_other_proposed_yard_overlap_m2": 0.0
+  },
+  "บางรัก": {
+    "area_rai": 104.31,
+    "max_untouched_yard_overlap_m2": 0.0,
+    "max_other_proposed_yard_overlap_m2": 0
+  },
+  "ลุมพินี": {
+    "area_rai": 192.2,
+    "max_untouched_yard_overlap_m2": 0,
+    "max_other_proposed_yard_overlap_m2": 0.0
+  },
+  "rama_iv_meeting_road_m": 0.0,
+  "old_west_fragment_covered_by_bang_rak_pct": 100.0,
+  "lumphini_transfer_m2": 2622.53,
+  "mapped_so_bangkok_footprint_covered_by_sathorn_pct": 100,
+  "mapped_sathon_car_rent_footprint_covered_by_sathorn_pct": 100,
+  "lumphini_components_before_after": [
+    2,
+    2
+  ],
+  "replayed_existing_public_record_pins": [
+    {
+      "old_yard": "CMN-TH-0011",
+      "new_yard": "ช่องนนทรี",
+      "pins": 107
+    },
+    {
+      "old_yard": "CMN-TH-0011",
+      "new_yard": "บางรัก",
+      "pins": 5
+    },
+    {
+      "old_yard": "CMN-TH-0011",
+      "new_yard": "สาทร",
+      "pins": 32
+    },
+    {
+      "old_yard": "CMN-TH-13E8791B6A",
+      "new_yard": "outside_changed_outlines",
+      "pins": 22
+    },
+    {
+      "old_yard": "CMN-TH-38224BAB24",
+      "new_yard": "ลุมพินี",
+      "pins": 60
+    },
+    {
+      "old_yard": "CMN-TH-38224BAB24",
+      "new_yard": "สาทร",
+      "pins": 4
+    },
+    {
+      "old_yard": "CMN-TH-4B23AD624F",
+      "new_yard": "บางรัก",
+      "pins": 38
+    }
+  ],
+  "previous_pins_missing_from_changed_outlines": []
+}
