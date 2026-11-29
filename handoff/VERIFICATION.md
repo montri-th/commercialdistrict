@@ -1,5 +1,23 @@
 # CityMETER Commercial District — verification
 
+## Release 0.10.2 — live (2026-11-29)
+
+- Merged as pull request #70, merge commit `bcef4d2`, 21:45.
+- GitHub Pages: 0.10.2 served by 21:46. `npm run verify:live` against a manifest made at `bcef4d2` (4,424 files): 4,339
+  ok, 0 failed.
+- Cloudflare: run 46275095693 (workflow_dispatch, publish, 21:51–21:52): Commercial District at `bcef4d2`, 16,178 files,
+  release SHA-256 `82ce21d8…`; the family check passed staged and live (19 demos, shell 0.6.6); 120 / 120 live checks.
+- citymeter.pages.dev in the owner's Chrome (read through the page and its data; the window gave no screenshot): cache tag
+  `20261129-r6`; 855 rows, 161 held (171 names with the 10 collection names), the review's `49edfcc9…`; ถนนศรีอยุธยา–ดุสิต
+  48.5 ไร่, «ใหม่ในรุ่นนี้», price level กลาง 40/100, 4 datasets present, 166 neighbourhoods in Bangkok. English:
+  ถนนพัทยาใต้–บางละมุง «New in this release», price level “Fairly high 65/100”; the harvest finds Thai only in
+  neighbourhood names and two record names as the source spells them (7-Eleven ธาราพัทยา, CJ More พัทยาใต้), none in
+  the page's own words or attributes.
+- Playwright Chromium on the live GitHub Pages site at 393 × 852: ถนนเจ้าฟ้าตะวันตก–เมืองภูเก็ต in Thai (dark) and
+  ซอยนวมินทร์ 14–บางกะปิ in English (light), the outline along its street, its records and the sheet's head; MapLibre
+  5.6.2 from its npm package (this sandbox refuses unpkg and the basemap).
+- Not verified by Claude: Safari, a real phone.
+
 ## Release 0.10.2 — 29 พ.ย. 2569: held codes along their trading streets (the review's r25)
 
 The owner's words (VERBATIM) are in `AGENTS.md` (0.10.2): 21:04, update the page with ChatGPT's further work.
