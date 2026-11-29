@@ -1,5 +1,46 @@
 # CityMETER Commercial District — verification
 
+## Release 0.10.0 — live (2026-11-29)
+
+- Merged as pull request #65, merge commit `756d3e7`, 12:09.
+- GitHub Pages: 0.10.0 served by 12:19. `npm run verify:live` against a manifest made at `756d3e7` (4,277 files): 4,192 ok,
+  0 failed.
+- Cloudflare: run 46229093911 (workflow_dispatch, publish, 12:25–12:26): Commercial District at `756d3e7`, 16,028 files,
+  release SHA-256 `badb1485…`; the family check passed staged and live (19 demos, shell 0.6.6); 120 / 120 live checks.
+- citymeter.pages.dev in the owner's Chrome, desktop: cache tag `20261129-r4`; สาทร–ช่องนนทรี 490 ไร่, «ขอบปรับตามผลตรวจของทะเบียน»;
+  สุขุมวิท 24–26 drawn with its records, «ระดับราคามาจากอะไร» ending with the dates of its seven readings; the merged codes
+  `CMN-TH-FF7CB37602` and `CMN-TH-9123473121` open วังหิน and รัชดาภิเษก–สุทธิสาร. English: สยาม and สาทร–ช่องนนทรี with an empty
+  harvest («Data as of: Lodging 8 Nov 2026 · …»); หนองมน at 800 m names ศูนย์การค้าแหลมทอง บางแสน in Thai (`lang="th"`, the
+  link's title “of this center”). The harvest there lists one Thai string, a park without an English name and its area in
+  one text, «สวน 50 ปี เทา-ทอง (about 3 rai in all)» — so since 0.8.0 (`js/indicators.js` parksText); for the next release.
+- Playwright Chromium on the live GitHub Pages site at 393 × 852: สี่พระยา in Thai (light) and รัชดาภิเษก–สุทธิสาร in English
+  (dark), the outline, its records and the sheet's head; MapLibre 5.6.2 served from its npm package (this sandbox refuses
+  unpkg and the basemap; the page's own banner says the basemap is missing).
+- Not verified by Claude: Safari, a real phone.
+
+## Release 0.10.0 — 29 พ.ย. 2569: the owner's areas, merged codes, the registers of 11:07
+
+The owner's words (VERBATIM) are in `AGENTS.md` (0.10.0) and `DATA_METHOD.md` §2g: 09:38 (his areas), 09:47 (the
+single-market outlines, not in this release) and 10:55 «การเปลี่ยนชื่อเป็น «สาทร» ไม่เปลี่ยน / และการรวมสุรศักดิ์ร ไม่รวม».
+
+- Review r11: the zip from Drive, SHA-256 `374ca5ef…`, every file of its `SHA256SUMS.txt` checked;
+  `national-commercial-district-review.geojson` `eaf16f9a…` (1,009 features, 819 served); its receipt lists 8 new codes and
+  2 merged, its topology check 0 overlaps over 0.01 m².
+- Registers: the 18 masters exported from Drive at 11:07: cinemas and theatres 293 of 358 (91 own, 202 at a centre's point),
+  play places 269 of 438 (39 · 230), arts and learning 53 of 88 (47 · 6), nail salons 51 of 132; the 14 others place the
+  same records as at 04:20.
+- Sources: Shopping Center `1c15945` (`venues.json` `ea22d6d7…`, 6,523 records, 6,254 located, 505 centres in the locale set)
+  and Office `e3eb5ce` (`offices.json` `4d225abb…`) by worktree; the 16 other dataset sources at the commits of 0.9.1.
+- Data: the delivered build (`--base`, r11 with `--review-prior` r01, the owner's overrides, the OpenStreetMap file, the
+  registers): 819 outlines (534 base, 285 review; 7 revised), 188 held, 135 trading sites, 2 merged (aliases 71); 805
+  outlines keep 0.9.1's counting area.
+- People: residents within 5 km run again from production for the 24 outlines added or changed (population month 2026-10;
+  190 subdistricts compared with the register, 0 differ; without ferries, D-19), the context map for the same 24; the other
+  795 keep 0.9.1's residents, and every file counts its places again (1c15945's centres within reach, the visit map,
+  the levels among the 395). Character (819, matches the people files), around (819 rings; 505 centres, 510 near
+  pairs), profile (price level in 473 of 819), logos (819 shards).
+- `npm test` 253 / 253; `npm run check:lds` against LDS 0.9.7 (`d3085cbc…`) 145 ok, 0 failed.
+
 ## Release 0.9.1 — live (2026-11-29)
 
 - Merged as pull request #62, merge commit `1509715`, 05:05.
