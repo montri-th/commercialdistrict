@@ -24,7 +24,7 @@ import {buildOverview, buildNeighborhood, buildCompare} from './profile.js';
 import {decodeAround, aroundDistance, aroundMatches} from './around.js';
 import {decodeCharacter} from './character.js';
 import {decodeProfile} from './personas.js';
-import {renderOverview, renderNeighborhood, renderCompare, renderFilterChips, tableHeadHTML, tableRowHTML, esc, L, dens, sharePct, thaiDate} from './panel.js';
+import {renderOverview, renderNeighborhood, renderCompare, renderFilterChips, tableHeadHTML, tableRowHTML, esc, L, dens, sharePct, thaiDate, heading} from './panel.js';
 import {decodePeople, validReach, validMap, mapTabOf, DEFAULT_REACH, DEFAULT_MAP, reachWords, watchMapNames} from './people.js';
 import {cellOf} from './levels.js';
 import {cellWords} from './visual.js';
@@ -33,6 +33,7 @@ import {installAreaLabels, installRecordLabels} from './map-layers.js';
 import {installNeighborhoodLayers, pinCollection, poiCollection, pinScale, framePoints, OUTLINE_MIN_ZOOM, POI_MIN_ZOOM, PIN, PIN_CHOSEN, FIT_MAX_ZOOM} from './layers.js';
 import {CONDO, ALL, resolveChosen, decodeRecords, condoDataset, decodeCondo, cellsIn, growBox, spotsOf, seriesOfDs, barSets, barHTML, labelItems, tipHTML, detailHTML, listHTML, panelListHTML, recordName} from './records.js';
 import {provinceLocator} from './provinces.js';
+import {contextSection, contextFile, contextDoc, validContext, viewFor} from './context-trends.js';
 import {buildMapStyle, basemapPalette, TILEJSON_URL, MASSING_BEFORE} from './shell/map-style.js';
 import {installMassing, outerRings, FOCUS_MIN_ZOOM} from './massing.js';
 import {decodeRail, installRailLayers, railTipHTML} from './rail.js';
@@ -63,6 +64,9 @@ const theme = () => document.documentElement.dataset.theme;
 const announce = text => { $('announcement').textContent = text; };
 
 const state = {
+  // (0.12.0 · TS-68) how the area has changed: the Administrative Area files loaded so far, the view and the range chip,
+  // and the district each neighbourhood stands in (data/hood-districts.json)
+  context: {docs: new Map(), loading: new Set(), failed: new Set(), view: '', chip: '', hoods: null, hoodsState: ''},
   model: null, provincesGeo: null, outlines: null, outlineById: new Map(), locate: null,
   province: '', search: '', nb: '', lens: '', compare: [], view3d: true, page: 0,
   // records of the open neighbourhood (0.1.3): shards by neighbourhood id, the pins drawn (spots), the reader's pick
@@ -227,7 +231,7 @@ function renderPanel() {
   const r = openRow();
   let html;
   if (r) {
-    html = renderNeighborhood(buildNeighborhood(state.model, r), state.model, {inCompare: state.compare.includes(r.id), compareFull: state.compare.length >= COMPARE_MAX,
+    html = renderNeighborhood(buildNeighborhood(state.model, r), state.model, {contextHTML: contextHTML(hoodAt(r)), inCompare: state.compare.includes(r.id), compareFull: state.compare.length >= COMPARE_MAX,
       fillOf: ds => (state.lens === ds.id ? fillOfRow(r) : ''), ctx: panelCtx(), recordsHTML: panelListHTML(state.records.get(r.id) ?? null, {open: state.recordsOpen}),
       around: state.around, distance: state.distance, venueLogo: id => state.logoShards.get(r.id)?.venues.get(id) || null,
       people: state.people.get(r.id) || null, peopleMeta: state.peopleMeta, peopleState: state.peopleErr.has(r.id) ? 'error' : 'loading', reach: state.reach, mapTab: state.mapTab,
@@ -237,7 +241,7 @@ function renderPanel() {
   } else {
     state.overview = buildOverview(state.model, {rows: state.rows, province: state.province, ds: lensDs(), pending: state.pending});
     state.overview.searching = Boolean(state.search || state.kind);
-    html = renderOverview(state.overview, state.model, {fillOf: fillOfRow, ctx: panelCtx(), around: state.around});
+    html = renderOverview(state.overview, state.model, {fillOf: fillOfRow, ctx: panelCtx(), around: state.around, contextHTML: contextHTML(state.province || 'TH')});
     renderMapAha(state.overview);
   }
   // (0.7.0) a re-render of the same view (a file arriving, a switch pressed) keeps the folds the reader opened and the
@@ -504,6 +508,16 @@ function compareTop(dsId = '') {
 }
 
 function onPanelAction(event) {
+  // (0.12.0 · TS-68) the switch of the area's views and the range chips of the view on show
+  const ctxView = event.target.closest('#ctx-trend [data-context-view]');
+  const ctxChip = event.target.closest('#ctx-trend [data-trend-chip]');
+  if (ctxView || ctxChip) {
+    if (ctxView) { state.context.view = ctxView.dataset.contextView; state.context.chip = ''; } else state.context.chip = ctxChip.dataset.trendChip;
+    renderPanel();
+    const key = ctxView ? `[data-context-view="${CSS.escape(ctxView.dataset.contextView)}"]` : `[data-trend-chip="${CSS.escape(ctxChip.dataset.trendChip)}"]`;
+    document.querySelector(`#ctx-trend ${key}`)?.focus({preventScroll: true});
+    return;
+  }
   const el = event.target.closest('[data-action]');
   if (!el) return;
   const {action, id, value} = el.dataset;
@@ -963,6 +977,53 @@ function onMapMove(e) {
 /* ---------- map: records of the open neighbourhood (0.1.3) ---------- */
 const HOVER = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 const V = () => (RELEASE ? `?v=${RELEASE}` : '');
+
+/**
+ * (0.12.0 · TS-68) How the area has changed: the context Administrative Area publishes, one chart at a time
+ * (js/context-trends.js). A neighbourhood reads the district its point stands in (data/hood-districts.json, built by
+ * scripts/build-hood-districts.py), or its province where the point is not placed (a small island); the overview reads
+ * the province of the filter or the country. Starts the loads the view on show still needs.
+ */
+function hoodAt(r) {
+  const c = state.context;
+  if (!c.hoods && c.hoodsState !== 'loading' && c.hoodsState !== 'error') {
+    c.hoodsState = 'loading';
+    fetchJSON(`data/hood-districts.json${V()}`)
+      .then(json => { c.hoods = json; c.hoodsState = 'ready'; })
+      .catch(e => { c.hoodsState = 'error'; console.warn('hood districts', e); })
+      .finally(() => renderPanel());
+  }
+  return c.hoods?.map?.[r.id] || r.province;
+}
+/** A place's name in the page's language: the country, a province, or a district of the placement file. */
+function contextName(at) {
+  if (at === 'TH') return L('ประเทศไทย', 'Thailand');
+  const [code, , district] = at.split('/');
+  if (!district) return provinceName(code);
+  const d = state.context.hoods?.districts?.[district];
+  return d ? L(`${code === 'BKK' ? 'เขต' : 'อำเภอ'}${d[0]}`, d[1]) : at;
+}
+function contextHTML(at) {
+  const c = state.context;
+  const view = viewFor(at, c.view);
+  loadContext(view.id, contextFile(view.id, at));
+  return contextSection(c.docs, at, {view: c.view, chip: c.chip, nameOf: contextName, lang: LANG,
+    pending: c.loading, failed: c.failed, heading: (title, hint) => `<div class="section-heading">${heading('history', title)}<span class="hint">${esc(hint)}</span></div>`});
+}
+/** Fetch one context file once (no release query: the file is Administrative Area's); a 404 is a site without it. */
+function loadContext(view, file) {
+  const c = state.context;
+  if (c.docs.has(file) || c.loading.has(file) || c.failed.has(file)) return;
+  c.loading.add(file);
+  fetchJSON(file, {timeout: 90000})
+    .then(json => {
+      const doc = contextDoc(view, json);
+      if (!validContext(view, doc)) throw new Error(`Invalid trend file ${file}`);
+      c.docs.set(file, doc);
+    })
+    .catch(e => { c.failed.add(file); console.warn('context trend', e); })
+    .finally(() => { c.loading.delete(file); renderPanel(); });
+}
 
 /** The set whose records stand out ('' = every set alike): js/records.js resolveChosen. */
 function chosenSet() {

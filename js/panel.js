@@ -288,7 +288,7 @@ function scopeDetails(model) {
  * The overview of Thailand or of one province. o = js/profile.js#buildOverview (+ searching); fillOf(row) = the map's
  * ramp colour of a row under the lens.
  */
-export function renderOverview(o, model, {fillOf = () => '', ctx = {}, around = null} = {}) {
+export function renderOverview(o, model, {fillOf = () => '', ctx = {}, around = null, contextHTML = ''} = {}) {
   const metrics = o.count ? `<section class="metrics compact" aria-label="${L('ตัวเลขรวม', 'Totals')}">
     ${metricTile(o.count, L('ย่าน', 'neighbourhoods'), 'maps', model.meta.screen ? L('ย่านที่มีขอบในทะเบียนย่านกลาง: ขอบปิดตามหลักเกณฑ์ทะเบียน ขอบร่างจากผลคัดย่านที่พัก และขอบร่างจากผลคัดย่านการค้า', 'Outlined neighbourhoods of the central registry: outlines closed by its rules and the draft outlines of the lodging and commercial screens') : L('ย่านที่มีขอบในทะเบียนย่านกลาง: ขอบปิดตามหลักเกณฑ์ทะเบียน และขอบร่างจากผลคัดย่านที่พัก', 'Outlined neighbourhoods of the central registry: outlines closed by its rules and the lodging screen\'s draft outlines'))}
     ${metricTile(one(o.km2), L('ตร.กม.', 'km²'), 'area', L(`พื้นที่รวมของขอบย่าน = ${sharePct(o.areaShare)} ของ${o.province ? 'จังหวัด' : 'ประเทศ'}`, `Outline area = ${sharePct(o.areaShare)} of ${o.province ? 'the province' : 'the country'}`))}
@@ -298,6 +298,7 @@ export function renderOverview(o, model, {fillOf = () => '', ctx = {}, around = 
   const lensFirst = o.lens ? lensSection(o, fillOf) : '';
   const place = o.province ? provinceName(o.province) : L('ประเทศไทย', 'Thailand');
   return `${ahaOverview(o)}${metrics}${lensFirst}${o.lens ? '' : addedSection(o, model)}${o.count ? `${o.lens ? '' : multiSection(o, model, around)}${sharesSection(o)}${outOfScopeLine(model, o)}${pairsSection(o)}${listSection(o, model, around)}${provincesSection(o)}` : ''}${pendingSection(o, model)}
+    ${contextHTML}
     ${actionBar({kind: 'overview', province: o.province ? provinceName(o.province) : ''})}
     ${scopeDetails(model)}
     ${provenance(ctx, {datasets: o.lens ? [o.lens.ds] : [], boundary: L(`${place} · ขอบย่านฉบับร่าง`, `${place} · draft neighbourhood outlines`)})}`;
@@ -765,7 +766,7 @@ function headSummary(r, profile, state, model) {
  */
 export function renderNeighborhood(d, model, {inCompare = false, compareFull = false, fillOf = () => '', ctx = {}, recordsHTML = '', around = null, distance = 'in', venueLogo = () => null,
   people = null, peopleMeta = null, peopleState = 'idle', reach = DEFAULT_REACH, mapTab = DEFAULT_MAP, character = null, characterState = 'loading',
-  profile = null, profileState = 'loading'} = {}) {
+  profile = null, profileState = 'loading', contextHTML = ''} = {}) {
   const r = d.row, province = provinceName(r.province), am = amendmentOf(r, model);
   const top = d.highlights[0];
   const names = d.highlights.map(x => `<span class="hl-chip">${dsPic(x.ds)}${dsLabel(x.ds)}</span>`).join('');
@@ -801,6 +802,7 @@ export function renderNeighborhood(d, model, {inCompare = false, compareFull = f
   const prof = profile?.rows.get(r.id) || null;
   const groupsHTML = prof ? personaSection(r, model, prof, people, {prov: personaProvenance(r, model, profile, peopleMeta)}) : '';
   return `${aha}${metrics}${peopleHTML}${charHTML}${mapHTML}${groupsHTML}${r.kind === 'lodging' ? lodging : ''}${highlightsSection(d)}${togetherSection(d)}${r.kind === 'lodging' ? '' : lodging}${aroundSection(d, model, around, {distance, fillOf, venueLogo, people, peopleMeta, peopleState: people ? 'ready' : peopleState === 'error' ? 'error' : 'loading'})}${busyHTML}${recordsHTML}${likeSection(r, model, profile)}
+    ${contextHTML}
     ${actionBar({kind: 'neighborhood', name: r.name, province, point: {lat: r.ref[1], lon: r.ref[0]}})}
     ${registryDetails(d, model)}
     ${provenance(ctx, {boundary: r.revised ? L(`${r.name} · ขอบจากผลตรวจของทะเบียน ${thaiDate(r.revised.on)} ${rai(r.areaM2)} ไร่`, `${r.name} · outline of the registry's review, ${thaiDate(r.revised.on)}, ${rai(r.areaM2)} rai`) : r.kind === 'lodging' && !am ? L(`${r.name} · ขอบร่างของผลคัดย่านที่พัก ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline of the lodging screen ${rai(r.areaM2)} rai`) : r.kind === 'screen' ? L(`${r.name} · ขอบร่างตามหลักของเจ้าของ ${thaiDate(r.screen?.on)} จาก OpenStreetMap ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline by the owner's rule, ${thaiDate(r.screen?.on)}, from OpenStreetMap ${rai(r.areaM2)} rai`) : r.kind === 'review' || r.revised ? L(`${r.name} · ขอบจากผลตรวจของทะเบียน ${thaiDate((r.review || r.revised).on)} ${rai(r.areaM2)} ไร่`, `${r.name} · outline of the registry's review, ${thaiDate((r.review || r.revised).on)}, ${rai(r.areaM2)} rai`) : am ? L(`${r.name} · ขอบย่านฉบับร่าง ปรับเพิ่ม ${thaiDate(am.on)} จาก OpenStreetMap ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline extended on ${thaiDate(am.on)} from OpenStreetMap ${rai(r.areaM2)} rai`) : L(`${r.name} · ขอบย่านฉบับร่าง ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline ${rai(r.areaM2)} rai`)})}`;
