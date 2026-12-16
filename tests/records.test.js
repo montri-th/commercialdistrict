@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {load, readJSON, ROOT} from './helpers.js';
+import {load, readJSON, ROOT, hoodIds} from './helpers.js';
 import {DEMOS} from '../js/shell/datasets.js';
 import {CONDO, ALL, resolveChosen, decodeRecords, condoDataset, decodeCondo, cellsIn, growBox, spotsOf, barSets, barHTML, labelItems, tipHTML, detailHTML, listHTML,
   panelListHTML, recordHref, measureLabel, byDataset} from '../js/records.js';
@@ -22,7 +22,7 @@ const strip = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 test('one shard per closed outline, holding exactly the fields the build declares, a key and a name for every record', () => {
   const {model, shards} = load();
-  const files = readdirSync(join(ROOT, 'data/records')).filter(f => f.endsWith('.json')).sort();
+  const files = hoodIds().map(i => `${i}.json`);
   assert.deepEqual(files, model.rows.map(r => `${r.id}.json`).sort());
   for (const r of model.rows) {
     const shard = shards[r.id];

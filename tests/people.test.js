@@ -11,7 +11,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
-import {ROOT, load, readJSON} from './helpers.js';
+import {ROOT, load, readJSON, hasPart} from './helpers.js';
 import {join} from 'node:path';
 import {decodeAround} from '../js/around.js';
 import {buildNeighborhood} from '../js/profile.js';
@@ -41,7 +41,7 @@ test('one people file per neighbourhood, every scale, and the meta file names it
   assert.match(meta.residents.populationMonth, /^\d{4}-\d{2}$/, 'the register month of the residents');
   assert.deepEqual(meta.residents.populationCheck.differ, [], 'popCount equals the register total of that month everywhere read');
   for (const r of model.rows) {
-    assert.ok(existsSync(join(ROOT, `data/people/${r.id}.json`)), r.id);
+    assert.ok(hasPart(`data/people/${r.id}.json`), r.id);
     const p = people(r.id);
     assert.equal(p.id, r.id);
     assert.deepEqual(Object.keys(p.s).sort(), [...SCALES].sort(), r.id);

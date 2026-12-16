@@ -52,7 +52,7 @@ from shapely.ops import unary_union
 warnings.simplefilter('ignore')
 
 SCHEMA = 'citymeter-commercialdistrict-around/1'
-RELEASE = '0.10.13'   # the page's release, as data/people/meta.json (0.7.5: the around counts take the river rule)
+RELEASE = '0.11.0'   # the page's release, as data/people/meta.json (0.7.5: the around counts take the river rule)
 # D-8: the reference set stays until a release names the one it replaces; a neighbourhood added later is ranked against
 # it. 0.5.0 adds the outlines of the registry's commercial screen (rows[].kind 'screen') and keeps the set of 0.4.0;
 # 0.6.1 adds the ones the owner's answers of 2026-11-26 10:02 outline, and keeps it too.
@@ -122,6 +122,15 @@ def rounded(geom, nd=6):
     return {'type': m['type'], 'coordinates': r(m['coordinates'])}
 
 
+def hood_part(repo, kind, i):
+    """One neighbourhood's file of one kind: loose while a build runs (data/<kind>/<id>.json), else from its pack
+    (data/hood/<id>.json, scripts/pack-hoods.py, 0.11.0)."""
+    loose = os.path.join(repo, 'data', kind, f'{i}.json')
+    if os.path.exists(loose):
+        return json.load(open(loose, encoding='utf-8'))
+    return json.load(open(os.path.join(repo, 'data', 'hood', f'{i}.json'), encoding='utf-8'))[kind]
+
+
 def dump(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
@@ -167,7 +176,7 @@ def main():
     # ---- which records the data build counted inside each outline (data/records/<id>.json)
     inside_keys = {}
     for i in order:
-        shard = json.load(open(os.path.join(repo, 'data', 'records', f'{i}.json'), encoding='utf-8'))
+        shard = hood_part(repo, 'records', i)
         if shard['id'] != i or shard['fields'][:5] != ['dataset', 'lon', 'lat', 'subgroup', 'key']:
             sys.exit(f'{i}: unexpected records shard')
         keys, count = set(), defaultdict(int)

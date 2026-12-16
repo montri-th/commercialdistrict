@@ -19,7 +19,7 @@ same bytes.
 """
 import argparse, glob, json, os, sys
 
-RELEASE = '0.10.13'   # the page's release, as data/people/meta.json and data/around.json
+RELEASE = '0.11.0'   # the page's release, as data/people/meta.json and data/around.json
 SCHEMA = 'citymeter-commercialdistrict-character/1'
 REACHES = ['in', '1000', '3000', '5000']
 AXES = ['res', 'gst', 'ctr']
@@ -49,13 +49,25 @@ def triple(rec, reach):
     return [level(s.get('res'), p.get('res')), level(s.get('gst'), p.get('gst')), level(n.get('shoppingcenter'), p.get('ctr'))]
 
 
+def people_files():
+    """Every neighbourhood's people file: loose while a build runs (data/people/<id>.json), else from the packs
+    (data/hood/<id>.json, scripts/pack-hoods.py, 0.11.0)."""
+    loose = {os.path.basename(p)[:-5]: p for p in glob.glob(os.path.join(ROOT, 'data/people/*.json'))
+             if os.path.basename(p) != 'meta.json'}
+    packs = {os.path.basename(p)[:-5]: p for p in glob.glob(os.path.join(ROOT, 'data/hood/*.json'))}
+    for i in sorted(set(loose) | set(packs)):
+        if i in loose:
+            yield json.load(open(loose[i], encoding='utf-8'))
+        else:
+            pack = json.load(open(packs[i], encoding='utf-8'))
+            if 'people' in pack:
+                yield pack['people']
+
+
 def build():
     meta = json.load(open(os.path.join(ROOT, 'data/people/meta.json'), encoding='utf-8'))
     rows = {}
-    for path in sorted(glob.glob(os.path.join(ROOT, 'data/people/*.json'))):
-        if os.path.basename(path) == 'meta.json':
-            continue
-        rec = json.load(open(path, encoding='utf-8'))
+    for rec in people_files():
         rows[rec['id']] = {r: triple(rec, r) for r in REACHES}
     ref = (meta.get('levels') or {}).get('reference') or {}
     out = {

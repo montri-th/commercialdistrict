@@ -558,9 +558,13 @@ def main():
               'labels': {k: 0 for k in MAX}}
     for n, r in enumerate(rows):
         pf = os.path.join(rr, 'data', 'people', f"{r['id']}.json")
-        if not os.path.exists(pf):
+        hf = os.path.join(rr, 'data', 'hood', f"{r['id']}.json")   # 0.11.0: packed (scripts/pack-hoods.py)
+        if os.path.exists(pf):
+            pmap = json.load(open(pf, encoding='utf-8'))['map']
+        elif os.path.exists(hf) and 'people' in (hood := json.load(open(hf, encoding='utf-8'))):
+            pmap = hood['people']['map']
+        else:
             fail(f'{pf} is missing: build the people files first')
-        pmap = json.load(open(pf, encoding='utf-8'))['map']
         frames[r['id']] = pmap['cell']
         rec, sea_dropped = build_row(r, outl[r['id']], pmap['cell'], (pmap.get('lines') or {}).get('lab'), by_l[r['id']], by_a[r['id']], stations)
         out[r['id']] = rec

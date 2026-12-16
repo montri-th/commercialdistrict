@@ -1,5 +1,5 @@
 /** Shared loaders for the node tests (data files are read once per process). */
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {dirname, join} from 'node:path';
@@ -7,7 +7,24 @@ import {decodeData, setProvinces} from '../js/model.js';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const cache = new Map();
-export const readJSON = path => { if (!cache.has(path)) cache.set(path, JSON.parse(readFileSync(join(ROOT, path), 'utf8'))); return cache.get(path); };
+// (0.11.0) a neighbourhood's people, records, logos and rings live in one file, data/hood/<id>.json
+// (scripts/pack-hoods.py); the tests keep reading them by their former paths
+const PART = /^data\/(people|records|logos|rings)\/(.+)\.json$/;
+const partOf = path => { const m = PART.exec(path); return m && m[2] !== 'meta' ? {kind: m[1], id: m[2]} : null; };
+const readFile = path => {
+  const part = partOf(path);
+  if (!part) return JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
+  const pack = readJSON(`data/hood/${part.id}.json`);
+  if (!(part.kind in pack)) throw new Error(`${path}: no ${part.kind} in data/hood/${part.id}.json`);
+  return pack[part.kind];
+};
+export const readJSON = path => { if (!cache.has(path)) cache.set(path, readFile(path)); return cache.get(path); };
+export const hoodIds = () => readdirSync(join(ROOT, 'data/hood')).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).sort();
+export const hasPart = path => {
+  const part = partOf(path);
+  if (!part) return existsSync(join(ROOT, path));
+  return existsSync(join(ROOT, `data/hood/${part.id}.json`)) && part.kind in readJSON(`data/hood/${part.id}.json`);
+};
 export const readBytes = path => readFileSync(join(ROOT, path));
 export const sha256 = buffer => createHash('sha256').update(buffer).digest('hex');
 

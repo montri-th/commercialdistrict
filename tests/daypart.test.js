@@ -7,13 +7,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {ROOT, load, readJSON} from './helpers.js';
+import {ROOT, load, readJSON, hoodIds} from './helpers.js';
 import {decodeAround} from '../js/around.js';
 import {buildNeighborhood} from '../js/profile.js';
 import {renderNeighborhood} from '../js/panel.js';
 import {daypartOf, daypartGroups, busiestWords, busySection, levelStrength, countStrength, signalsOf, RULES, DAYS, GRID_LEVELS, DAYPART_REACH} from '../js/daypart.js';
 
-const ids = readdirSync(join(ROOT, 'data/people')).filter(f => f.endsWith('.json') && f !== 'meta.json').map(f => f.slice(0, -5));
+const ids = hoodIds();
 const people = id => readJSON(`data/people/${id}.json`);
 
 test('every neighbourhood has a grid of 168 hours, levels 1–5 with a busiest hour, from rules it names', () => {

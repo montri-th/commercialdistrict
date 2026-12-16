@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {ROOT, load, readJSON, readBytes, sha256} from './helpers.js';
+import {ROOT, load, readJSON, readBytes, sha256, hasPart} from './helpers.js';
 import {decodeAround, glanceTiles, aroundGroups, venuesOf, sharedBy, lowLocated, levelOf, LEVEL_WORDS, aroundDistance, DISTANCES, pctFill} from '../js/around.js';
 import {buildNeighborhood} from '../js/profile.js';
 import {renderNeighborhood, highlightWords} from '../js/panel.js';
@@ -163,7 +163,7 @@ test('the lines of the map: one file per neighbourhood, 400 m inside 800 m, both
   for (const r of model.rows) {
     const path = `data/rings/${r.id}.json`;
     const rb = drawn.get(r.id);
-    assert.ok(existsSync(join(ROOT, path)), path);
+    assert.ok(hasPart(path), path);
     const f = readJSON(path);
     assert.equal(f.id, r.id);
     const b4 = box(f.rings['400']), b8 = box(f.rings['800']);

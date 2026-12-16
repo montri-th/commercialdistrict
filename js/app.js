@@ -380,7 +380,24 @@ function jumpToAround(dsId) {
   el.focus({preventScroll: true});
 }
 
-/** The line of the open neighbourhood at the chosen distance (data/rings/<id>.json, once per neighbourhood). */
+/**
+ * (0.11.0) A neighbourhood's people, records, logos and rings arrive together in one file, data/hood/<id>.json
+ * (scripts/pack-hoods.py · the portal's host counts files): fetched once, each loader takes its own member. A failed
+ * fetch is forgotten, so the panel's «ลองอีกครั้ง» fetches again.
+ */
+const hoodLoads = new Map();
+function hoodPart(id, kind) {
+  if (!hoodLoads.has(id)) {
+    hoodLoads.set(id, fetchJSON(`data/hood/${encodeURIComponent(id)}.json${V()}`)
+      .catch(e => { hoodLoads.delete(id); throw e; }));
+  }
+  return hoodLoads.get(id).then(pack => {
+    if (!pack || pack.id !== id || !(kind in pack)) throw new Error(`No ${kind} in the neighbourhood file`);
+    return pack[kind];
+  });
+}
+
+/** The line of the open neighbourhood at the chosen distance (the rings of data/hood/<id>.json, once per neighbourhood). */
 /**
  * «ใครอยู่ตรงนี้» of a neighbourhood (0.7.0): its file and, once, the meta beside it; the panel says it is loading, and on
  * failure says so with a button to try again (the rest of the panel stays whole).
@@ -389,7 +406,7 @@ function ensurePeople(r) {
   if (!r || state.people.has(r.id) || state.peopleLoading.has(r.id) || state.peopleErr.has(r.id)) return;
   state.peopleLoading.add(r.id);
   const meta = state.peopleMeta ? Promise.resolve(state.peopleMeta) : fetchJSON(`data/people/meta.json${V()}`);
-  Promise.all([meta, fetchJSON(`data/people/${encodeURIComponent(r.id)}.json${V()}`)])
+  Promise.all([meta, hoodPart(r.id, 'people')])
     .then(([m, json]) => {
       const rec = decodePeople(json, r.id);
       if (!rec || !m?.schema) throw new Error('Invalid people file');
@@ -444,7 +461,7 @@ function ensureRing(r) {
   state.ringsLoading.add(r.id);
   // the open neighbourhood's line is framed when it arrives, unless the reader moves the map meanwhile (movestart)
   if (r.id === state.nb) state.frameOnRing = r.id;
-  fetchJSON(`data/rings/${encodeURIComponent(r.id)}.json${V()}`)
+  hoodPart(r.id, 'rings')
     .then(json => { if (json?.id === r.id && json.rings) state.rings.set(r.id, json.rings); else throw new Error('Invalid ring file'); })
     .catch(e => { partial('rings'); console.warn('Surroundings line unavailable', r.id, e); state.rings.set(r.id, null); })
     .finally(() => {
@@ -956,13 +973,13 @@ function chosenSet() {
 }
 
 /**
- * (0.5.1) A neighbourhood's logo shard (data/logos/<id>.json, js/logos.js), once, from the moment it opens: the records
+ * (0.5.1) A neighbourhood's logo shard (the logos of data/hood/<id>.json, js/logos.js), once, from the moment it opens: the records
  * take their logos when they are decoded, the centres «รอบย่านนี้» names take theirs in place (the panel keeps its
  * scroll). Optional: without it the names show alone (`partial('logos')`).
  */
 function ensureLogos(r) {
   if (!state.logoLoads.has(r.id)) {
-    state.logoLoads.set(r.id, fetchJSON(`data/logos/${encodeURIComponent(r.id)}.json${V()}`)
+    state.logoLoads.set(r.id, hoodPart(r.id, 'logos')
       .then(json => decodeLogoShard(json))
       .catch(e => { partial('logos'); console.warn('Logos unavailable', r.id, e); return null; })
       .then(shard => { state.logoShards.set(r.id, shard); if (state.nb === r.id) patchVenueLogos(shard); return shard; }));
@@ -978,11 +995,11 @@ function patchVenueLogos(shard) {
   }
 }
 
-/** The open neighbourhood's records (data/records/<id>.json), once; the map, the bar and the panel list follow. */
+/** The open neighbourhood's records (the records of data/hood/<id>.json), once; the map, the bar and the panel list follow. */
 function ensureRecords(r) {
   if (!r || state.records.has(r.id) || state.recordsLoading.has(r.id)) return;
   state.recordsLoading.add(r.id);
-  Promise.all([fetchJSON(`data/records/${encodeURIComponent(r.id)}.json${V()}`), ensureLogos(r)])
+  Promise.all([hoodPart(r.id, 'records'), ensureLogos(r)])
     .then(([json, shard]) => state.records.set(r.id, decodeRecords(json, state.model, shard)))
     .catch(e => { partial('records'); console.warn('Records unavailable', r.id, e); state.records.set(r.id, []); })
     .finally(() => {

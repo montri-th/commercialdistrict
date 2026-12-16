@@ -1543,3 +1543,20 @@ of 0.8.2 reproduce every unchanged count); `data/around.json` takes the new cine
 other figure is 0.8.2's build — its OpenStreetMap inputs (parks, places of worship, the rivers cache) are outside this
 build. No changed figure counts a point across a river. The offices and shopping centres of their own demos stay at the
 commits 0.8.2 pins; their newer files wait for the rebuild that needs the OpenStreetMap file.
+
+## 23. One file per neighbourhood (0.11.0, 2026-12-16)
+
+The portal that publishes the whole family counts files per site, and this demo had four per neighbourhood. Since
+0.11.0 they live together in `data/hood/<id>.json` (schema `citymeter-commercialdistrict-hood/1`) with the members
+`people`, `records`, `logos` and `rings`; each member is the former file's JSON unchanged (checked member by member
+against the files of 0.10.13: 3,628 of 3,628 equal). Where this document names `data/people/<id>.json`,
+`data/records/<id>.json`, `data/logos/<id>.json` or `data/rings/<id>.json`, read the member of that name in the
+neighbourhood's pack. `data/people/meta.json` stays where it is.
+
+- The build scripts still write the loose files and read either form; `python3 -I scripts/pack-hoods.py` folds the
+  loose files into the packs and removes them. A kind written in a build replaces that kind in every pack, and a pack
+  whose neighbourhood left `data/neighborhoods.json` is removed. `--check` stops when a loose file is left, a pack lacks
+  a member, or the packs and the neighbourhoods differ.
+- The page fetches a neighbourhood's pack once when it opens and each part takes its member, so opening a
+  neighbourhood reads one file instead of four (about 45 KB on average; the largest 164 KB).
+
