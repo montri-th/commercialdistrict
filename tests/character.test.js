@@ -22,9 +22,10 @@ const ctx = model => ({meta: model.meta, datasetCount: 16});
 
 test('data/character.json is the tiles’ own levels of every neighbourhood: 0 for nothing counted, null without a figure', () => {
   const json = readJSON('data/character.json');
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
   const meta = readJSON('data/people/meta.json');
   assert.equal(json.meta.schema, CHARACTER_SCHEMA);
-  assert.equal(json.meta.release, meta.release, 'the snapshot used by the people tiles');
+  assert.equal(json.meta.release, pkg.version, 'the page’s release, as the people meta');
   assert.deepEqual(json.meta.reaches, ['in', '1000', '3000', '5000']);
   assert.deepEqual(json.meta.axes, ['res', 'gst', 'ctr']);
   assert.equal(json.meta.split, 50);
