@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {ROOT, load, readJSON} from './helpers.js';
+import {ROOT, load, readJSON, hoodIds} from './helpers.js';
 import {decodeAround} from '../js/around.js';
 import {buildNeighborhood} from '../js/profile.js';
 import {renderNeighborhood} from '../js/panel.js';
@@ -30,7 +30,7 @@ test('data/character.json is the tiles’ own levels of every neighbourhood: 0 f
   assert.deepEqual(json.meta.axes, ['res', 'gst', 'ctr']);
   assert.equal(json.meta.split, 50);
   assert.deepEqual(json.meta.reference, meta.levels.reference, 'the reference set of the tiles (395)');
-  const files = readdirSync(join(ROOT, 'data/people')).filter(f => f.endsWith('.json') && f !== 'meta.json').map(f => f.slice(0, -5)).sort();
+  const files = hoodIds();
   const {model} = load();
   assert.deepEqual(Object.keys(json.rows).sort(), files);
   assert.deepEqual(files, model.rows.map(r => r.id).sort(), 'one row per neighbourhood of the page');

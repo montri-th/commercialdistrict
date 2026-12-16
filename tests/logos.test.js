@@ -8,7 +8,11 @@ import {decodeRecords, labelItems, detailHTML, panelListHTML, spotsOf} from '../
 // (0.5.1) Logos of the records and of the centres: data/logos/<id>.json, assets/logos/ and data/logos-report.json are
 // written only by scripts/build-logos.py from files the family's demos already ship, joined by ids (DATA_METHOD.md §13).
 const root = new URL('../', import.meta.url);
-const read = p => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
+const readRaw = p => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
+// (0.11.0) a neighbourhood's records and logos live in data/hood/<id>.json (scripts/pack-hoods.py)
+const packs = new Map();
+const pack = f => { if (!packs.has(f)) packs.set(f, readRaw(`data/hood/${f}`)); return packs.get(f); };
+const read = p => { const m = /^data\/(records|logos)\/(.+\.json)$/.exec(p); return m ? pack(m[2])[m[1]] : readRaw(p); };
 const report = read('data/logos-report.json');
 const model = read('data/neighborhoods.json');
 const around = read('data/around.json');
@@ -30,8 +34,9 @@ test('every logo file is in the report with its bytes, display-sized, and nothin
 });
 
 test('one shard per records shard; every link points at a record of that neighbourhood or a centre it names', () => {
-  const recordFiles = readdirSync(new URL('data/records/', root)).sort();
-  assert.deepEqual(readdirSync(new URL('data/logos/', root)).sort(), recordFiles);
+  const hoods = readdirSync(new URL('data/hood/', root)).sort();
+  const recordFiles = hoods.filter(f => 'records' in pack(f));
+  assert.deepEqual(hoods.filter(f => 'logos' in pack(f)), recordFiles);
   const ids = model.datasets.map(d => d.id);
   let records = 0, venues = 0;
   for (const name of recordFiles) {
@@ -62,7 +67,7 @@ test('one shard per records shard; every link points at a record of that neighbo
 });
 
 test('the loader refuses a logo outside the folder, a key that is not its file, an unknown plate or schema', () => {
-  const name = readdirSync(new URL('data/logos/', root)).find(n => Object.keys(read(`data/logos/${n}`).logos).length);
+  const name = readdirSync(new URL('data/hood/', root)).find(n => Object.keys(read(`data/logos/${n}`).logos).length);
   const shard = read(`data/logos/${name}`);
   const ok = decodeLogoShard(shard);
   assert.equal(ok.records.size, Object.keys(shard.records).length);
@@ -78,7 +83,7 @@ test('the loader refuses a logo outside the folder, a key that is not its file, 
 });
 
 test('views: the card head, the spot label, the list and the panel names carry the record\'s plate; none without it', () => {
-  const name = readdirSync(new URL('data/logos/', root)).find(n => Object.keys(read(`data/logos/${n}`).records).length);
+  const name = readdirSync(new URL('data/hood/', root)).find(n => Object.keys(read(`data/logos/${n}`).records).length);
   const shard = decodeLogoShard(read(`data/logos/${name}`));
   const recs = decodeRecords(read(`data/records/${name}`), model, shard);
   const withLogo = recs.find(r => r.logo), without = recs.find(r => !r.logo);

@@ -61,7 +61,7 @@ warnings.simplefilter('ignore')
 SCHEMA = 'citymeter-commercialdistrict-people/1'
 MAPS_SCHEMA = 'citymeter-commercialdistrict-maps/1'
 CONTEXT_SCHEMA = 'citymeter-commercialdistrict-context/1'
-RELEASE = '0.10.13'
+RELEASE = '0.11.0'
 SCALES = (400, 800, 1000, 3000, 5000)   # 400 · 800: the walkable edges, inside included, for the axis rows; 1 · 3 · 5 km: the service area (D-10)
 CELL_M = 250
 UNIT_M = 25                      # drawn lines in 25 m units (as «รอบศูนย์นี้»)
@@ -139,6 +139,15 @@ def mid_pct(x, values):
     below = sum(1 for v in values if v < x)
     equal = sum(1 for v in values if v == x)
     return 100 * (below + 0.5 * equal) / len(values)
+
+
+def hood_part(repo, kind, i):
+    """One neighbourhood's file of one kind: loose while a build runs (data/<kind>/<id>.json), else from its pack
+    (data/hood/<id>.json, scripts/pack-hoods.py, 0.11.0)."""
+    loose = os.path.join(repo, 'data', kind, f'{i}.json')
+    if os.path.exists(loose):
+        return json.load(open(loose, encoding='utf-8'))
+    return json.load(open(os.path.join(repo, 'data', 'hood', f'{i}.json'), encoding='utf-8'))[kind]
 
 
 def dump(path, obj):
@@ -219,7 +228,7 @@ def main():
     # ---- inside membership, as scripts/build-around.py
     inside = {}
     for i in order:
-        shard = json.load(open(os.path.join(repo, 'data', 'records', f'{i}.json'), encoding='utf-8'))
+        shard = hood_part(repo, 'records', i)
         inside[i] = {(rec[0], str(rec[4]), rec[1], rec[2]) for rec in shard['rows']}
 
     # ---- the 16 pinned files

@@ -277,7 +277,13 @@ def main():
             # the residents map (reach 5 km): people per 250 m cell of the frame the people file's maps use
             if reach >= 5000:
                 pf = os.path.join(a.repo, 'data', 'people', f"{r['id']}.json")
-                frame = json.load(open(pf, encoding='utf-8'))['map']['cell'] if os.path.exists(pf) else None
+                hf = os.path.join(a.repo, 'data', 'hood', f"{r['id']}.json")   # 0.11.0: packed (scripts/pack-hoods.py)
+                if os.path.exists(pf):
+                    frame = json.load(open(pf, encoding='utf-8'))['map']['cell']
+                elif os.path.exists(hf):
+                    frame = ((json.load(open(hf, encoding='utf-8')).get('people') or {}).get('map') or {}).get('cell')
+                else:
+                    frame = None
                 if frame:
                     frames[r['id']] = frame
                     m_, ix0, iy1, W = frame['m'], frame['x0'], frame['y1'], frame['w']
