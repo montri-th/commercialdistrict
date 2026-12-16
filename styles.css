@@ -1712,3 +1712,13 @@ button.mx-who .mx-name { text-decoration: underline; text-underline-offset: 3px;
 .rank-words .rank-item { grid-template-columns: minmax(0, 1fr) auto; }
 .rank-item .nb-top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12.5px; }
 .rank-item .mx-rank { display: inline-block; min-width: 18px; }
+
+/* The residents chart takes the count LUT's darkest sample on a neutral backplate in both themes. */
+.residents-trend { padding-block: 12px; border-block-start: 1px solid var(--border-hairline); }
+.residents-trend h4 { margin: 0; font-size: 1rem; line-height: 1.45; }
+.residents-trend .trend-chip { padding-inline: 14px; }
+.residents-trend .trend-series, .residents-trend .trend-key { --trend-ink: var(--scale-count-5); }
+.residents-trend .trend-svg, .residents-trend .trend-key { background: var(--residents-plot-surface); border-radius: 3px; }
+.residents-trend .trend-marker { stroke: var(--residents-plot-surface); }
+.residents-trend .trend-grid line { stroke: var(--residents-plot-grid); }
+.residents-trend .trend-break, .residents-trend .trend-hit[data-active] { stroke: var(--residents-plot-rule); }

@@ -1544,7 +1544,34 @@ other figure is 0.8.2's build — its OpenStreetMap inputs (parks, places of wor
 build. No changed figure counts a point across a river. The offices and shopping centres of their own demos stay at the
 commits 0.8.2 pins; their newer files wait for the rebuild that needs the OpenStreetMap file.
 
-## 23. One file per neighbourhood (0.11.0, 2026-12-16)
+## 23. Monthly residents inside the neighbourhood (modelled, 0.13.0, 2026-12-17)
+
+In «ใครอยู่ตรงนี้», choose one of five monthly estimates for January 2013 to November 2026: the registered total,
+ages 0–14, 15–59, 60 and over, or women aged 15–59. Women aged 15–59 are also part of the 15–59 series.
+The chart always covers the inside of the displayed outline. Changing the tiles' distance leaves that boundary fixed.
+
+The builder uses the floor-area method of §15. For each subdistrict, divide the floor area of CityMETER Building V4
+buildings inside the outline by the subdistrict's total building floor area, multiply that share by the subdistrict's
+registered count for the month, and sum the contributions to the neighbourhood. Today's buildings and floor-area
+shares apply to every month, including months before some of those buildings existed. The series measures changes
+in the contributing subdistrict registers under this fixed allocation. It estimates neither historical occupancy
+nor the actual number of people living there. The outline is the one this demo displays.
+
+A month is missing if any contributing subdistrict has no register for it. The line and table distinguish missing
+months from zero. When there is no Building V4 coverage inside the outline the page gives the same missing-building
+message as the residents tile. The registered total has separate definitions through September 2015 and from October
+2015. The full history marks the break and keeps its lines apart. The 1-, 5- and 10-year windows fit within one
+definition. The shared trend rules compare the average of the latest 12 months with the preceding 12, using matched
+months and requiring at least 22 of the 24 values in the same definition. The plotted values retain the model's
+integer estimates. The text, hover/tap values and table use the same rounding as the residents tile.
+
+`scripts/residents/build-residents-trend.py` builds the `residents` member of each `data/hood/<id>.json` pack.
+`data/residents/meta.json` records the five series, the register and building inputs, the build date and the boundary.
+`js/residents-trend.js` adapts a selected series to the shared 0.7.4 renderer and gives the chart its own source line.
+
+<a id="23-one-file-per-neighbourhood-0110-2026-12-16"></a>
+
+## 23a. One file per neighbourhood (0.11.0, 2026-12-16)
 
 The portal that publishes the whole family counts files per site, and this demo had four per neighbourhood. Since
 0.11.0 they live together in `data/hood/<id>.json` (schema `citymeter-commercialdistrict-hood/1`) with the members

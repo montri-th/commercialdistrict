@@ -766,7 +766,7 @@ function headSummary(r, profile, state, model) {
  */
 export function renderNeighborhood(d, model, {inCompare = false, compareFull = false, fillOf = () => '', ctx = {}, recordsHTML = '', around = null, distance = 'in', venueLogo = () => null,
   people = null, peopleMeta = null, peopleState = 'idle', reach = DEFAULT_REACH, mapTab = DEFAULT_MAP, character = null, characterState = 'loading',
-  profile = null, profileState = 'loading', contextHTML = ''} = {}) {
+  profile = null, profileState = 'loading', contextHTML = '', residentsHTML = ''} = {}) {
   const r = d.row, province = provinceName(r.province), am = amendmentOf(r, model);
   const top = d.highlights[0];
   const names = d.highlights.map(x => `<span class="hl-chip">${dsPic(x.ds)}${dsLabel(x.ds)}</span>`).join('');
@@ -789,7 +789,7 @@ export function renderNeighborhood(d, model, {inCompare = false, compareFull = f
   // the 0.4.0 glance (its students and rooms are parts of the people tiles now); «ขอบเดินถึง» keeps the place of the list
   const refN = around?.meta.referenceSet?.n || 395;
   const peopleHTML = peopleSection(r, people, peopleMeta, {reach, refN, state: people ? 'ready' : peopleState === 'error' ? 'error' : 'loading',
-    prov: people ? peopleProvenance(r, model, peopleMeta, reach) : ''});
+    prov: people ? peopleProvenance(r, model, peopleMeta, reach) : '', residentsHTML});
   const mapHTML = people ? mapSection(r, people, peopleMeta, {tab: mapTab, reach, prov: tab => mapProvenance(r, model, peopleMeta, tab, {context: Boolean(people.map?.ctx)}), outOfScope: ids => model.datasets.filter(ds => ids.includes(ds.id) && !(ds.id in (r.c || {}))).map(ds => dsName(ds))}) : '';
   // (0.7.10) «ความเป็นย่าน» reads the tiles' levels against every neighbourhood (D-V11, D-V12) right under them; «ช่วงไหนน่าจะคึก»,
   // a hypothesis, follows the measured topic rows (D-V10), as the Shopping Center page puts its grid after what it counts

@@ -34,6 +34,7 @@ import {installNeighborhoodLayers, pinCollection, poiCollection, pinScale, frame
 import {CONDO, ALL, resolveChosen, decodeRecords, condoDataset, decodeCondo, cellsIn, growBox, spotsOf, seriesOfDs, barSets, barHTML, labelItems, tipHTML, detailHTML, listHTML, panelListHTML, recordName} from './records.js';
 import {provinceLocator} from './provinces.js';
 import {contextSection, contextFile, contextDoc, validContext, viewFor} from './context-trends.js';
+import {residentsSection, validResidents} from './residents-trend.js';
 import {buildMapStyle, basemapPalette, TILEJSON_URL, MASSING_BEFORE} from './shell/map-style.js';
 import {installMassing, outerRings, FOCUS_MIN_ZOOM} from './massing.js';
 import {decodeRail, installRailLayers, railTipHTML} from './rail.js';
@@ -83,6 +84,7 @@ const state = {
   // «ใครอยู่ตรงนี้» and the round maps (0.7.0): data/people/<id>.json by neighbourhood, its meta once, the scale (`f.reach`:
   // in · 1000 · 3000 · 5000, 1 km by default) and the map's tab (`f.map`: visit · work · res)
   people: new Map(), peopleLoading: new Set(), peopleErr: new Set(), peopleMeta: null, reach: DEFAULT_REACH, mapTab: DEFAULT_MAP,
+  residents: {byId: new Map(), loading: new Set(), failed: new Set(), meta: null, measure: '', chip: ''},
   // «ความเป็นย่าน» (0.7.10): data/character.json decoded once (null until it arrives), loading, failed
   character: null, characterLoading: false, characterErr: false,
   // (0.9.0) the profile of every neighbourhood (data/profile.json once): price level, who stands out, the most alike
@@ -235,7 +237,7 @@ function renderPanel() {
       fillOf: ds => (state.lens === ds.id ? fillOfRow(r) : ''), ctx: panelCtx(), recordsHTML: panelListHTML(state.records.get(r.id) ?? null, {open: state.recordsOpen}),
       around: state.around, distance: state.distance, venueLogo: id => state.logoShards.get(r.id)?.venues.get(id) || null,
       people: state.people.get(r.id) || null, peopleMeta: state.peopleMeta, peopleState: state.peopleErr.has(r.id) ? 'error' : 'loading', reach: state.reach, mapTab: state.mapTab,
-      character: state.character, characterState: state.characterErr ? 'error' : 'loading',
+      residentsHTML: residentsHTML(r.id), character: state.character, characterState: state.characterErr ? 'error' : 'loading',
       profile: state.profile, profileState: state.profileErr ? 'error' : 'loading'});
     $('map-aha').hidden = true;
   } else {
@@ -251,7 +253,7 @@ function renderPanel() {
   view.innerHTML = html;
   if (kept) restorePlace(view, kept);
   watchMapNames(view);   // (0.7.2) the names over the round map, fitted at the width the panel draws it
-  if (r) { ensureLogos(r); ensurePeople(r); ensureCharacter(); ensureProfile(); }
+  if (r) { ensureLogos(r); ensurePeople(r); ensureResidents(r.id); ensureCharacter(); ensureProfile(); }
   const mode = r ? 'neighborhood' : 'overview';
   view.dataset.mode = mode;
   $('panel').dataset.mode = mode;
@@ -272,6 +274,9 @@ function keepPlace(view) {
   let focus = null;
   if (a && view.contains(a)) {
     if (a.id) focus = `#${CSS.escape(a.id)}`;
+    else if (a.matches('#residents-trend [data-residents-measure]')) focus = `#residents-trend [data-residents-measure="${CSS.escape(a.dataset.residentsMeasure)}"]`;
+    else if (a.matches('#residents-trend [data-trend-chip]')) focus = `#residents-trend [data-trend-chip="${CSS.escape(a.dataset.trendChip)}"]`;
+    else if (a.matches('#residents-trend .trend-plot')) focus = '#residents-trend .trend-plot';
     else if (a.dataset.action) focus = `[data-action="${CSS.escape(a.dataset.action)}"]${a.dataset.value != null ? `[data-value="${CSS.escape(a.dataset.value)}"]` : ''}`;
     else if (a.tagName === 'SUMMARY' && a.parentElement?.tagName === 'DETAILS') focus = {fold: foldKey(a.parentElement)};
   }
@@ -385,7 +390,7 @@ function jumpToAround(dsId) {
 }
 
 /**
- * (0.11.0) A neighbourhood's people, records, logos and rings arrive together in one file, data/hood/<id>.json
+ * A neighbourhood's people, records, logos, rings and residents trend arrive in one file, data/hood/<id>.json
  * (scripts/pack-hoods.py · the portal's host counts files): fetched once, each loader takes its own member. A failed
  * fetch is forgotten, so the panel's «ลองอีกครั้ง» fetches again.
  */
@@ -422,6 +427,30 @@ function ensurePeople(r) {
     .catch(e => { partial('people'); console.warn('People figures unavailable', r.id, e); state.peopleErr.add(r.id); })
     .finally(() => { state.peopleLoading.delete(r.id); if (state.nb === r.id) renderPanel(); });
 }
+function residentsHTML(id) {
+  const r = state.residents;
+  return residentsSection(r.byId.get(id), r.meta, {measure: r.measure, chip: r.chip, lang: LANG, failed: r.failed.has(id)});
+}
+
+/** The trend uses the same neighbourhood request as the people tiles, with one shared metadata request. */
+let residentsMetaLoad;
+function ensureResidents(id) {
+  const r = state.residents;
+  if (r.byId.has(id) || r.loading.has(id) || r.failed.has(id)) return;
+  r.loading.add(id);
+  const meta = r.meta ?? (residentsMetaLoad ??= fetchJSON(`data/residents/meta.json${V()}`).finally(() => {
+    residentsMetaLoad = null;
+  }));
+  Promise.all([meta, hoodPart(id, 'residents')])
+    .then(([meta, pack]) => {
+      if (!validResidents(pack, meta, id)) throw new Error('Invalid neighbourhood residents trend');
+      r.meta = meta;
+      r.byId.set(id, pack);
+    })
+    .catch(error => { r.failed.add(id); console.warn('Residents trend unavailable', error); })
+    .finally(() => { r.loading.delete(id); if (state.nb === id) renderPanel(); });
+}
+
 /** «ความเป็นย่าน» (0.7.10): the three levels of every neighbourhood, once; on failure the section says so with a retry. */
 function ensureCharacter() {
   if (state.character || state.characterLoading || state.characterErr) return;
@@ -508,6 +537,17 @@ function compareTop(dsId = '') {
 }
 
 function onPanelAction(event) {
+  const residentsMeasure = event.target.closest('#residents-trend [data-residents-measure]');
+  const residentsChip = event.target.closest('#residents-trend [data-trend-chip]');
+  if (residentsMeasure || residentsChip) {
+    const attr = residentsMeasure ? 'data-residents-measure' : 'data-trend-chip';
+    const value = (residentsMeasure || residentsChip).getAttribute(attr);
+    if (residentsMeasure) state.residents.measure = value;
+    else state.residents.chip = value;
+    renderPanel();
+    document.querySelector(`#residents-trend [${attr}="${CSS.escape(value)}"]`)?.focus({preventScroll: true});
+    return;
+  }
   // (0.12.0 · TS-68) the switch of the area's views and the range chips of the view on show
   const ctxView = event.target.closest('#ctx-trend [data-context-view]');
   const ctxChip = event.target.closest('#ctx-trend [data-trend-chip]');
@@ -532,6 +572,11 @@ function onPanelAction(event) {
   else if (action === 'set-reach') setReach(value);
   else if (action === 'set-map') setMapTab(value);
   else if (action === 'people-retry') { const r = openRow(); if (r) { state.peopleErr.delete(r.id); renderPanel(); $('nb-people')?.focus({preventScroll: true}); } }
+  else if (action === 'residents-retry' && state.nb) {
+    state.residents.failed.delete(state.nb);
+    renderPanel();
+    $('residents-trend-title')?.focus({preventScroll: true});
+  }
   else if (action === 'character-retry') { state.characterErr = false; renderPanel(); $('nb-character')?.focus({preventScroll: true}); }
   else if (action === 'around-jump') jumpToAround(value);
   else if (action === 'clear-lens') setLens('');
