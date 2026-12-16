@@ -1560,3 +1560,18 @@ neighbourhood's pack. `data/people/meta.json` stays where it is.
 - The page fetches a neighbourhood's pack once when it opens and each part takes its member, so opening a
   neighbourhood reads one file instead of four (about 45 KB on average; the largest 164 KB).
 
+## 24. How the area has changed (0.12.0, 2026-12-16, time-series plan TS-68)
+
+At the owner's request the neighbourhood and the overview end with «พื้นที่นี้เปลี่ยนไปอย่างไร» (`js/context-trends.js`, the same file in Shopping Center): the context CityMETER Administrative Area publishes on the same Pages site, one chart at a time behind a switch. No file is read from production.
+
+| View | Administrative Area file | Level read | Years |
+|---|---|---|---|
+| Population | `population-pack/<PROVINCE>.json` → `population` | the neighbourhood's district (or the province, or the country) by month, against the area above it | January 2013 to the latest month |
+| Births and deaths | `births-deaths.json` | the province by year, read part by part | 2011–2025 |
+| Moves in and out | `moves.json` | the province by year (not offered for the country) | 2021–2025 |
+| People employed | `employment.json` | the province by year, the mean of four quarters (a survey estimate) | 2020–2024 |
+| Electricity, homes · businesses | `electricity-residential.json` · `electricity-business.json` | the province by year | 2018–2023 |
+
+- The district of a neighbourhood: `data/hood-districts.json`, built by `scripts/build-hood-districts.py` from Shopping Center's district polygons (Royal Thai Survey Department 2019 via OCHA ROAP / HDX and geoBoundaries, CC BY 3.0 IGO, each with the CityMETER production district code; the file pins the commit and the SHA-256 it read). The neighbourhood's reference point is placed in a district of its own province; a point on the shore within 3 km of its province's districts takes the nearest; a point on a provincial border keeps its province and takes the nearest district of it (the file names it under `border`); a point farther out — small islands the 2019 polygons leave out, such as Ko Phi Phi, Ko Samet and Ko Lan — is not placed (`unplaced`), and the panel reads the province.
+- Context for the place, never a figure about the neighbourhood: the files count people in the register, births, deaths, moves notified to house registers, people employed and electricity sold — not visitors, footfall, customers or sales.
+- The yearly views read the province and say so above the chart (“ข้อมูลระดับจังหวัด · …”); each view keeps one source line (source, the date it was read, unit, outline). A site without Administrative Area (its files answer 404) shows no section.
