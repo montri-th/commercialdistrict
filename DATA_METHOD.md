@@ -1563,7 +1563,9 @@ message as the residents tile. The registered total has separate definitions thr
 2015. The full history marks the break and keeps its lines apart. The 1-, 5- and 10-year windows fit within one
 definition. The shared trend rules compare the average of the latest 12 months with the preceding 12, using matched
 months and requiring at least 22 of the 24 values in the same definition. The plotted values retain the model's
-integer estimates. The text, hover/tap values and table use the same rounding as the residents tile.
+integer estimates. Hover/tap values and the table use the same rounding as the residents tile. When the two averages
+in the summary round to the same figure, the summary uses the nearest ten. If those figures still match, the summary
+shows the percentage change where it can be calculated. Two measured zeros are stated once.
 
 `scripts/residents/build-residents-trend.py` builds the `residents` member of each `data/hood/<id>.json` pack.
 `data/residents/meta.json` records the five series, the register and building inputs, the build date and the boundary.
