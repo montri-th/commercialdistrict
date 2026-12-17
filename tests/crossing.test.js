@@ -24,7 +24,7 @@ test('the people, residents and around files were built with one rule, on the pi
   const pm = readJSON('data/people/meta.json');
   const am = readJSON('data/around.json').meta;
   // the «ขอบเดินถึง» provenance line names the release of the counts it shows (review 2026-11-27: it read 0.6.1)
-  assert.equal(am.release, readJSON('package.json').version);
+  assert.equal(am.release, pm.release, 'the same data release as the people tiles');
   for (const [what, c] of [['people', pm.crossing], ['around', am.crossing], ['residents', pm.residents?.crossing]]) {
     assert.ok(c, `${what}: meta.crossing`);
     assert.equal(c.osm.sha256, OSM_SHA256, `${what}: D-14, the Shopping Center page's file`);
