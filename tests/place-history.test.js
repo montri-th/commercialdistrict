@@ -25,13 +25,30 @@ test('every neighbourhood pack carries a whole places member, missing never read
   for (const [id, e] of entries) {
     assert.ok(validPlaceEntry(e, meta), id);
     for (const v of PLACE_VIEWS) {
-      if (!e[v] || meta.series[v].kind === 'opened') continue;
+      if (!e[v] || ['opened', 'events'].includes(meta.series[v].kind)) continue;
       e[v].n.forEach((k, i) => assert.equal(k === 0, e[v].v[i] === null, `${id} ${v} ${i}`));
     }
   }
   const has = v => [...entries.values()].filter(e => e[v]).length;
   assert.ok(has('students-obec') > 100 && has('centres-opened') > 100 && has('rail-riders') >= 1, 'each series reaches some neighbourhoods');
   assert.ok([...entries.values()].filter(e => e.bkk === 'all').every(e => !e['students-obec'] && !e['students-all']), 'a neighbourhood in Bangkok has no school figure');
+});
+
+test('patients add up only the facilities with a figure in every fiscal year; allocation records count by the year of their request at their points', () => {
+  assert.equal(meta.series['opd-visits'].start, '2022');
+  assert.equal(meta.series['opd-visits'].end, '2025');
+  for (const [id, e] of entries) {
+    for (const v of ['opd-visits', 'ipd-cases']) {
+      if (!e[v]) continue;
+      assert.ok(e[v].n.every(k => k === e[v].n[0] && k >= 1 && k <= e[v].of), `${id} ${v}`);
+      assert.ok(e[v].v.every(x => Number.isSafeInteger(x) && x >= 0), `${id} ${v}`);
+    }
+    const p = e['allocations'];
+    if (p) assert.ok(p.known <= p.of && Object.keys(p.y).every(y => y >= meta.series['allocations'].start && y <= meta.series['allocations'].end), id);
+  }
+  const has = v => [...entries.values()].filter(e => e[v]).length;
+  assert.ok(has('opd-visits') > 10 && has('allocations') > 50, 'the new series reach some neighbourhoods');
+  assert.ok(meta.placed.permits.sharedOut > 0 && meta.series['allocations'].define[0].includes(String(meta.placed.permits.sharedMax)), 'the shared-point rule is stated');
 });
 
 test('the section reads in Thai and English, with no caveat words and one short provenance line', () => {
