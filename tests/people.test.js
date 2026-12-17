@@ -31,7 +31,7 @@ test('one people file per neighbourhood, every scale, and the meta file names it
   const {model} = load();
   const meta = readJSON('data/people/meta.json');
   assert.equal(meta.schema, 'citymeter-commercialdistrict-people/1');
-  assert.equal(meta.release, readJSON('package.json').version);
+  assert.equal(meta.release, readJSON('data/profile.json').meta.release, 'the same data release as the neighbourhood profiles');
   assert.equal(meta.parts.off.model.commit, '8e8d8be866f4307d581eb4d72cd64579c2724564', 'the Office file is pinned');
   assert.match(meta.parts.off.model.sha256, /^[0-9a-f]{64}$/);
   for (const k of ['stu', 'uni', 'fac', 'gov', 'off']) assert.ok(meta.parts[k].dataset && meta.parts[k].th && meta.parts[k].en, k);
