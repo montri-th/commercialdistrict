@@ -58,6 +58,33 @@ test('residents: model heading, source, translated values and the no-building st
   assert.doesNotMatch(empty, /trend-svg|measured_zero/);
 });
 
+function summaryFor(base, latest, lang) {
+  const population = values.map((value, i) => {
+    if (i < values.length - 24) return value;
+    return i < values.length - 12 ? base : latest;
+  });
+  const html = residentsSection({...pack, series: {...series, population}}, meta, {lang});
+  const summary = html.match(/<p class="trend-summary">([^<]+)<\/p>/)[1];
+  assert.ok(html.includes(`role="img" aria-label="${summary}"`), 'chart and visible summary use the same comparison');
+  return summary;
+}
+
+test('residents: two averages that round to the same hundred are shown to the nearest ten in Thai and English', () => {
+  assert.match(summaryFor(1249, 1200, 'th'), /ราว 1,200 คน จาก ราว 1,250 คน ใน 12 เดือนก่อน \(−3\.9%\)/);
+  assert.match(summaryFor(1249, 1200, 'en'), /about 1,200 people, from about 1,250 people over the previous 12 months \(−3\.9%\)/);
+});
+
+test('residents: a change within the same rounded ten shows the percentage alone in Thai and English', () => {
+  const th = summaryFor(1244, 1240, 'th');
+  const en = summaryFor(1244, 1240, 'en');
+  assert.match(th, /ต่างจาก 12 เดือนก่อน −0\.3%/);
+  assert.match(en, /changed −0\.3% compared with the previous 12 months/);
+  assert.doesNotMatch(th, /ราว|1,240/);
+  assert.doesNotMatch(en, /about|1,240/);
+  assert.match(summaryFor(0, 0, 'th'), /0 คน ทั้งสองช่วง/);
+  assert.match(summaryFor(0, 0, 'en'), /0 people in both periods/);
+});
+
 test('residents: the trend sits after the people tiles and before their attribution', () => {
   const html = peopleSection({}, {s: {}}, null, {residentsHTML: residentsSection(pack, meta), prov: '<p id="tile-source"></p>'});
   const tiles = html.indexOf('class="people-grid"');

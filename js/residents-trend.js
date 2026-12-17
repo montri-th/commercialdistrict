@@ -2,7 +2,7 @@
 import {aboutPeople} from './people.js';
 import {
   TREND_SCHEMA, chartHtml, chipsOf, chipsHtml, windowOf, direction, directionLabel, countsText,
-  reasonText, spanLabel, dateLabel, pctText, shiftPeriod, seriesOf, cellText,
+  reasonText, spanLabel, dateLabel, numberText, pctText, shiftPeriod, seriesOf, cellText,
 } from './shell/trend.js';
 
 const SCHEMA = 'citymeter-commercialdistrict-residents-trend/1';
@@ -46,11 +46,13 @@ export function residentsDoc(pack, meta, measure) {
   };
 }
 
-function estimate(value, lang) {
+function estimate(value, lang, nearestTen = false) {
   const e = lang === 'en';
   const unit = e ? 'people' : 'คน';
   if (value === 0) return `0 ${unit}`;
-  const amount = aboutPeople(Math.abs(value));
+  const magnitude = Math.abs(value);
+  const rounded = Math.round(magnitude / 10) * 10;
+  const amount = nearestTen ? (rounded && numberText(rounded, lang)) : aboutPeople(magnitude);
   if (!amount) return e ? 'under 10 people' : 'ไม่ถึง 10 คน';
   return `${e ? 'about' : 'ราว'} ${amount} ${unit}`;
 }
@@ -61,15 +63,30 @@ function reading(doc, at, chip, lang) {
   const heading = e ? 'Model estimate' : 'ค่าจากแบบจำลอง';
   const label = directionLabel(d, lang);
   if (d.state === 'insufficient') return `${heading} · ${label} (${reasonText(d, lang)})`;
-  const latest = estimate(d.latest.value, lang);
-  const base = estimate(d.base.value, lang);
-  const change = Number.isFinite(d.pct) ? pctText(d.pct)
+  let latest = estimate(d.latest.value, lang);
+  let base = estimate(d.base.value, lang);
+  if (latest === base) {
+    latest = estimate(d.latest.value, lang, true);
+    base = estimate(d.base.value, lang, true);
+  }
+  const hasPercent = Number.isFinite(d.pct);
+  const change = hasPercent ? pctText(d.pct)
     : `${d.delta < 0 ? '− ' : d.delta > 0 ? '+ ' : ''}${estimate(d.delta, lang)}`;
   const span = spanLabel(d.latest.start, d.latest.end, lang);
   const pairs = d.pairs < 12 ? (e ? `, using ${d.pairs} matched months` : ` เทียบ ${d.pairs} เดือนที่มีค่าทั้งสองปี`) : '';
+  let comparison;
+  if (latest !== base) {
+    comparison = e ? `${latest}, from ${base} over the previous 12 months (${change}${pairs})`
+      : `${latest} จาก ${base} ใน 12 เดือนก่อน (${change}${pairs})`;
+  } else if (hasPercent) {
+    comparison = e ? `changed ${change} compared with the previous 12 months${pairs}`
+      : `ต่างจาก 12 เดือนก่อน ${change}${pairs}`;
+  } else {
+    comparison = e ? `${latest} in both periods${pairs}` : `${latest} ทั้งสองช่วง${pairs}`;
+  }
   return e
-    ? `${heading} · 12-month average (${span}) ${latest}, from ${base} over the previous 12 months (${change}${pairs}) · ${label}, ${countsText(d, lang)}`
-    : `${heading} · เฉลี่ย 12 เดือนล่าสุด (${span}) ${latest} จาก ${base} ใน 12 เดือนก่อน (${change}${pairs}) · ${label} ${countsText(d, lang)}`;
+    ? `${heading} · 12-month average (${span}) ${comparison} · ${label}, ${countsText(d, lang)}`
+    : `${heading} · เฉลี่ย 12 เดือนล่าสุด (${span}) ${comparison} · ${label} ${countsText(d, lang)}`;
 }
 
 function sourceLine(meta, lang) {
