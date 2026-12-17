@@ -24,7 +24,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KINDS = ('people', 'records', 'logos', 'rings', 'residents')   # residents: the trend of 0.13.0
+KINDS = ('people', 'records', 'logos', 'rings', 'residents', 'places')   # residents: the trend of 0.13.0 · places: TS-101 (0.14.0)
 SCHEMA = 'citymeter-commercialdistrict-hood/1'
 HOOD = os.path.join(ROOT, 'data', 'hood')
 
