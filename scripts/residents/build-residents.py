@@ -58,6 +58,8 @@ def args():
     ap.add_argument('--only', default='', help='comma-separated neighbourhood ids: a trial on a few (the output says so)')
     ap.add_argument('--crossing', default='', help='rivers cache of scripts/crossing/rivers.py (outside the repository): across a river, through the crossings')
     ap.add_argument('--crossing-kinds', default='all', choices=('all', 'no-ferry'))
+    ap.add_argument('--shares', help='also write, outside the repository, each outline\'s share of the floor area of every '
+                    'subdistrict it takes people from (inside the outline only): the weights of the residents trend (0.13.0)')
     return ap.parse_args()
 
 
@@ -71,6 +73,8 @@ def main():
     a = args()
     outside_repo(a.repo, a.cache, '--cache')
     outside_repo(a.repo, a.out, '--out')
+    if a.shares:
+        outside_repo(a.repo, a.shares, '--shares')
     os.environ['RES_CACHE'] = os.path.abspath(a.cache)
     sys.path.insert(0, HERE)
     import crawl  # noqa: E402  (reads RES_CACHE at import)
@@ -221,6 +225,7 @@ def main():
 
     # ---- per neighbourhood
     out, no_buildings, grid, frames, xs = {}, {}, {}, {}, {}
+    sdi_a, shares = np.array(sdi, dtype=object), {}
     for r in rows:
         g = outl[r['id']]
         x0, y0, x1, y1 = g.bounds
@@ -231,6 +236,14 @@ def main():
         inside = shapely.contains_xy(g, lon[idx], lat[idx]) if len(idx) else np.zeros(0, bool)
         # no building of Building V4 inside: the model cannot say (None, “no building data here”), never 0
         o = {'in': int(round(float(people[idx][inside].sum()))) if inside.any() else None}
+        if a.shares:
+            # 0.13.0: the part of each subdistrict's floor area (production's total) that lies inside the outline; the
+            # residents of a month are then sum(share × the subdistrict's register of that month), the same model
+            fr = {}
+            for s_, g_ in zip(sdi_a[idx][inside], gfa[idx][inside]):
+                if sds[s_]['pop'] is not None and sds[s_]['gfa']:
+                    fr[s_] = fr.get(s_, 0.0) + float(g_) / sds[s_]['gfa']
+            shares[r['id']] = {k: round(v, 12) for k, v in sorted(fr.items())}
         if not inside.any():
             no_buildings.setdefault('in', []).append(r['id'])
         if reach:
@@ -336,6 +349,16 @@ def main():
         json.dump({'meta': meta, 'rows': out, **({'grid': grid} if grid else {}), **({'across': xs} if rivers is not None else {})}, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')
     print(f'wrote {a.out}: {len(out)} neighbourhoods · population month {month} · {len(used)} responses', flush=True)
+    if a.shares:
+        # keyed by production's subdistrict id: this file stays outside the repository like the residents file
+        os.makedirs(os.path.dirname(os.path.abspath(a.shares)), exist_ok=True)
+        with open(a.shares, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump({'meta': {'schema': 'citymeter-commercialdistrict-residents-shares/1', 'builtOn': a.built_on,
+                                'populationMonth': month, 'residents': os.path.basename(a.out),
+                                'responses': meta['responses'], 'responseCount': meta['responseCount']},
+                       'shares': shares}, f, ensure_ascii=False, separators=(',', ':'))
+            f.write('\n')
+        print(f'wrote {a.shares}: {len(shares)} outlines', flush=True)
     if differ:
         print(f'WARNING: {len(differ)} subdistricts whose popCount is not the register total of {month}', flush=True)
 

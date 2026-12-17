@@ -87,6 +87,10 @@
   --scale-count-3: #7DBAC0;
   --scale-count-4: #4C7A98;
   --scale-count-5: #213E70;
+  /* Fixed neutral chart surface and edges from the light foundation. */
+  --residents-plot-surface: #F6F7F3;
+  --residents-plot-grid: #DCE1DD;
+  --residents-plot-rule: #7D877F;
   --scale-count-ink-on-1: #182327;
   --scale-count-ink-on-2: #182327;
   --scale-count-ink-on-3: #182327;
