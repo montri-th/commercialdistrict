@@ -35,6 +35,7 @@ import {CONDO, ALL, resolveChosen, decodeRecords, condoDataset, decodeCondo, cel
 import {provinceLocator} from './provinces.js';
 import {contextSection, contextFile, contextDoc, validContext, viewFor} from './context-trends.js';
 import {residentsSection, validResidents} from './residents-trend.js';
+import {placesSection, validPlacesMeta, validPlaceEntry} from './place-history.js';
 import {buildMapStyle, basemapPalette, TILEJSON_URL, MASSING_BEFORE} from './shell/map-style.js';
 import {installMassing, outerRings, FOCUS_MIN_ZOOM} from './massing.js';
 import {decodeRail, installRailLayers, railTipHTML} from './rail.js';
@@ -85,6 +86,8 @@ const state = {
   // in · 1000 · 3000 · 5000, 1 km by default) and the map's tab (`f.map`: visit · work · res)
   people: new Map(), peopleLoading: new Set(), peopleErr: new Set(), peopleMeta: null, reach: DEFAULT_REACH, mapTab: DEFAULT_MAP,
   residents: {byId: new Map(), loading: new Set(), failed: new Set(), meta: null, measure: '', chip: ''},
+  // (0.14.0 · TS-101) place histories inside the outline: the places member of data/hood/<id>.json, data/places/meta.json once
+  places: {byId: new Map(), loading: new Set(), failed: new Set(), meta: null, view: '', chip: ''},
   // «ความเป็นย่าน» (0.7.10): data/character.json decoded once (null until it arrives), loading, failed
   character: null, characterLoading: false, characterErr: false,
   // (0.9.0) the profile of every neighbourhood (data/profile.json once): price level, who stands out, the most alike
@@ -233,7 +236,7 @@ function renderPanel() {
   const r = openRow();
   let html;
   if (r) {
-    html = renderNeighborhood(buildNeighborhood(state.model, r), state.model, {contextHTML: contextHTML(hoodAt(r)), inCompare: state.compare.includes(r.id), compareFull: state.compare.length >= COMPARE_MAX,
+    html = renderNeighborhood(buildNeighborhood(state.model, r), state.model, {contextHTML: placesHTML(r.id) + contextHTML(hoodAt(r)), inCompare: state.compare.includes(r.id), compareFull: state.compare.length >= COMPARE_MAX,
       fillOf: ds => (state.lens === ds.id ? fillOfRow(r) : ''), ctx: panelCtx(), recordsHTML: panelListHTML(state.records.get(r.id) ?? null, {open: state.recordsOpen}),
       around: state.around, distance: state.distance, venueLogo: id => state.logoShards.get(r.id)?.venues.get(id) || null,
       people: state.people.get(r.id) || null, peopleMeta: state.peopleMeta, peopleState: state.peopleErr.has(r.id) ? 'error' : 'loading', reach: state.reach, mapTab: state.mapTab,
@@ -253,7 +256,7 @@ function renderPanel() {
   view.innerHTML = html;
   if (kept) restorePlace(view, kept);
   watchMapNames(view);   // (0.7.2) the names over the round map, fitted at the width the panel draws it
-  if (r) { ensureLogos(r); ensurePeople(r); ensureResidents(r.id); ensureCharacter(); ensureProfile(); }
+  if (r) { ensureLogos(r); ensurePeople(r); ensureResidents(r.id); ensurePlaces(r.id); ensureCharacter(); ensureProfile(); }
   const mode = r ? 'neighborhood' : 'overview';
   view.dataset.mode = mode;
   $('panel').dataset.mode = mode;
@@ -277,6 +280,9 @@ function keepPlace(view) {
     else if (a.matches('#residents-trend [data-residents-measure]')) focus = `#residents-trend [data-residents-measure="${CSS.escape(a.dataset.residentsMeasure)}"]`;
     else if (a.matches('#residents-trend [data-trend-chip]')) focus = `#residents-trend [data-trend-chip="${CSS.escape(a.dataset.trendChip)}"]`;
     else if (a.matches('#residents-trend .trend-plot')) focus = '#residents-trend .trend-plot';
+    else if (a.matches('#place-history [data-place-view]')) focus = `#place-history [data-place-view="${CSS.escape(a.dataset.placeView)}"]`;
+    else if (a.matches('#place-history [data-trend-chip]')) focus = `#place-history [data-trend-chip="${CSS.escape(a.dataset.trendChip)}"]`;
+    else if (a.matches('#place-history .trend-plot')) focus = '#place-history .trend-plot';
     else if (a.dataset.action) focus = `[data-action="${CSS.escape(a.dataset.action)}"]${a.dataset.value != null ? `[data-value="${CSS.escape(a.dataset.value)}"]` : ''}`;
     else if (a.tagName === 'SUMMARY' && a.parentElement?.tagName === 'DETAILS') focus = {fold: foldKey(a.parentElement)};
   }
@@ -451,6 +457,34 @@ function ensureResidents(id) {
     .finally(() => { r.loading.delete(id); if (state.nb === id) renderPanel(); });
 }
 
+/**
+ * (0.14.0 · TS-101) Place histories inside the outline (js/place-history.js, the same file in Shopping Center): students
+ * by year, centres by the year they opened and the latest staff round of health facilities, from the places member of
+ * the neighbourhood's pack and one meta file. On failure the section says so with a retry; the rest of the panel stays.
+ */
+function placesHTML(id) {
+  const p = state.places;
+  return placesSection(p.byId.get(id), p.meta, {
+    title: {th: 'สถานที่ในย่านนี้เปลี่ยนไปอย่างไร', en: 'How the places in the neighbourhood have changed'},
+    scope: {th: 'ในขอบย่าน', en: 'inside the neighbourhood outline'},
+    view: p.view, chip: p.chip, lang: LANG, failed: p.failed.has(id)});
+}
+let placesMetaLoad;
+function ensurePlaces(id) {
+  const p = state.places;
+  if (p.byId.has(id) || p.loading.has(id) || p.failed.has(id)) return;
+  p.loading.add(id);
+  const meta = p.meta ?? (placesMetaLoad ??= fetchJSON(`data/places/meta.json${V()}`).finally(() => { placesMetaLoad = null; }));
+  Promise.all([meta, hoodPart(id, 'places')])
+    .then(([m, entry]) => {
+      if (!validPlacesMeta(m) || !validPlaceEntry(entry, m)) throw new Error('Invalid neighbourhood place history');
+      p.meta = m;
+      p.byId.set(id, entry);
+    })
+    .catch(error => { p.failed.add(id); partial('places'); console.warn('Place history unavailable', error); })
+    .finally(() => { p.loading.delete(id); if (state.nb === id) renderPanel(); });
+}
+
 /** «ความเป็นย่าน» (0.7.10): the three levels of every neighbourhood, once; on failure the section says so with a retry. */
 function ensureCharacter() {
   if (state.character || state.characterLoading || state.characterErr) return;
@@ -548,6 +582,17 @@ function onPanelAction(event) {
     document.querySelector(`#residents-trend [${attr}="${CSS.escape(value)}"]`)?.focus({preventScroll: true});
     return;
   }
+  // (0.14.0 · TS-101) the views of the place histories and their range chips
+  const placeView = event.target.closest('#place-history [data-place-view]');
+  const placeChip = event.target.closest('#place-history [data-trend-chip]');
+  if (placeView || placeChip) {
+    const attr = placeView ? 'data-place-view' : 'data-trend-chip';
+    const value = (placeView || placeChip).getAttribute(attr);
+    if (placeView) { state.places.view = value; state.places.chip = ''; } else state.places.chip = value;
+    renderPanel();
+    document.querySelector(`#place-history [${attr}="${CSS.escape(value)}"]`)?.focus({preventScroll: true});
+    return;
+  }
   // (0.12.0 · TS-68) the switch of the area's views and the range chips of the view on show
   const ctxView = event.target.closest('#ctx-trend [data-context-view]');
   const ctxChip = event.target.closest('#ctx-trend [data-trend-chip]');
@@ -576,6 +621,11 @@ function onPanelAction(event) {
     state.residents.failed.delete(state.nb);
     renderPanel();
     $('residents-trend-title')?.focus({preventScroll: true});
+  }
+  else if (action === 'places-retry' && state.nb) {
+    state.places.failed.delete(state.nb);
+    renderPanel();
+    $('place-history-title')?.focus({preventScroll: true});
   }
   else if (action === 'character-retry') { state.characterErr = false; renderPanel(); $('nb-character')?.focus({preventScroll: true}); }
   else if (action === 'around-jump') jumpToAround(value);
@@ -1686,6 +1736,7 @@ const PARTIAL = {
   'rail': ['ระบบราง', 'แผนที่ไม่แสดงแนวรถไฟฟ้าและสถานี ตัวเลขในแผงยังครบ', 'Rail', 'The map shows no rail lines or stations; the panel figures are complete'],
   'around': ['ตัวเลขขอบเดินถึง', 'แผงแสดงเฉพาะตัวเลขในย่าน ยังไม่มีตัวเลขขอบเดินถึงและระดับเทียบ', 'Walkable-edge figures', 'The panel shows the figures inside only, without the walkable edge or the levels'],
   'people': ['ตัวเลขคนและแผนที่รอบย่าน', 'แผงไม่แสดงตัวเลขคนและแผนที่รอบย่านของบางย่าน ตัวเลขอื่นยังครบ', 'People figures and round maps', 'The panel shows no people figures or round maps for some neighbourhoods; the other figures are complete'],
+  'places': ['ประวัติสถานที่ในย่าน', 'แผงไม่แสดงกราฟสถานที่ในย่านนี้ ตัวเลขอื่นในแผงยังครบ', 'Place histories', 'The panel shows no chart of the places in this neighbourhood; its other figures are complete'],
   'rings': ['แนวขอบเดินถึง', 'แผนที่ไม่แสดงแนวขอบเดินถึง ตัวเลขในแผงยังครบ', 'The walkable-edge line', 'The map does not draw the walkable-edge line; the panel figures are complete'],
 };
 function partial(key) {

@@ -1604,3 +1604,43 @@ At the owner's request the neighbourhood and the overview end with «พื้�
 - The district of a neighbourhood: `data/hood-districts.json`, built by `scripts/build-hood-districts.py` from Shopping Center's district polygons (Royal Thai Survey Department 2019 via OCHA ROAP / HDX and geoBoundaries, CC BY 3.0 IGO, each with the CityMETER production district code; the file pins the commit and the SHA-256 it read). The neighbourhood's reference point is placed in a district of its own province; a point on the shore within 3 km of its province's districts takes the nearest; a point on a provincial border keeps its province and takes the nearest district of it (the file names it under `border`); a point farther out — small islands the 2019 polygons leave out, such as Ko Phi Phi, Ko Samet and Ko Lan — is not placed (`unplaced`), and the panel reads the province.
 - Context for the place, never a figure about the neighbourhood: the files count people in the register, births, deaths, moves notified to house registers, people employed and electricity sold — not visitors, footfall, customers or sales.
 - The yearly views read the province and say so above the chart (“ข้อมูลระดับจังหวัด · …”); each view keeps one source line (source, the date it was read, unit, outline). A site without Administrative Area (its files answer 404) shows no section.
+
+## 25. Places inside the neighbourhood over time (0.14.0, 2026-12-17, time-series plan TS-101)
+
+At the owner's request, place-level series are added up from each place before any area total: the series a place
+carries is put in its research sheet first, then this page reads it and sums the places whose point stands inside the
+displayed outline (a point on the line counts). `scripts/build-place-history.py` (the same bytes in Shopping Center)
+writes `data/places/<id>.json` for every neighbourhood and `data/places/meta.json`; `scripts/pack-hoods.py` folds the
+loose files into `data/hood/<id>.json` (member `places`). Inputs stay outside the repository in `.cache/place-history`;
+the meta records each one's rows, bytes, SHA-256, where it came from and the day it was read.
+
+| Series | Places | Unit | Period | Input |
+| --- | --- | --- | --- | --- |
+| Students in OBEC schools | schools of type 111 | students | academic years 2007–2026 | students per school and year from CityMETER production's school dataset (School place-history research sheet, tab `01_PLACE_HISTORY_STUDENTS`), points from the School demo |
+| Students in every affiliation | every school | students | academic years 2022–2026 | the same rows; the source has every affiliation from 2022 only, so this line never joins the OBEC one |
+| Airport Rail Link station entries and exits | Airport Rail Link stations | entries and exits | months 2022-01 – 2026-03 | Department of Rail Transport passengers by station (Transit research sheet, tab `43_PLACE_HISTORY_RIDERSHIP`, read through a narrow copy whose row counts and figures were checked against the tab), points from the Transit demo by `canonicalStopId` |
+| Centers by year opened | shopping centers, community malls and outlets operating in the register | centers | the year each opened | the Shopping Center demo's register (`yearOpened` from its research sheet) |
+| Latest staff round | health facilities | full-time doctors, registered nurses | each facility's latest round | GIS Health personnel pages (Hospital research sheet, tab `27_HEALTH_STAFF_FACILITY_LATEST`, the same file Administrative Area reads), points from the Hospital demo |
+
+Rules:
+
+1. A value is the sum over the places with a figure in that period; the page says how many places it adds up and how
+   many stand inside. A place without a figure is left out of that value, never read as 0; a period without any is
+   `no_data`.
+2. Points are matched by id only (school uuid, the facility's main code, the station's canonical stop id, the venue
+   id), never by name. Each point's place is decided twice — the spatial index with `covered_by`, and an even-odd test
+   over every ring of the outline's bounding boxes — and the build stops when the two disagree away from an edge.
+3. Nothing is summed across neighbourhoods: two outlines that overlap each count the places inside them.
+4. The school source has no school in Bangkok. An outline wholly in Bangkok shows no student series and says the source
+   has no school there; one partly in Bangkok shows the schools outside it and says so.
+5. Centers by year opened are the centers operating today by the year they opened, not how many stood in a year (those
+   that closed are not known); a center without a year is counted apart.
+6. The staff round's dates differ by facility, so the line names the span of months; part-time doctors are left out
+   (they can be counted at several facilities).
+7. Only the Airport Rail Link has station figures in the source; a month in which a station has data on part of its days
+   is named under the chart.
+
+Housing-estate permits, condominium registrations, university students, hotel registrations and temple dates were
+collected place by place on 17 Dec 2026 but are not on this page: the permits and the university and hotel rows carry no
+id that places them (name candidates only), condominium points are display only by that dataset's own policy, and the
+temple register has no point.
