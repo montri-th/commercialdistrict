@@ -1,5 +1,10 @@
 # CityMETER Commercial District — verification
 
+## Release 0.17.0 — 25 ธ.ค. 2569: the area the neighbourhood sits in (local)
+
+- `npm test` — **315/315 passed** · new `tests/admin-units.test.js` (4): the file's contract, 904 of 907 neighbourhoods each in one unit of its own province (the three islands without), รังสิต–ฟิวเจอร์พาร์ค → เทศบาลนคร รังสิต (`PTE/M/03130301`), a khwaeng with its word
+- Not yet checked: the live page (not published yet)
+
 ## Release 0.10.3 — live (2026-11-30)
 
 - Merged as pull request #73, merge commit `e24c4e0`, 01:03.

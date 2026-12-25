@@ -1673,3 +1673,12 @@ Factory starts and closures and condominium registrations wait for a file from t
 point (0.16.0: the series the factory and company demos carry are counts by area, not points). The first version of this paragraph (0.14.0) said
 the permits carried no id that places them; they carry the record id the Housing Estate demo's records use (19,753 of
 19,846).
+
+## 26. The area the neighbourhood sits in (0.17.0, 2026-12-25, plan VP-05)
+
+- **What it shows:** the local government (อปท.) or Bangkok khwaeng that holds the neighbourhood's reference point, and its province, each a link into CityMETER · Administrative Area (`?at=<province>/<M|S>/<code>`, `?at=<province>`; `&lang=en` from the English page). Administrative Area's unit panel lists the neighbourhood back, so the two pages agree (1 > 2 > 3).
+- **File:** `data/admin-units.json` (schema `citymeter-admin-units/1`): `hoods` neighbourhood id → unit id, `units` unit id → [address, name, English name, kind]; the run's commit and the SHA-256 of Administrative Area's index in `source`. Written only by Administrative Area's `scripts/build-members.py --write-demos`.
+- **Rule:** the unit whose outline, as Administrative Area draws it, holds the reference point (`within`); a point no outline holds takes the nearest unit of the same province within 100 m; never by name. A neighbourhood may span several units: the section names the one that holds its reference point, the point «พื้นที่นี้เปลี่ยนไปอย่างไร» reads its district from too.
+- **Coverage (25 Dec 2026):** 904 of the 907 neighbourhoods; the three on islands no outline holds (CMN-TH-28F9B7D8E9, CMN-TH-B87F69B09D, CMN-TH-CB7D3EFAC5) show no section.
+- **Two outline sources:** the unit comes from Administrative Area's outlines, the district of the trends from Shopping Center's district polygons (`data/hood-districts.json`, §24). For 892 neighbourhoods both are known: the unit's district (Administrative Area's index) and the district polygon have the same name for 860; 32 differ, most of them reference points near a district border (คลองเตย and วัฒนา on Sukhumvit, for one) and a few spellings. So the section names the unit and the province, never a district beside the trends' one.
+- **Limits:** the outlines are CityMETER's for navigation, not legal boundaries; the section counts nothing.

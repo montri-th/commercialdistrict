@@ -71,6 +71,7 @@ npm test    # unit tests บนข้อมูลจริง (node --test)
 - **ภาษา:** ไทยเป็นต้นฉบับ English ด้วย `?lang=en` (ชื่อย่านคงเป็นไทยตามทะเบียน)
 - **ถามต่อใน Google:** ทุกมุมมองมีปุ่มถาม Google AI ด้วยคำถามที่ตรงกับสิ่งที่กำลังดู พร้อม Google Maps และ Street View · คำตอบของ Google ไม่ถูกนำมาเป็นข้อมูลในหน้านี้
 - **เส้นทาง:** ประเทศไทย › จังหวัด › ย่าน ใช้รหัสจังหวัดเดียวกับ CityMETER production (`?at=BKK`) · `?f.neighborhood=CMN-TH-0001` · `?f.show=luxurybrands` (`all` = ทุกชุดเท่ากัน) · `?f.kind=lodging` (`registry` · `lodging` · `screen` · `added`) · `?m=hotel` · `?cmp=…` · (0.4.0) `?f.around=400` หรือ `800` (ค่าเริ่มต้น “ในย่าน” ไม่เขียนลงที่อยู่)
+- **พื้นที่ที่ย่านตั้งอยู่ (0.17.0):** แผงย่านบอก อปท. หรือแขวงที่จุดอ้างอิงของย่านตั้งอยู่ และจังหวัด กดไปดูใน Administrative Area ได้ และหน่วยนั้นใน Administrative Area มีรายชื่อย่านนี้กลับมา (DATA_METHOD §26)
 
 ## ข้อมูล
 
