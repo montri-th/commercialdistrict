@@ -52,7 +52,11 @@ import {cueMarkup} from './cues.js';
 import {createCodec, createNavigator} from './shell/url.js';
 import {pageTitle} from './shell/title.js';
 import {LANG} from './shell/i18n.js';
+import {createMarket} from './shell/market.js';
+import {pageFreshness} from './shell/fresh-line.js';
 import {decodeLogoShard, logoPlate} from './logos.js';
+
+const freshness = pageFreshness();        // which source waits for its next round (data/freshness.json)
 
 const $ = id => document.getElementById(id);
 /** Release tag of this module (index.html import map) — also versions the data files fetched later. */
@@ -71,7 +75,7 @@ const announce = text => { $('announcement').textContent = text; };
 const state = {
   // (0.12.0 · TS-68) how the area has changed: the Administrative Area files loaded so far, the view and the range chip,
   // and the district each neighbourhood stands in (data/hood-districts.json)
-  context: {docs: new Map(), loading: new Set(), failed: new Set(), view: '', chip: '', hoods: null, hoodsState: ''},
+  context: {docs: new Map(), loading: new Set(), failed: new Set(), view: 'births-deaths', chip: '', hoods: null, hoodsState: ''},
   model: null, provincesGeo: null, outlines: null, outlineById: new Map(), locate: null,
   province: '', search: '', nb: '', lens: '', compare: [], view3d: true, page: 0,
   // records of the open neighbourhood (0.1.3): shards by neighbourhood id, the pins drawn (spots), the reader's pick
@@ -235,6 +239,15 @@ function renderCrumbs() {
 /* ---------- panel ---------- */
 const panelCtx = () => ({meta: state.model.meta, datasetCount: state.model.datasets.length});
 
+// Reading the market (shared shell, js/shell/market.js): the area on screen, or the whole country without one, or the neighbourhood that is open.
+const market = createMarket({fetchJSON, dataset: 'commercialdistrict'});
+/** An open neighbourhood has its cards, its surroundings and its hours above: the section adds the way to 2573 of the area it stands in. Without the file of the cards it answers itself. */
+function marketView() {
+  const r = openRow(), at = r && String(hoodAt(r)).split('/');
+  if (r) return {lon: r.ref[0], lat: r.ref[1], province: r.province, district: at[2]?.slice(0, 4) || '', hoodId: r.id, self: false, answer: state.lensCards.state === 'error', skip: ['around', 'inside', 'week']};
+  return {code: state.province || 'TH'};
+}
+
 function renderPanel() {
   const view = $('panel-view');
   renderCrumbs();
@@ -261,6 +274,7 @@ function renderPanel() {
   view.innerHTML = html;
   if (kept) restorePlace(view, kept);
   watchMapNames(view);   // (0.7.2) the names over the round map, fitted at the width the panel draws it
+  market.mount(view, marketView());
   if (r) { ensureLogos(r); ensurePeople(r); ensureResidents(r.id); ensurePlaces(r.id); ensureCharacter(); ensureProfile(); }
   const mode = r ? 'neighborhood' : 'overview';
   view.dataset.mode = mode;
@@ -1124,7 +1138,7 @@ function lensHTML(r) {
   if (s.state === 'idle') {
     s.state = 'loading';
     fetchJSON(`${LENS_CARDS_FILE}${V()}`, {timeout: 60000})
-      .then(json => { if (!validLensCards(json)) throw new Error('Invalid lens cards'); s.doc = json; s.state = 'ready'; })
+      .then(json => { if (!validLensCards(json)) throw new Error('Invalid lens cards'); s.doc = freshness.cards(json); s.state = 'ready'; })
       .catch(e => { s.state = 'error'; partial('lens-cards'); console.warn('lens cards', e); })
       .finally(() => renderPanel());
   }
@@ -1141,7 +1155,7 @@ function provinceHTML(code) {
   if (s.state === 'idle') {
     s.state = 'loading';
     fetchJSON(PROVINCE_FIGURES_FILE, {timeout: 60000})
-      .then(json => { if (!validProvinceFigures(json)) throw new Error('Invalid province figures'); s.doc = json; s.state = 'ready'; })
+      .then(json => { if (!validProvinceFigures(json)) throw new Error('Invalid province figures'); s.doc = freshness.figures(json); s.state = 'ready'; })
       .catch(e => { s.state = 'error'; console.warn('province figures', e); })
       .finally(() => renderPanel());
   }
