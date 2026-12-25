@@ -1,6 +1,6 @@
 # CityMETER Commercial District — verification
 
-## Release 0.20.1 — 25 ธ.ค. 2569: the projection cards follow Administrative Area 0.16.0 (local)
+## Release 0.20.2 — 25 ธ.ค. 2569: the projection cards follow Administrative Area 0.16.0 (local)
 
 - `node scripts/build-lens-cards.mjs --admin ../administrativearea` — against Administrative Area as published (0.15.0) `--check` gives the same bytes; built on the corrected projection, only the `ahead-*` cards change, at 601 of 907 neighbourhoods; every other card is the same · 5,986 cards (3,622 opportunities, 549 obstacles, 1,815 risks)
 - **Districts whose middle figure changes:** บางละมุง (37 neighbourhoods) +16.2 % → +7.3 % · ศรีราชา (5) −2.6 % → +5.8 %, from a risk to an opportunity · เมืองชลบุรี (7) +2.6 % → +2.8 % · เมืองกาญจนบุรี (4) −3.8 % → −2.5 % · ปลวกแดง (3) +20.6 % → +20.9 % · บ้านฉาง (3) +3.4 % → +3.6 % · นิคมพัฒนา (1) +31.3 % → +22.6 % · บ้านค่าย (1) +3.7 % → +3.9 % · เกาะสีชัง (1) +8.9 % → +9.2 % · สามร้อยยอด (1) −2.6 % → −2.5 % · ท่าม่วง (1) now a card, −2.8 % · บางแก้ว (1) and แกลง (1) no card any more: the wider range no longer says which way
