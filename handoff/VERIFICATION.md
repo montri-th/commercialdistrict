@@ -7,6 +7,13 @@
 - `npm test` — **352 passed, 1 skipped** (no checkout of the sibling demos for `nearby-proxies`)
 - Not yet checked: the live page (not published yet; it follows Administrative Area 0.16.0)
 
+## Releases 0.20.0 and 0.20.1 — live (2026-12-25)
+
+- **GitHub Pages:** `npm run handoff:manifest` 1,950 files at `1e4aaca` · `npm run verify:live` **1,850 ok, 0 failed** (0.20.1 is citymeter-shell 0.8.2 on 0.20.0; two earlier runs had one 503 each)
+- **citymeter.pages.dev:** `release.json` commercialdistrict 0.20.1 · `1e4aaca` · `20261225-r9` · Administrative Area 0.15.1 · Shopping Center 0.26.1; deploy run 51767193573 published, and its check of the delivered bytes failed because the cache still served the release before
+- **390 × 744 (an iframe on the live page), นิมมาน–เมญ่า, English:** 11 cards, the panel and the page do not scroll sideways, `window.__citymeterI18n.missing` empty
+- Not yet checked: the light theme on the live page, a real phone
+
 ## Release 0.20.0 — 25 ธ.ค. 2569: flooding and household income join the cards; districts alike per person too (local)
 
 - `npm test` — **353/353 passed** · `tests/lens-cards.test.js` (12), with `--check` of both files and the comparison with the page of the unit in Administrative Area 0.15.0
