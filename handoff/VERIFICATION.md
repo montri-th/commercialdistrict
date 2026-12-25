@@ -1,5 +1,17 @@
 # CityMETER Commercial District — verification
 
+## Release 0.20.0 — 25 ธ.ค. 2569: flooding and household income join the cards; districts alike per person too (local)
+
+- `npm test` — **353/353 passed** · `tests/lens-cards.test.js` (12), with `--check` of both files and the comparison with the page of the unit in Administrative Area 0.15.0
+- **The three demos read alike:** the flooding and the household-income card of every neighbourhood equal those on Administrative Area's page of the unit that holds it, except on a border where the neighbourhood stands in another district than its unit (34 of 904; two of them read another flooding card), and there each card names its own area
+- **`data/lens-cards.json`:** 907 neighbourhoods, 5,980 cards (3,618 opportunities, 549 obstacles, 1,813 risks); flooding at 200, household income up at 129 and down at 59; fewer than the districts alike 100 → 80, more 278 → 187
+- **Drawn locally** (headless Chromium): รังสิต–ฟิวเจอร์พาร์ค at 390 px, นิมมาน–เมญ่า at 1440 px in English and at 390 px in the dark theme — no sideways scroll, no text under 12 px, no word left untranslated; «จังหวัดนี้เทียบ 77 จังหวัด» with 6 groups and 55 rows
+- Not yet checked: the live page (not published yet)
+
+## Release 0.19.1 — live (2026-12-25)
+
+- Published on GitHub Pages, and on citymeter.pages.dev with 0.19.2 (deploy run 51760762729, publish and verify passed)
+
 ## Release 0.19.1 — 25 ธ.ค. 2569: the cards and the chosen data set no longer share a name (local)
 
 - **Found on the live page of 0.19.0** (the owner's Chrome, สยาม): the address read `m=[object Object]`. The cards' file sat in `state.lens`, which holds the data set that colours the outlines. Read again locally with `metric=hotel`: the block was missing (0 cards instead of 19).
