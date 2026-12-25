@@ -1,5 +1,14 @@
 # CityMETER Commercial District — verification
 
+## Release 0.18.0 — live (2026-12-25)
+
+- **GitHub Pages:** `npm run handoff:manifest` 1,941 files at `1e20642` · `npm run verify:live` **1,845 ok, 0 failed**
+- **citymeter.pages.dev:** deploy run 51732452115 (publish and verify passed) · `release.json` commercialdistrict 0.18.0 · `1e20642` · `20261225-r3` · Administrative Area 0.11.0 `f690c22` `20261225-r7` (the province figures file: schema `/2`, 77 provinces, 29 figures)
+- **The owner's Chrome (dark theme as he set it, 1710 px), รังสิต–ฟิวเจอร์พาร์ค:** «จังหวัดนี้เทียบ 77 จังหวัด» between «พื้นที่ที่ย่านตั้งอยู่» and «พื้นที่นี้เปลี่ยนไปอย่างไร»; the lead line “ไฟฟ้าบ้านต่อคน · อันดับ 4 · GPP · อันดับ 5 · ธุรกิจจดใหม่ต่อพันคน · อันดับ 5 · ผู้มีงานทำ · อันดับ 6”; four groups (10 · 5 · 6 · 8), the first two open; the link into Administrative Area's Pathum Thani
+- **English:** “This province among the 77 provinces”, 29 rows, `window.__citymeterI18n.missing` empty with every fold open, Thai source names inside `lang="th"`
+- **390 × 744 (an iframe on the live page, the sheet full, every fold open):** the panel does not scroll sideways; no text under 12 px; group heads 44 px tall
+- Not checked: the light theme on the live page (checked locally; the owner's theme is left as it is), a physical phone
+
 ## Release 0.18.0 — 25 ธ.ค. 2569: the province among the 77 provinces (local)
 
 - `npm test` — **321/321 passed** · new `tests/province-context.test.js` (6): the file's contract, the figure text, the lead line, the rows and folds, the English page, and the module's bytes equal to Shopping Center's
