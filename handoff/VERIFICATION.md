@@ -2,19 +2,26 @@
 
 ## Release 0.21.0 — 25 ธ.ค. 2569: access by road, Bangkok's survey places and household spending join the cards (local)
 
-- `npm test` — **354/354 passed**, with `--check` of `data/nearby-proxies.json` and `data/lens-cards.json`
+- `npm test` — **367/367 passed** (merged with 0.20.4), with `--check` of `data/nearby-proxies.json` and `data/lens-cards.json`
 - **6,785 cards** (3,890 opportunities, 1,080 obstacles, 1,815 risks) at 907 neighbourhoods · `drive-high` 171 · `drive-low` 184 · `one-way` 170 · `junction-high` 13 → 110 · `tight` 177 · every other card as in 0.20.2
 - **Access by road** is read from CityMETER Road Accessibility's own files, checked against the SHA-256 its release lists: 904 of 907 neighbourhoods have a reading; Walking Street in South Pattaya reads 0 (the source has no way for cars) and has no card
 - **The three demos read alike:** flooding, household income and household spending equal Administrative Area 0.17.0's page of the unit that holds the neighbourhood
 - **Drawn locally** (headless Chromium): รังสิต–ฟิวเจอร์พาร์ค at 390 px and สยาม at 390 px in English and the dark theme — no sideways scroll, no text under 12 px, no word left untranslated; «จังหวัดนี้เทียบ 77 จังหวัด» with 6 groups
 - Not yet checked: the live page (not published yet)
 
+## Release 0.20.2 — live (2026-12-25)
+
+- **GitHub Pages:** `npm run handoff:manifest`, then `npm run verify:live` **1,850 ok, 0 failed** at `1f3aac0`
+- **citymeter.pages.dev:** `release.json` commercialdistrict 0.20.2 · `1f3aac0` · `20261225-r30` · Administrative Area 0.16.0 · Shopping Center 0.26.2; deploy run 51774470061, 300 of 300 checks of the live pages passed
+- **The owner's Chrome, a neighbourhood of อำเภอศรีราชา (CMN-TH-22C5D916FC):** the projection card reads +5.8 %, range 345,000–358,000, among the opportunities · 6 opportunities, 1 obstacle, 2 risks · 55 figures in six groups under «จังหวัดนี้เทียบ 77 จังหวัด» · nothing untranslated, no console error · the same card on github.io
+- **The methods tab of the registry** names 0.20.2 (DV-33 brought up to date, DV-34 new), read back cell by cell
+- Not checked: a real phone, Safari, Firefox
+
 ## Release 0.20.2 — 25 ธ.ค. 2569: the projection cards follow Administrative Area 0.16.0 (local)
 
 - `node scripts/build-lens-cards.mjs --admin ../administrativearea` — against Administrative Area as published (0.15.0) `--check` gives the same bytes; built on the corrected projection, only the `ahead-*` cards change, at 601 of 907 neighbourhoods; every other card is the same · 5,986 cards (3,622 opportunities, 549 obstacles, 1,815 risks)
 - **Districts whose middle figure changes:** บางละมุง (37 neighbourhoods) +16.2 % → +7.3 % · ศรีราชา (5) −2.6 % → +5.8 %, from a risk to an opportunity · เมืองชลบุรี (7) +2.6 % → +2.8 % · เมืองกาญจนบุรี (4) −3.8 % → −2.5 % · ปลวกแดง (3) +20.6 % → +20.9 % · บ้านฉาง (3) +3.4 % → +3.6 % · นิคมพัฒนา (1) +31.3 % → +22.6 % · บ้านค่าย (1) +3.7 % → +3.9 % · เกาะสีชัง (1) +8.9 % → +9.2 % · สามร้อยยอด (1) −2.6 % → −2.5 % · ท่าม่วง (1) now a card, −2.8 % · บางแก้ว (1) and แกลง (1) no card any more: the wider range no longer says which way
 - `npm test` — **352 passed, 1 skipped** (no checkout of the sibling demos for `nearby-proxies`)
-- Not yet checked: the live page (not published yet; it follows Administrative Area 0.16.0)
 
 ## Releases 0.20.0 and 0.20.1 — live (2026-12-25)
 
