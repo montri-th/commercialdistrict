@@ -1,5 +1,12 @@
 # CityMETER Commercial District — verification
 
+## Release 0.17.0 — live (2026-12-25)
+
+- **GitHub Pages:** `npm run handoff:manifest` 1,939 files at `90a0a65` · `npm run verify:live` **1,844 ok, 0 failed**
+- **citymeter.pages.dev:** `release.json` commercialdistrict 0.17.0 · `90a0a65` · `20261225-r2`
+- **The owner's Chrome (dark theme as he set it):** รังสิต–ฟิวเจอร์พาร์ค, desktop 1710 px, English — “The area the neighbourhood sits in · In Administrative Area: เทศบาลนคร รังสิต · Pathum Thani”, both links with `lang=en`, `__citymeterI18n.missing` empty · 390 × 744 (an iframe on our own page), Thai: at rest the sheet shows its head only, as every section; opened full, «พื้นที่ที่ย่านตั้งอยู่» stands right before «พื้นที่นี้เปลี่ยนไปอย่างไร» on one line of links, and `#panel` does not scroll sideways
+- Not checked: the light theme (the owner's theme is left as it is), a physical phone
+
 ## Release 0.17.0 — 25 ธ.ค. 2569: the area the neighbourhood sits in (local)
 
 - `npm test` — **315/315 passed** · new `tests/admin-units.test.js` (4): the file's contract, 904 of 907 neighbourhoods each in one unit of its own province (the three islands without), รังสิต–ฟิวเจอร์พาร์ค → เทศบาลนคร รังสิต (`PTE/M/03130301`), a khwaeng with its word
