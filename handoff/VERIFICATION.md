@@ -1,5 +1,14 @@
 # CityMETER Commercial District — verification
 
+## Release 0.19.0 — 25 ธ.ค. 2569: opportunities, obstacles and risks (local)
+
+- `npm test` — **351/351 passed** · `tests/lens-cards.test.js` (10), with `--check` of both files against the checkouts of Administrative Area and the sibling demos
+- **`data/lens-cards.json`:** 907 neighbourhoods, every one with a card, 5,703 cards (3,509 opportunities, 640 obstacles, 1,554 risks)
+- **`data/nearby-proxies.json`:** a counted road of 10,000 vehicles a day or more within 200 m of the outline at 277 neighbourhoods, a Bangkok junction at 21, stations being built within 1 km at 61, an expropriation decree in term within 200 m at 37, a new road being built within 5 km at 65; 345 districts
+- **Found and fixed before the release:** the first reader joined the counts to the road lines by `row`, which is the sheet's row, and put Buriram's Highway 24 beside Lat Phrao; the join is by record id, with a test at Rangsit (Highway 1)
+- **Drawn locally** (headless Chromium): สยาม and รังสิต–ฟิวเจอร์พาร์ค at 390 and 1440 px, Thai and English — no text under 12 px in the block, every fold 44 px tall or more, no word left untranslated; two wide tables that pushed the panel by 4 and 62 px now scroll in their own box
+- Not yet checked: the live page (not published yet)
+
 ## Release 0.18.0 — live (2026-12-25)
 
 - **GitHub Pages:** `npm run handoff:manifest` 1,941 files at `1e20642` · `npm run verify:live` **1,845 ok, 0 failed**
