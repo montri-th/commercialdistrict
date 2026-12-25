@@ -35,7 +35,8 @@ import {CONDO, ALL, resolveChosen, decodeRecords, condoDataset, decodeCondo, cel
 import {provinceLocator} from './provinces.js';
 import {contextSection, contextFile, contextDoc, validContext, viewFor} from './context-trends.js';
 import {residentsSection, validResidents} from './residents-trend.js';
-import {validAdminUnits, adminSectionHTML} from './admin-units.js';
+import {validAdminUnits, adminSectionHTML, adminHref} from './admin-units.js';
+import {PROVINCE_FIGURES_FILE, validProvinceFigures, provinceFiguresHTML} from './province-context.js';
 import {placesSection, validPlacesMeta, validPlaceEntry} from './place-history.js';
 import {buildMapStyle, basemapPalette, TILEJSON_URL, MASSING_BEFORE} from './shell/map-style.js';
 import {installMassing, outerRings, FOCUS_MIN_ZOOM} from './massing.js';
@@ -237,7 +238,7 @@ function renderPanel() {
   const r = openRow();
   let html;
   if (r) {
-    html = renderNeighborhood(buildNeighborhood(state.model, r), state.model, {contextHTML: placesHTML(r.id) + adminHTML(r) + contextHTML(hoodAt(r)), inCompare: state.compare.includes(r.id), compareFull: state.compare.length >= COMPARE_MAX,
+    html = renderNeighborhood(buildNeighborhood(state.model, r), state.model, {contextHTML: placesHTML(r.id) + adminHTML(r) + provinceHTML(r.province) + contextHTML(hoodAt(r)), inCompare: state.compare.includes(r.id), compareFull: state.compare.length >= COMPARE_MAX,
       fillOf: ds => (state.lens === ds.id ? fillOfRow(r) : ''), ctx: panelCtx(), recordsHTML: panelListHTML(state.records.get(r.id) ?? null, {open: state.recordsOpen}),
       around: state.around, distance: state.distance, venueLogo: id => state.logoShards.get(r.id)?.venues.get(id) || null,
       people: state.people.get(r.id) || null, peopleMeta: state.peopleMeta, peopleState: state.peopleErr.has(r.id) ? 'error' : 'loading', reach: state.reach, mapTab: state.mapTab,
@@ -1108,6 +1109,24 @@ function adminHTML(r) {
   if (!a.doc) return '';
   const pn = provinceName(r.province);
   return adminSectionHTML(r, a.doc, {provinceLabel: L(r.province === 'BKK' || /^กรุงเทพ/.test(pn) ? pn : `จังหวัด${pn}`, pn), en: LANG === 'en'});
+}
+/**
+ * (0.18.0 · VP-02) «จังหวัดนี้เทียบ 77 จังหวัด»: the province's figures against the 77 provinces from Administrative Area
+ * (js/province-context.js, the same file in Shopping Center). Read once by URL, as the area trends; a site without
+ * Administrative Area shows no block.
+ */
+function provinceHTML(code) {
+  const s = state.pfig || (state.pfig = {doc: null, state: 'idle'});
+  if (s.state === 'idle') {
+    s.state = 'loading';
+    fetchJSON(PROVINCE_FIGURES_FILE, {timeout: 60000})
+      .then(json => { if (!validProvinceFigures(json)) throw new Error('Invalid province figures'); s.doc = json; s.state = 'ready'; })
+      .catch(e => { s.state = 'error'; console.warn('province figures', e); })
+      .finally(() => renderPanel());
+  }
+  if (!s.doc || !code) return '';
+  const pn = provinceName(code);
+  return provinceFiguresHTML(s.doc, code, {lang: LANG, name: L(code === 'BKK' || /^กรุงเทพ/.test(pn) ? pn : `จังหวัด${pn}`, pn), href: adminHref(code, LANG === 'en')});
 }
 /** A place's name in the page's language: the country, a province, or a district of the placement file. */
 function contextName(at) {

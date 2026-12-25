@@ -1,5 +1,12 @@
 # CityMETER Commercial District — verification
 
+## Release 0.18.0 — 25 ธ.ค. 2569: the province among the 77 provinces (local)
+
+- `npm test` — **321/321 passed** · new `tests/province-context.test.js` (6): the file's contract, the figure text, the lead line, the rows and folds, the English page, and the module's bytes equal to Shopping Center's
+- **Drawn locally** (headless Chromium, with Administrative Area's 0.11.0 file beside it): รังสิต–ฟิวเจอร์พาร์ค, English — the block between “The area the neighbourhood sits in” and the trends; four groups (10 · 5 · 6 · 8 figures), the first two open; `window.__citymeterI18n.missing` empty
+- **390 × 744, every fold open:** the panel does not scroll sideways; no text under 12 px; group heads 44–45 px tall
+- Not yet checked: the live page (not published yet)
+
 ## Release 0.17.0 — live (2026-12-25)
 
 - **GitHub Pages:** `npm run handoff:manifest` 1,939 files at `90a0a65` · `npm run verify:live` **1,844 ok, 0 failed**
