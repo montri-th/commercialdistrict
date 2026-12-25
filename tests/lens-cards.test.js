@@ -183,6 +183,16 @@ test('the page: the block opens the neighbourhood’s context, and its file is o
   assert.match(read('styles.css'), /\.lens-card > summary \{ min-height: 44px;/);
 });
 
+test('the cards keep a name of their own beside the data set that colours the outlines (0.19.1)', () => {
+  // 0.19.0 put the cards' file into `state.lens`, the chosen data set: the address read m=[object Object], and the block
+  // disappeared as soon as a reader coloured the outlines.
+  const app = read('js/app.js');
+  assert.match(app, /lensCards: \{doc: null, state: 'idle'\},/);
+  assert.match(app, /const s = state\.lensCards;/);
+  const writes = [...app.matchAll(/state\.lens\s*=(?!=)\s*([^;\n]+)/g)].map(m => m[1].trim());
+  assert.deepEqual(writes, ["state.model.dsById.has(id) ? id : ''", "state.model.dsById.has(p.get('metric')) ? p.get('metric') : ''"], 'state.lens only ever holds the id of a data set, or nothing');
+});
+
 test('one module in both demos', {skip: fs.existsSync(path.resolve(ROOT, '../shoppingcenter/js/lens-cards.js')) ? false : 'Shopping Center does not carry the module beside this repository'}, () => {
   for (const f of ['js/lens-cards.js', 'scripts/nearby-cards.mjs', 'scripts/build-nearby-proxies.mjs']) assert.equal(read(f), fs.readFileSync(path.resolve(ROOT, '../shoppingcenter', f), 'utf8'), f);
 });

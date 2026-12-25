@@ -93,6 +93,8 @@ const state = {
   places: {byId: new Map(), loading: new Set(), failed: new Set(), meta: null, view: '', chip: ''},
   // «ความเป็นย่าน» (0.7.10): data/character.json decoded once (null until it arrives), loading, failed
   character: null, characterLoading: false, characterErr: false,
+  // (0.19.0) the evidence cards «โอกาส อุปสรรค ความเสี่ยง» (data/lens-cards.json once, when a panel first asks for it)
+  lensCards: {doc: null, state: 'idle'},
   // (0.9.0) the profile of every neighbourhood (data/profile.json once): price level, who stands out, the most alike
   profile: null, profileLoading: false, profileErr: false,
   map: null, loaded: false, mapTheme: '', initialCameraDone: false, tileTemplate: '', budget: null,
@@ -1118,7 +1120,7 @@ function adminHTML(r) {
  * fixed rule. Loaded once; a failure is said once and the panel goes on.
  */
 function lensHTML(r) {
-  const s = state.lens || (state.lens = {doc: null, state: 'idle'});
+  const s = state.lensCards; // its own name: `state.lens` is the data set that colours the outlines (0.19.1)
   if (s.state === 'idle') {
     s.state = 'loading';
     fetchJSON(`${LENS_CARDS_FILE}${V()}`, {timeout: 60000})
