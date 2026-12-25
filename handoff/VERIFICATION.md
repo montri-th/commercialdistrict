@@ -1,5 +1,14 @@
 # CityMETER Commercial District — verification
 
+## Release 0.21.0 — 25 ธ.ค. 2569: access by road, Bangkok's survey places and household spending join the cards (local)
+
+- `npm test` — **367/367 passed** (merged with 0.20.4), with `--check` of `data/nearby-proxies.json` and `data/lens-cards.json`
+- **6,785 cards** (3,890 opportunities, 1,080 obstacles, 1,815 risks) at 907 neighbourhoods · `drive-high` 171 · `drive-low` 184 · `one-way` 170 · `junction-high` 13 → 110 · `tight` 177 · every other card as in 0.20.2
+- **Access by road** is read from CityMETER Road Accessibility's own files, checked against the SHA-256 its release lists: 904 of 907 neighbourhoods have a reading; Walking Street in South Pattaya reads 0 (the source has no way for cars) and has no card
+- **The three demos read alike:** flooding, household income and household spending equal Administrative Area 0.17.0's page of the unit that holds the neighbourhood
+- **Drawn locally** (headless Chromium): รังสิต–ฟิวเจอร์พาร์ค at 390 px and สยาม at 390 px in English and the dark theme — no sideways scroll, no text under 12 px, no word left untranslated; «จังหวัดนี้เทียบ 77 จังหวัด» with 6 groups
+- Not yet checked: the live page (not published yet)
+
 ## Release 0.20.2 — live (2026-12-25)
 
 - **GitHub Pages:** `npm run handoff:manifest`, then `npm run verify:live` **1,850 ok, 0 failed** at `1f3aac0`

@@ -108,6 +108,9 @@ test('the fixed rule holds on every card', () => {
       if (k === 'flood-seen') assert.ok((c[2] >= 5 || c[4] >= 25) && c[2] <= 14, `${id}: ${k}`);
       if (k === 'inc-up') assert.ok(c[5] > c[3] && c[5] > 1.02 * c[4], `${id}: ${k}`);
       if (k === 'inc-down') assert.ok(c[5] < 0.98 * c[3] && c[5] < 0.98 * c[4], `${id}: ${k}`);
+      if (k === 'tight') assert.ok(c[2] === Math.round(100 * c[3] / c[4]) && c[5] >= 1 && c[5] <= 7, `${id}: ${k}`);
+      if (k === 'drive-high' || k === 'drive-low') assert.ok(c[2] > 0 && c[2] <= 100, `${id}: ${k}`);
+      if (k === 'one-way') assert.ok(c[3] - c[2] >= 10 && c[3] <= 100, `${id}: ${k}`);
       if (k.startsWith('inres-')) { assert.ok(c[1] > 2, `${id}: ${k}`); assert.ok(k === 'inres-up' ? c[4] > c[3] : c[4] < c[3], `${id}: ${k} direction`); }
     }
     const order = list.map(c => doc.lenses.findIndex(l => l.id === rules[c[0]].lens));
@@ -137,12 +140,36 @@ test('what the sibling demos say near a neighbourhood: named commits, real joins
   assert.match(rules['peers-few'].next.th, /ทะเบียนยังไม่ครบ/);
   assert.match(rules['peers-few'].when.th, /ทั้งเมื่อนับเป็นจำนวนและเมื่อหารด้วยคนในทะเบียน/);
   assert.match(rules['flood-seen'].next.th, /ไม่ใช่ระดับความเสี่ยงของทางการ/);
+  // spending close to income is an obstacle, never spending power
+  assert.equal(rules.tight.lens, 'obstacle');
+  assert.match(rules.tight.next.th, /ไม่ใช่เงินออมหรือหนี้ของลูกค้าร้านใด/);
   assert.ok(!/ร้านอาหาร/.test(rules['peers-few'].when.th), 'a register without most provinces is never compared');
   for (const k of ['ahead-up', 'ahead-down', 'ahead-work-up', 'ahead-work-down']) assert.match(rules[k].basis.th, /8 ใน 10 ครั้งเมื่อทดสอบกับอดีต/);
 });
 
+/** How much of the 3 km circle can drive to the place: CityMETER Road Accessibility's own reading, the same words in the three demos. */
+test('access by road: the top and the bottom fifth of the set, with the source and its terms on the card', () => {
+  const near = JSON.parse(read('data/nearby-proxies.json')), v = Object.entries(near.places).filter(([, p]) => p.a).map(([id, p]) => [id, p.a]);
+  assert.ok(v.length > 880, `${v.length} places read`);
+  assert.equal(near.access.license, 'ODbL-1.0');
+  for (const k of ['drive-high', 'drive-low', 'one-way']) {
+    assert.equal(rules[k].state, 'modelled');
+    assert.match(rules[k].basis.th, /OpenStreetMap contributors, ODbL/);
+    assert.match(rules[k].basis.th, /ไม่ใช่เวลาเดินทาง/);
+  }
+  assert.equal(rules['drive-low'].lens, 'obstacle');
+  const shares = v.map(([, a]) => a[0]).filter(x => x > 0).sort((a, b) => a - b);
+  const level = x => (100 * (shares.filter(y => y < x).length + shares.filter(y => y === x).length / 2)) / shares.length;
+  for (const [id, a] of v) {
+    const has = k => (doc.places[id] || []).some(c => c[0] === k);
+    // 0 says the source has no way for cars to come: a sentence of the demo, never a card
+    assert.equal(has('drive-high'), a[0] > 0 && Math.round(level(a[0]) * 10) / 10 >= 80, id);
+    assert.equal(has('drive-low'), a[0] > 0 && Math.round(level(a[0]) * 10) / 10 < 20, id);
+  }
+});
+
 /** The three demos say one thing of one area: a neighbourhood's card and the page of the unit that holds it (Administrative Area) read alike. */
-test('flooding and household income read the same here and on Administrative Area’s page of the unit', {skip: sideBySide ? false : 'Administrative Area is not checked out beside this repository'}, async () => {
+test('flooding, household income and spending read the same here and on Administrative Area’s page of the unit', {skip: sideBySide ? false : 'Administrative Area is not checked out beside this repository'}, async () => {
   const {areaCards, districtCode} = await import(pathToFileURL(path.join(ADMIN, 'js/area-cards.js')).href), own = JSON.parse(read('data/hood-districts.json')).map;
   const theirs = JSON.parse(fs.readFileSync(path.join(ADMIN, 'data/lens-cards.json'), 'utf8')), units = JSON.parse(read('data/admin-units.json'));
   const pick = (list, id) => list.find(c => c[0] === id);
@@ -154,7 +181,7 @@ test('flooding and household income read the same here and on Administrative Are
     const [province, kind, code] = unit.split('/');
     if (own[id] !== `${province}/D/${districtCode(kind, code)}`) { border++; continue; }
     const there = areaCards(theirs, unit);
-    for (const k of ['flood-seen', 'inc-up', 'inc-down']) {
+    for (const k of ['flood-seen', 'inc-up', 'inc-down', 'tight']) {
       const a = pick(list, k), b = pick(there, k);
       assert.equal(Boolean(a), Boolean(b), `${id}: ${k}`);
       if (a) { assert.deepEqual(a.slice(2), b.slice(2), `${id}: ${k}`); read_++; }
