@@ -1,5 +1,12 @@
 # CityMETER Commercial District — verification
 
+## Release 0.19.3 — 25 ธ.ค. 2569: the projection cards follow Administrative Area 0.14.0 (local)
+
+- `node scripts/build-lens-cards.mjs --admin ../administrativearea` — against the projection published now `--check` gives the same bytes; built on the corrected one, only the `ahead-*` cards change, at 601 of 907 neighbourhoods; every other card is the same · 5,709 cards (3,513 opportunities, 640 obstacles, 1,556 risks)
+- **Districts whose middle figure changes:** บางละมุง (37 neighbourhoods) +16.2 % → +7.3 % · ศรีราชา (5) −2.6 % → +5.8 %, from a risk to an opportunity · นิคมพัฒนา (1) +31.3 % → +22.6 % · เมืองกาญจนบุรี (4) −3.8 % → −2.5 % · ท่าม่วง (1) now a card of all ages, −2.8 % · ปลวกแดง (3) 20.6 % → 20.9 % · บางแก้ว (1) no card, its range holds today's figure; the others change at the ends of the range, which is wider
+- `npm test` — **351 passed, 1 skipped** (no checkout of the sibling demos for `nearby-proxies`)
+- Not yet checked: the live page (not published yet; it follows Administrative Area 0.14.0)
+
 ## Release 0.19.1 — 25 ธ.ค. 2569: the cards and the chosen data set no longer share a name (local)
 
 - **Found on the live page of 0.19.0** (the owner's Chrome, สยาม): the address read `m=[object Object]`. The cards' file sat in `state.lens`, which holds the data set that colours the outlines. Read again locally with `metric=hotel`: the block was missing (0 cards instead of 19).
