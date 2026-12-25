@@ -46,7 +46,7 @@ Rules (DATA_METHOD.md):
   * A neighbourhood is ranked for a dataset when it holds at least MIN_COUNT records (the peers are the neighbourhoods
     of the covered provinces that also hold MIN_COUNT); the rank is by density, ties share the better rank.
 """
-import argparse, hashlib, json, math, os, re, subprocess, sys, tempfile
+import argparse, hashlib, html, json, math, os, re, subprocess, sys, tempfile
 from types import SimpleNamespace
 from collections import Counter, defaultdict
 from datetime import date
@@ -184,8 +184,8 @@ def pos(v):
 
 
 def txt(v):
-    """A published name as one line of plain text ('' for none)."""
-    return ' '.join(str(v).split()) if isinstance(v, str) and v.strip() else ''
+    """A published name as one line of plain text ('' for none); a sign a web page wrote as a code («&amp;») is the sign again."""
+    return ' '.join(html.unescape(str(v)).split()) if isinstance(v, str) and v.strip() else ''
 
 
 # ---------------------------------------------------------------------------------------------------------------- read
