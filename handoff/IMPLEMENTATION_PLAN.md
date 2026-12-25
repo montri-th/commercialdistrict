@@ -100,6 +100,6 @@ AC01–AC17 ใน `implementation-plan.json`: tests ผ่านบนข้อ
 The owner's yardstick of 25 Dec 2026 09:27 (demand and spending power at every scale, the 7 × 24 dayparts, opportunities · obstacles · risks, trends and a forecast) and his split of 09:55: the shared market module (people, dayparts, competition, complements, forecast) is the time-series work's; the links across scales, the figures across demos, the area trends and the opportunity, obstacle and risk cards are this work's. The full table VP-01 … VP-12 is in Shopping Center's `handoff/IMPLEMENTATION_PLAN.md`. This page:
 
 1. **VP-05 (0.17.0):** «พื้นที่ที่ย่านตั้งอยู่» with links into Administrative Area — done.
-2. **VP-02:** the province against the 77 provinces, from Administrative Area's file (VP-01).
-3. **VP-07:** evidence cards of opportunities, obstacles and risks (the Location Intelligence Profile's lenses, no score), after Shopping Center, reading the shared market module where it fits.
+2. **VP-02 (0.18.0):** «จังหวัดนี้เทียบ 77 จังหวัด» — 29 province figures in four groups from Administrative Area's file (VP-01, its release 0.11.0), widened at the owner's word of 11:40 (proxies from every dataset we hold, used to the full) — done. Household income and expenditure by province join when the time-series work publishes its file.
+3. **VP-07:** evidence cards of opportunities, obstacles and risks (the Location Intelligence Profile's lenses, no score), after Shopping Center, reading the shared market module where it fits. By the owner's word of 11:40 the cards read proxies from every dataset around the neighbourhood.
 4. **VP-12:** after every release ChatGPT brings the registry's `30_DEMO_DATAVIZ_METHODS` to the release, read back by Claude.
