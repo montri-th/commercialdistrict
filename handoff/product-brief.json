@@ -3,7 +3,7 @@
   "schemaVersion": "1.5.0",
   "documentType": "product-brief",
   "productId": "citymeter-commercialdistrict",
-  "productVersion": "0.19.3",
+  "productVersion": "0.20.1",
   "updatedOn": "2026-11-27",
   "datasetCheckedOn": "2026-11-16",
   "language": "th",
@@ -166,7 +166,7 @@
     "states": "ranked · few · starred · edge · zero · out (js/levels.js#CELL_KINDS), each with a mark that is not colour"
   },
   "delivery": {
-    "cacheTag": "?v=20261225-r8",
+    "cacheTag": "?v=20261225-r9",
     "shell": "citymeter-shell 0.7.4 (shared trend renderer)"
   }
 }

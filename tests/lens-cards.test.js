@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {LENS_CARDS_SCHEMA, validLensCards, lensCardsHTML, lensCardsOf, lensCardText} from '../js/lens-cards.js';
 import {decodeData, setProvinces} from '../js/model.js';
 
@@ -19,7 +19,7 @@ const doc = JSON.parse(read('data/lens-cards.json'));
 const rules = Object.fromEntries(doc.rules.map(r => [r.id, r]));
 const THAI = /[\u0E00-\u0E7F]/;
 const ADMIN = path.resolve(ROOT, '../administrativearea');
-const sideBySide = fs.existsSync(path.join(ADMIN, 'data/context/province-figures.json'));
+const sideBySide = fs.existsSync(path.join(ADMIN, 'data/context/province-figures.json')) && fs.existsSync(path.join(ADMIN, 'data/lens-cards.json'));
 
 test('the file is a fresh build of the data it reads', {skip: sideBySide ? false : 'Administrative Area is not checked out beside this repository'}, () => {
   const out = execFileSync('node', ['scripts/build-lens-cards.mjs', '--admin', ADMIN, '--check'], {cwd: ROOT, encoding: 'utf8'});
@@ -105,6 +105,9 @@ test('the fixed rule holds on every card', () => {
       if (k === 'peers-many') assert.ok(c[2].length <= 3 && c[2].every(([, n, low, high]) => n > high && low <= high), `${id}: ${k}`);
       if (k.startsWith('ahead-')) { const [, , pct, now, mid, low, high] = c; assert.ok(pct > 2 && low <= mid && mid <= high && (/-up$/.test(k) ? low > now * 0.995 : high < now * 1.005), `${id}: ${k}`); }
       if (k === 'biz-thin') assert.ok(c[4] < 20, `${id}: ${k}`);
+      if (k === 'flood-seen') assert.ok((c[2] >= 5 || c[4] >= 25) && c[2] <= 14, `${id}: ${k}`);
+      if (k === 'inc-up') assert.ok(c[5] > c[3] && c[5] > 1.02 * c[4], `${id}: ${k}`);
+      if (k === 'inc-down') assert.ok(c[5] < 0.98 * c[3] && c[5] < 0.98 * c[4], `${id}: ${k}`);
       if (k.startsWith('inres-')) { assert.ok(c[1] > 2, `${id}: ${k}`); assert.ok(k === 'inres-up' ? c[4] > c[3] : c[4] < c[3], `${id}: ${k} direction`); }
     }
     const order = list.map(c => doc.lenses.findIndex(l => l.id === rules[c[0]].lens));
@@ -132,8 +135,32 @@ test('what the sibling demos say near a neighbourhood: named commits, real joins
   assert.match(rules.zone.basis.th, /ไม่ใช่แนวเขตตามกฎหมาย/);
   assert.equal(doc.states.projected.th, 'ประมาณการ');
   assert.match(rules['peers-few'].next.th, /ทะเบียนยังไม่ครบ/);
+  assert.match(rules['peers-few'].when.th, /ทั้งเมื่อนับเป็นจำนวนและเมื่อหารด้วยคนในทะเบียน/);
+  assert.match(rules['flood-seen'].next.th, /ไม่ใช่ระดับความเสี่ยงของทางการ/);
   assert.ok(!/ร้านอาหาร/.test(rules['peers-few'].when.th), 'a register without most provinces is never compared');
   for (const k of ['ahead-up', 'ahead-down', 'ahead-work-up', 'ahead-work-down']) assert.match(rules[k].basis.th, /8 ใน 10 ครั้งเมื่อทดสอบกับอดีต/);
+});
+
+/** The three demos say one thing of one area: a neighbourhood's card and the page of the unit that holds it (Administrative Area) read alike. */
+test('flooding and household income read the same here and on Administrative Area’s page of the unit', {skip: sideBySide ? false : 'Administrative Area is not checked out beside this repository'}, async () => {
+  const {areaCards, districtCode} = await import(pathToFileURL(path.join(ADMIN, 'js/area-cards.js')).href), own = JSON.parse(read('data/hood-districts.json')).map;
+  const theirs = JSON.parse(fs.readFileSync(path.join(ADMIN, 'data/lens-cards.json'), 'utf8')), units = JSON.parse(read('data/admin-units.json'));
+  const pick = (list, id) => list.find(c => c[0] === id);
+  let read_ = 0, border = 0;
+  for (const [id, list] of Object.entries(doc.places)) {
+    const unit = units.units[units.hoods[id]]?.[0];
+    if (!unit) continue;
+    // a neighbourhood on a border can stand in a district other than the one its unit is registered in: each names its own
+    const [province, kind, code] = unit.split('/');
+    if (own[id] !== `${province}/D/${districtCode(kind, code)}`) { border++; continue; }
+    const there = areaCards(theirs, unit);
+    for (const k of ['flood-seen', 'inc-up', 'inc-down']) {
+      const a = pick(list, k), b = pick(there, k);
+      assert.equal(Boolean(a), Boolean(b), `${id}: ${k}`);
+      if (a) { assert.deepEqual(a.slice(2), b.slice(2), `${id}: ${k}`); read_++; }
+    }
+  }
+  assert.ok(read_ > 100 && border < 50, `${read_} cards compared, ${border} on a border`);
 });
 
 test('a card equals the published record: สยาม', () => {
