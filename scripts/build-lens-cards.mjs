@@ -23,7 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -41,7 +41,7 @@ const {direction, trendFromPack, periodLabel} = await import('../js/shell/trend.
 const {provinceLeads, validProvinceFigures} = await import('../js/province-context.js');
 const {decodeData, setProvinces} = await import('../js/model.js');
 const {PRICE_WORDS, priceStep} = await import('../js/personas.js');
-const {nearbyRules, aheadRules} = await import('./nearby-cards.mjs');
+const {nearbyRules, aheadRules, peerRules} = await import('./nearby-cards.mjs');
 
 /* ---------- the fixed rule (DATA_METHOD §28) ---------- */
 const REACH = '1000';                         // in the neighbourhood and within 1 km of its outline
@@ -77,6 +77,10 @@ const projectionOf = code => {
   if (!projections.has(code)) { const f = path.join(ADMIN, `data/trend/population-projection/${code}.json`); projections.set(code, fs.existsSync(f) ? readJSON(f) : null); }
   return projections.get(code);
 };
+// the market packs of Administrative Area, read with its own decoder
+const marketPacks = new Map();
+const market = {index: readJSON(path.join(ADMIN, 'data/market/index.json')), areaOf: (await import(pathToFileURL(path.join(ADMIN, 'scripts/market/decode.mjs')).href)).areaOf,
+  packOf: code => { if (!marketPacks.has(code)) marketPacks.set(code, readJSON(path.join(ADMIN, `data/market/areas/${code}.json`))); return marketPacks.get(code); }};
 const ds = Object.fromEntries(hoods.datasets.map(d => [d.id, d]));
 // what the page shows under «เด่นเรื่อง»: the page's own model (datasets with points for 90 % or more, peers only)
 setProvinces(readJSON('data/provinces.geojson'));
@@ -138,6 +142,7 @@ const N = nearbyRules(nearby, {label, words: {
 }});
 const AHEAD = aheadRules(projectionOf, {label, sample: 'BKK'});
 STATES.projected = AHEAD.projected;
+const PEERS = peerRules(market, {label});
 // the readings behind a price level, in the page's words (js/personas.js readingWords, both languages)
 const n0 = v => Math.round(v).toLocaleString('en-US');
 const READ = {
@@ -212,13 +217,14 @@ const RULES = [
     next: {th: 'ดูกราฟใน «พื้นที่นี้เปลี่ยนไปอย่างไร» และกลุ่มอายุที่เพิ่ม', en: 'See the chart in “How this area has changed”, and which ages grew'}},
   AHEAD.rules['ahead-up'],
   AHEAD.rules['ahead-work-up'],
+  PEERS.rules['peers-few'],
   N.rules['biz-dense'],
   N.rules['biz-up'],
   {id: 'prov-lead', lens: 'opportunity', state: 'derived', args: ['label', 'label'],
     th: '{0}อยู่ใน 10% แรกของ 77 จังหวัด: {1}', en: '{0} is in the first tenth of the 77 provinces: {1}',
     basis: provinceBasis,
     when: {th: 'ตัวเลขที่ไฟล์จังหวัดตั้งให้เป็นตัวนำได้ และอันดับอยู่ใน 10% แรกของจังหวัดที่มีค่า ไม่เกิน 4 ตัว', en: 'figures the province file allows to lead, ranked in the first tenth of the provinces with a value; four at most'},
-    next: {th: 'เป็นตัวเลขของทั้งจังหวัด ไม่ใช่ของย่าน สัญญาณกำลังซื้อเป็นตัวชี้วัดแทน ไม่ใช่รายได้หรือยอดขาย', en: 'These describe the whole province, not the neighbourhood; spending-power signals are proxies, not income or sales'}},
+    next: {th: 'เป็นตัวเลขของทั้งจังหวัด ไม่ใช่ของย่าน รายได้ครัวเรือนเป็นค่าประมาณจากการสำรวจ สัญญาณกำลังซื้ออื่นเป็นตัวชี้วัดแทน ไม่ใช่รายได้ของลูกค้าหรือยอดขาย', en: 'These describe the whole province, not the neighbourhood; household income is a survey estimate, the other spending-power signals are proxies, not customers’ income or sales'}},
   {id: 'prov-up', lens: 'opportunity', state: 'derived', args: ['label', 'label'],
     th: 'ทิศทางของ{0}เทียบปีก่อนอยู่ใน 10% แรกของจังหวัด: {1}', en: 'The direction of {0} against the year before is in the first tenth of the provinces: {1}',
     basis: provinceBasis,
@@ -236,6 +242,7 @@ const RULES = [
   {id: 'price-low', lens: 'obstacle', state: 'derived', args: ['int', 'label'], ...priceText(PRICE_BOTTOM), basis: priceBasis,
     when: {th: 'ระดับราคารวมต่ำกว่า 20 จาก 100 (ขั้นล่างสุดของ 5 ขั้น) จากราคาอย่างน้อย 2 ด้าน', en: 'an overall price level under 20 of 100 (the bottom of five steps) from two kinds of price or more'},
     next: {th: 'ราคาต่ำอาจแปลว่าต้นทุนพื้นที่ต่ำด้วย ตรวจราคาขายที่ลูกค้าเป้าหมายจ่ายจริง และรูปแบบร้านที่ใช้ปริมาณแทนราคา', en: 'Low prices can also mean low site costs: check what the target customers really pay, and formats that work on volume'}},
+  PEERS.rules['peers-many'],
   N.rules['biz-thin'],
   N.rules.zone,
   {id: 'hist-down', lens: 'risk', state: 'derived', args: ['label', 'pct', 'label', 'int', 'int', 'label'],
@@ -370,14 +377,15 @@ for (const row of hoods.rows) {
   const at = hd.map[id]?.split('/').pop(), names = hd.districts[at];
   const firms = names ? N.cardsOf(at, districtLabel(hd.map[id])) : [], here = N.cardsAt(id), pick = (...ids) => here.filter(c => ids.includes(c[0]));
   const ahead = names ? AHEAD.cardsOf(hd.map[id], districtLabel(hd.map[id])) : [];
+  const peers = names ? PEERS.cardsOf(hd.map[id], districtLabel(hd.map[id])) : [];
   const inRail = row.c?.transit || 0, allRail = inRail + (around.rows[id]?.a?.transit?.[1] || 0);
   if (allRail > 0 && !cards.some(c => c[0].startsWith('top-') && c[1] === 'ds:transit')) cards.push(['rail-near', allRail, inRail]);   // rail is said once
   cards.push(...pick('rail-soon'), ...pick('road-high'), ...pick('junction-high'), ...pick('road-up'), ...history.filter(c => c[0] === 'hist-up'), ...inside.filter(c => c[0] === 'inres-up'), ...pick('road-soon'),
-    ...district.filter(c => c[0] === 'dist-pop-up'), ...ahead.filter(c => c[0].endsWith('-up')), ...firms.filter(c => c[0] === 'biz-dense' || c[0] === 'biz-up'), ...province.filter(c => c[0] === 'prov-lead' || c[0] === 'prov-up'));
+    ...district.filter(c => c[0] === 'dist-pop-up'), ...ahead.filter(c => c[0].endsWith('-up')), ...peers.filter(c => c[0] === 'peers-few'), ...firms.filter(c => c[0] === 'biz-dense' || c[0] === 'biz-up'), ...province.filter(c => c[0] === 'prov-lead' || c[0] === 'prov-up'));
   if (lv('ctr') >= HIGH && centres > 0) cards.push(['ctr-high', centres, round1(p.ctr)]);
   if (p.res != null && p.res < LOW && s?.res != null) cards.push(['res-low', s.res >= 10 ? about(s.res) : Math.round(s.res), round1(p.res)]);
   if (readings.length && step === PRICE_BOTTOM && Math.round(pr.lv) < 20) cards.push(priceCard('price-low'));   // the number on the card stays under its own bound
-  cards.push(...firms.filter(c => c[0] === 'biz-thin'));
+  cards.push(...peers.filter(c => c[0] === 'peers-many'), ...firms.filter(c => c[0] === 'biz-thin'));
   cards.push(...pick('zone'), ...history.filter(c => c[0] === 'hist-down'), ...pick('road-down'), ...inside.filter(c => c[0] === 'inres-down'), ...district.filter(c => c[0] !== 'dist-pop-up'), ...ahead.filter(c => c[0].endsWith('-down')), ...firms.filter(c => c[0] === 'biz-down' || c[0] === 'biz-closed'), ...province.filter(c => c[0] === 'prov-down'));
   places[id] = cards;
   for (const c of cards) count[c[0]] = (count[c[0]] || 0) + 1;
@@ -407,7 +415,7 @@ const doc = {
   source: {
     neighbourhoods: hoods.meta.builtOn, people: pmeta.release, reference: pmeta.levels.reference.id, residentsTrend: rmeta.builtOn, placeHistory: hmeta.builtOn,
     provinceFigures: {builtOn: figures.builtOn, sha256: sha(figuresFile)},
-    projection: AHEAD.source,
+    projection: AHEAD.source, market: PEERS.source,
     profile: profile.meta.builtOn, around: around.meta.builtOn, nearby: {builtOn: nearby.builtOn, sha256: sha('data/nearby-proxies.json')},
     populationPacks: {files: packFiles.length, sha256: crypto.createHash('sha256').update(packFiles.map(f => `${f}:${sha(path.join(ADMIN, 'data/trend/population-pack', f))}`).join('\n')).digest('hex')},
   },

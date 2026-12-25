@@ -166,7 +166,7 @@
     "states": "ranked · few · starred · edge · zero · out (js/levels.js#CELL_KINDS), each with a mark that is not colour"
   },
   "delivery": {
-    "cacheTag": "?v=20261225-r4",
+    "cacheTag": "?v=20261225-r5",
     "shell": "citymeter-shell 0.7.4 (shared trend renderer)"
   }
 }
