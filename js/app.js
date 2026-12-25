@@ -37,6 +37,7 @@ import {contextSection, contextFile, contextDoc, validContext, viewFor} from './
 import {residentsSection, validResidents} from './residents-trend.js';
 import {validAdminUnits, adminSectionHTML, adminHref} from './admin-units.js';
 import {PROVINCE_FIGURES_FILE, validProvinceFigures, provinceFiguresHTML} from './province-context.js';
+import {LENS_CARDS_FILE, validLensCards, lensCardsHTML} from './lens-cards.js';
 import {placesSection, validPlacesMeta, validPlaceEntry} from './place-history.js';
 import {buildMapStyle, basemapPalette, TILEJSON_URL, MASSING_BEFORE} from './shell/map-style.js';
 import {installMassing, outerRings, FOCUS_MIN_ZOOM} from './massing.js';
@@ -238,7 +239,7 @@ function renderPanel() {
   const r = openRow();
   let html;
   if (r) {
-    html = renderNeighborhood(buildNeighborhood(state.model, r), state.model, {contextHTML: placesHTML(r.id) + adminHTML(r) + provinceHTML(r.province) + contextHTML(hoodAt(r)), inCompare: state.compare.includes(r.id), compareFull: state.compare.length >= COMPARE_MAX,
+    html = renderNeighborhood(buildNeighborhood(state.model, r), state.model, {contextHTML: lensHTML(r) + placesHTML(r.id) + adminHTML(r) + provinceHTML(r.province) + contextHTML(hoodAt(r)), inCompare: state.compare.includes(r.id), compareFull: state.compare.length >= COMPARE_MAX,
       fillOf: ds => (state.lens === ds.id ? fillOfRow(r) : ''), ctx: panelCtx(), recordsHTML: panelListHTML(state.records.get(r.id) ?? null, {open: state.recordsOpen}),
       around: state.around, distance: state.distance, venueLogo: id => state.logoShards.get(r.id)?.venues.get(id) || null,
       people: state.people.get(r.id) || null, peopleMeta: state.peopleMeta, peopleState: state.peopleErr.has(r.id) ? 'error' : 'loading', reach: state.reach, mapTab: state.mapTab,
@@ -1111,6 +1112,24 @@ function adminHTML(r) {
   return adminSectionHTML(r, a.doc, {provinceLabel: L(r.province === 'BKK' || /^กรุงเทพ/.test(pn) ? pn : `จังหวัด${pn}`, pn), en: LANG === 'en'});
 }
 /**
+ * (0.19.0 · VP-07) «โอกาส อุปสรรค ความเสี่ยง»: the evidence the neighbourhood's data files under the Location Intelligence
+ * Profile's lenses (js/lens-cards.js, the same file in Shopping Center; data/lens-cards.json, written only by
+ * scripts/build-lens-cards.mjs). No score and no data colour: a card is one fact the panel already shows, filed by a
+ * fixed rule. Loaded once; a failure is said once and the panel goes on.
+ */
+function lensHTML(r) {
+  const s = state.lens || (state.lens = {doc: null, state: 'idle'});
+  if (s.state === 'idle') {
+    s.state = 'loading';
+    fetchJSON(`${LENS_CARDS_FILE}${V()}`, {timeout: 60000})
+      .then(json => { if (!validLensCards(json)) throw new Error('Invalid lens cards'); s.doc = json; s.state = 'ready'; })
+      .catch(e => { s.state = 'error'; partial('lens-cards'); console.warn('lens cards', e); })
+      .finally(() => renderPanel());
+  }
+  if (!s.doc) return '';
+  return lensCardsHTML(s.doc, r.id, {lang: LANG, hint: L('จากข้อมูลในย่าน รอบย่าน อำเภอ และจังหวัด', 'from the data in and around the neighbourhood, its district and its province')});
+}
+/**
  * (0.18.0 · VP-02) «จังหวัดนี้เทียบ 77 จังหวัด»: the province's figures against the 77 provinces from Administrative Area
  * (js/province-context.js, the same file in Shopping Center). Read once by URL, as the area trends; a site without
  * Administrative Area shows no block.
@@ -1775,6 +1794,7 @@ const PARTIAL = {
   'around': ['ตัวเลขขอบเดินถึง', 'แผงแสดงเฉพาะตัวเลขในย่าน ยังไม่มีตัวเลขขอบเดินถึงและระดับเทียบ', 'Walkable-edge figures', 'The panel shows the figures inside only, without the walkable edge or the levels'],
   'people': ['ตัวเลขคนและแผนที่รอบย่าน', 'แผงไม่แสดงตัวเลขคนและแผนที่รอบย่านของบางย่าน ตัวเลขอื่นยังครบ', 'People figures and round maps', 'The panel shows no people figures or round maps for some neighbourhoods; the other figures are complete'],
   'places': ['ประวัติสถานที่ในย่าน', 'แผงไม่แสดงกราฟสถานที่ในย่านนี้ ตัวเลขอื่นในแผงยังครบ', 'Place histories', 'The panel shows no chart of the places in this neighbourhood; its other figures are complete'],
+  'lens-cards': ['หลักฐานโอกาส อุปสรรค ความเสี่ยง', 'แผงย่านไม่แสดงส่วน «โอกาส อุปสรรค ความเสี่ยง» ตัวเลขอื่นยังครบ', 'Evidence of opportunities, obstacles and risks', 'The neighbourhood panel does not show “Opportunities, obstacles and risks”; every other figure is complete'],
   'admin-units': ['หน่วยใน Administrative Area', 'แผงย่านไม่บอกว่าตั้งอยู่ใน อปท. หรือแขวงไหน ตัวเลขในแผงยังครบ', 'Units in Administrative Area', 'The neighbourhood panel does not say which local government or khwaeng it sits in; the figures stay complete'],
   'rings': ['แนวขอบเดินถึง', 'แผนที่ไม่แสดงแนวขอบเดินถึง ตัวเลขในแผงยังครบ', 'The walkable-edge line', 'The map does not draw the walkable-edge line; the panel figures are complete'],
 };
