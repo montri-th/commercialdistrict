@@ -1,7 +1,8 @@
 /**
  * (0.19.0 · VP-07) «โอกาส อุปสรรค ความเสี่ยง»: data/lens-cards.json and js/lens-cards.js.
- * The file is rebuilt only by scripts/build-lens-cards.mjs; a card is a fact the panel already shows, filed by a fixed
- * rule — no score, no gradient, no data colour (Location Intelligence Profile for LDS 0.9.7, li.opportunity, li.threat).
+ * The file is rebuilt only by scripts/build-lens-cards.mjs; a card is one fact of one CityMETER dataset (this page's, or a
+ * sibling demo's through data/nearby-proxies.json), filed by a fixed rule — no score, no gradient, no data colour
+ * (Location Intelligence Profile for LDS 0.9.7, li.opportunity, li.threat).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,6 +23,11 @@ const sideBySide = fs.existsSync(path.join(ADMIN, 'data/context/province-figures
 
 test('the file is a fresh build of the data it reads', {skip: sideBySide ? false : 'Administrative Area is not checked out beside this repository'}, () => {
   const out = execFileSync('node', ['scripts/build-lens-cards.mjs', '--admin', ADMIN, '--check'], {cwd: ROOT, encoding: 'utf8'});
+  assert.match(out, /same/);
+});
+
+test('the near-place file is a fresh build of the siblings’ files', {skip: fs.existsSync(path.resolve(ROOT, '../family/road/data/road.json')) && sideBySide ? false : 'the sibling demos are not checked out beside this repository'}, () => {
+  const out = execFileSync('node', ['scripts/build-nearby-proxies.mjs', '--family', path.resolve(ROOT, '../family'), '--admin', ADMIN, '--check'], {cwd: ROOT, encoding: 'utf8'});
   assert.match(out, /same/);
 });
 
@@ -49,6 +55,7 @@ test('contract: lenses, rules with both languages, and cards that fit their rule
       assert.equal(c.length - 1, r.args.length, `${id}: ${c[0]}`);
       r.args.forEach((t, i) => {
         if (t === 'label') assert.ok(doc.labels[c[i + 1]]?.th, `${id}: label ${c[i + 1]}`);
+        else if (t === 'list') assert.ok(c[i + 1].length && c[i + 1].every(([k, v]) => doc.labels[k]?.th && Boolean(doc.labels[k].unit) === Boolean(doc.labels[k].unitEn) && Number.isFinite(v)), `${id}: list of ${c[0]}`);
         else assert.ok(Number.isFinite(c[i + 1]), `${id}: ${c[0]} value ${i}`);
       });
       cards++;
@@ -87,11 +94,42 @@ test('the fixed rule holds on every card', () => {
         assert.equal(c[2], rows[id].c[d], `${id}: ${k} count`);
       }
       if (k.startsWith('hist-') || k.startsWith('dist-')) { assert.ok(c[2] > 2, `${id}: ${k}`); assert.ok(/-up$/.test(k) ? c[5] > c[4] : c[5] < c[4], `${id}: ${k} direction`); }
+      if (k === 'price-high') assert.ok(c[1] >= 80, `${id}: ${k}`);
+      if (k === 'price-low') assert.ok(c[1] < 20, `${id}: ${k}`);
+      if (k === 'rail-near') assert.ok(c[1] >= 1 && c[2] <= c[1], `${id}: ${k}`);
+      if (k === 'road-high' || k === 'junction-high') assert.ok(c[1].length <= 3 && c[1].every(([, v]) => v >= 30000), `${id}: ${k}`);
+      if (k === 'road-up' || k === 'biz-up' || k === 'biz-closed') assert.ok(c[2] > 2 && c[4] > c[3], `${id}: ${k}`);
+      if (k === 'road-down' || k === 'biz-down') assert.ok(c[2] > 2 && c[4] < c[3], `${id}: ${k}`);
+      if (k === 'biz-dense') assert.ok(c[4] >= 80, `${id}: ${k}`);
+      if (k.startsWith('ahead-')) { const [, , pct, now, mid, low, high] = c; assert.ok(pct > 2 && low <= mid && mid <= high && (/-up$/.test(k) ? low > now * 0.995 : high < now * 1.005), `${id}: ${k}`); }
+      if (k === 'biz-thin') assert.ok(c[4] < 20, `${id}: ${k}`);
       if (k.startsWith('inres-')) { assert.ok(c[1] > 2, `${id}: ${k}`); assert.ok(k === 'inres-up' ? c[4] > c[3] : c[4] < c[3], `${id}: ${k} direction`); }
     }
     const order = list.map(c => doc.lenses.findIndex(l => l.id === rules[c[0]].lens));
     assert.deepEqual(order, [...order].sort((x, y) => x - y), `${id}: order`);
   }
+});
+
+test('what the sibling demos say near a neighbourhood: named commits, real joins, and only counted traffic', () => {
+  const near = JSON.parse(read('data/nearby-proxies.json'));
+  assert.equal(near.schema, 'citymeter-nearby-proxies/1');
+  assert.equal(near.target, 'neighbourhood');
+  assert.equal(near.measuredFrom, 'outline');
+  for (const [k, s] of Object.entries(near.sources)) { assert.match(s.commit, /^[0-9a-f]{40}$/, k); assert.match(s.sha256, /^[0-9a-f]{64}$/, k); }
+  // a count names its road by record id: Rangsit–Future Park lies on Phahonyothin (Highway 1), Siam under the Orange Line
+  assert.ok((near.places['CMN-TH-XE4EE678023']?.r || []).some(([i]) => near.roads[i].a === 'doh' && Number(near.roads[i].r) === 1 && near.roads[i].v > 100000), 'Highway 1 at Rangsit');
+  assert.ok((near.places['CMN-TH-0001']?.t || []).some(([line]) => line === 'MRT_ORANGE_WEST'), 'the Orange Line at Siam');
+  for (const [id, p] of Object.entries(near.places)) {
+    assert.ok(doc.places[id], id);
+    for (const [, m] of p.r || []) assert.ok(m <= near.reach.road, `${id}: a road out of reach`);
+    for (const [, n, m] of p.t || []) assert.ok(n >= 1 && m <= near.reach.rail, `${id}: a station out of reach`);
+    for (const [decree, verdict, m] of p.z || []) assert.ok(near.zones[decree]?.end >= near.builtOn && (verdict === 'in' || m <= near.reach.zone), `${id}: ${decree}`);
+  }
+  assert.match(rules['road-high'].basis.th, /เทียบกันไม่ได้/);
+  assert.match(rules['road-high'].when.th, /ไม่ใช้ค่าประมาณ/);
+  assert.match(rules.zone.basis.th, /ไม่ใช่แนวเขตตามกฎหมาย/);
+  assert.equal(doc.states.projected.th, 'ประมาณการ');
+  for (const k of ['ahead-up', 'ahead-down', 'ahead-work-up', 'ahead-work-down']) assert.match(rules[k].basis.th, /8 ใน 10 ครั้งเมื่อทดสอบกับอดีต/);
 });
 
 test('a card equals the published record: สยาม', () => {
@@ -142,5 +180,5 @@ test('the page: the block opens the neighbourhood’s context, and its file is o
 });
 
 test('one module in both demos', {skip: fs.existsSync(path.resolve(ROOT, '../shoppingcenter/js/lens-cards.js')) ? false : 'Shopping Center does not carry the module beside this repository'}, () => {
-  assert.equal(read('js/lens-cards.js'), fs.readFileSync(path.resolve(ROOT, '../shoppingcenter/js/lens-cards.js'), 'utf8'));
+  for (const f of ['js/lens-cards.js', 'scripts/nearby-cards.mjs', 'scripts/build-nearby-proxies.mjs']) assert.equal(read(f), fs.readFileSync(path.resolve(ROOT, '../shoppingcenter', f), 'utf8'), f);
 });

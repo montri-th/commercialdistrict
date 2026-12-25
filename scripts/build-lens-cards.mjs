@@ -6,14 +6,18 @@
  *   node scripts/build-lens-cards.mjs --admin ../administrativearea [--check] [--built-on YYYY-MM-DD]
  *
  * At the owner's request of 25 Dec 2026 (09:27: point out opportunities, obstacles and risks; 11:40: use proxies from
- * every dataset we hold to the full). The lenses are the Location Intelligence Profile's (LDS 0.9.7): categorical
- * evidence, no score, no gradient, no probability. A card is one measured or modelled fact the page already shows
- * elsewhere, filed under a lens by a fixed rule written in this file's `rules` (DATA_METHOD §28): never a new figure.
+ * every dataset we hold to the full; 13:55 the same again). The lenses are the Location Intelligence Profile's (LDS
+ * 0.9.7): categorical evidence, no score, no gradient, no probability. A card is one measured or modelled fact of one
+ * CityMETER dataset — this page's, or a sibling demo's read by scripts/build-nearby-proxies.mjs — filed under a lens by
+ * a fixed rule written in this file's `rules` (DATA_METHOD §28).
  *
  * Read from the page's own files: the levels of «ใครอยู่ตรงนี้» at 1 km (data/hood/<id>.json people, mid-rank among the
  * reference neighbourhoods), what the neighbourhood stands out for (data/neighborhoods.json `hl`, the page's rule),
  * the modelled residents inside it and the place history by the shared trend rule (flat within ±2 %), the district's
- * registered population (Administrative Area's packs) and the province among the 77 provinces (its province figures).
+ * registered population (Administrative Area's packs) and the province among the 77 provinces (its province figures);
+ * the price level (data/profile.json) and the rail stations at hand (data/around.json). Roads, rail and roads being
+ * built, expropriation decrees and the district's firms come from data/nearby-proxies.json through
+ * scripts/nearby-cards.mjs, the same in Shopping Center.
  * The same shape as Shopping Center's file; js/lens-cards.js (the same bytes in both) only fills the slots.
  */
 import fs from 'node:fs';
@@ -36,12 +40,15 @@ const {residentsDoc} = await import('../js/residents-trend.js');
 const {direction, trendFromPack, periodLabel} = await import('../js/shell/trend.js');
 const {provinceLeads, validProvinceFigures} = await import('../js/province-context.js');
 const {decodeData, setProvinces} = await import('../js/model.js');
+const {PRICE_WORDS, priceStep} = await import('../js/personas.js');
+const {nearbyRules, aheadRules} = await import('./nearby-cards.mjs');
 
 /* ---------- the fixed rule (DATA_METHOD §28) ---------- */
 const REACH = '1000';                         // in the neighbourhood and within 1 km of its outline
 const HIGH = 80, LOW = 20;                    // the top fifth and the bottom fifth of the reference neighbourhoods
 const TOP = 0.9, MAX_TOP = 3;                 // the page's «เด่นเรื่อง» rule: the first tenth of its peers
 const TENTH = 0.1;
+const PRICE_TOP = 4, PRICE_BOTTOM = 0;        // the page's five price steps: High (80 or more) and Budget (under 20)
 const INSIDE_MIN = 100;                       // modelled residents inside the outline: fewer than this is too few to read a change from
 const HISTORY = ['students-obec', 'uni-students', 'rail-riders'];
 const YEAR_WORD = {'students-obec': ['ปีการศึกษา', 'academic year'], 'uni-students': ['ปีการศึกษา', 'academic year']};
@@ -54,6 +61,9 @@ const hmeta = readJSON('data/places/meta.json');
 if (!validPlacesMeta(hmeta)) throw new Error('place-history meta');
 const hd = readJSON('data/hood-districts.json');
 const provinces = Object.fromEntries(readJSON('data/provinces.geojson').features.map(f => [f.properties.id, f.properties]));
+const profile = readJSON('data/profile.json');
+const around = readJSON('data/around.json');
+const nearby = readJSON('data/nearby-proxies.json');
 const figuresFile = path.join(ADMIN, 'data/context/province-figures.json');
 const figures = readJSON(figuresFile);
 if (!validProvinceFigures(figures)) throw new Error('province figures: schema');
@@ -61,6 +71,11 @@ const packs = new Map();
 const packOf = code => {
   if (!packs.has(code)) { const f = path.join(ADMIN, `data/trend/population-pack/${code}.json`); packs.set(code, fs.existsSync(f) ? readJSON(f) : null); }
   return packs.get(code);
+};
+const projections = new Map();
+const projectionOf = code => {
+  if (!projections.has(code)) { const f = path.join(ADMIN, `data/trend/population-projection/${code}.json`); projections.set(code, fs.existsSync(f) ? readJSON(f) : null); }
+  return projections.get(code);
 };
 const ds = Object.fromEntries(hoods.datasets.map(d => [d.id, d]));
 // what the page shows under «เด่นเรื่อง»: the page's own model (datasets with points for 90 % or more, peers only)
@@ -74,6 +89,7 @@ const thDay = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '
 const enDay = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? `${Number(m[3])} ${MONTHS_EN[m[2] - 1]} ${m[1]}` : String(iso || ''); };
 const labels = {};
 const label = (key, th, en) => { labels[key] ??= en == null ? {th} : {th, en}; return key; };
+label.unit = (key, unit, unitEn) => Object.assign(labels[key], {unit, unitEn});
 const span = (a, b, [th, en] = ['ปี', '']) => label(`sp:${en}:${a}:${b}`, `${th} ${periodLabel(a, 'th')} → ${periodLabel(b, 'th')}`, `${en ? `${en} ` : ''}${periodLabel(a, 'en')} → ${periodLabel(b, 'en')}`);
 const months12 = d => label(`m12:${d.latest.end}`, `เฉลี่ย 12 เดือนถึง ${periodLabel(d.latest.end, 'th')} เทียบ 12 เดือนก่อนหน้า`, `the mean of the 12 months to ${periodLabel(d.latest.end, 'en')} against the 12 before`);
 const sum12 = d => label(`s12:${d.latest.end}`, `รวม 12 เดือนถึง ${periodLabel(d.latest.end, 'th')} เทียบ 12 เดือนก่อนหน้า`, `the 12 months to ${periodLabel(d.latest.end, 'en')} against the 12 before`);
@@ -91,11 +107,11 @@ const histEn = `added up from per-place records inside the neighbourhood’s out
 
 const LENSES = [
   {id: 'opportunity', th: 'โอกาส', en: 'Opportunities', cue: 'OP', shape: 'diamond', profile: 'li.opportunity',
-    hint: {th: 'หลักฐานด้านบวก: คนรอบย่านที่อยู่ระดับสูง สิ่งที่ย่านเด่น และทิศทางที่เพิ่มขึ้น', en: 'Evidence in favor: people around at a high level, what the neighbourhood stands out for, and what is rising'}},
+    hint: {th: 'หลักฐานด้านบวก: คนรอบย่านที่อยู่ระดับสูง สิ่งที่ย่านเด่น การเข้าถึง และทิศทางที่เพิ่มขึ้น', en: 'Evidence in favor: people around at a high level, what the neighbourhood stands out for, access, and what is rising'}},
   {id: 'obstacle', th: 'อุปสรรค', en: 'Obstacles', cue: 'TH', shape: 'triangle', profile: 'li.threat',
-    hint: {th: 'สภาพวันนี้ที่ขวางอยู่: ศูนย์และตลาดหนาแน่น หรือคนรอบย่านน้อย', en: 'What stands in the way today: dense centers and markets, or few people around'}},
+    hint: {th: 'สภาพวันนี้ที่ขวางอยู่: ศูนย์และตลาดหนาแน่น คนรอบย่านน้อย หรือราคาและธุรกิจเบาบาง', en: 'What stands in the way today: dense centers and markets, few people around, or thin prices and business'}},
   {id: 'risk', th: 'ความเสี่ยง', en: 'Risks', cue: 'TH', shape: 'triangle', profile: 'li.threat',
-    hint: {th: 'ทิศทางที่อาจกระทบภายหลัง: ตัวเลขที่ลดลง', en: 'What may weigh later: figures that are falling'}},
+    hint: {th: 'สิ่งที่อาจกระทบภายหลัง: เขตที่จะเวนคืน และตัวเลขที่ลดลง', en: 'What may weigh later: land under an expropriation decree, and figures that are falling'}},
 ];
 const STATES = {observed: {th: 'วัดได้จากแหล่ง', en: 'observed'}, derived: {th: 'คำนวณจากค่าที่วัดได้', en: 'derived from observed'}, modelled: {th: 'แบบจำลอง', en: 'modelled'}};
 const levelRule = (high, th, en) => ({th: `${th}อยู่ระดับ ${high ? 5 : 1} จาก 5 (${high ? 'หนึ่งในห้าบนสุด' : 'หนึ่งในห้าล่างสุด'}) ${cohortTh}`, en: `${en} at level ${high ? 5 : 1} of 5 (the ${high ? 'top' : 'bottom'} fifth) ${cohortEn}`});
@@ -111,10 +127,41 @@ const peersBasis = {th: `{4} · ภายในขอบย่านของท
 const peersNext = {th: 'สำหรับธุรกิจหมวดเดียวกันคือคู่แข่งที่กระจุกตัว สำหรับหมวดอื่นคือแรงดึงคนเข้าย่าน ตรวจว่าธุรกิจของเราอยู่ฝั่งไหน', en: 'For a business of the same kind this is clustered competition, for another kind a draw into the neighbourhood: check which side yours is on'};
 const topWhen = {th: 'ข้อที่หน้านี้แสดงใน «เด่นเรื่อง»: อยู่ใน 10% แรกของย่านที่เทียบได้ ตามกติกาจุดเด่นของหน้า ไม่เกิน 3 ข้อ', en: 'what this page shows under “Stands out for”: in the first tenth of its comparable neighbourhoods by the page’s highlight rule; three at most'};
 
+const N = nearbyRules(nearby, {label, words: {
+  th: 'ย่าน', en: 'neighbourhood',
+  reach: {road: {th: 'ในย่านหรือห่างขอบย่านไม่เกิน 200 ม.', en: 'in the neighbourhood or within 200 m of its outline'}, junction: {th: 'ในย่านหรือห่างขอบย่านไม่เกิน 200 ม.', en: 'in the neighbourhood or within 200 m of its outline'},
+    rail: {th: 'ในย่านหรือห่างขอบย่านไม่เกิน 1 กม.', en: 'in the neighbourhood or within 1 km of its outline'}, coming: {th: 'ห่างขอบย่านไม่เกิน 5 กม.', en: 'within 5 km of its outline'},
+    zone: {th: 'ผ่านย่านหรือห่างขอบย่านไม่เกิน 200 ม.', en: 'that crosses the neighbourhood or lies within 200 m of its outline'}},
+  basis: {th: 'ระยะเส้นตรงจากขอบย่าน', en: 'straight-line distance from the outline'},
+  inZone: {th: 'เส้นร่างผ่านหรือแตะย่าน', en: 'the drafted line crosses or touches the neighbourhood'},
+  districts: {th: 'อำเภอและเขตที่มีย่านในทะเบียน', en: 'districts that hold a neighbourhood of the register'},
+}});
+const AHEAD = aheadRules(projectionOf, {label, sample: 'BKK'});
+STATES.projected = AHEAD.projected;
+// the readings behind a price level, in the page's words (js/personas.js readingWords, both languages)
+const n0 = v => Math.round(v).toLocaleString('en-US');
+const READ = {
+  hotel: v => [`ที่พัก ราคาที่บันทึกกลาง ${n0(v)} บาท/คืน`, `lodging median recorded price ${n0(v)} baht a night`],
+  condo: v => [`ห้องชุด ราคาประเมินกลาง ${n0(v)} บาท/ตร.ม.`, `condominiums median appraisal ${n0(v)} baht/m²`],
+  rest: v => [`ร้านอาหาร ราคา 300 บาทขึ้นไป ${n0(v)}%`, `restaurants ${n0(v)}% priced 300 baht or more`],
+  office: v => [`สำนักงาน ค่าเช่ากลาง ${n0(v)} บาท/ตร.ม./เดือน`, `offices median asking rent ${n0(v)} baht/m² a month`],
+  school: v => [`โรงเรียน เอกชนและนานาชาติ ${n0(v)}%`, `schools ${n0(v)}% private or international`],
+  grocery: v => [`ซูเปอร์มาร์เก็ต แบรนด์ระดับบน ${n0(v)}%`, `supermarkets ${n0(v)}% upmarket banners`],
+  lux: v => [`แบรนด์หรู ${n0(v)} จุดขาย`, `luxury brands ${n0(v)} points of sale`],
+};
+const EN_STEP = ['Budget', 'Fairly budget', 'Middle', 'Fairly high', 'High'], TH_STEP = ['ประหยัด', 'ค่อนข้างประหยัด', 'กลาง', 'ค่อนข้างสูง', 'สูง'];
+if (![TH_STEP, EN_STEP].some(w => PRICE_WORDS.every((x, i) => x[0] === w[i]))) throw new Error('price words: the page has others');
+const dayOf = id => { const d = ds[id]?.dates || {}; return d.asOf || d.checkedOn || d.builtOn || d.readOn || ''; };
+const priceSets = [['hotel', 'ที่พัก', 'lodging'], ['restaurant', 'ร้านอาหาร', 'restaurants'], ['office', 'สำนักงาน', 'offices'], ['school', 'โรงเรียน', 'schools'], ['grocery', 'ซูเปอร์มาร์เก็ต', 'supermarkets'], ['luxurybrands', 'แบรนด์หรู', 'luxury brands']].filter(([id]) => dayOf(id));
+const priceBasis = {
+  th: `ราคาที่บันทึกและสัดส่วนชนิดของสถานที่ในชุดข้อมูล CityMETER: ห้องชุด ราคาประเมิน ตรวจ 5 พ.ย. 2569 · ${priceSets.map(([id, th]) => `${th} ${thDay(dayOf(id))}`).join(' · ')} · ราคาห้องพักไม่ทราบช่วงเวลา · ${profile.meta.distance.th}`,
+  en: `prices on record and shares of kinds of place in CityMETER datasets: condominiums, appraisals checked 5 Nov 2026 · ${priceSets.map(([id, , en]) => `${en} ${enDay(dayOf(id))}`).join(' · ')}; the lodging prices carry no period; ${profile.meta.distance.en}`};
+const priceText = step => ({th: `ระดับราคาในย่านอยู่ขั้น «${TH_STEP[step]}» {0}/100: {1}`, en: `The price level here reads “${EN_STEP[step]}”, {0}/100: {1}`});
+
 const RULES = [
   {id: 'res-high', lens: 'opportunity', state: 'modelled', cohort: COHORT, args: ['int', 'level'],
     th: 'คนอยู่ในย่านและไม่เกิน 1 กม. จากขอบย่าน ราว {0} คน · {1}', en: 'About {0} people live in the neighbourhood and within 1 km of its outline · {1}',
-    basis: residentsBasis, when: levelRule(true, 'คนอยู่', 'people living near'),
+    basis: residentsBasis, when: levelRule(true, 'คนที่อยู่ในย่านและรอบย่าน', 'people living near'),
     next: {th: 'คนในทะเบียนไม่ใช่คนที่อยู่จริงทั้งหมด ตรวจกลุ่มอายุ ที่อยู่อาศัย และกำลังซื้อของลูกค้าเป้าหมายในพื้นที่จริง', en: 'Registered people are not all the people who live here: check the ages, housing and spending power of the target customers on site'}},
   {id: 'gst-high', lens: 'opportunity', state: 'modelled', cohort: COHORT, args: ['int', 'level'],
     th: 'ผู้เข้าพักในย่านและไม่เกิน 1 กม. จากขอบย่าน ราว {0} คนต่อปี · {1}', en: 'About {0} overnight guests a year in the neighbourhood and within 1 km of its outline · {1}',
@@ -138,6 +185,18 @@ const RULES = [
   {id: 'top-rare', lens: 'opportunity', state: 'observed', args: ['label', 'int', 'label', 'int', 'label', 'int'],
     th: 'ในย่านมี{0} {1} {2} · 1 ใน {3} ย่านที่มี จาก {5} ย่านในจังหวัดที่ชุดข้อมูลครอบคลุม', en: '{0} in the neighbourhood: {1} {2} · one of the {3} neighbourhoods holding any, of {5} in the provinces the dataset covers',
     basis: peersBasis, when: topWhen, next: peersNext},
+  {id: 'price-high', lens: 'opportunity', state: 'derived', args: ['int', 'label'], ...priceText(PRICE_TOP), basis: priceBasis,
+    when: {th: 'ระดับราคารวมตั้งแต่ 80 จาก 100 (ขั้นบนสุดของ 5 ขั้น) จากราคาอย่างน้อย 2 ด้าน', en: 'an overall price level of 80 or more of 100 (the top of five steps) from two kinds of price or more'},
+    next: {th: 'เป็นราคาของสถานที่ ไม่ใช่รายได้ของคน และมักมาพร้อมค่าเช่าพื้นที่สูง ตรวจกับยอดซื้อต่อบิลของร้านระดับเดียวกันในย่าน', en: 'These are prices of places, not incomes, and they tend to come with high rents: check them against the bill size of shops at the same level nearby'}},
+  {id: 'rail-near', lens: 'opportunity', state: 'observed', args: ['int', 'int'],
+    th: 'มีสถานีรางในย่านหรือห่างขอบย่านไม่เกิน 800 ม. {0} รายการ (สถานี–สาย) ในจำนวนนี้อยู่ในย่าน {1}', en: '{0} rail station–line records in the neighbourhood or within 800 m of its outline, {1} of them inside',
+    basis: {th: `CityMETER Transit ${thDay(dayOf('transit'))} · ในขอบย่านและไม่เกิน 800 ม. จากขอบ อีกฝั่งแม่น้ำวัดผ่านทางข้าม · สถานีเปลี่ยนสายนับตามจำนวนสาย`, en: `CityMETER Transit, ${enDay(dayOf('transit'))}; inside the outline and within 800 m of it, across a river through the crossings; an interchange counts once per line`},
+    when: {th: 'มีสถานีรางอย่างน้อย 1 รายการในย่านหรือห่างขอบย่านไม่เกิน 800 ม. · ย่านที่เด่นเรื่องสถานีรางอยู่แล้วใช้ข้อนั้นแทน', en: 'at least one rail station record in the neighbourhood or within 800 m of its outline; a neighbourhood that already stands out for its rail stations keeps that card instead'},
+    next: {th: 'ตรวจทางเดินจากสถานีเข้าย่าน และจำนวนผู้โดยสารของสถานี', en: 'Check the walk from the station into the neighbourhood, and the station’s ridership'}},
+  N.rules['rail-soon'],
+  N.rules['road-high'],
+  N.rules['junction-high'],
+  N.rules['road-up'],
   {id: 'hist-up', lens: 'opportunity', state: 'derived', args: ['label', 'pct', 'label', 'int', 'int', 'label'],
     th: '{0} ในย่าน เพิ่มขึ้น {1} ({2}: {3} → {4} {5})', en: '{0} in the neighbourhood: up {1} ({2}: {3} → {4} {5})',
     basis: {th: histTh, en: histEn}, when: trendRule(1),
@@ -146,10 +205,15 @@ const RULES = [
     th: 'คนในทะเบียนในย่าน (แบบจำลอง) เพิ่มขึ้น {0} ({1}: {2} → {3} คน)', en: 'Registered people in the neighbourhood (modelled): up {0} ({1}: {2} → {3})',
     basis: insideBasis, when: insideRule(1),
     next: {th: 'เป็นค่าที่กระจายจากตำบลหรือแขวงลงอาคาร ดูกราฟคนในย่านและกลุ่มอายุที่เพิ่ม', en: 'Spread from the subdistrict over buildings: see the chart of people in the neighbourhood and which ages grew'}},
+  N.rules['road-soon'],
   {id: 'dist-pop-up', lens: 'opportunity', state: 'observed', args: ['label', 'pct', 'label', 'int', 'int'],
     th: 'คนในทะเบียนของ{0}เพิ่มขึ้น {1} ({2}: {3} → {4} คน)', en: 'Registered population of {0}: up {1} ({2}: {3} → {4})',
     basis: districtBasis, when: trendRule(1),
     next: {th: 'ดูกราฟใน «พื้นที่นี้เปลี่ยนไปอย่างไร» และกลุ่มอายุที่เพิ่ม', en: 'See the chart in “How this area has changed”, and which ages grew'}},
+  AHEAD.rules['ahead-up'],
+  AHEAD.rules['ahead-work-up'],
+  N.rules['biz-dense'],
+  N.rules['biz-up'],
   {id: 'prov-lead', lens: 'opportunity', state: 'derived', args: ['label', 'label'],
     th: '{0}อยู่ใน 10% แรกของ 77 จังหวัด: {1}', en: '{0} is in the first tenth of the 77 provinces: {1}',
     basis: provinceBasis,
@@ -167,12 +231,18 @@ const RULES = [
     next: {th: 'แยกคู่แข่งโดยตรงออกจากตัวหนุนที่ทำให้ย่านเป็นจุดหมาย ตามประเภท ขนาด และกลุ่มลูกค้าของแต่ละแห่ง', en: 'Tell direct competitors from the places that make the area a destination, by each one’s type, size and customers'}},
   {id: 'res-low', lens: 'obstacle', state: 'modelled', cohort: COHORT, args: ['int', 'level'],
     th: 'คนอยู่ในย่านและไม่เกิน 1 กม. จากขอบย่าน ราว {0} คน · {1}', en: 'About {0} people live in the neighbourhood and within 1 km of its outline · {1}',
-    basis: residentsBasis, when: levelRule(false, 'คนอยู่', 'people living near'),
+    basis: residentsBasis, when: levelRule(false, 'คนที่อยู่ในย่านและรอบย่าน', 'people living near'),
     next: {th: 'ตรวจว่าลูกค้าหลักมาจากไหน: คนทำงาน ผู้มาเยือน หรือคนขับรถผ่าน ซึ่งตัวเลขนี้ไม่นับ', en: 'Check where the main customers come from: workers, visitors or passing drivers, whom this figure does not count'}},
+  {id: 'price-low', lens: 'obstacle', state: 'derived', args: ['int', 'label'], ...priceText(PRICE_BOTTOM), basis: priceBasis,
+    when: {th: 'ระดับราคารวมต่ำกว่า 20 จาก 100 (ขั้นล่างสุดของ 5 ขั้น) จากราคาอย่างน้อย 2 ด้าน', en: 'an overall price level under 20 of 100 (the bottom of five steps) from two kinds of price or more'},
+    next: {th: 'ราคาต่ำอาจแปลว่าต้นทุนพื้นที่ต่ำด้วย ตรวจราคาขายที่ลูกค้าเป้าหมายจ่ายจริง และรูปแบบร้านที่ใช้ปริมาณแทนราคา', en: 'Low prices can also mean low site costs: check what the target customers really pay, and formats that work on volume'}},
+  N.rules['biz-thin'],
+  N.rules.zone,
   {id: 'hist-down', lens: 'risk', state: 'derived', args: ['label', 'pct', 'label', 'int', 'int', 'label'],
     th: '{0} ในย่าน ลดลง {1} ({2}: {3} → {4} {5})', en: '{0} in the neighbourhood: down {1} ({2}: {3} → {4} {5})',
     basis: {th: histTh, en: histEn}, when: trendRule(-1),
     next: {th: 'ดูกราฟใน «สถานที่ในย่านนี้เปลี่ยนไปอย่างไร» ว่าลดต่อเนื่องหรือเฉพาะปีล่าสุด', en: 'See the chart of how the places in this neighbourhood have changed: steady, or the latest year only'}},
+  N.rules['road-down'],
   {id: 'inres-down', lens: 'risk', state: 'modelled', args: ['pct', 'label', 'int', 'int'],
     th: 'คนในทะเบียนในย่าน (แบบจำลอง) ลดลง {0} ({1}: {2} → {3} คน)', en: 'Registered people in the neighbourhood (modelled): down {0} ({1}: {2} → {3})',
     basis: insideBasis, when: insideRule(-1),
@@ -185,6 +255,10 @@ const RULES = [
     th: 'คนวัย 15–59 ปีในทะเบียนของ{0}ลดลง {1} ({2}: {3} → {4} คน)', en: 'Registered people aged 15–59 in {0}: down {1} ({2}: {3} → {4})',
     basis: districtBasis, when: trendRule(-1),
     next: {th: 'คนวัยทำงานในทะเบียนลดไม่ได้แปลว่าคนทำงานในพื้นที่ลด ตรวจกับจำนวนผู้มีงานทำและที่ทำงานรอบย่าน', en: 'Fewer registered working-age people does not mean fewer workers here: check against employment and the workplaces around'}},
+  AHEAD.rules['ahead-down'],
+  AHEAD.rules['ahead-work-down'],
+  N.rules['biz-down'],
+  N.rules['biz-closed'],
   {id: 'prov-down', lens: 'risk', state: 'derived', args: ['label', 'label'],
     th: 'ทิศทางของ{0}เทียบปีก่อนอยู่ใน 10% ท้ายของจังหวัด: {1}', en: 'The direction of {0} against the year before is in the last tenth of the provinces: {1}',
     basis: provinceBasis,
@@ -218,12 +292,13 @@ function provinceOf(code) {
   return out;
 }
 const districtCards = new Map();
+const districtLabel = at => { const [code, , dcode] = at.split('/'), names = hd.districts[dcode]; return label(`d:${at}`, `${code === 'BKK' ? 'เขต' : 'อำเภอ'}${names[0]}`, names[1] ? `${names[1]} District` : null); };
 function districtOf(at) {
   if (!at) return [];
   if (districtCards.has(at)) return districtCards.get(at);
   const out = [], [code, , dcode] = at.split('/'), names = hd.districts[dcode], pack = packOf(code);
   if (names && pack) {
-    const name = label(`d:${at}`, `${code === 'BKK' ? 'เขต' : 'อำเภอ'}${names[0]}`, names[1] ? `${names[1]} District` : null);
+    const name = districtLabel(at);
     for (const [measure, upRule, downRule] of [['population', 'dist-pop-up', 'dist-pop-down'], ['population-age-15-59', null, 'dist-work-down']]) {
       const doc = trendFromPack(pack, measure);
       if (!doc?.areas?.[at]) continue;
@@ -288,10 +363,22 @@ for (const row of hoods.rows) {
   }
   const district = districtOf(hd.map[id]);
   const province = provinceOf(row.province);
-  cards.push(...history.filter(c => c[0] === 'hist-up'), ...inside.filter(c => c[0] === 'inres-up'), ...district.filter(c => c[0] === 'dist-pop-up'), ...province.filter(c => c[0] === 'prov-lead' || c[0] === 'prov-up'));
+  const pr = profile.rows[id]?.pr, step = priceStep(pr?.lv);
+  const readings = step === PRICE_TOP || step === PRICE_BOTTOM ? Object.entries(pr.c || {}).filter(([k]) => READ[k]).sort((a, b) => (step === PRICE_TOP ? b[1][2] - a[1][2] : a[1][2] - b[1][2])).slice(0, 3).map(([k, x]) => READ[k](x[0])) : [];
+  const priceCard = rule => [rule, Math.round(pr.lv), label(`pr:${id}`, readings.map(r => r[0]).join(' · '), readings.map(r => r[1]).join(' · '))];
+  if (readings.length && step === PRICE_TOP) cards.push(priceCard('price-high'));
+  const at = hd.map[id]?.split('/').pop(), names = hd.districts[at];
+  const firms = names ? N.cardsOf(at, districtLabel(hd.map[id])) : [], here = N.cardsAt(id), pick = (...ids) => here.filter(c => ids.includes(c[0]));
+  const ahead = names ? AHEAD.cardsOf(hd.map[id], districtLabel(hd.map[id])) : [];
+  const inRail = row.c?.transit || 0, allRail = inRail + (around.rows[id]?.a?.transit?.[1] || 0);
+  if (allRail > 0 && !cards.some(c => c[0].startsWith('top-') && c[1] === 'ds:transit')) cards.push(['rail-near', allRail, inRail]);   // rail is said once
+  cards.push(...pick('rail-soon'), ...pick('road-high'), ...pick('junction-high'), ...pick('road-up'), ...history.filter(c => c[0] === 'hist-up'), ...inside.filter(c => c[0] === 'inres-up'), ...pick('road-soon'),
+    ...district.filter(c => c[0] === 'dist-pop-up'), ...ahead.filter(c => c[0].endsWith('-up')), ...firms.filter(c => c[0] === 'biz-dense' || c[0] === 'biz-up'), ...province.filter(c => c[0] === 'prov-lead' || c[0] === 'prov-up'));
   if (lv('ctr') >= HIGH && centres > 0) cards.push(['ctr-high', centres, round1(p.ctr)]);
   if (p.res != null && p.res < LOW && s?.res != null) cards.push(['res-low', s.res >= 10 ? about(s.res) : Math.round(s.res), round1(p.res)]);
-  cards.push(...history.filter(c => c[0] === 'hist-down'), ...inside.filter(c => c[0] === 'inres-down'), ...district.filter(c => c[0] !== 'dist-pop-up'), ...province.filter(c => c[0] === 'prov-down'));
+  if (readings.length && step === PRICE_BOTTOM && Math.round(pr.lv) < 20) cards.push(priceCard('price-low'));   // the number on the card stays under its own bound
+  cards.push(...firms.filter(c => c[0] === 'biz-thin'));
+  cards.push(...pick('zone'), ...history.filter(c => c[0] === 'hist-down'), ...pick('road-down'), ...inside.filter(c => c[0] === 'inres-down'), ...district.filter(c => c[0] !== 'dist-pop-up'), ...ahead.filter(c => c[0].endsWith('-down')), ...firms.filter(c => c[0] === 'biz-down' || c[0] === 'biz-closed'), ...province.filter(c => c[0] === 'prov-down'));
   places[id] = cards;
   for (const c of cards) count[c[0]] = (count[c[0]] || 0) + 1;
 }
@@ -308,11 +395,11 @@ const doc = {
     th: 'อ่านจากมุมของกิจการค้าปลีกและบริการที่ตั้งอยู่หรือจะตั้งในย่านนี้ ซึ่งพึ่งคนที่อยู่ ทำงาน เรียน และมาเยือนในย่านและรอบย่าน · ธุรกิจต่างประเภทอาจอ่านหลักฐานเดียวกันต่างกัน',
     en: 'Read for retail and service businesses in or coming to this neighbourhood, who depend on the people who live, work, study and visit in and around it; another kind of business may read the same evidence differently'},
   rule: {
-    th: 'แต่ละข้อคือข้อเท็จจริงหนึ่งข้อที่หน้านี้แสดงอยู่แล้ว จัดเข้ามุมมองด้วยเกณฑ์คงที่ที่เขียนไว้ใต้ข้อ · ไม่มีคะแนน ไม่มีน้ำหนัก ไม่ใช่ความน่าจะเป็น และไม่นำข้อมาบวกกัน · การจัดเข้ามุมมองเป็นข้อสรุปของ CityMETER (Inference) ไม่ใช่คำตัดสินของแหล่งข้อมูล · ข้อมูลที่ไม่มีไม่ถูกนับเป็นอุปสรรคหรือความเสี่ยง · ไม่พบข้อในมุมมองใดไม่ได้แปลว่าไม่มี',
-    en: 'Each card is one fact this page already shows, filed under a lens by the fixed rule written under it. No score, no weight, no probability, and cards are never added up. Filing a fact under a lens is CityMETER’s inference, not the source’s verdict. Missing data is never counted as an obstacle or a risk; a lens without cards does not mean there are none'},
+    th: 'แต่ละข้อคือข้อเท็จจริงหนึ่งข้อจากชุดข้อมูลหนึ่งของ CityMETER (ของหน้านี้หรือเดโมอื่น) จัดเข้ามุมมองด้วยเกณฑ์คงที่ที่เขียนไว้ใต้ข้อ · ไม่มีคะแนน ไม่มีน้ำหนัก ไม่ใช่ความน่าจะเป็น และไม่นำข้อมาบวกกัน · การจัดเข้ามุมมองเป็นข้อสรุปของ CityMETER (Inference) ไม่ใช่คำตัดสินของแหล่งข้อมูล · ข้อมูลที่ไม่มีไม่ถูกนับเป็นอุปสรรคหรือความเสี่ยง · ไม่พบข้อในมุมมองใดไม่ได้แปลว่าไม่มี',
+    en: 'Each card is one fact of one CityMETER dataset (this page’s or another demo’s), filed under a lens by the fixed rule written under it. No score, no weight, no probability, and cards are never added up. Filing a fact under a lens is CityMETER’s inference, not the source’s verdict. Missing data is never counted as an obstacle or a risk; a lens without cards does not mean there are none'},
   line: {
-    th: `CityMETER Commercial District · «ใครอยู่ตรงนี้» จุดเด่นของย่าน สถานที่ในย่าน ทะเบียนราษฎรของอำเภอ และตัวเลขจังหวัด · ไฟล์ ${thDay(builtOn)} · แหล่ง วันที่ และขอบเขตของแต่ละข้ออยู่ในข้อนั้น`,
-    en: `CityMETER Commercial District · “Who is here”, what the neighbourhood stands out for, its places, the district’s civil registration and the province figures · file of ${enDay(builtOn)} · each card carries its own source, date and boundary`},
+    th: `CityMETER Commercial District · «ใครอยู่ตรงนี้» จุดเด่นของย่าน สถานที่ในย่าน ถนน รถไฟฟ้า เขตเวนคืน ธุรกิจ ทะเบียนราษฎรและประมาณการของอำเภอ และตัวเลขจังหวัด · ไฟล์ ${thDay(builtOn)} · แหล่ง วันที่ และขอบเขตของแต่ละข้ออยู่ในข้อนั้น`,
+    en: `CityMETER Commercial District · “Who is here”, what the neighbourhood stands out for, its places, roads, rail, expropriation, the district’s firms, civil registration and projection, and the province figures · file of ${enDay(builtOn)} · each card carries its own source, date and boundary`},
   lenses: LENSES, states: STATES, rules: RULES,
   labels: Object.fromEntries(Object.keys(labels).sort().map(k => [k, labels[k]])),
   places: Object.fromEntries(Object.keys(places).sort().map(k => [k, places[k]])),
@@ -320,6 +407,8 @@ const doc = {
   source: {
     neighbourhoods: hoods.meta.builtOn, people: pmeta.release, reference: pmeta.levels.reference.id, residentsTrend: rmeta.builtOn, placeHistory: hmeta.builtOn,
     provinceFigures: {builtOn: figures.builtOn, sha256: sha(figuresFile)},
+    projection: AHEAD.source,
+    profile: profile.meta.builtOn, around: around.meta.builtOn, nearby: {builtOn: nearby.builtOn, sha256: sha('data/nearby-proxies.json')},
     populationPacks: {files: packFiles.length, sha256: crypto.createHash('sha256').update(packFiles.map(f => `${f}:${sha(path.join(ADMIN, 'data/trend/population-pack', f))}`).join('\n')).digest('hex')},
   },
 };
