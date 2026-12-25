@@ -35,6 +35,7 @@ import {CONDO, ALL, resolveChosen, decodeRecords, condoDataset, decodeCondo, cel
 import {provinceLocator} from './provinces.js';
 import {contextSection, contextFile, contextDoc, validContext, viewFor} from './context-trends.js';
 import {residentsSection, validResidents} from './residents-trend.js';
+import {validAdminUnits, adminSectionHTML} from './admin-units.js';
 import {placesSection, validPlacesMeta, validPlaceEntry} from './place-history.js';
 import {buildMapStyle, basemapPalette, TILEJSON_URL, MASSING_BEFORE} from './shell/map-style.js';
 import {installMassing, outerRings, FOCUS_MIN_ZOOM} from './massing.js';
@@ -236,7 +237,7 @@ function renderPanel() {
   const r = openRow();
   let html;
   if (r) {
-    html = renderNeighborhood(buildNeighborhood(state.model, r), state.model, {contextHTML: placesHTML(r.id) + contextHTML(hoodAt(r)), inCompare: state.compare.includes(r.id), compareFull: state.compare.length >= COMPARE_MAX,
+    html = renderNeighborhood(buildNeighborhood(state.model, r), state.model, {contextHTML: placesHTML(r.id) + adminHTML(r) + contextHTML(hoodAt(r)), inCompare: state.compare.includes(r.id), compareFull: state.compare.length >= COMPARE_MAX,
       fillOf: ds => (state.lens === ds.id ? fillOfRow(r) : ''), ctx: panelCtx(), recordsHTML: panelListHTML(state.records.get(r.id) ?? null, {open: state.recordsOpen}),
       around: state.around, distance: state.distance, venueLogo: id => state.logoShards.get(r.id)?.venues.get(id) || null,
       people: state.people.get(r.id) || null, peopleMeta: state.peopleMeta, peopleState: state.peopleErr.has(r.id) ? 'error' : 'loading', reach: state.reach, mapTab: state.mapTab,
@@ -1090,6 +1091,24 @@ function hoodAt(r) {
   }
   return c.hoods?.map?.[r.id] || r.province;
 }
+/**
+ * (0.17.0 · VP-05) «พื้นที่ที่ย่านตั้งอยู่»: the local government or khwaeng the neighbourhood's reference point stands in,
+ * and its province, each a link into Administrative Area (data/admin-units.json, js/admin-units.js; owner 2026-12-25 09:27:
+ * a smaller place is a member of the larger, 1 > 2 > 3). Loaded once; a failure is said once and the panel goes on.
+ */
+function adminHTML(r) {
+  const a = state.admin || (state.admin = {doc: null, state: 'idle'});
+  if (a.state === 'idle') {
+    a.state = 'loading';
+    fetchJSON(`data/admin-units.json${V()}`)
+      .then(json => { if (!validAdminUnits(json)) throw new Error('Invalid admin units'); a.doc = json; a.state = 'ready'; })
+      .catch(e => { a.state = 'error'; partial('admin-units'); console.warn('admin units', e); })
+      .finally(() => renderPanel());
+  }
+  if (!a.doc) return '';
+  const pn = provinceName(r.province);
+  return adminSectionHTML(r, a.doc, {provinceLabel: L(r.province === 'BKK' || /^กรุงเทพ/.test(pn) ? pn : `จังหวัด${pn}`, pn), en: LANG === 'en'});
+}
 /** A place's name in the page's language: the country, a province, or a district of the placement file. */
 function contextName(at) {
   if (at === 'TH') return L('ประเทศไทย', 'Thailand');
@@ -1737,6 +1756,7 @@ const PARTIAL = {
   'around': ['ตัวเลขขอบเดินถึง', 'แผงแสดงเฉพาะตัวเลขในย่าน ยังไม่มีตัวเลขขอบเดินถึงและระดับเทียบ', 'Walkable-edge figures', 'The panel shows the figures inside only, without the walkable edge or the levels'],
   'people': ['ตัวเลขคนและแผนที่รอบย่าน', 'แผงไม่แสดงตัวเลขคนและแผนที่รอบย่านของบางย่าน ตัวเลขอื่นยังครบ', 'People figures and round maps', 'The panel shows no people figures or round maps for some neighbourhoods; the other figures are complete'],
   'places': ['ประวัติสถานที่ในย่าน', 'แผงไม่แสดงกราฟสถานที่ในย่านนี้ ตัวเลขอื่นในแผงยังครบ', 'Place histories', 'The panel shows no chart of the places in this neighbourhood; its other figures are complete'],
+  'admin-units': ['หน่วยใน Administrative Area', 'แผงย่านไม่บอกว่าตั้งอยู่ใน อปท. หรือแขวงไหน ตัวเลขในแผงยังครบ', 'Units in Administrative Area', 'The neighbourhood panel does not say which local government or khwaeng it sits in; the figures stay complete'],
   'rings': ['แนวขอบเดินถึง', 'แผนที่ไม่แสดงแนวขอบเดินถึง ตัวเลขในแผงยังครบ', 'The walkable-edge line', 'The map does not draw the walkable-edge line; the panel figures are complete'],
 };
 function partial(key) {
