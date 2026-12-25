@@ -1,5 +1,19 @@
 # CityMETER Commercial District — verification
 
+## Release 0.19.1 — 25 ธ.ค. 2569: the cards and the chosen data set no longer share a name (local)
+
+- **Found on the live page of 0.19.0** (the owner's Chrome, สยาม): the address read `m=[object Object]`. The cards' file sat in `state.lens`, which holds the data set that colours the outlines. Read again locally with `metric=hotel`: the block was missing (0 cards instead of 19).
+- **Fixed:** the cards have their own place in the page state; a test keeps `state.lens` an id or nothing
+- `npm test` — **352/352 passed** · headless Chromium, สยาม with no data set and with `metric=hotel`: 19 cards both times, the address clean, the data set kept, no page error
+- Not yet checked: the live page (not published yet)
+
+## Release 0.19.0 — live (2026-12-25)
+
+- **GitHub Pages:** `npm run handoff:manifest` at `04bd40a` · `npm run verify:live` **1,850 ok, 0 failed** (a first run had one 503)
+- **citymeter.pages.dev:** deploy run 51754890101 (publish and verify passed) · `release.json` commercialdistrict 0.19.0 · `04bd40a` · `20261225-r5`
+- **The owner's Chrome (dark theme as he set it), สยาม:** the block opens the context with 9 opportunities, 1 obstacle and 6 risks, Thai and English, `window.__citymeterI18n.missing` empty; at 390 px (an iframe on the live page) the page does not scroll sideways
+- **Defect found:** the address read `m=[object Object]` — fixed in 0.19.1
+
 ## Release 0.19.0 — 25 ธ.ค. 2569: opportunities, obstacles and risks (local)
 
 - `npm test` — **351/351 passed** · `tests/lens-cards.test.js` (10), with `--check` of both files against the checkouts of Administrative Area and the sibling demos
