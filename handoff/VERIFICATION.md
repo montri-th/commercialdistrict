@@ -1,5 +1,13 @@
 # CityMETER Commercial District — verification
 
+## Release 0.21.0 — live (2026-12-25)
+
+- **GitHub Pages:** `npm run handoff:manifest`, then `npm run verify:live` **1,856 ok, 0 failed** at `01a91b8`
+- **citymeter.pages.dev:** `release.json` commercialdistrict `01a91b8` · `20261225-r33` · Administrative Area 0.17.0 `0a0898a` · Shopping Center 0.27.0 `45f2545`; deploy run 479 passed every step
+- **The owner's Chrome, รังสิต–ฟิวเจอร์พาร์ค (CMN-TH-XE4EE678023):** 17% of the 3 km circle can drive to a typical place of the neighbourhood, in the bottom fifth of 903; «จังหวัดนี้เทียบ 77 จังหวัด» shows 65 figures in six groups
+- **The methods tab of the registry** names 0.21.0 (DV-33 and DV-34), 12 cells read back as written; the other 35 tabs did not change
+- Not checked: a real phone, Safari, Firefox
+
 ## Release 0.21.0 — 25 ธ.ค. 2569: access by road, Bangkok's survey places and household spending join the cards (local)
 
 - `npm test` — **367/367 passed** (merged with 0.20.4), with `--check` of `data/nearby-proxies.json` and `data/lens-cards.json`
@@ -7,7 +15,7 @@
 - **Access by road** is read from CityMETER Road Accessibility's own files, checked against the SHA-256 its release lists: 904 of 907 neighbourhoods have a reading; Walking Street in South Pattaya reads 0 (the source has no way for cars) and has no card
 - **The three demos read alike:** flooding, household income and household spending equal Administrative Area 0.17.0's page of the unit that holds the neighbourhood
 - **Drawn locally** (headless Chromium): รังสิต–ฟิวเจอร์พาร์ค at 390 px and สยาม at 390 px in English and the dark theme — no sideways scroll, no text under 12 px, no word left untranslated; «จังหวัดนี้เทียบ 77 จังหวัด» with 6 groups
-- Not yet checked: the live page (not published yet)
+- The live page: above
 
 ## Release 0.20.2 — live (2026-12-25)
 
