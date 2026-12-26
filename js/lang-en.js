@@ -2,8 +2,8 @@
  * Commercial District · English words (citymeter-shell 0.6.x, js/shell/i18n.js), keyed by the Thai the page shows: the fixed
  * words of index.html and the control titles (js/navigation.js). The sentences built from data are written in English
  * where they are built (js/panel.js, js/app.js: L(th, en)). A draft translation from the Thai source, not yet reviewed
- * (demo-platform-review §5.8); the page says so. Neighbourhood names, aliases and the registry's own notes have no
- * English in the registry: they stay Thai (js/lang.js).
+ * (demo-platform-review §5.8); the page says so. The names of the neighbourhoods come from a file of their own
+ * (data/neighbourhood-names-en.json, js/lang.js); aliases and the registry's own notes stay Thai.
  * Terms: ย่าน = neighbourhood (one of the central registry's closed draft outlines); จุดเด่น = highlight; มาด้วยกัน =
  * come together (rank correlation of density across neighbourhoods); ต่อ ตร.กม. = per km²; ชุดข้อมูล = dataset.
  */

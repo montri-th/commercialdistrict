@@ -122,8 +122,11 @@ export function togetherOf(hl, strongPairs) {
  * (0.6.0, D-V2; owner 2026-11-26 11:43) A highlight stands only on a dataset with points for at least 90 % of its records:
  * the row's highlights are drawn again by the build's rule over those datasets (`hl`), and so are the pairs they form
  * (`pairs`); the file's own lists stay as `hlBuild` and `pairsBuild`.
+ *
+ * `english` (0.21.3, English page only) = the names of data/neighbourhood-names-en.json by id: such a row reads its English
+ * name everywhere (`name`), keeps the registry's Thai one (`nameTh`) and is found by both.
  */
-export function decodeData(json) {
+export function decodeData(json, {english = null} = {}) {
   if (!json?.rows || !Array.isArray(json.datasets)) throw new Error('Invalid neighbourhood data');
   const datasets = json.datasets.map((d, index) => ({...d, index, series: PILLAR_SERIES[d.group] || 9}));
   const dsById = new Map(datasets.map(d => [d.id, d]));
@@ -141,9 +144,9 @@ export function decodeData(json) {
     const top = hl[0];
     const pillar = top ? dsById.get(top.d)?.group || '' : '';
     const strong = hl.filter(h => h.p >= 0.9).length;
-    const p = provinceByCode(r.province);
-    return {...r, hlBuild: r.hl || [], pairsBuild: r.pairs || [], hl, pairs: togetherOf(hl, strongPairs), index, km2, density, pillar, strong,
-      haystack: lower([r.name, ...(r.aliases || []), p?.th, p?.en, r.id, former.get(r.id)].filter(Boolean).join(' '))};
+    const p = provinceByCode(r.province), en = english?.[r.id] || '';
+    return {...r, ...(en ? {name: en, nameTh: r.name} : {}), hlBuild: r.hl || [], pairsBuild: r.pairs || [], hl, pairs: togetherOf(hl, strongPairs), index, km2, density, pillar, strong,
+      haystack: lower([en, r.name, ...(r.aliases || []), p?.th, p?.en, r.id, former.get(r.id)].filter(Boolean).join(' '))};
   });
   const byId = new Map(rows.map(r => [r.id, r]));
   const pending = (json.pending || []).map(p => ({...p, haystack: lower([p.name, provinceByCode(p.province)?.th, p.id, former.get(p.id)].filter(Boolean).join(' '))}));

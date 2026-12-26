@@ -2,7 +2,7 @@
  * The English page's leftovers, for tests/english.test.js (run in its own process: the page's language is read once,
  * when js/shell/i18n.js loads). Renders the views of the panel as an English page builds them and passes every text
  * and every translated attribute through the shell's own translate(), the dictionaries of js/lang.js and the names it
- * keeps in Thai (neighbourhood names have no English in the registry). Prints JSON: {views, texts, missing: [...]}.
+ * keeps in Thai (other names of a neighbourhood; its own name reads data/neighbourhood-names-en.json, as the page does). Prints JSON: {views, texts, missing: [...]}.
  *
  *   node tests/english-check.mjs [step]   (every step-th neighbourhood; 1 = all 451)
  */
@@ -61,6 +61,6 @@ model.rows.forEach((r, i) => {
 for (const province of ['', ...new Set(model.rows.map(r => r.province))]) {
   for (const ds of [null, model.dsById.get('luxurybrands')]) check(renderOverview(buildOverview(model, {rows: scopeRows(model, {province}), province, ds}), model, {ctx, around}), `overview ${province || 'TH'} ${ds?.id || ''}`);
 }
-const siam = model.rows.find(r => r.name === 'สยาม');
+const siam = model.rows.find(r => r.nameTh === 'สยาม');
 check(renderCompare(buildCompare(model, [siam, ...buildNeighborhood(model, siam).similar.map(x => x.row)]), model, {around}), 'compare');
 console.log(JSON.stringify({views, texts, missing: [...missing].slice(0, 30).map(([t, w]) => `${w} | ${t}`)}));
