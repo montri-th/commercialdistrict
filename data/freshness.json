@@ -1,7 +1,7 @@
 {
  "schema": "citymeter-freshness/1",
  "demo": "commercialdistrict",
- "builtOn": "2026-12-25",
+ "builtOn": "2026-12-26",
  "sources": [
   {"id": "neighbourhood-register", "th": "ย่านและขอบเขตย่าน · ทะเบียนย่านกลาง CityMETER", "en": "Neighbourhoods and their outlines · CityMETER central neighbourhood registry", "cycle": "round", "newest": "2026-11-29", "readOn": "2026-11-29", "lateAfterDays": 365, "lane": "B", "uses": ["count", "map", "answer", "ranking"], "from": {"newest": "data/neighborhoods.json#meta.review.on", "readOn": "data/neighborhoods.json#meta.registry.readOn", "cycle": "DATA_METHOD.md: “ทะเบียนย่านกลาง CityMETER”"}, "files": ["data/hood/*", "data/character.json", "data/admin-units.json"]},
   {"id": "places-counted", "th": "ร้านและสถานที่ในย่าน 38 ชุดข้อมูล · เดโม CityMETER", "en": "Shops and places in a neighbourhood, 38 datasets · CityMETER demos", "cycle": "round", "newest": "2026-11-27", "readOn": null, "lateAfterDays": 365, "lane": "B", "uses": ["count", "map", "answer", "ranking", "rule:top-count", "rule:top-density", "rule:top-rare", "rule:top-share", "rule:ctr-high"], "from": {"newest": "data/neighborhoods.json#datasets[id=tourism].dates.checkedOn", "cycle": "DATA_METHOD.md: “**Which datasets.** The 16 demos”"}, "files": ["data/around.json", "data/profile.json"]},
@@ -42,5 +42,5 @@
   {"id": "local-revenue", "th": "รายได้องค์กรปกครองส่วนท้องถิ่น รายปีงบประมาณ · กรมส่งเสริมการปกครองท้องถิ่น", "en": "Revenue of local governments by fiscal year · Department of Local Administration", "cycle": "yearly", "newest": null, "readOn": null, "lateAfterDays": 550, "lane": "B", "uses": ["pf:inc", "pf:incPc", "pf:incYoy"], "of": {"demo": "administrativearea", "source": "local-revenue"}},
   {"id": "gpp", "th": "ผลิตภัณฑ์จังหวัด (GPP) · สศช. ผ่านรายงานสถิติรายปีของสำนักงานสถิติแห่งชาติ", "en": "Gross provincial product · NESDC, through the yearbook of the National Statistical Office", "cycle": "yearly", "newest": null, "readOn": null, "lateAfterDays": 550, "lane": "B", "uses": ["pf:gpp", "pf:gppPc"], "of": {"demo": "administrativearea", "source": "gpp"}}
  ],
- "noFigures": {"data/boundaries.geojson": "outlines and names of areas and lines", "data/hood-districts.json": "outlines and names of areas and lines", "data/lens-cards.json": "evidence cards worked out from the sources above; each card states its own source and date", "data/provinces.geojson": "outlines and names of areas and lines"}
+ "noFigures": {"data/boundaries.geojson": "outlines and names of areas and lines", "data/hood-districts.json": "outlines and names of areas and lines", "data/lens-cards.json": "evidence cards worked out from the sources above; each card states its own source and date", "data/neighbourhood-names-en.json": "outlines and names of areas and lines", "data/provinces.geojson": "outlines and names of areas and lines"}
 }
