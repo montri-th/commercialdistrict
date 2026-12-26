@@ -33,12 +33,15 @@ const ADMIN = path.resolve(ROOT, opt('--admin', '../administrativearea'));
 const OUT = path.join(ROOT, 'data/lens-cards.json');
 process.chdir(ROOT);
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+const prior = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+const builtOn = opt('--built-on') || (prior ? JSON.parse(prior).builtOn : new Date().toISOString().slice(0, 10));
 const sha = p => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 
 const {placeDoc, validPlacesMeta} = await import('../js/place-history.js');
 const {residentsDoc} = await import('../js/residents-trend.js');
 const {direction, trendFromPack, periodLabel} = await import('../js/shell/trend.js');
 const {provinceLeads, validProvinceFigures} = await import('../js/province-context.js');
+const {withoutLate} = await import('./late-figures.mjs');
 const {decodeData, setProvinces} = await import('../js/model.js');
 const {PRICE_WORDS, priceStep} = await import('../js/personas.js');
 const {nearbyRules, aheadRules, peerRules, incomeRules, tightRules, accessRules, floodRules} = await import('./nearby-cards.mjs');
@@ -66,8 +69,10 @@ const profile = readJSON('data/profile.json');
 const around = readJSON('data/around.json');
 const nearby = readJSON('data/nearby-proxies.json');
 const figuresFile = path.join(ADMIN, 'data/context/province-figures.json');
-const figures = readJSON(figuresFile);
-if (!validProvinceFigures(figures)) throw new Error('province figures: schema');
+const allFigures = readJSON(figuresFile);
+if (!validProvinceFigures(allFigures)) throw new Error('province figures: schema');
+// a source two rounds late before the next round ranks no province: its figure is in no card
+const {figures, leftOut} = withoutLate(allFigures, readJSON(path.join(ADMIN, 'data/freshness.json')), builtOn);
 const packs = new Map();
 const packOf = code => {
   if (!packs.has(code)) { const f = path.join(ADMIN, `data/trend/population-pack/${code}.json`); packs.set(code, fs.existsSync(f) ? readJSON(f) : null); }
@@ -415,8 +420,6 @@ for (const row of hoods.rows) {
 }
 
 /* ---------- write ---------- */
-const prior = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
-const builtOn = opt('--built-on') || (prior ? JSON.parse(prior).builtOn : new Date().toISOString().slice(0, 10));
 const packFiles = fs.readdirSync(path.join(ADMIN, 'data/trend/population-pack')).filter(f => f.endsWith('.json')).sort();
 const doc = {
   schema: 'citymeter-lens-cards/1',
@@ -436,6 +439,7 @@ const doc = {
   places: Object.fromEntries(Object.keys(places).sort().map(k => [k, places[k]])),
   counts: {neighbourhoods: Object.keys(places).length, withCards: Object.values(places).filter(c => c.length).length, cards: Object.values(places).reduce((s, c) => s + c.length, 0), byRule: Object.fromEntries(RULES.map(r => [r.id, count[r.id] || 0]))},
   source: {
+    leftOut,                         // sources two rounds late before the next round, and the figures no card ranks by
     neighbourhoods: hoods.meta.builtOn, people: pmeta.release, reference: pmeta.levels.reference.id, residentsTrend: rmeta.builtOn, placeHistory: hmeta.builtOn,
     provinceFigures: {builtOn: figures.builtOn, sha256: sha(figuresFile)},
     projection: AHEAD.source, market: PEERS.source, householdIncome: INCOME.source, householdSpending: TIGHT.source, floodHistory: FLOOD.source, adminUnits: sha('data/admin-units.json'),

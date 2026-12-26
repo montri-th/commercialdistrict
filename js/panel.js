@@ -731,6 +731,7 @@ function registryDetails(d, model) {
     : r.kind === 'screen' ? L(`ขอบร่างตามหลักที่เจ้าของกำหนด วาดจากจุดอ้างอิงของผลคัดย่านการค้า${r.screen?.cm ? ' ด้วยอาคาร CityMETER (Building V4)' : ''} ${thaiDate(r.screen?.on)}${TICK_TH[r.screen?.tick] ? ` ${TICK_TH[r.screen.tick]} ตามที่เจ้าของติ๊ก ${thaiDate(r.screen.tickedOn)}` : ''} ทะเบียนยังไม่รับขอบนี้ ยังไม่ตรวจภาคสนาม`, `draft outline drawn by the owner's rule from the commercial screen's reference point${r.screen?.cm ? ' with CityMETER Building V4' : ''} on ${thaiDate(r.screen?.on)}${TICK_EN[r.screen?.tick] ? `, ${TICK_EN[r.screen.tick]} as the owner ticked on ${thaiDate(r.screen.tickedOn)}` : ''}; not yet taken by the registry; not yet walked`)
     : r.kind === 'review' ? L(`ขอบจากผลตรวจขอบย่านการค้าของทะเบียน รอบ 4 วันที่ ${thaiDate(r.review?.on)} · ${reviewScope(r.review)}${r.review?.scopeTh ? ` — ${r.review.scopeTh}` : ''} · ทะเบียนยังไม่ออกเป็นรุ่นทางการ ยังไม่ตรวจภาคสนาม`, `outline of the registry's commercial outline review, round 4, ${thaiDate(r.review?.on)} · ${reviewScope(r.review)} · not yet an official release of the registry; not yet walked`)
     : r.fieldVerified ? L('ตรวจภาคสนามแล้ว', 'field-checked') : L('ฉบับร่าง ยังไม่ตรวจภาคสนาม', 'draft, not yet walked'))}</dd>
+      ${r.nameTh ? '<dt>English name</dt><dd>draft, not yet checked with people of the place</dd>' : ''}
       ${r.local ? `<dt>${L('ชื่อที่คนในพื้นที่เรียก', 'Local name')}</dt><dd translate="no">${esc(r.local)}</dd>` : ''}
       ${r.form && FORM_WORDS[r.form] ? `<dt>${L('รูปแบบการค้า', 'Form of trade')}</dt><dd>${esc(L(...FORM_WORDS[r.form]))}</dd>` : ''}
       ${r.aliases?.length ? `<dt>${L('ชื่ออื่น', 'Also called')}</dt><dd>${esc(r.aliases.join(' · '))}</dd>` : ''}
@@ -774,7 +775,7 @@ export function renderNeighborhood(d, model, {inCompare = false, compareFull = f
     ? `<button type="button" class="btn" data-action="cmp-remove" data-id="${esc(r.id)}" aria-pressed="true">${L('อยู่ในการเปรียบเทียบ', 'In the comparison')}</button>`
     : `<button type="button" class="btn primary" data-action="cmp-add" data-id="${esc(r.id)}"${compareFull ? ' disabled' : ''}>${L('เพิ่มในการเปรียบเทียบ', 'Add to the comparison')}</button>`;
   const aha = `<section class="aha is-auto detail-head" aria-label="${L('ข้อค้นพบ', 'Finding')}"><p class="eyebrow">${esc(r.kind === 'lodging' ? L(`ย่านที่พัก · ${province}`, `Lodging area · ${province}`) : r.kind === 'screen' ? L(`ย่านจากผลคัดย่านการค้า · ${province}`, `Commercial screen · ${province}`) : r.kind === 'review' ? L(`ย่านจากผลตรวจขอบของทะเบียน · ${province}`, `Registry outline review · ${province}`) : L(`ย่าน · ${province}`, `Neighbourhood · ${province}`))}</p>
-    <h2 class="nb-title" tabindex="-1">${esc(r.name)}</h2>${kindBadges(r)}
+    <h2 class="nb-title" tabindex="-1">${esc(r.name)}</h2>${r.nameTh ? `<p class="subarea-other" lang="th" translate="no">${esc(r.nameTh)}</p>` : ''}${kindBadges(r)}
     ${top ? `<p class="aha-lead">${L('เด่นเรื่อง', 'Stands out for')}</p><p class="hl-chips is-large">${names}</p>` : ''}
     ${headSummary(r, profile, profileState, model)}
     <div class="aha-actions">${cmp}</div></section>`;

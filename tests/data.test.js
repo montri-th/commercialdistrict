@@ -202,3 +202,16 @@ test('0.10.3: PR #69 in full — every code in its own outline, the old links an
   assert.deepEqual(Object.keys(m.renamed.codes).sort(), ['CMN-TH-0003', 'CMN-TH-0011', 'CMN-TH-4B23AD624F', 'CMN-TH-8595659CB9', 'CMN-TH-BAA1364947']);
   assert.equal(m.searchWords.source.commit, '2eeab50e69ec2e8cab3739e477c542843bea4483', 'PR #69 pinned by commit');
 });
+
+test('names are plain text: no code a web page writes for a sign («&amp;») stands in a data file', async () => {
+  const {readdirSync, readFileSync: read} = await import('node:fs');
+  const bad = [];
+  const walk = dir => {
+    for (const e of readdirSync(dir, {withFileTypes: true})) {
+      const p = `${dir}/${e.name}`;
+      if (e.isDirectory()) walk(p); else if (e.name.endsWith('.json') && /&(?:amp|lt|gt|quot|nbsp|#x?[0-9a-f]+);/i.test(read(p, 'utf8'))) bad.push(p);
+    }
+  };
+  walk(new URL('../data', import.meta.url).pathname);
+  assert.deepEqual(bad, []);
+});

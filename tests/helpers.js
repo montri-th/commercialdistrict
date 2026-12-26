@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {dirname, join} from 'node:path';
 import {decodeData, setProvinces} from '../js/model.js';
+import {LANG} from '../js/shell/i18n.js';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const cache = new Map();
@@ -35,7 +36,7 @@ export function load() {
     const provincesGeo = readJSON('data/provinces.geojson');
     setProvinces(provincesGeo);
     const raw = readJSON('data/neighborhoods.json');
-    const model = decodeData(raw);
+    const model = decodeData(raw, {english: LANG === 'en' ? readJSON('data/neighbourhood-names-en.json').names : null});
     const outlines = readJSON('data/boundaries.geojson');
     // The records of every neighbourhood (data/records/<id>.json, 0.1.3), in the shape the counts are checked in:
     // points[row index] = [[dataset index, lon, lat, subgroup]…]; shards[id] = the file as shipped.

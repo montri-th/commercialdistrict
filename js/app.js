@@ -1823,7 +1823,7 @@ function partial(key) {
 async function init() {
   try {
     const v = RELEASE ? `?v=${RELEASE}` : '';
-    const [dataJSON, provincesJSON, outlinesJSON, aroundJSON, parksJSON] = await Promise.all([
+    const [dataJSON, provincesJSON, outlinesJSON, aroundJSON, parksJSON, namesJSON] = await Promise.all([
       fetchJSON(`data/neighborhoods.json${v}`, {timeout: 30000}),
       fetchJSON(`data/provinces.geojson${v}`, {timeout: 30000}).catch(e => { partial('data/provinces.geojson'); console.warn('Province frames unavailable', e); return null; }),
       fetchJSON(`data/boundaries.geojson${v}`, {timeout: 30000}).catch(e => { partial('data/boundaries.geojson'); console.warn('Outlines unavailable', e); return null; }),
@@ -1831,12 +1831,14 @@ async function init() {
       fetchJSON(`data/around.json${v}`, {timeout: 30000}).catch(e => { partial('around'); console.warn('Surroundings unavailable', e); return null; }),
       // (0.8.0) the parks the page can name (data/parks.json, OpenStreetMap): without it the park rows keep their figures, unnamed
       fetchJSON(`data/parks.json${v}`, {timeout: 30000}).catch(e => { console.warn('Park names unavailable', e); return null; }),
+      // (0.21.3) the draft English names, read by the English page only: without them the names stay Thai
+      LANG === 'en' ? fetchJSON(`data/neighbourhood-names-en.json${v}`, {timeout: 30000}).catch(e => { console.warn('English names unavailable', e); return null; }) : null,
     ]);
     try { state.around = aroundJSON ? decodeAround(aroundJSON) : null; } catch (e) { partial('around'); console.warn('Surroundings invalid', e); state.around = null; }
     state.provincesGeo = validFeatureCollection(provincesJSON) ? provincesJSON : {type: 'FeatureCollection', features: []};
     setProvinces(state.provincesGeo);
     state.locate = state.provincesGeo.features.length ? provinceLocator(state.provincesGeo) : null;
-    state.model = decodeData(dataJSON);
+    state.model = decodeData(dataJSON, {english: namesJSON?.names || null});
     state.model.parks = Array.isArray(parksJSON?.parks) ? parksJSON.parks : null;
     // the surroundings of another data release would put figures on the wrong neighbourhoods: drop them, say so
     if (state.around && !aroundMatches(state.around, state.model)) { partial('around'); console.warn('Surroundings belong to another data release'); state.around = null; }

@@ -3,8 +3,9 @@
  * page is translated before anything renders. The fixed words are in js/lang-en.js; the sentences built from data are
  * written in English where they are built (js/panel.js). Names come from the data's own English and are never
  * translated here (demo-platform-review §5.8): provinces from the CityMETER production outlines (data/provinces.geojson
- * nameEn), datasets from their demo's English name. The central neighbourhood registry carries no English names, so
- * neighbourhood names and their other names stay Thai (keepThai).
+ * nameEn), datasets from their demo's English name. The central neighbourhood registry carries no English names: since
+ * 0.21.3 the English page reads a draft one per neighbourhood (data/neighbourhood-names-en.json, js/model.js#decodeData)
+ * with the Thai name under the heading. Other names, the names waiting for an outline and the registry's notes stay Thai.
  */
 import {LANG, registerDictionary, registerNames, keepThai, startTranslation} from './shell/i18n.js';
 import {provinces} from './model.js';
@@ -22,7 +23,7 @@ if (LANG === 'en') {
     const p = document.createElement('p');
     p.id = 'draft-english-note';
     p.className = 'help-intro';
-    p.textContent = 'English is a draft translation from the Thai. Neighbourhood names, other names and the registry’s notes have no English in the registry and stay in Thai. The product statement is in Thai.';
+    p.textContent = 'English is a draft translation from the Thai. The English names of the neighbourhoods are drafts too: the registry itself is in Thai. Other names and the registry’s notes stay in Thai. The product statement is in Thai.';
     intro.after(p);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', note, {once: true}); else note();
@@ -59,6 +60,7 @@ export function registerDataNames(model) {
   const bangkok = provinces().find(p => p.code === 'BKK')?.en;
   if (bangkok) pairs.push(['กรุงเทพฯ', bangkok]);
   for (const ds of model?.datasets || []) pairs.push([ds.nameTh, ds.name]);
+  for (const r of model?.rows || []) if (r.nameTh) pairs.push([r.nameTh, r.name]);
   registerNames(pairs);
   const exact = {};
   for (const r of model?.roles || []) if (r.th && r.en) exact[r.th] = r.en;
