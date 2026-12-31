@@ -11,7 +11,7 @@ export default {
   exact: {
     // Page and header
     'ย่านไหนเด่นเรื่องอะไร และอะไรมาด้วยกัน': 'Which neighbourhood stands out for what, and what comes together',
-    'ย่านไหนเด่นเรื่องอะไร และอะไรมาด้วยกัน — ย่านกลาง 976 ย่านทั่วประเทศ เทียบกับ 38 ชุดข้อมูล CityMETER ทั้ง Land Location Living พร้อมคนอยู่ ผู้มาเยือน และคนมาทำงาน บนแผนที่ 3 มิติ': 'Which neighbourhood stands out for what, and what comes together: 976 central neighbourhoods nationwide against 38 CityMETER datasets across Land, Location and Living, with residents, visitors and people at work, on a 3D map',
+    'ย่านไหนเด่นเรื่องอะไร และอะไรมาด้วยกัน — ย่านกลาง 1,022 ย่านทั่วประเทศ เทียบกับ 38 ชุดข้อมูล CityMETER ทั้ง Land Location Living พร้อมคนอยู่ ผู้มาเยือน และคนมาทำงาน บนแผนที่ 3 มิติ': 'Which neighbourhood stands out for what, and what comes together: 1,022 central neighbourhoods nationwide against 38 CityMETER datasets across Land, Location and Living, with residents, visitors and people at work, on a 3D map',
     // Groups of neighbourhoods (0.2.0; outline words 0.2.1)
     'ย่านที่แสดง': 'Show',
     'ทุกย่าน': 'Every neighbourhood',
@@ -54,7 +54,7 @@ export default {
     'อาคาร': 'Buildings',
     'ระบบราง': 'Rail',
     'ยังไม่อยู่ในทะเบียน': 'Not in the registry',
-    'ที่ที่ธุรกิจตั้งแต่ 3 ชนิดเกาะกลุ่มกัน แต่ยังไม่อยู่ในทะเบียนย่าน ชื่อและขอบเป็นร่าง': 'Places where three kinds of business or more gather that the registry does not have; names and outlines are drafts',
+    'ที่ที่ร้านและบริการรวมกันแต่ยังไม่อยู่ในทะเบียนย่าน ชื่อและขอบเป็นร่าง เส้นเข้มคือธุรกิจตั้งแต่ 3 ชนิดเกาะกลุ่ม เส้นบางคือมีตั้งแต่ 12 แห่งในระยะ 800 ม.': 'Places where shops and services stand together that the registry does not have; names and outlines are drafts. A strong line: three kinds of business or more gather. A thin line: twelve places or more within 800 m',
     // «ขอบเดินถึง» (0.4.0): the key's line; its distance is written where it is shown (js/app.js renderLegend)
     'แนวขอบเดินถึง': 'Walkable edge',
     'ปรับแผนที่ให้เห็นย่านที่เลือก หรือย่านในจังหวัดที่เลือก': 'Fit the map to the open neighbourhood, or to the province’s neighbourhoods',

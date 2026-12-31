@@ -18,7 +18,8 @@ const EN = LANG === 'en';
 const L = (th, en) => (EN ? en : th);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 export const GATHER_SCHEMA = 'citymeter-gatherings/1';
-export const OUT_ID = /^Z[0-9a-z]{8}$/;
+/** A place outside the registry: `Z…` where kinds of business gather, `A…` an area of data/areas.json (js/areas.js). */
+export const OUT_ID = /^[ZA][0-9a-z]{8}$/;
 
 /** What more than half of a kind's shops stand with: the heading of a row, the pictogram, the sort of named place that belongs to it. */
 export const CONTEXTS = Object.freeze({
@@ -55,13 +56,14 @@ export function lineOf(g) {
   return (g.points = out);
 }
 export function boxOf(g) { const p = lineOf(g), x = p.map(q => q[0]), y = p.map(q => q[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; }
-function inside(ring, lon, lat) {
+/** Whether a closed line holds a point. */
+export function insideLine(ring, lon, lat) {
   let on = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [x, y] = ring[i], [u, w] = ring[j]; if ((y > lat) !== (w > lat) && lon < (u - x) * (lat - y) / (w - y) + x) on = !on; }
   return on;
 }
 /** The place outside the registry that holds a point, or null. */
-export const outsideAt = (data, lon, lat) => data?.outside.find(g => { const b = boxOf(g); return lon >= b[0] && lon <= b[2] && lat >= b[1] && lat <= b[3] && inside(lineOf(g), lon, lat); }) || null;
+export const outsideAt = (data, lon, lat) => data?.outside.find(g => { const b = boxOf(g); return lon >= b[0] && lon <= b[2] && lat >= b[1] && lat <= b[3] && insideLine(lineOf(g), lon, lat); }) || null;
 
 /* ---------- the order of the places ---------- */
 const total = g => g.kinds.reduce((s, k) => s + k.shops, 0);
@@ -70,7 +72,7 @@ const byKinds = (a, b) => b.kinds.length - a.kinds.length || total(b) - total(a)
 export function placesOf(data, rows, code = '') {
   if (!data) return [];
   const mine = rows.filter(r => !code || r.province === code).map(r => { const e = data.byId.get(r.id); return e?.kinds.length ? {id: r.id, name: r.name, province: r.province, kinds: e.kinds, registry: true, one: ''} : null; }).filter(Boolean);
-  const more = data.outside.filter(g => !code || g.province === code).map(g => ({id: g.id, name: g.name, province: g.province, kinds: g.kinds, registry: false, one: g.one}));
+  const more = data.outside.filter(g => g.kinds.length && (!code || g.province === code)).map(g => ({id: g.id, name: g.name, province: g.province, kinds: g.kinds, registry: false, one: g.one}));
   return [...mine, ...more].sort(byKinds);
 }
 /** The first of every province, most kinds first. */
@@ -200,14 +202,16 @@ export function renderOutside(data, model, g) {
 }
 
 /* ---------- the map ---------- */
-const SRC = 'nb-outside', IDS = Object.freeze({fill: 'nb-outside-fill', line: 'nb-outside-line', open: 'nb-outside-open'});
+const SRC = 'nb-outside', IDS = Object.freeze({fill: 'nb-outside-fill', thin: 'nb-outside-thin', line: 'nb-outside-line', open: 'nb-outside-open'});
 /** Short and long dashes in turn: apart from drafts of the registry (dots), rail being built, compared outlines and the walkable edge. */
 export const OUT_DASH = Object.freeze([4, 1.6, 1, 1.6]);
 /** The dashed outlines of the places the registry does not have, from the zoom outlines are drawn at. */
 export function installOutside(map, data, {before, minzoom = 9, ink = '#4E5B52', selected = '#176B82'} = {}) {
-  map.addSource(SRC, {type: 'geojson', maxzoom: GEOJSON_MAXZOOM, promoteId: 'id', data: {type: 'FeatureCollection', features: data.outside.map(g => ({type: 'Feature', properties: {id: g.id}, geometry: {type: 'Polygon', coordinates: [lineOf(g)]}}))}});
+  map.addSource(SRC, {type: 'geojson', maxzoom: GEOJSON_MAXZOOM, promoteId: 'id', data: {type: 'FeatureCollection', features: data.outside.map(g => ({type: 'Feature', properties: {id: g.id, area: !g.kinds.length}, geometry: {type: 'Polygon', coordinates: [lineOf(g)]}}))}});
   const under = before && map.getLayer(before) ? before : undefined;
-  map.addLayer({id: IDS.line, type: 'line', source: SRC, minzoom, layout: {'line-join': 'round'}, paint: {'line-color': ink, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1, 13, 1.6, 16, 2.2], 'line-dasharray': [...OUT_DASH]}}, under);
+  // An area where no kind of business gathers by itself (js/areas.js): a thinner line, from where a street can be told from the next.
+  map.addLayer({id: IDS.thin, type: 'line', source: SRC, minzoom: minzoom + 2, filter: ['get', 'area'], layout: {'line-join': 'round'}, paint: {'line-color': ink, 'line-opacity': 0.8, 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 0.8, 16, 1.4], 'line-dasharray': [2, 2]}}, under);
+  map.addLayer({id: IDS.line, type: 'line', source: SRC, minzoom, filter: ['!', ['get', 'area']], layout: {'line-join': 'round'}, paint: {'line-color': ink, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1, 13, 1.6, 16, 2.2], 'line-dasharray': [...OUT_DASH]}}, under);
   map.addLayer({id: IDS.open, type: 'line', source: SRC, filter: ['==', ['get', 'id'], ''], layout: {'line-join': 'round'}, paint: {'line-color': selected, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 14, 3.4]}}, under);
   return {
     select(id) { if (map.getLayer(IDS.open)) map.setFilter(IDS.open, ['==', ['get', 'id'], id || '']); },

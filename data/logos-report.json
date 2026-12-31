@@ -158,100 +158,100 @@
   }
  },
  "issues": [],
- "shards": 976,
- "shardsWithLogo": 745,
- "files": 525,
+ "shards": 1022,
+ "shardsWithLogo": 791,
+ "files": 532,
  "counts": {
   "around venues": {
-   "none: none": 683,
-   "none: role shared_chain_banner": 18,
+   "none: none": 711,
+   "none: role shared_chain_banner": 19,
    "none: role shared_department_store_banner": 4,
    "none: role-conflict": 14,
    "parent_complex": 2,
-   "venue_specific": 301,
-   "venues": 1022
+   "venue_specific": 308,
+   "venues": 1058
   },
   "camera": {
    "none: brand without logo": 1,
-   "own": 122,
-   "records": 123
+   "own": 126,
+   "records": 127
   },
   "factory": {
-   "none: no logo source": 214,
-   "records": 214
+   "none: no logo source": 229,
+   "records": 229
   },
   "fitness": {
-   "own": 89,
-   "records": 89
+   "own": 94,
+   "records": 94
   },
   "governmentoffice": {
-   "none: no logo source": 776,
-   "records": 776
+   "none: no logo source": 791,
+   "records": 791
   },
   "grocery": {
-   "own": 3268,
-   "records": 3268
+   "own": 3529,
+   "records": 3529
   },
   "hospital": {
-   "none: no logo source": 275,
-   "records": 275
+   "none: no logo source": 289,
+   "records": 289
   },
   "hotel": {
    "none: brand without logo": 3,
-   "none: no brand": 5710,
-   "own": 175,
-   "records": 5888
+   "none: no brand": 5813,
+   "own": 180,
+   "records": 5996
   },
   "housingestate": {
-   "none: no logo source": 885,
-   "records": 885
+   "none: no logo source": 945,
+   "records": 945
   },
   "luxurybrands": {
-   "own": 280,
-   "records": 280
+   "own": 281,
+   "records": 281
   },
   "office": {
-   "none: no logo": 219,
+   "none: no logo": 222,
    "own": 31,
-   "records": 250
+   "records": 253
   },
   "pharmacy": {
-   "none: no brand": 293,
-   "own": 209,
-   "records": 502
+   "none: no brand": 312,
+   "own": 219,
+   "records": 531
   },
   "restaurant": {
-   "none: brand without logo": 40,
-   "none: no brand": 5837,
-   "own": 863,
-   "records": 6740
+   "none: brand without logo": 49,
+   "none: no brand": 6449,
+   "own": 1003,
+   "records": 7501
   },
   "school": {
-   "none: no logo source": 550,
-   "records": 550
+   "none: no logo source": 562,
+   "records": 562
   },
   "shoppingcenter": {
-   "none: none": 1159,
-   "none: role shared_chain_banner": 8,
+   "none: none": 1223,
+   "none: role shared_chain_banner": 9,
    "none: role shared_department_store_banner": 1,
    "none: role-conflict": 2,
    "parent_complex": 1,
-   "records": 1237,
-   "venue_specific": 66
+   "records": 1304,
+   "venue_specific": 68
   },
   "tourism": {
-   "none: no logo source": 625,
-   "records": 625
+   "none: no logo source": 636,
+   "records": 636
   },
   "transit": {
    "none: no operator": 12,
-   "own": 97,
-   "records": 109
+   "own": 101,
+   "records": 113
   },
   "university": {
-   "none: brand without logo": 18,
-   "own": 1,
-   "records": 19
+   "none: brand without logo": 19,
+   "own": 3,
+   "records": 22
   }
  },
  "logos": {
@@ -864,6 +864,19 @@
    "label": "",
    "origin": "montri-th/luxurybrands brand logo",
    "sourceSha256": "1c939a873766ed8414a630763779bf9aa5518219110998805552f02b9689475b",
+   "transformation": "none"
+  },
+  "LG-1c96bbafb054e3c4": {
+   "file": "assets/logos/1c96bbafb054e3c4deba.jpg",
+   "sha256": "1c96bbafb054e3c4debae2d52ccca9f3199fd8bbae50ff4f541d56b73f50fb12",
+   "mime": "image/jpeg",
+   "bytes": 3277,
+   "width": 100.0,
+   "height": 100.0,
+   "plate": "#182327",
+   "label": "",
+   "origin": "montri-th/fitness brand logo",
+   "sourceSha256": "1c96bbafb054e3c4debae2d52ccca9f3199fd8bbae50ff4f541d56b73f50fb12",
    "transformation": "none"
   },
   "LG-1e37d584ccbf67c3": {
@@ -1566,6 +1579,19 @@
    "label": "",
    "origin": "montri-th/luxurybrands brand logo",
    "sourceSha256": "38387ea8ec7b88457175b74504097461e0462df0af837840cc1a38c6384ff176",
+   "transformation": "none"
+  },
+  "LG-38a322b9fa6c0b56": {
+   "file": "assets/logos/38a322b9fa6c0b566de3.jpg",
+   "sha256": "38a322b9fa6c0b566de351d3bf77dfe6a9a1f93c3f25344abf0e1a4a04551e1f",
+   "mime": "image/jpeg",
+   "bytes": 40460,
+   "width": 300.0,
+   "height": 300.0,
+   "plate": "#FFFFFF",
+   "label": "",
+   "origin": "montri-th/restaurant brand logo",
+   "sourceSha256": "38a322b9fa6c0b566de351d3bf77dfe6a9a1f93c3f25344abf0e1a4a04551e1f",
    "transformation": "none"
   },
   "LG-3974d35ac0e9d068": {
@@ -2660,6 +2686,19 @@
    "sourceSha256": "5e4716d582687257c83f134ed4e771b15b1315dc2b394daa7660c5126f767496",
    "transformation": "none"
   },
+  "LG-5e5005701173ce7a": {
+   "file": "assets/logos/5e5005701173ce7a6f61.png",
+   "sha256": "5e5005701173ce7a6f611f5c25afe3728245cba668204169e0a98b739aef0514",
+   "mime": "image/png",
+   "bytes": 10483,
+   "width": 434.0,
+   "height": 100.0,
+   "plate": "#E5E9E6",
+   "label": "",
+   "origin": "montri-th/university brand logo",
+   "sourceSha256": "5e5005701173ce7a6f611f5c25afe3728245cba668204169e0a98b739aef0514",
+   "transformation": "none"
+  },
   "LG-5edc10c74a9acbf9": {
    "file": "assets/logos/5edc10c74a9acbf97c18.svg",
    "sha256": "5edc10c74a9acbf97c18e7de2d9d332fd0d2ffb0936eea32baf20b7c653815b4",
@@ -3128,6 +3167,19 @@
    "sourceSha256": "73ce47bece75e3e76d8e36a1282f9918bcb74cb873c466c9e9a7e38888053cc2",
    "transformation": "none"
   },
+  "LG-75220e942aa77c76": {
+   "file": "assets/logos/75220e942aa77c7628cd.webp",
+   "sha256": "75220e942aa77c7628cdd8ccc338783549dd697d2f2717f329b6d6ccc5d94c2b",
+   "mime": "image/webp",
+   "bytes": 15638,
+   "width": 384.0,
+   "height": 143.0,
+   "plate": "#E5E9E6",
+   "label": "",
+   "origin": "montri-th/shoppingcenter venue logo (venue_specific)",
+   "sourceSha256": "617f4ed621e61594efc0834935e29056c48fd84d42c79247282bd4dacf8a26e2",
+   "transformation": "uniform scale to 384 px longest side, WebP lossless"
+  },
   "LG-7543525841ea514a": {
    "file": "assets/logos/7543525841ea514ac950.png",
    "sha256": "7543525841ea514ac950e739c8c0f0d1e7706ecea5f6cf63e20a914b2eb719c5",
@@ -3257,6 +3309,32 @@
    "origin": "montri-th/shoppingcenter venue logo (venue_specific)",
    "sourceSha256": "61f00012c1b25606bc8d90ed735e538f2bb458d8ba93cc3494cd3f655d5605b6",
    "transformation": "uniform scale to 384 px longest side, WebP quality 90"
+  },
+  "LG-7a92ca24bf2a3dd5": {
+   "file": "assets/logos/7a92ca24bf2a3dd5ea6b.png",
+   "sha256": "7a92ca24bf2a3dd5ea6bc591f1f4de5b33e530a7b2053420d69de62fb4e2d457",
+   "mime": "image/png",
+   "bytes": 16831,
+   "width": 211.0,
+   "height": 159.0,
+   "plate": "#E5E9E6",
+   "label": "",
+   "origin": "montri-th/restaurant brand logo",
+   "sourceSha256": "7a92ca24bf2a3dd5ea6bc591f1f4de5b33e530a7b2053420d69de62fb4e2d457",
+   "transformation": "none"
+  },
+  "LG-7adedb4ad095ba82": {
+   "file": "assets/logos/7adedb4ad095ba82a35e.jpg",
+   "sha256": "7adedb4ad095ba82a35eb20a3bf64d5fbd7136da6ed652038b98f1bc41b32567",
+   "mime": "image/jpeg",
+   "bytes": 26736,
+   "width": 320.0,
+   "height": 320.0,
+   "plate": "#FFFFFF",
+   "label": "",
+   "origin": "montri-th/restaurant brand logo",
+   "sourceSha256": "7adedb4ad095ba82a35eb20a3bf64d5fbd7136da6ed652038b98f1bc41b32567",
+   "transformation": "none"
   },
   "LG-7ae7f16fe346cd0f": {
    "file": "assets/logos/7ae7f16fe346cd0fbeb4.webp",
@@ -4348,6 +4426,19 @@
    "label": "",
    "origin": "montri-th/fitness brand logo",
    "sourceSha256": "a0cd9f8dcd957f63156a9c89369920b960ef2152c8fae87c6498c1209cf1730a",
+   "transformation": "none"
+  },
+  "LG-a24244108b7a497f": {
+   "file": "assets/logos/a24244108b7a497f46a3.webp",
+   "sha256": "a24244108b7a497f46a3ff7a5ce238ef8e4009c74bba56b994a94fc08b7ac667",
+   "mime": "image/webp",
+   "bytes": 11548,
+   "width": 400.0,
+   "height": 89.0,
+   "plate": "#E5E9E6",
+   "label": "",
+   "origin": "montri-th/university brand logo",
+   "sourceSha256": "a24244108b7a497f46a3ff7a5ce238ef8e4009c74bba56b994a94fc08b7ac667",
    "transformation": "none"
   },
   "LG-a2acaf7054902c7e": {
@@ -7083,9 +7174,9 @@
  },
  "rights": "เครื่องหมายเป็นของเจ้าของแต่ละราย การแสดงเพื่อระบุแบรนด์หรือสถานที่ไม่ใช่ใบอนุญาตเครื่องหมายการค้า",
  "added": {
-  "on": "2026-12-31",
-  "neighbourhoods": 69,
-  "files": 39,
+  "on": "2027-01-01",
+  "neighbourhoods": 46,
+  "files": 7,
   "inputs": {
    "camera/data/camera.json": {
     "commit": "a7d211f1b29e4cbd116e1787bd28f7a9aecf5e52",
@@ -7104,7 +7195,7 @@
     "sha256": "0d63ba36ad5c42ac3dc8f20daa64097425956c33af14030624e7edf50ffec107"
    },
    "luxurybrands/data/brand-logos.json": {
-    "commit": "5a65801462be3fd3abdca4fe70495499c40d8e75",
+    "commit": "8723479cc35a8ca7c09339797eb987a4dd0e6202",
     "sha256": "b9300bff2e0c1d898246181e4714fbd239f4a72dea967d2b02119ab23cf0769e"
    },
    "luxurybrands/data/luxury.json": {
@@ -7112,11 +7203,11 @@
     "sha256": "0b05bd3acb5dbc7ad84b77b7da205db866e03104762252c1c521c6b111407471"
    },
    "office/data/office-logos.json": {
-    "commit": "ef0cb2eda5116ee9d8910ccc8bed20ea86e313e5",
+    "commit": "c0e9e8bfad0d9873589796c919af8bce8c0faddd",
     "sha256": "5fe9421194ec4fa425bc8180c14d96269a54f49e23d5e821b33a8f8845b5b270"
    },
    "pharmacy/data/brand-logos.json": {
-    "commit": "ecdf50ea027defddeaf59e0807544e0c230974a3",
+    "commit": "281bee59caaa609a64896440e139c004f98a38cf",
     "sha256": "c22c9e214aa12d289048bd9490af169accc9915421bf89bfe6b4153278a230c0"
    },
    "pharmacy/data/pharmacies.json": {
@@ -7128,7 +7219,7 @@
     "sha256": "a899c5982b0d2ed4febfab8755dd2d28b18c08176f1a260cc67d45a8a3a057ef"
    },
    "transit/data/operator-logos.json": {
-    "commit": "8189094b40d59726a57d51e37fe2a0f3680225e9",
+    "commit": "c829a3aba743654ba94816edf7c7765c747844fd",
     "sha256": "8d55b082bb513ae886d39bd2b48bd8c739fe1b6dbfc023f3bdd1c8247f65adc7"
    },
    "transit/data/transit.json": {
@@ -7142,81 +7233,85 @@
   },
   "counts": {
    "around venues": {
-    "none: none": 84,
-    "none: role shared_chain_banner": 2,
-    "venue_specific": 36,
-    "venues": 122
+    "none: none": 28,
+    "none: role shared_chain_banner": 1,
+    "venue_specific": 7,
+    "venues": 36
    },
    "camera": {
-    "own": 7,
-    "records": 7
+    "own": 4,
+    "records": 4
    },
    "factory": {
-    "none: no logo source": 33,
-    "records": 33
+    "none: no logo source": 15,
+    "records": 15
    },
    "fitness": {
-    "own": 7,
-    "records": 7
+    "own": 5,
+    "records": 5
    },
    "governmentoffice": {
     "none: no logo source": 15,
     "records": 15
    },
    "grocery": {
-    "own": 408,
-    "records": 408
+    "own": 261,
+    "records": 261
    },
    "hospital": {
-    "none: no logo source": 15,
-    "records": 15
+    "none: no logo source": 14,
+    "records": 14
    },
    "hotel": {
-    "none: no brand": 202,
-    "own": 17,
-    "records": 219
+    "none: no brand": 103,
+    "own": 5,
+    "records": 108
    },
    "housingestate": {
-    "none: no logo source": 87,
-    "records": 87
+    "none: no logo source": 60,
+    "records": 60
    },
    "luxurybrands": {
-    "own": 27,
-    "records": 27
+    "own": 1,
+    "records": 1
    },
    "office": {
-    "none: no logo": 20,
-    "records": 20
+    "none: no logo": 3,
+    "records": 3
    },
    "pharmacy": {
-    "none: no brand": 24,
-    "own": 34,
-    "records": 58
+    "none: no brand": 19,
+    "own": 10,
+    "records": 29
    },
    "restaurant": {
-    "none: brand without logo": 14,
-    "none: no brand": 1581,
-    "own": 219,
-    "records": 1814
+    "none: brand without logo": 9,
+    "none: no brand": 612,
+    "own": 140,
+    "records": 761
    },
    "school": {
-    "none: no logo source": 18,
-    "records": 18
+    "none: no logo source": 12,
+    "records": 12
    },
    "shoppingcenter": {
-    "none: none": 117,
+    "none: none": 64,
     "none: role shared_chain_banner": 1,
-    "records": 125,
-    "venue_specific": 7
+    "records": 67,
+    "venue_specific": 2
    },
    "tourism": {
-    "none: no logo source": 16,
-    "records": 16
+    "none: no logo source": 11,
+    "records": 11
    },
    "transit": {
-    "none: no operator": 3,
-    "own": 3,
-    "records": 6
+    "own": 4,
+    "records": 4
+   },
+   "university": {
+    "none: brand without logo": 1,
+    "own": 2,
+    "records": 3
    }
   }
  }

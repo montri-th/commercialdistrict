@@ -1,0 +1,7057 @@
+{
+"schema": "citymeter-area-names/1",
+"readOn": "2027-01-01",
+"note": "The names people use for the areas of data/areas.json, searched one by one in pages of public bodies, the press, brands and OpenStreetMap; a name of grade A or B carries its source, one of grade C is the street or place on the map and stays a draft. Nobody from the area has checked them.",
+"names": {
+"Aw1mukyuy": {
+"verdict": "named_part",
+"kind": "beach",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หาดกะตะ",
+"nameEn": "Kata Beach",
+"how": "u",
+"source": [
+"thailandtourismdirectory.go.th",
+"https://www.thailandtourismdirectory.go.th/attraction/2003"
+]
+},
+"Aw1mum0sj": {
+"verdict": "part_of_registry",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ในหาน",
+"nameEn": "Nai Harn",
+"how": "u",
+"source": [
+"Phuket 101",
+"https://www.phuket101.net/the-gallery-hotel/"
+]
+},
+"Aw1mumd45": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนวิเศษ",
+"nameEn": "Wiset Road",
+"how": "s"
+},
+"Aw1mumtqv": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนวิเศษ",
+"nameEn": "Wiset Road",
+"how": "s"
+},
+"Aw1musb6p": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนกะตะ",
+"nameEn": "Kata Road",
+"how": "s"
+},
+"Aw1musezf": {
+"verdict": "named_part",
+"kind": "beach",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หาดกะรน",
+"nameEn": "Karon Beach",
+"how": "u",
+"source": [
+"thailandtourismdirectory.go.th",
+"https://www.thailandtourismdirectory.go.th/attraction/4718"
+]
+},
+"Aw1musf4x": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนปฏัก",
+"nameEn": "Patak Road",
+"how": "s"
+},
+"Aw1musgv8": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนปฏัก",
+"nameEn": "Patak Road",
+"how": "s"
+},
+"Aw1musu6u": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดวัดกะรน",
+"nameEn": "Karon Temple Market",
+"how": "u",
+"source": [
+"wongnai.com",
+"https://www.wongnai.com/attractions/392421JY-karon-temple-market"
+]
+},
+"Aw1musubj": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "วงเวียนกะรน",
+"nameEn": "Karon Circle",
+"how": "u",
+"source": [
+"mgronline.com",
+"https://mgronline.com/south/detail/9580000008057"
+]
+},
+"Aw1mutvtj": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ซอยตาเอียด",
+"nameEn": "Fitness Street",
+"how": "u",
+"source": [
+"thansettakij.com",
+"https://www.thansettakij.com/real-estate/653183"
+]
+},
+"Aw1muudz3": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนประชานุเคราะห์",
+"nameEn": "Prachanukhro Road",
+"how": "s"
+},
+"Aw1muufgb": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอย 6",
+"nameEn": "Soi 6",
+"how": "s"
+},
+"Aw1muugd2": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพระเมตตา",
+"nameEn": "Phra Metta Road",
+"how": "s"
+},
+"Aw1muugtv": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนนาใน",
+"nameEn": "Nanai Road",
+"how": "s"
+},
+"Aw1muusrm": {
+"verdict": "named_part",
+"kind": "beach",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หาดป่าตอง",
+"nameEn": "Patong Beach",
+"how": "u",
+"source": [
+"wongnai.com",
+"https://www.wongnai.com/attractions/326781Va"
+]
+},
+"Aw1muuues": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ป่าตอง",
+"nameEn": "Patong",
+"how": "u",
+"source": [
+"novotelphuketvintagepark.com",
+"https://www.novotelphuketvintagepark.com/th/places/things-to-do-in-patong/"
+]
+},
+"Aw1muuuqe": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยบันซ้าน",
+"nameEn": "Soi Banzaan",
+"how": "s"
+},
+"Aw1muuy5v": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนหาดป่าตอง",
+"nameEn": "Patong Beach Road",
+"how": "s"
+},
+"Aw1muvjem": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพิสิทธิกรณี",
+"nameEn": "Phisitkarani Road",
+"how": "s"
+},
+"Aw1muvrr7": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพระบารมี",
+"nameEn": "Phra Barami Road",
+"how": "s"
+},
+"Aw1muyj7k": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเหมืองเจ้าฟ้า",
+"nameEn": "Mueang Chao Fa Road",
+"how": "s"
+},
+"Aw1muyzjn": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเทพกระษัตรี",
+"nameEn": "Thep Krasattri Road",
+"how": "s"
+},
+"Aw1muz40x": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ตลาดเกษตร",
+"nameEn": "Kaset Market",
+"how": "u",
+"source": [
+"roijang.com",
+"https://roijang.com/phuket/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%A0%E0%B8%B9%E0%B9%80%E0%B8%81%E0%B9%87%E0%B8%95/"
+]
+},
+"Aw1muzpqq": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนรัษฎานุสรณ์",
+"nameEn": "Ratsadanuson Road",
+"how": "s"
+},
+"Aw1mvhrmc": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "กมลา",
+"nameEn": "Kamala",
+"how": "u",
+"source": [
+"cbtthailand.dasta.or.th",
+"https://cbtthailand.dasta.or.th/webapp/relattraction/content/1272/"
+]
+},
+"Aw1mvj8hp": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดสี่กอ",
+"nameEn": "See Kor Market",
+"how": "u",
+"source": [
+"th.soidb.com",
+"https://th.soidb.com/phuket/market/see-kor-market.html"
+]
+},
+"Aw1mvjb6u": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพระภูเก็ตแก้ว",
+"nameEn": "Phra Phuket Kaeo Road",
+"how": "s"
+},
+"Aw1mvk2rg": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "กมลา",
+"nameEn": "Kamala",
+"how": "u",
+"source": [
+"kamala-beachfrontapartment.com",
+"https://www.kamala-beachfrontapartment.com/?locale=en_US"
+]
+},
+"Aw1mvkkmb": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "หาดสุรินทร์",
+"nameEn": "Surin Beach",
+"how": "u",
+"source": [
+"dmr.go.th",
+"https://www.dmr.go.th/wp-content/uploads/2022/10/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%88%E0%B8%B3%E0%B9%81%E0%B8%99%E0%B8%81%E0%B9%80%E0%B8%82%E0%B8%95%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%94%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%98%E0%B8%A3%E0%B8%93%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%98%E0%B8%A3%E0%B8%93%E0%B8%B5%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A0%E0%B8%B9%E0%B9%80%E0%B8%81%E0%B9%87%E0%B8%95.pdf#page=77"
+]
+},
+"Aw1mvksxz": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บางเทา",
+"nameEn": "Bangtao",
+"how": "u",
+"source": [
+"icpk.org",
+"https://icpk.org/mosque_detail.php?id=9"
+]
+},
+"Aw1mvkvv5": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนศรีสุนทร",
+"nameEn": "Si Sunthon Road",
+"how": "s"
+},
+"Aw1mvt0sh": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ป่าสัก 4",
+"nameEn": "Pa Sak 4",
+"how": "s"
+},
+"Aw1myhcjm": {
+"verdict": "named_part",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บ้านในยาง",
+"nameEn": "Ban Nai Yang",
+"how": "u",
+"source": [
+"thailandtourismdirectory.go.th",
+"https://www.thailandtourismdirectory.go.th/attraction/23392"
+]
+},
+"Aw1myhgxf": {
+"verdict": "single_place",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "สนามบินภูเก็ต",
+"nameEn": "Phuket International Airport",
+"how": "u",
+"source": [
+"phuket.airportthai.co.th",
+"https://phuket.airportthai.co.th/about-us?lang=th"
+]
+},
+"Aw1myj48g": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยในยาง 16",
+"nameEn": "Soi Naiyang 16",
+"how": "s"
+},
+"Aw1myjh4r": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยหน้าศาลาเอนกประสงค์",
+"nameEn": "Soi Na Sala Anek Prasong",
+"how": "s"
+},
+"Aw1mzhfq9": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ตลาดสดเทศบาลตำบลโคกกลอย",
+"nameEn": "Khok Kloi Municipal Fresh Market",
+"how": "d"
+},
+"Aw1pmfvdg": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนเพชรกาฬ",
+"nameEn": "Phet Kan Road",
+"how": "s"
+},
+"Aw1pry3k5": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ทุ่งเสา",
+"nameEn": "Thung Sao",
+"how": "u",
+"source": [
+"hfocus.org",
+"https://www.hfocus.org/content/2025/11/36143"
+]
+},
+"Aw1pryzyb": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "แยกป่าไม้",
+"nameEn": "Pa Mai Intersection",
+"how": "u",
+"source": [
+"condonayoo.com",
+"https://www.condonayoo.com/the-park-residence-hatyai/"
+]
+},
+"Aw1puvk19": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนพิทักษ์ธานี",
+"nameEn": "Phithak Thani Road",
+"how": "s"
+},
+"Aw1q7mscz": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "คลองดาว",
+"nameEn": "Klong Dao",
+"how": "u",
+"source": [
+"The Lanta Guide",
+"https://www.lanta.guide/a3"
+]
+},
+"Aw1qg486q": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเพชรเกษม",
+"nameEn": "Phet Kasem Road",
+"how": "s"
+},
+"Aw1qg4b3z": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเจิมปัญญา",
+"nameEn": "Choem Panya Road",
+"how": "s"
+},
+"Aw1qm8wps": {
+"verdict": "named_part",
+"kind": "beach",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หาดอ่าวนาง",
+"nameEn": "Ao Nang Beach",
+"how": "u",
+"source": [
+"aonang.go.th",
+"https://aonang.go.th/front/event/1307"
+]
+},
+"Aw1qm8xcs": {
+"verdict": "same_name",
+"kind": "beach",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หาดนพรัตน์ธารา",
+"nameEn": "Noppharat Thara Beach",
+"how": "u",
+"source": [
+"tiewnai.com",
+"https://tiewnai.com/market/ao-nang-night-market-krabi/"
+]
+},
+"Aw1qm8xud": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ซอยอ่าวนาง 8",
+"nameEn": "Soi Ao Nang 8",
+"how": "s"
+},
+"Aw1qm8y6c": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "อ่าวนาง",
+"nameEn": "Ao Nang",
+"how": "u",
+"source": [
+"avanihotels.com",
+"https://www.avanihotels.com/th/ao-nang-krabi"
+]
+},
+"Aw1qm8yty": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "มัสยิดอ่าวนาง",
+"nameEn": "Ao Nang Mosque",
+"how": "u",
+"source": [
+"bangboohalal.com",
+"https://bangboohalal.com/th/ct"
+]
+},
+"Aw1qm9p04": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยอ่าวนาง 2",
+"nameEn": "Soi Ao Nang 2",
+"how": "s"
+},
+"Aw1qm9pum": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 4203",
+"nameEn": "Highway 4203",
+"how": "s"
+},
+"Aw1qmb93p": {
+"verdict": "named_part",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บ้านคลองแห้ง",
+"nameEn": "Ban Khlong Haeng",
+"how": "u",
+"source": [
+"aonang.go.th",
+"https://www.aonang.go.th/front/menu/12/1"
+]
+},
+"Aw1qmfxu7": {
+"verdict": "no_name",
+"kind": "",
+"grade": "C",
+"readOn": "2026-12-31"
+},
+"Aw1qmutyn": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเพชรเกษม",
+"nameEn": "Phet Kasem Road",
+"how": "s"
+},
+"Aw1qmuucn": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางแยกเหนือคลอง",
+"nameEn": "Nuea Khlong Intersection",
+"how": "d"
+},
+"Aw1qq46en": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "เซ็นทรัล กระบี่"
+},
+"Aw1qykqbk": {
+"verdict": "part_of_registry",
+"kind": "market",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "หลาดชุมทางทุ่งสง",
+"nameEn": "Lat Chumthang Thung Song",
+"how": "d"
+},
+"Aw1r1y6zj": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเพชรเกษม",
+"nameEn": "Phet Kasem Road",
+"how": "s"
+},
+"Aw1r2n1nr": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "แยกคลองแห",
+"nameEn": "Khlong Hae Intersection",
+"how": "d"
+},
+"Aw1r3fftd": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดเทศบาลตำบลปากพะยูน",
+"nameEn": "Pak Phayun Municipal Market",
+"how": "d"
+},
+"Aw1r5m4h4": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนราเมศวร์",
+"nameEn": "Ramet Road",
+"how": "s"
+},
+"Aw1rj76qs": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนอรุณประชา",
+"nameEn": "Arun Pracha Road",
+"how": "s"
+},
+"Aw1rk4zu6": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนราษฎร์บำรุง",
+"nameEn": "Rat Bamrung Road",
+"how": "s"
+},
+"Aw1rpfgdr": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดท่าชี",
+"nameEn": "Tha Chi Market",
+"how": "d"
+},
+"Aw1rpfrhq": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนกะโรม",
+"nameEn": "Karom Road",
+"how": "s"
+},
+"Aw1rpftpg": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดท่าม้า",
+"nameEn": "Tha Ma Market",
+"how": "u",
+"source": [
+"yellowpages.co.th",
+"https://www.yellowpages.co.th/profile/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B8%A1%E0%B9%89%E0%B8%B2-naee0h"
+]
+},
+"Aw1rpfvqr": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพัฒนาการคูขวาง",
+"nameEn": "Phatthanakan Khu Khwang Road",
+"how": "s"
+},
+"Aw1rr2pen": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดปากพนัง",
+"nameEn": "Pak Phanang Market",
+"how": "u",
+"source": [
+"culturalenvi.onep.go.th",
+"https://culturalenvi.onep.go.th/site/detail/4313"
+]
+},
+"Aw1w04478": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเพชรเกษม",
+"nameEn": "Phet Kasem Road",
+"how": "s"
+},
+"Aw1w0kwbk": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเพชรเกษม",
+"nameEn": "Phet Kasem Road",
+"how": "s"
+},
+"Aw1w3h150": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนอ่าวลึก-พระแสง",
+"nameEn": "Ao Luek–Phra Saeng Road",
+"how": "s"
+},
+"Aw1wegc2b": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "โลตัส สุราษฎร์ธานี"
+},
+"Aw1weguey": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนศรีวิชัย",
+"nameEn": "Sriwichai Road",
+"how": "s"
+},
+"Aw1weuqu3": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนดอนนก",
+"nameEn": "Don Nok Road",
+"how": "s"
+},
+"Aw1wrw965": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "สี่แยกละแม",
+"nameEn": "Lamae Intersection",
+"how": "u",
+"source": [
+"doh.go.th",
+"https://www.doh.go.th/procurement-download/360067/671089#page=35"
+]
+},
+"Aw1wsjc81": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ท่าทองใหม่",
+"nameEn": "Tha Thong Mai",
+"how": "u",
+"source": [
+"สำนักงานนโยบายและแผนทรัพยากรธรรมชาติและสิ่งแวดล้อม",
+"https://culturalenvi.onep.go.th/index.php/site/detail/4782"
+]
+},
+"Aw1x50yrv": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงแผ่นดินหมายเลข 401",
+"nameEn": "National Highway 401",
+"how": "s"
+},
+"Aw1x51p6j": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนตลาดสิชล",
+"nameEn": "Sichon Rd. Market",
+"how": "s"
+},
+"Aw1xjuekj": {
+"verdict": "named_part",
+"kind": "beach",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หาดละไม",
+"nameEn": "Lamai Beach",
+"how": "u",
+"source": [
+"Ko-Samui",
+"https://ko-samui.org/th/hat-lamai/"
+]
+},
+"Aw1xjus68": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดสดละไม",
+"nameEn": "Lamai Fresh Market",
+"how": "u",
+"source": [
+"ไทยแลนด์ เยลโล่เพจเจส",
+"https://www.yellowpages.co.th/profile/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%AA%E0%B8%94%E0%B8%A5%E0%B8%B0%E0%B9%84%E0%B8%A1-naeaMW"
+]
+},
+"Aw1xjuu77": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "หาดละไม",
+"nameEn": "Lamai Beach",
+"how": "u",
+"source": [
+"poolsawatvilla.com",
+"https://www.poolsawatvilla.com/about-us.html"
+]
+},
+"Aw1xnkhj5": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนทวีราษฎร์ภักดี",
+"nameEn": "Thawi Rat Phakdi Road",
+"how": "s"
+},
+"Aw1xnkk0w": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ฟิชเชอร์แมนวิลเลจ",
+"nameEn": "Fisherman's Village",
+"how": "u",
+"source": [
+"Visit Koh Samui",
+"https://visitkohsamui.com/th/destinations/fishermans-village/"
+]
+},
+"Aw1xp5r6z": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนท้องศาลา-บ้านค่าย",
+"nameEn": "Thong Sala-Ban Khai Road",
+"how": "s"
+},
+"Aw1xp5rp4": {
+"verdict": "named_part",
+"kind": "beach",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หาดท้องศาลา",
+"nameEn": "Thong Sala Beach",
+"how": "u",
+"source": [
+"Palanla",
+"https://palanla.com/th/domesticLocation/detail/2720"
+]
+},
+"Aw1xp7200": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดพันธ์ทิพย์",
+"nameEn": "Phanthip Market",
+"how": "u",
+"source": [
+"SoiDB",
+"https://th.soidb.com/phangan/food-village/pantip-market.html"
+]
+},
+"Aw1y0stqc": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเพชรเกษม",
+"nameEn": "Phet Kasem Road",
+"how": "s"
+},
+"Aw1ye8pgd": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเมืองชุมพร",
+"nameEn": "Mueang Chumphon Road",
+"how": "s"
+},
+"Aw1ys8v3x": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดท่าแซะ",
+"nameEn": "Tha Sae Market",
+"how": "d"
+},
+"Aw30j285w": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนสิโรรส",
+"nameEn": "Sirorot Road",
+"how": "s"
+},
+"Aw30j2c4e": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนจงรักษ์",
+"nameEn": "Chong Rak Road",
+"how": "s"
+},
+"Aw30ksb4b": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสุริยะประดิษฐ์",
+"nameEn": "Suriya Pradit Road",
+"how": "s"
+},
+"Aw30ksbyp": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดพิธาน",
+"nameEn": "Pithan Market",
+"how": "d"
+},
+"Aw30kt59b": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาลเมืองนราธิวาส",
+"nameEn": "Narathiwat Municipal Fresh Market",
+"how": "d"
+},
+"Aw4ngnuuv": {
+"verdict": "part_of_registry",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ชุมชนตลาดริมทางรถไฟประจวบคีรีขันธ์",
+"nameEn": "Railway-side market community, Prachuap Khiri Khan",
+"how": "u",
+"source": [
+"วิกิชุมชน ศูนย์มานุษยวิทยาสิรินธร",
+"https://wikicommunity.sac.or.th/community/468"
+]
+},
+"Aw4pn3r1j": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพลายงาม",
+"nameEn": "Phlai Ngam Road",
+"how": "s"
+},
+"Aw4pp6bkg": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนตะเกียบ",
+"nameEn": "Takiap Road",
+"how": "s"
+},
+"Aw4pp6whd": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "หัวหิน มาร์เก็ต วิลเลจ"
+},
+"Aw4ppd371": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 3218",
+"nameEn": "Thang Luang Mai Lek 3218",
+"how": "s"
+},
+"Aw4ppd6wb": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเพชรเกษม",
+"nameEn": "Phet Kasem Road",
+"how": "s"
+},
+"Aw4ppd83r": {
+"verdict": "same_name",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดโต้รุ่งหัวหิน",
+"nameEn": "Hua Hin Night Market",
+"how": "u",
+"source": [
+"กระทรวงการท่องเที่ยวและกีฬา",
+"https://www.thailandtourismdirectory.go.th/th/attraction/1431"
+]
+},
+"Aw4ppd85c": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนดำเนินเกษม",
+"nameEn": "Damnoen Kasem Road",
+"how": "s"
+},
+"Aw4ppdmkz": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเพชรเกษม",
+"nameEn": "Phet Kasem Road",
+"how": "s"
+},
+"Aw4qtncgr": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ชัฏป่าหวาย",
+"nameEn": "Chat Pa Wai",
+"how": "u",
+"source": [
+"วิกิชุมชน",
+"https://wikicommunity.sac.or.th/community/2510"
+]
+},
+"Aw4quyywn": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเพชรเกษม",
+"nameEn": "Phet Kasem Road",
+"how": "s"
+},
+"Aw4quzp4n": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดศรีเมือง",
+"nameEn": "Si Mueang Market",
+"how": "u",
+"source": [
+"ตลาดศรีเมือง",
+"https://www.taladsrimuang.com/site/about/"
+]
+},
+"Aw4quzrnm": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนคฑาธร",
+"nameEn": "Khathathon Road",
+"how": "s"
+},
+"Aw4qyzmjd": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดลูกแก",
+"nameEn": "Luk Kae Market",
+"how": "u",
+"source": [
+"สผ. ฐานข้อมูลย่านชุมชนเก่า",
+"https://culturalenvi.onep.go.th/site/detail/2622"
+]
+},
+"Aw4qzbcs4": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนแสงชูโต",
+"nameEn": "Saeng Chuto Road",
+"how": "s"
+},
+"Aw4qzmv5q": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดท่าเรือ",
+"nameEn": "Tha Ruea Market",
+"how": "u",
+"source": [
+"Kapook Travel",
+"https://travel.kapook.com/view/261693"
+]
+},
+"Aw4r0g1w1": {
+"verdict": "same_name",
+"kind": "beach",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ชะอำเหนือ",
+"nameEn": "Cha-am Nuea",
+"how": "u",
+"source": [
+"Pantip",
+"https://topicstock.pantip.com/blueplanet/topicstock/2007/08/E5702653/E5702653.html"
+]
+},
+"Aw4r0g4xc": {
+"verdict": "same_name",
+"kind": "beach",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ชะอำเหนือ",
+"nameEn": "Cha-am Nuea",
+"how": "u",
+"source": [
+"Magic House Hostel บน Medioq",
+"https://www.medioq.com/TH/Cha-Am/286200468109056/Magic-House-Hostel-Cha-Am-%E0%B9%80%E0%B8%A1%E0%B8%88%E0%B8%B4%E0%B8%81-%E0%B9%80%E0%B8%AE%E0%B9%89%E0%B8%B2%E0%B8%AA%E0%B9%8C-%E0%B9%82%E0%B8%AE%E0%B8%AA%E0%B9%80%E0%B8%97%E0%B8%A5-%E0%B8%8A%E0%B8%B0%E0%B8%AD%E0%B8%B3"
+]
+},
+"Aw4r1uzxz": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หาดเจ้าสำราญ",
+"nameEn": "Chao Samran Beach",
+"how": "u",
+"source": [
+"สำนักงานการท่องเที่ยวและกีฬาจังหวัดเพชรบุรี",
+"https://phetchaburi.mots.go.th/news/352"
+]
+},
+"Aw4r438q6": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดบ้านลาด",
+"nameEn": "Ban Lat Market",
+"how": "u",
+"source": [
+"สำนักงานนโยบายและแผนทรัพยากรธรรมชาติและสิ่งแวดล้อม",
+"https://culturalenvi.onep.go.th/site/detail/3485"
+]
+},
+"Aw4r9r7gd": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยจอมเทียน 5",
+"nameEn": "Soi Jomtien 5",
+"how": "s"
+},
+"Aw4r9r8qm": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยจอมเทียน 14/1",
+"nameEn": "Soi Jomtien 14/1",
+"how": "s"
+},
+"Aw4r9r971": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ใหญ่มาก มาร์เก็ต",
+"nameEn": "Yai Mak Market",
+"how": "u",
+"source": [
+"Wongnai",
+"https://www.wongnai.com/attractions/3708542WP-%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88%E0%B8%A1%E0%B8%B2%E0%B8%81-%E0%B8%A1%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%81%E0%B9%87%E0%B8%95"
+]
+},
+"Aw4r9rf81": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนบุณย์กัญจนา",
+"nameEn": "Bun Kanchana Road",
+"how": "s"
+},
+"Aw4r9rkdg": {
+"verdict": "named_part",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "จอมเทียน คอมเพล็กซ์",
+"nameEn": "Jomtien Complex",
+"how": "u",
+"source": [
+"PattayaMail",
+"https://www.pattayamail.com/news/jomtien-complex-morning-fire-alert-as-crews-rush-to-contain-blaze-at-rental-property-551729"
+]
+},
+"Aw4r9rt2p": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดรัตนากร",
+"nameEn": "Ratanakorn Market",
+"how": "d"
+},
+"Aw4r9rzjj": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "บิ๊กซี พัทยาใต้",
+"nameEn": "Big C Phatthaya Tai",
+"how": "u",
+"source": [
+"BusAndVan",
+"https://www.busandvan.com/station/3264"
+]
+},
+"Aw4r9x2ce": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "แหลมบาลีฮาย",
+"nameEn": "Bali Hai Cape",
+"how": "u",
+"source": [
+"มติชน",
+"https://www.matichon.co.th/region/news_5393361"
+]
+},
+"Aw4r9x3r1": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "วอล์คกิ้งสตรีทพัทยา",
+"nameEn": "Pattaya Walking Street",
+"how": "u",
+"source": [
+"กรมการท่องเที่ยว",
+"https://www.thailandtourismdirectory.go.th/attraction/752"
+]
+},
+"Aw4r9xxpt": {
+"verdict": "named_part",
+"kind": "beach",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หาดวงศ์อมาตย์",
+"nameEn": "Wong Amat Beach",
+"how": "u",
+"source": [
+"กรมการท่องเที่ยว",
+"https://www.thailandtourismdirectory.go.th/th/attraction/1693"
+]
+},
+"Aw4r9z8pv": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยนาเกลือ 16",
+"nameEn": "Soi Na Kluea 16",
+"how": "s"
+},
+"Aw4rb012y": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดสัตหีบ",
+"nameEn": "Sattahip Market",
+"how": "u",
+"source": [
+"Wongnai",
+"https://www.wongnai.com/restaurants/284005xo-%E0%B8%81%E0%B9%8B%E0%B8%A7%E0%B8%A2%E0%B9%80%E0%B8%95%E0%B8%B5%E0%B9%8B%E0%B8%A2%E0%B8%A7%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B8%95%E0%B9%89%E0%B8%A1%E0%B8%A2%E0%B8%B3%E0%B9%82%E0%B8%9A%E0%B8%A3%E0%B8%B2%E0%B8%93"
+]
+},
+"Aw4rbbmv7": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บ้านอำเภอ",
+"nameEn": "Ban Amphoe",
+"how": "u",
+"source": [
+"Noplink",
+"https://www.noplink.com/village.php?m=20090204"
+]
+},
+"Aw4rbp7df": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "หน้าโรงพยาบาลกรุงเทพระยอง",
+"nameEn": "In front of Bangkok Hospital Rayong",
+"how": "u",
+"source": [
+"xn----5wfc8cfg6fc6ad2d9be37awa.com",
+"https://xn----5wfc8cfg6fc6ad2d9be37awa.com/%E0%B8%88%E0%B8%AD%E0%B8%87%E0%B8%95%E0%B8%B1%E0%B9%8B%E0%B8%A7/%E0%B8%9B%E0%B8%B2%E0%B8%81%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%AD%E0%B8%87"
+]
+},
+"Aw4rbq873": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสุขุมวิท",
+"nameEn": "Sukhumvit Road",
+"how": "s"
+},
+"Aw4rc210m": {
+"verdict": "single_place",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ปตท. สาขาจอมเทียน"
+},
+"Aw4rc8291": {
+"verdict": "part_of_registry",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ซอยบุญสัมพันธ์",
+"nameEn": "Soi Bun Samphan",
+"how": "s"
+},
+"Aw4rc84p3": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "เนินพลับหวาน",
+"nameEn": "Noen Phlap Wan",
+"how": "u",
+"source": [
+"อพท. CBT Thailand",
+"https://cbtthailand.dasta.or.th/webapp/community/content/1319/"
+]
+},
+"Aw4rc9yn3": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดปาร์ตี้",
+"nameEn": "Party Market",
+"how": "d"
+},
+"Aw4rcb1n5": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "นาเกลือ",
+"nameEn": "Na Kluea",
+"how": "u",
+"source": [
+"สำนักงานส่งเสริมเศรษฐกิจสร้างสรรค์",
+"https://creativecity.cea.or.th/th/districts/na-kluea-community/about"
+]
+},
+"Aw4rcb1t6": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ชุมชนนาเกลือ",
+"nameEn": "Na Kluea community",
+"how": "u",
+"source": [
+"สำนักงานส่งเสริมเศรษฐกิจสร้างสรรค์",
+"https://creativecity.cea.or.th/th/districts/na-kluea-community/about"
+]
+},
+"Aw4rcb206": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสุขุมวิท",
+"nameEn": "Sukhumvit Road",
+"how": "s"
+},
+"Aw4rcutd7": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ป่ามะพร้าว",
+"nameEn": "Pa Maphrao",
+"how": "u",
+"source": [
+"Homenayoo",
+"https://www.homenayoo.com/the-spring-town-mabyangporn-12/"
+]
+},
+"Aw4rf28e9": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บ้านทุ่งกราด",
+"nameEn": "Ban Thung Krat",
+"how": "u",
+"source": [
+"สวท.ชลบุรี",
+"https://radiochonburi.prd.go.th/th/content/category/detail/id/57/iid/439567"
+]
+},
+"Aw4rf86vq": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดโดม",
+"nameEn": "Dom Market",
+"how": "d"
+},
+"Aw4rf98cu": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "สวนพระพรหม เครือสหพัฒน์",
+"nameEn": "Brahma Garden, Saha Group",
+"how": "u",
+"source": [
+"wongnai.com",
+"https://www.wongnai.com/restaurants/192608Gw-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%99%E0%B8%84%E0%B8%A3/photos/76709b04f0bd44b08a723ddd355faac7"
+]
+},
+"Aw4rfccju": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนศรีราชา-หนองยายบู่",
+"nameEn": "Sriracha-Nongyaybu Road",
+"how": "s"
+},
+"Aw4rfhjh7": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดบ่อวิน",
+"nameEn": "Bo Win Fresh Market",
+"how": "d"
+},
+"Aw4rfhs95": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "รย.3013",
+"nameEn": "RY 3013",
+"how": "s"
+},
+"Aw4rfjjmy": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดใหม่หนองก้างปลา",
+"nameEn": "Mai Nong Kang Pla Market",
+"how": "d"
+},
+"Aw4rg1pnr": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดทางรถไฟบางพระ",
+"nameEn": "Nat Thang Rotfai Bang Phra Market",
+"how": "d"
+},
+"Aw4rg2xzx": {
+"verdict": "named_part",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หลัง ม.บูรพา",
+"nameEn": "Behind Burapha University",
+"how": "u",
+"source": [
+"Wongnai",
+"https://www.wongnai.com/restaurants/10646UM-monk-cup-%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%A2%E0%B8%9A%E0%B8%B9%E0%B8%A3%E0%B8%9E%E0%B8%B2"
+]
+},
+"Aw4rg8743": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนบางแสนสาย 1",
+"nameEn": "Bang Saen Sai 1 Road",
+"how": "s"
+},
+"Aw4rg8c7q": {
+"verdict": "same_name",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดหนองมน",
+"nameEn": "Nong Mon Market",
+"how": "u",
+"source": [
+"อพท.",
+"https://cbtthailand.dasta.or.th/webapp/relattraction/content/1266/"
+]
+},
+"Aw4rg9r1k": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสุขุมวิท",
+"nameEn": "Sukhumvit Road",
+"how": "s"
+},
+"Aw4rgbfjv": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเสม็ด–อ่างศิลา",
+"nameEn": "Samet–Ang Sila Road",
+"how": "s"
+},
+"Aw4rgc2hg": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "แยกอ่างศิลา",
+"nameEn": "Ang Sila Intersection",
+"how": "u",
+"source": [
+"pinnshop.com",
+"https://pinnshop.com/pinnshop_location_eastern/"
+]
+},
+"Aw4rgc4yg": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดไฟฟ้า",
+"nameEn": "Fai Fa Market",
+"how": "u",
+"source": [
+"Wongnai",
+"https://www.wongnai.com/restaurants/535939Xm-%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B9%81%E0%B8%AB%E0%B9%89%E0%B8%87%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B6%E0%B8%87-%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B9%84%E0%B8%9F%E0%B8%9F%E0%B9%89%E0%B8%B2"
+]
+},
+"Aw4rgcd0h": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสุขุมวิท",
+"nameEn": "Sukhumvit Road",
+"how": "s"
+},
+"Aw4rgcmp0": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพระยาสัจจา",
+"nameEn": "Phraya Satcha Road",
+"how": "s"
+},
+"Aw4rgcv2d": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสุขุมวิท",
+"nameEn": "Sukhumvit Road",
+"how": "s"
+},
+"Aw4rgfhy6": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "สี่แยกบายพาสบ้านบึง-ชลบุรี",
+"nameEn": "Ban Bueng-Chon Buri Bypass Intersection",
+"how": "d"
+},
+"Aw4rgfqwv": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ชุมชนตลาดบ้านสวน",
+"nameEn": "Ban Suan Market community",
+"how": "d"
+},
+"Aw4rgszc4": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนชลบุรี-บ้านบึง",
+"nameEn": "Chon Buri–Ban Bueng Road",
+"how": "s"
+},
+"Aw4rgszjm": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดบ้านบึง",
+"nameEn": "Ban Bueng Market",
+"how": "u",
+"source": [
+"เทศบาลเมืองบ้านบึง",
+"https://www.banbuengcity.go.th/archives/23393"
+]
+},
+"Aw4rgtn4m": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "โลตัส บ้านบึง",
+"nameEn": "Lotus's Ban Bueng",
+"how": "u",
+"source": [
+"Wongnai",
+"https://www.wongnai.com/attractions/387428nE-%E0%B9%80%E0%B8%97%E0%B8%AA%E0%B9%82%E0%B8%81%E0%B9%89%E0%B9%82%E0%B8%A5%E0%B8%95%E0%B8%B1%E0%B8%AA%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B6%E0%B8%87"
+]
+},
+"Aw4rhfz3r": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ทางหลวงหมายเลข 325",
+"nameEn": "Thang Luang Mai Lek 325",
+"how": "s"
+},
+"Aw4rhyunu": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดลอนดอน",
+"nameEn": "London Market",
+"how": "d"
+},
+"Aw4rm1ezy": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ทางแยกต่างระดับสมุทรสาคร",
+"nameEn": "Samut Sakhon Interchange",
+"how": "u",
+"source": [
+"sakhononline.com",
+"https://www.sakhononline.com/business/2017/?p=4062"
+]
+},
+"Aw4rm5mcq": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ทางหลวงชนบท สค.5031",
+"nameEn": "Thang Luang Chonnabot SK 5031",
+"how": "s"
+},
+"Aw4rm7g51": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพระรามที่ 2",
+"nameEn": "Rama II Road",
+"how": "s"
+},
+"Aw4rm7x8b": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดโพธิ์แจ้",
+"nameEn": "Nat Pho Chae Market",
+"how": "d"
+},
+"Aw4rmecu0": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเอกชัย",
+"nameEn": "Ekkachai Road",
+"how": "s"
+},
+"Aw4rmfx1t": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเพชรเกษม",
+"nameEn": "Phet Kasem Road",
+"how": "s"
+},
+"Aw4rmgk5p": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนมาเจริญ",
+"nameEn": "Ma Charoen Road",
+"how": "s"
+},
+"Aw4rmqczp": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "รวยมาร์เก็ต ประชาอุทิศ 90",
+"nameEn": "Ruay Market Pracha Uthit 90",
+"how": "u",
+"source": [
+"หาตลาด.com",
+"https://www.xn--l3cb2cwa9ac.com/central/samut-prakan/maruy-market/"
+]
+},
+"Aw4rmrjvv": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ปากซอยประชาอุทิศ 90",
+"nameEn": "Entrance of Soi Pracha Uthit 90",
+"how": "u",
+"source": [
+"Think of Living",
+"https://thinkofliving.com/%E0%B8%A3%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%A7%E0%B8%97%E0%B8%B3%E0%B9%80%E0%B8%A5/%E0%B8%95%E0%B8%B2%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7-4-6-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99-%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%B2%E0%B8%A1-2-%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%B4%E0%B8%A8%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%9B%E0%B8%A5%E0%B8%B2%E0%B8%A2-632217/"
+]
+},
+"Aw4rms9mp": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "B",
+"readOn": "2026-12-31",
+"name": "ปากทางถนนบางกระดี่",
+"nameEn": "Entrance of Bang Kradi Road",
+"how": "u",
+"source": [
+"ผู้จัดการออนไลน์",
+"https://mgronline.com/onlinesection/detail/9690000010558"
+]
+},
+"Aw4rmtde2": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดคลองห้วยทราย",
+"nameEn": "Khlong Huai Sai Market",
+"how": "d"
+},
+"Aw4rmtjqb": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "เคหะธนบุรี 2",
+"nameEn": "Kheha Thon Buri 2",
+"how": "d"
+},
+"Aw4rmtqvg": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "สำนักงานเขตบางขุนเทียน",
+"nameEn": "Samnakngan Khet Bang Khun Thian",
+"how": "u",
+"source": [
+"transitbangkok.com",
+"https://www.transitbangkok.com/line.php?lang=th&line=142&showMap=1&type=%E0%B8%A3%E0%B8%96%E0%B9%82%E0%B8%94%E0%B8%A2%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B3%E0%B8%97%E0%B8%B2%E0%B8%87"
+]
+},
+"Aw4rmtr3x": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนบางขุนเทียน",
+"nameEn": "Bang Khun Thian Road",
+"how": "s"
+},
+"Aw4rmu3cv": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดดวงดารา",
+"nameEn": "Duang Dara Market",
+"how": "d"
+},
+"Aw4rmu72q": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดบางแคภิรมย์",
+"nameEn": "Bang Khae Phirom Market",
+"how": "d"
+},
+"Aw4rmuugj": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ดิ เอ็กซ์เพลส์"
+},
+"Aw4rmv7ux": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บิ๊กซี กัลปพฤกษ์"
+},
+"Aw4rmvbyn": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดบางมด",
+"nameEn": "Bang Mot Market",
+"how": "d"
+},
+"Aw4rmvjkb": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดแยกหนองใหญ่",
+"nameEn": "Nong Yai Market Intersection",
+"how": "d"
+},
+"Aw4rmvmps": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนกำนันแม้น",
+"nameEn": "Kamnan Maen Road",
+"how": "s"
+},
+"Aw4rmwtjd": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนพุทธบูชา",
+"nameEn": "Phutthabucha Road",
+"how": "s"
+},
+"Aw4rmxd9x": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ซอยสุขสวัสดิ์ 70/1",
+"nameEn": "Soi Suk Sawat 70/1",
+"how": "s"
+},
+"Aw4rmxmw5": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "บิ๊กซี สุขสวัสดิ์"
+},
+"Aw4rmxr5h": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนสุขสวัสดิ์",
+"nameEn": "Suk Sawat Road",
+"how": "s"
+},
+"Aw4rmy6em": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพระราม 2",
+"nameEn": "Rama II Road",
+"how": "s"
+},
+"Aw4rmyf5p": {
+"verdict": "single_place",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ปตท. สุขสวัสดิ์ 30"
+},
+"Aw4rmygj8": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนราษฎร์บูรณะ",
+"nameEn": "Rat Burana Road",
+"how": "s"
+},
+"Aw4rmyvst": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดบางคอแหลม",
+"nameEn": "Bang Kho Laem Market",
+"how": "d"
+},
+"Aw4rmyx23": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนรัชดาภิเษก",
+"nameEn": "Ratchadaphisek Road",
+"how": "s"
+},
+"Aw4rmyxgk": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "โรงพยาบาลสมเด็จพระปิ่นเกล้า",
+"nameEn": "Somdet Phra Pinklao Hospital",
+"how": "d"
+},
+"Aw4rmzetv": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "แยกยานนาวา-สาธุประดิษฐ์",
+"nameEn": "Yan Nawa–Sathu Pradit Intersection",
+"how": "u",
+"source": [
+"กรุงเทพมหานคร / Traffy Fondue",
+"https://monitor.bangkok.go.th/traffy/detail?district=%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B2%E0%B8%A7%E0%B8%B2&month=9&type=BEST"
+]
+},
+"Aw4rmzq0u": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเจริญราษฎร์",
+"nameEn": "Charoen Rat Road",
+"how": "s"
+},
+"Aw4rmzxz9": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "แม็คโคร สาทร"
+},
+"Aw4rn1tmd": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดหนองโพ",
+"nameEn": "Nong Pho Market",
+"how": "d"
+},
+"Aw4rnsgg2": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดโต้รุ่งหน้าองค์พระปฐมเจดีย์",
+"nameEn": "Phra Pathom Chedi Night Market",
+"how": "u",
+"source": [
+"thaifranchisecenter.com",
+"https://www.thaifranchisecenter.com/market/detail.php?market=366"
+]
+},
+"Aw4rnsgp7": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนหน้าพระ",
+"nameEn": "Na Phra Road",
+"how": "s"
+},
+"Aw4rnsuq3": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดเมืองนครปฐม",
+"nameEn": "Mueang Nakhon Pathom Market",
+"how": "u",
+"source": [
+"wikicommunity.sac.or.th",
+"https://wikicommunity.sac.or.th/community/962"
+]
+},
+"Aw4rnt7g2": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเทศา",
+"nameEn": "Thesa Road",
+"how": "s"
+},
+"Aw4rpem77": {
+"verdict": "part_of_registry",
+"kind": "area",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "กำแพงแสน",
+"nameEn": "Kamphaeng Saen",
+"how": "d"
+},
+"Aw4rpg27g": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดลานสบาย",
+"nameEn": "Lan Sabai Market",
+"how": "d"
+},
+"Aw4rpmmkn": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "แยกดอนตูม",
+"nameEn": "Don Tum Intersection",
+"how": "d"
+},
+"Aw4rpz2zk": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "แยกบางเลน",
+"nameEn": "Bang Len Intersection",
+"how": "d"
+},
+"Aw4rq3vgk": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "B",
+"readOn": "2026-12-31",
+"name": "เซ็นทรัล ศาลายา"
+},
+"Aw4rq516k": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพุทธมณฑลสาย 4",
+"nameEn": "Phutthamonthon Sai 4 Road",
+"how": "s"
+},
+"Aw4rq5tus": {
+"verdict": "single_place",
+"kind": "market",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดเวิลด์มาร์เก็ต"
+},
+"Aw4rq6vu0": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "จีเจ พาร์ค"
+},
+"Aw4rq7nb7": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยศาลายา 13",
+"nameEn": "Soi Salaya 13",
+"how": "s"
+},
+"Aw4rqd8kg": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ซอยตั้งสิน",
+"nameEn": "Soi Tang Sin",
+"how": "u",
+"source": [
+"thinkofliving.com",
+"https://thinkofliving.com/%E0%B8%84%E0%B8%AD%E0%B8%99%E0%B9%82%E0%B8%94/%E0%B8%A8%E0%B8%B2%E0%B8%A5%E0%B8%B2%E0%B8%A2%E0%B8%B2-%E0%B8%A7%E0%B8%B1%E0%B8%99-%E0%B9%80%E0%B8%A3%E0%B8%AA%E0%B8%8B%E0%B8%B4%E0%B9%80%E0%B8%94%E0%B8%99%E0%B8%97%E0%B9%8C-salaya-one-residences-%E0%B8%84%E0%B8%AD%E0%B8%99%E0%B9%82%E0%B8%94%E0%B9%83%E0%B8%81%E0%B8%A5%E0%B9%89-%E0%B8%A1-%E0%B8%A1%E0%B8%AB%E0%B8%B4%E0%B8%94%E0%B8%A5-%E0%B8%A8%E0%B8%B2%E0%B8%A5%E0%B8%B2%E0%B8%A2%E0%B8%B2-facility-%E0%B8%AA%E0%B9%88%E0%B8%A7%E0%B8%99%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%A2%E0%B8%AD%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B9%83%E0%B8%99%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%99-%E0%B8%88%E0%B8%B2%E0%B8%81-menam-development-%E0%B8%A3%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%A7%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88-2404-809537-%E0%B8%A3%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%A7%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3/"
+]
+},
+"Aw4rqdsyu": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "นฐ.3004",
+"nameEn": "Nakhon Pathom 3004",
+"how": "s"
+},
+"Aw4rqhw3u": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดสี่แยกทศกัณฑ์",
+"nameEn": "Thotsakan Intersection Fresh Market",
+"how": "d"
+},
+"Aw4rqj8v5": {
+"verdict": "own_area",
+"kind": "station",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "สถานีเพชรเกษม 48",
+"nameEn": "Phet Kasem 48 Station",
+"how": "d"
+},
+"Aw4rqkg6p": {
+"verdict": "single_place",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ปตท. กาญจนาภิเษก-ตลิ่งชัน"
+},
+"Aw4rqkj8r": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "บุญถาวร ปิ่นเกล้า",
+"nameEn": "Boonthavorn Pinklao",
+"how": "u",
+"source": [
+"transit.land",
+"https://www.transit.land/explore/operators/o-w4r-%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%82%E0%B8%99%E0%B8%AA%E0%B8%87%E0%B8%A1%E0%B8%A7%E0%B8%A5%E0%B8%8A%E0%B8%99%E0%B8%81%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%82%E0%B8%AA%E0%B8%A1%E0%B8%81bangkokmasstransitauthority/routes/r-w4rqh-4~57"
+]
+},
+"Aw4rqkt6y": {
+"verdict": "single_place",
+"kind": "market",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ตลาดสดธนบุรี"
+},
+"Aw4rqkuyd": {
+"verdict": "no_name",
+"kind": "",
+"grade": "C",
+"readOn": "2026-12-31"
+},
+"Aw4rqm28z": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดประดู่สาย 1",
+"nameEn": "Pradu Sai 1 Market",
+"how": "d"
+},
+"Aw4rqmdk3": {
+"verdict": "part_of_registry",
+"kind": "area",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ราชพฤกษ์",
+"nameEn": "Ratchaphruek",
+"how": "d"
+},
+"Aw4rqmybf": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนราชพฤกษ์",
+"nameEn": "Ratchaphruek Road",
+"how": "s"
+},
+"Aw4rqn8ms": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสำเหร่",
+"nameEn": "Samre Market",
+"how": "d"
+},
+"Aw4rqnm2t": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "แยกพาณิชยการธนบุรี",
+"nameEn": "Phanitchayakan Thon Buri Intersection",
+"how": "u",
+"source": [
+"บริษัทบริหารสินทรัพย์สุขุมวิท",
+"https://npa.sam.or.th/site/index.php/npa/map_preview/13858/"
+]
+},
+"Aw4rqnt4s": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "โพธิ์สามต้น",
+"nameEn": "Pho Sam Ton",
+"how": "u",
+"source": [
+"ThaiFranchiseCenter",
+"https://www.thaifranchisecenter.com/market/detail.php?market=983"
+]
+},
+"Aw4rqpxub": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "แยกราชเทวี",
+"nameEn": "Ratchathewi Intersection",
+"how": "u",
+"source": [
+"fm91bkk.com",
+"https://fm91bkk.com/newsarticle/78705"
+]
+},
+"Aw4rqq3fh": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนบางขุนนนท์",
+"nameEn": "Bang Khun Non Road",
+"how": "s"
+},
+"Aw4rqqbp0": {
+"verdict": "named_part",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ชุมชนถนนดินสอ",
+"nameEn": "Dinso Road community",
+"how": "u",
+"source": [
+"resource.lib.su.ac.th",
+"https://resource.lib.su.ac.th/rattanakosin/index.php/2014-10-27-08-52-32/2015-10-20-06-43-57"
+]
+},
+"Aw4rqqbuh": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนรามบุตรี",
+"nameEn": "Ram Buttri Road",
+"how": "s"
+},
+"Aw4rqqdfq": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "พาต้าปิ่นเกล้า",
+"nameEn": "Pata Pinklao",
+"how": "u",
+"source": [
+"ไทยแลนด์ เยลโล่เพจเจส",
+"https://www.yellowpages.co.th/profile/%E0%B8%9E%E0%B8%B2%E0%B8%95%E0%B9%89%E0%B8%B2%E0%B8%9B%E0%B8%B4%E0%B9%88%E0%B8%99%E0%B9%80%E0%B8%81%E0%B8%A5%E0%B9%89%E0%B8%B2-%E0%B8%AB%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%AA%E0%B8%A3%E0%B8%A3%E0%B8%9E%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B8%84%E0%B9%89%E0%B8%B2-8T45HglwI"
+]
+},
+"Aw4rqqjd4": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนบรมราชชนนี",
+"nameEn": "Borommaratchachonnani Road",
+"how": "s"
+},
+"Aw4rqr8qs": {
+"verdict": "named_part",
+"kind": "station",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "สถานีพญาไท",
+"nameEn": "Phaya Thai Station",
+"how": "u",
+"source": [
+"bkktransit.com",
+"https://www.bkktransit.com/how-to-go/airport-rail-link-%E0%B8%9E%E0%B8%8D%E0%B8%B2%E0%B9%84%E0%B8%97"
+]
+},
+"Aw4rqrp69": {
+"verdict": "part_of_registry",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดจรัญ 85",
+"nameEn": "Charan 85 Market",
+"how": "d"
+},
+"Aw4rqrstn": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเศรษฐศิริ",
+"nameEn": "Set Siri Road",
+"how": "s"
+},
+"Aw4rqs6xt": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดลุงออม",
+"nameEn": "Nat Lung Om Market",
+"how": "d"
+},
+"Aw4rqsvb4": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ซอยวัดพระเงิน",
+"nameEn": "Soi Wat Phra Ngoen",
+"how": "u",
+"source": [
+"Wongnai",
+"https://www.wongnai.com/attractions/2233466MM-foody-farm-bangyai"
+]
+},
+"Aw4rqsyyt": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "บ้านบางม่วง",
+"nameEn": "Ban Bang Muang",
+"how": "d"
+},
+"Aw4rqt8d2": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "บ้านสะพานผัก",
+"nameEn": "Ban Saphan Phak",
+"how": "d"
+},
+"Aw4rquukr": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดต้นไม้บุญยง",
+"nameEn": "Ton Mai Bun Yong Market",
+"how": "d"
+},
+"Aw4rquyjr": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "B",
+"readOn": "2026-12-31",
+"name": "เซ็นทรัล เวสต์เกต"
+},
+"Aw4rquz6d": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "บิ๊กซี บางใหญ่",
+"nameEn": "Big C Bang Yai",
+"how": "u",
+"source": [
+"renthub.in.th",
+"https://www.renthub.in.th/%E0%B8%AD%E0%B8%9E%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%97%E0%B9%80%E0%B8%A1%E0%B9%89%E0%B8%99%E0%B8%97%E0%B9%8C-%E0%B8%AB%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%9E%E0%B8%B1%E0%B8%81-%E0%B8%AB%E0%B8%AD%E0%B8%9E%E0%B8%B1%E0%B8%81/%E0%B8%9A%E0%B8%B4%E0%B9%8A%E0%B8%81%E0%B8%8B%E0%B8%B5-%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88"
+]
+},
+"Aw4rqvbmq": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนราชพฤกษ์–นนทบุรี 1",
+"nameEn": "Ratchaphruek–Nonthaburi 1 Road",
+"how": "s"
+},
+"Aw4rqw2tp": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "สี่แยกบางกรวย",
+"nameEn": "Bang Kruai Intersection",
+"how": "d"
+},
+"Aw4rqwf4d": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนบางกรวย–ไทรน้อย",
+"nameEn": "Bang Kruai–Sai Noi Road",
+"how": "s"
+},
+"Aw4rqwvxp": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพิบูลสงคราม",
+"nameEn": "Phibun Songkhram Road",
+"how": "s"
+},
+"Aw4rqx0np": {
+"verdict": "part_of_registry",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดบางอ้อ",
+"nameEn": "Bang O Market",
+"how": "d"
+},
+"Aw4rqyj1c": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "บ้านไทรม้า",
+"nameEn": "Ban Sai Ma",
+"how": "d"
+},
+"Aw4rqys0u": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนนนทบุรี 1",
+"nameEn": "Nonthaburi 1 Road",
+"how": "s"
+},
+"Aw4rqyt83": {
+"verdict": "single_place",
+"kind": "market",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดต้นสัก"
+},
+"Aw4rqyxh0": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสนามบินน้ำ",
+"nameEn": "Sanam Bin Nam Road",
+"how": "s"
+},
+"Aw4rqz3fc": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเรวดี",
+"nameEn": "Rewadee Road",
+"how": "s"
+},
+"Aw4rqz43e": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "เรวดี",
+"nameEn": "Rewadee",
+"how": "u",
+"source": [
+"sirivalai.com",
+"https://sirivalai.com/th/article/44/"
+]
+},
+"Aw4rqz528": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "บิ๊กซี รัตนาธิเบศร์ 2"
+},
+"Aw4rqzpyn": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "สามแยกสามัคคี",
+"nameEn": "Samakkhi Junction",
+"how": "d"
+},
+"Aw4rqzrwq": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสามัคคี",
+"nameEn": "Samakkhi Road",
+"how": "s"
+},
+"Aw4rrhbfq": {
+"verdict": "own_area",
+"kind": "station",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "สถานีคลองบางไผ่",
+"nameEn": "Khlong Bang Phai Station",
+"how": "d"
+},
+"Aw4rrhefn": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ซอยวัดลาดปลาดุก",
+"nameEn": "Soi Wat Lat Pla Duk",
+"how": "s"
+},
+"Aw4rrhzbb": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนบางกรวย–ไทรน้อย",
+"nameEn": "Bang Kruai–Sai Noi Road",
+"how": "s"
+},
+"Aw4rrj3fb": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนบางกรวย–ไทรน้อย",
+"nameEn": "Bang Kruai–Sai Noi Road",
+"how": "s"
+},
+"Aw4rrjbcb": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนราชพฤกษ์",
+"nameEn": "Ratchaphruek Road",
+"how": "s"
+},
+"Aw4rrjfce": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนราชพฤกษ์",
+"nameEn": "Ratchaphruek Road",
+"how": "s"
+},
+"Aw4rrkbud": {
+"verdict": "no_name",
+"kind": "",
+"grade": "",
+"readOn": "2027-01-01"
+},
+"Aw4rrkub4": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 340",
+"nameEn": "Highway 340",
+"how": "s"
+},
+"Aw4rrngzf": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ห้าแยกปากเกร็ด",
+"nameEn": "Pak Kret Five-way Junction",
+"how": "u",
+"source": [
+"pakkretcity.go.th",
+"https://pakkretcity.go.th/images/pdf/65/PKK-PLAN5Y-66-70.pdf#page=9"
+]
+},
+"Aw4rrnxc3": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "บ้านแหลมกลาง",
+"nameEn": "Ban Laem Klang",
+"how": "d"
+},
+"Aw4rrpfc8": {
+"verdict": "own_area",
+"kind": "station",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "สถานีศรีรัช",
+"nameEn": "Si Rat Station",
+"how": "d"
+},
+"Aw4rrr2sj": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนสุขาประชาสรรค์ 3",
+"nameEn": "Suk Prachasan 3 Road",
+"how": "s"
+},
+"Aw4rrrc4y": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนติวานนท์",
+"nameEn": "Tiwanon Road",
+"how": "s"
+},
+"Aw4rrt09y": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดแสงเดือน",
+"nameEn": "Nat Saeng Duean Market",
+"how": "d"
+},
+"Aw4rrxxyw": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดเทศบาลเมืองปทุมธานี",
+"nameEn": "Pathum Thani Municipal Market",
+"how": "d"
+},
+"Aw4rrz835": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "โลตัส ปทุมธานี"
+},
+"Aw4rt26tm": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ซอยวัดใหญ่",
+"nameEn": "Soi Wat Yai",
+"how": "u",
+"source": [
+"yellowpages.co.th",
+"https://www.yellowpages.co.th/profile/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%94-xwepRIzd"
+]
+},
+"Aw4rt2dz6": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "สามแยกเจดีย์",
+"nameEn": "Chedi Junction",
+"how": "u",
+"source": [
+"map.longdo.com",
+"https://map.longdo.com/poilist/101?locale=th&page=640"
+]
+},
+"Aw4rt372g": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ถนนสุขุมวิท",
+"nameEn": "Sukhumvit Road",
+"how": "s"
+},
+"Aw4rt3e8k": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ปากซอยทรัพย์บุญชัย",
+"nameEn": "Entrance of Soi Sap Bun Chai",
+"how": "u",
+"source": [
+"moovitapp.com",
+"https://moovitapp.com/index/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%82%E0%B8%99%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%AA%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B8%B0-%E0%B8%9B%E0%B8%B2%E0%B8%81%E0%B8%8B%E0%B8%AD%E0%B8%A2%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%9E%E0%B8%A2%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B8%8D%E0%B8%8A%E0%B8%B1%E0%B8%A2-Bangkok-site_18669163-2401"
+]
+},
+"Aw4rt3ten": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนศรีนครินทร์",
+"nameEn": "Srinakarin Road",
+"how": "s"
+},
+"Aw4rt5m4m": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนตำหรุ-บางพลี",
+"nameEn": "Tamru-Bang Phli Road",
+"how": "s"
+},
+"Aw4rt6d19": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ซอยมังกรขันดี",
+"nameEn": "Soi Mangkon-Khandee",
+"how": "u",
+"source": [
+"dotproperty.co.th",
+"https://www.dotproperty.co.th/ads/%E0%B8%82%E0%B8%B2%E0%B8%A2%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7-4-%E0%B8%AB%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B8%AD%E0%B8%99-%E0%B9%83%E0%B8%99-%E0%B9%81%E0%B8%9E%E0%B8%A3%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3_35d34a229549-43a0-a892-cc6d-a0877f89"
+]
+},
+"Aw4rt77p5": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดสดแม่สไบทอง",
+"nameEn": "Sabaitong Market",
+"how": "u",
+"source": [
+"ทำเลขายของ.com",
+"https://www.xn--22cap5dwcq3d9ac1l0f.com/archives/26802"
+]
+},
+"Aw4rt7gxj": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนเทพารักษ์",
+"nameEn": "Thepharak Road",
+"how": "u",
+"source": [
+"chularat3inter.com",
+"https://www.chularat3inter.com/th/contact"
+]
+},
+"Aw4rt7kbu": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ซอยที่ดินไทย",
+"nameEn": "Soi Thi Din Thai",
+"how": "u",
+"source": [
+"transit.longdo.com",
+"https://transit.longdo.com/stop/5003"
+]
+},
+"Aw4rt7nhb": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดเสรีไนท์มาร์เก็ต",
+"nameEn": "Seri Night Market",
+"how": "u",
+"source": [
+"fm91bkk.com",
+"https://fm91bkk.com/newsarticle/50151"
+]
+},
+"Aw4rt8u44": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนปู่เจ้าสมิงพราย",
+"nameEn": "Pu Chao Saming Phrai Road",
+"how": "s"
+},
+"Aw4rt9bkx": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "พัฒนะมาร์เก็ต",
+"nameEn": "Phatthana Market",
+"how": "u",
+"source": [
+"ทำเลขายของ.com",
+"https://www.xn--22cap5dwcq3d9ac1l0f.com/archives/28536"
+]
+},
+"Aw4rt9cdk": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ซอยสุขุมวิท 113",
+"nameEn": "Soi Sukhumvit 113",
+"how": "s"
+},
+"Aw4rt9uec": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนแบริ่ง",
+"nameEn": "Bae Ring Road",
+"how": "s"
+},
+"Aw4rtc1qf": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสรรพาวุธ",
+"nameEn": "Sanphawut Road",
+"how": "s"
+},
+"Aw4rtcd17": {
+"verdict": "part_of_registry",
+"kind": "area",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "อุดมสุข",
+"nameEn": "Udom Suk",
+"how": "u",
+"source": [
+"Wongnai",
+"https://www.wongnai.com/articles/sasuke-izakaya"
+]
+},
+"Aw4rtcpxz": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดอ่อนนุช",
+"nameEn": "On Nut Market",
+"how": "d"
+},
+"Aw4rtcs9b": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสินค้าไทยช่วยไทย",
+"nameEn": "Sinkha Thai Chuai Thai Market",
+"how": "d"
+},
+"Aw4rtczzy": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนอ่อนนุช",
+"nameEn": "On Nut Road",
+"how": "s"
+},
+"Aw4rtdhu3": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "B",
+"readOn": "2026-12-31",
+"name": "แยกศิครินทร์",
+"nameEn": "Sikharin Intersection",
+"how": "u",
+"source": [
+"mgronline.com",
+"https://mgronline.com/onlinesection/detail/9660000053175"
+]
+},
+"Aw4rtdjzg": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดเรือนไทย",
+"nameEn": "Ruean Thai Market",
+"how": "d"
+},
+"Aw4rtdwsj": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "อาคารบางนาทาวเวอร์"
+},
+"Aw4rteh0u": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "เมกาบางนา"
+},
+"Aw4rteye9": {
+"verdict": "single_place",
+"kind": "station",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ปตท. กิ่งแก้ว"
+},
+"Aw4rtgcx6": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ซอยกิ่งแก้ว 23",
+"nameEn": "Soi King Kaeo 23",
+"how": "s"
+},
+"Aw4rtjzu3": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดช้อนทอง",
+"nameEn": "Chon Thong Market",
+"how": "u",
+"source": [
+"ทำเลขายของ.com",
+"https://www.xn--22cap5dwcq3d9ac1l0f.com/archives/27105"
+]
+},
+"Aw4rtke0w": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดเรือบิน",
+"nameEn": "Airplane Night Market",
+"how": "u",
+"source": [
+"samutprakan.go.th",
+"https://www.samutprakan.go.th/portfolio/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%99%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%9A%E0%B8%B4%E0%B8%99/"
+]
+},
+"Aw4rtnx6m": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนรัตนราช",
+"nameEn": "Rattana Rat Road",
+"how": "s"
+},
+"Aw4rtq97u": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ปากทางซอยตลาดบางบ่อ",
+"nameEn": "Entrance of Soi Talat Bang Bo",
+"how": "u",
+"source": [
+"xn--123-1kle3f5fwbzb6t.com",
+"https://www.xn--123-1kle3f5fwbzb6t.com/%E0%B8%88%E0%B8%B8%E0%B8%94%E0%B8%88%E0%B8%AD%E0%B8%94/%E0%B8%95-%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%9A%E0%B9%88%E0%B8%AD-%E0%B8%9B%E0%B8%B2%E0%B8%81%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%8B%E0%B8%AD%E0%B8%A2%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%9A%E0%B9%88%E0%B8%AD"
+]
+},
+"Aw4rtqc0n": {
+"verdict": "single_place",
+"kind": "station",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ปตท. บางบ่อ กม. 27"
+},
+"Aw4rtt470": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดทิพย์เกสร",
+"nameEn": "Thip Keson Market",
+"how": "u",
+"source": [
+"thaithurkic.com",
+"https://www.thaithurkic.com/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%97%E0%B8%B4%E0%B8%9E%E0%B8%A2%E0%B9%8C%E0%B9%80%E0%B8%81%E0%B8%AA%E0%B8%A3_4L-084-329-4444"
+]
+},
+"Aw4ru4ye7": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนศุขประยูร",
+"nameEn": "Suk Prayun Road",
+"how": "s"
+},
+"Aw4ru5n36": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดท้องคุ้งนาป่า",
+"nameEn": "Thong Khung Na Pa Market",
+"how": "d"
+},
+"Aw4rucfx0": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดล่างบางปะกง",
+"nameEn": "Bang Pakong Lower Market",
+"how": "d"
+},
+"Aw4rudc63": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนบ้านเก่า-พานทอง",
+"nameEn": "Ban Kao–Phan Thong Road",
+"how": "s"
+},
+"Aw4russ3h": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดอำเภอพานทอง",
+"nameEn": "Amphoe Phan Thong Fresh Market",
+"how": "d"
+},
+"Aw4rv19mf": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดบูรพาซิตี้",
+"nameEn": "Nat Burapha City Market",
+"how": "d"
+},
+"Aw4rvgfcb": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ตลาดนัดสนามมวยไนท์บาซาร์",
+"nameEn": "Nat Sanam Muai Night Bazaar Market",
+"how": "d"
+},
+"Aw4rvgs6e": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ตรงข้ามขนส่งใหม่",
+"nameEn": "Trong Kham Khon Song Mai",
+"how": "u",
+"source": [
+"mgronline.com",
+"https://mgronline.com/columnist/detail/9620000111215"
+]
+},
+"Aw4rw0b3y": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "แยกกล้วยน้ำไท",
+"nameEn": "Kluai Nam Thai Intersection",
+"how": "u",
+"source": [
+"fm91bkk.com",
+"https://fm91bkk.com/newsarticle/7267"
+]
+},
+"Aw4rw0g1p": {
+"verdict": "named_part",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ทองหล่อตอนต้น",
+"nameEn": "Lower Thong Lo",
+"how": "u",
+"source": [
+"amber-international.com",
+"https://amber-international.com/thonglor/"
+]
+},
+"Aw4rw0tf2": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยสุขุมวิท 39",
+"nameEn": "Soi Sukhumvit 39",
+"how": "s"
+},
+"Aw4rw0u39": {
+"verdict": "named_part",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ทองหล่อตอนกลาง",
+"nameEn": "Middle Thong Lo",
+"how": "u",
+"source": [
+"amber-international.com",
+"https://amber-international.com/thonglor/"
+]
+},
+"Aw4rw0uj7": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "เอกมัย",
+"nameEn": "Ekkamai",
+"how": "u",
+"source": [
+"homenayoo.com",
+"https://www.homenayoo.com/m-thonglor-10/"
+]
+},
+"Aw4rw0we9": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเพชรบุรีตัดใหม่",
+"nameEn": "New Petchburi Road",
+"how": "s"
+},
+"Aw4rw0zv5": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพระราม 9",
+"nameEn": "Rama IX Road",
+"how": "s"
+},
+"Aw4rw117w": {
+"verdict": "part_of_registry",
+"kind": "area",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "พระโขนง",
+"nameEn": "Phra Khanong",
+"how": "u",
+"source": [
+"Ananda Urban Addict",
+"https://www.ananda.co.th/blog/urban-addict/urban-living/phra-khanong-living/"
+]
+},
+"Aw4rw12hw": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนอ่อนนุช",
+"nameEn": "On Nut Road",
+"how": "s"
+},
+"Aw4rw157c": {
+"verdict": "part_of_registry",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนสุขุมวิท 71",
+"nameEn": "Sukhumvit 71 Road",
+"how": "u",
+"source": [
+"Wongnai",
+"https://www.wongnai.com/restaurants/397541US-ปากหม้อปารีส-สาขา-กทม-ปรีดี-pridi/photos/490e46219fd44f7e8be0be57b2e97c6a"
+]
+},
+"Aw4rw1jqd": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "สี่แยกคลองตัน",
+"nameEn": "Khlong Tan Intersection",
+"how": "u",
+"source": [
+"ThaiFranchiseCenter",
+"https://www.thaifranchisecenter.com/market/detail.php?market=272"
+]
+},
+"Aw4rw1kv1": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยพัฒนาการ 20",
+"nameEn": "Soi Phatthanakan 20",
+"how": "s"
+},
+"Aw4rw1q1n": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "แอร์พอร์ต เรล ลิงก์ รามคำแหง",
+"nameEn": "Airport Rail Link Ramkhamhaeng",
+"how": "u",
+"source": [
+"DDproperty",
+"https://www.ddproperty.com/คู่มือซื้อขาย/แอร์พอร์ตลิ้งค์-รามคำแหง-ย่านรวมแหล่งงาน-สถานศึกษา-ไลฟ์สไตล์-34714"
+]
+},
+"Aw4rw1sex": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพัฒนาการ",
+"nameEn": "Phatthanakan Road",
+"how": "s"
+},
+"Aw4rw1sxt": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพัฒนาการ",
+"nameEn": "Phatthanakan Road",
+"how": "s"
+},
+"Aw4rw1tb7": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพระราม 9",
+"nameEn": "Rama IX Road",
+"how": "s"
+},
+"Aw4rw2hqq": {
+"verdict": "single_place",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ปตท. วิภาวดี"
+},
+"Aw4rw2k3c": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ม.หอการค้า",
+"nameEn": "University of the Thai Chamber of Commerce",
+"how": "u",
+"source": [
+"หนูหิ่น",
+"https://noo-hin.com/%E0%B8%AB%E0%B8%99%E0%B8%B9%E0%B8%AB%E0%B8%B4%E0%B9%88%E0%B8%99%E0%B8%8A%E0%B8%AD%E0%B8%9A/20200918/"
+]
+},
+"Aw4rw2mn8": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนประชาสุข",
+"nameEn": "Pracha Suk Road",
+"how": "s"
+},
+"Aw4rw2q22": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดมิ่งขวัญบ้านนา",
+"nameEn": "Ming Khwan Ban Na Market",
+"how": "d"
+},
+"Aw4rw2v6q": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอย 20 มิถุนา",
+"nameEn": "Soi 20 Mithuna",
+"how": "s"
+},
+"Aw4rw34sj": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดกีดิน",
+"nameEn": "Ki Din Market",
+"how": "u",
+"source": [
+"สำนักงานเขตวังทองหลาง",
+"https://webportal.bangkok.go.th/wangthonglang/page/sub/3432/ข่าวประชาสัมพันธ์-กิจกรรมต่างๆ/164/info/288607/เขตวังทองหลาง-โค้งสุดท้าย-เชิญชวนประชาชนไปใช้สิทธิเลือกตั้งผู้ว่าฯ-กทม-และ-สก"
+]
+},
+"Aw4rw3nn6": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยลาดพร้าว 64",
+"nameEn": "Soi Lat Phrao 64",
+"how": "s"
+},
+"Aw4rw3sre": {
+"verdict": "own_area",
+"kind": "station",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "สถานีมหาดไทย",
+"nameEn": "Mahat Thai",
+"how": "d"
+},
+"Aw4rw3yg4": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนลาดพร้าว 101",
+"nameEn": "Lat Phrao 101 Road",
+"how": "s"
+},
+"Aw4rw4p2r": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนหัวหมาก",
+"nameEn": "Hua Mak Road",
+"how": "s"
+},
+"Aw4rw5dj7": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนอ่อนนุช",
+"nameEn": "On Nut Road",
+"how": "s"
+},
+"Aw4rw5f1s": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดนำชัย",
+"nameEn": "Nam Chai Market",
+"how": "u",
+"source": [
+"สำนักงานเขตลาดกระบัง",
+"https://webportal.bangkok.go.th/ladkrabang/page/sub/3404/-/11/info/513180"
+]
+},
+"Aw4rw611q": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนรามคำแหง",
+"nameEn": "Ramkhamhaeng Road",
+"how": "s"
+},
+"Aw4rw69bb": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยรามคำแหง 68",
+"nameEn": "Soi Ramkhamhaeng 68",
+"how": "s"
+},
+"Aw4rw6hw5": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "แฮปปี้แลนด์",
+"nameEn": "Happy Land",
+"how": "u",
+"source": [
+"RentHub",
+"https://www.renthub.in.th/%E0%B8%AD%E0%B8%9E%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%97%E0%B9%80%E0%B8%A1%E0%B9%89%E0%B8%99%E0%B8%97%E0%B9%8C-%E0%B8%AB%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%9E%E0%B8%B1%E0%B8%81-%E0%B8%AB%E0%B8%AD%E0%B8%9E%E0%B8%B1%E0%B8%81/%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%9E%E0%B8%B1%E0%B8%81%E0%B8%AA%E0%B8%B1%E0%B8%8D%E0%B8%8D%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%B0%E0%B8%AA%E0%B8%B1%E0%B9%89%E0%B8%99/%E0%B9%81%E0%B8%AE%E0%B8%9B%E0%B8%9B%E0%B8%B5%E0%B9%89%E0%B9%81%E0%B8%A5%E0%B8%99%E0%B8%94%E0%B9%8C"
+]
+},
+"Aw4rw6rh2": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดอินทรารักษ์",
+"nameEn": "Inthararak Market",
+"how": "d"
+},
+"Aw4rw6shg": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเสรีไทย",
+"nameEn": "Seri Thai Road",
+"how": "s"
+},
+"Aw4rw6urh": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "สัมมากร",
+"nameEn": "Sammakorn",
+"how": "u",
+"source": [
+"Neighbors and Friends",
+"https://neighborsandfriendscommunity.com/sammakorn/"
+]
+},
+"Aw4rw76qn": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนราษฎร์พัฒนา",
+"nameEn": "Rat Phatthana Road",
+"how": "s"
+},
+"Aw4rw7ek1": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ซอยมิสทีน",
+"nameEn": "Soi Mistine",
+"how": "u",
+"source": [
+"HomeNayoo",
+"https://www.homenayoo.com/pruksa-ville-ramkhamhaeng-wongwaen/"
+]
+},
+"Aw4rw7q5y": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนรามคำแหง",
+"nameEn": "Ramkhamhaeng Road",
+"how": "s"
+},
+"Aw4rw7z83": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ชุมชนธรากร",
+"nameEn": "Tharakon community",
+"how": "u",
+"source": [
+"กรุงเทพมหานคร",
+"https://policy.bangkok.go.th/watch/pub-project/legacy?id=11489"
+]
+},
+"Aw4rw823e": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนวิภาวดีรังสิต",
+"nameEn": "Vibhavadi Rangsit Road",
+"how": "s"
+},
+"Aw4rw8497": {
+"verdict": "single_place",
+"kind": "station",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "สถานีขนส่งหมอชิต 2"
+},
+"Aw4rw8b71": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยภาวนา",
+"nameEn": "Soi Phawana",
+"how": "s"
+},
+"Aw4rw8euz": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "จันทรเกษม",
+"nameEn": "Chantharakasem",
+"how": "d"
+},
+"Aw4rw91kq": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "โชคชัย 4 ซอย 29",
+"nameEn": "Chok Chai 4 Soi 29",
+"how": "s"
+},
+"Aw4rw945v": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "โชคชัย 4 ซอย 34",
+"nameEn": "Chok Chai 4 Soi 34",
+"how": "s"
+},
+"Aw4rw95h1": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "โชคชัย 4 ซอย 54",
+"nameEn": "Chok Chai 4 Soi 54",
+"how": "s"
+},
+"Aw4rw9jyw": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเสนานิคม 1",
+"nameEn": "Sena Nikhom 1 Road",
+"how": "s"
+},
+"Aw4rw9kj3": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "แยกโรงไม้",
+"nameEn": "Rong Mai Intersection",
+"how": "u",
+"source": [
+"Moovit",
+"https://moovitapp.com/index/th/ระบบขนส่งสาธารณะ-นาคนิวาส_48-Bangkok-street_22738773-2401"
+]
+},
+"Aw4rw9pms": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนประเสริฐมนูกิจ",
+"nameEn": "Prasert-Manukitch Road",
+"how": "s"
+},
+"Aw4rwb44h": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "งามวงศ์วาน 45",
+"nameEn": "Ngam Wong Wan 45",
+"how": "s"
+},
+"Aw4rwb812": {
+"verdict": "single_place",
+"kind": "landmark",
+"grade": "B",
+"readOn": "2026-12-31",
+"name": "มหาวิทยาลัยเกษตรศาสตร์ บางเขน"
+},
+"Aw4rwbj9q": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ประชาชื่น",
+"nameEn": "Pracha Chuen",
+"how": "u",
+"source": [
+"ฐานเศรษฐกิจ",
+"https://www.thansettakij.com/real-estate/499452"
+]
+},
+"Aw4rwbqxt": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "อาคาร C ศูนย์ราชการเฉลิมพระเกียรติฯ",
+"nameEn": "Government Complex Building C",
+"how": "u",
+"source": [
+"กรมสอบสวนคดีพิเศษ",
+"https://www.dsi.go.th/th/Detail/05f69dd31b53938eb7e3631928446e8a"
+]
+},
+"Aw4rwbsuk": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนวิภาวดีรังสิต",
+"nameEn": "Vibhavadi Rangsit Road",
+"how": "s"
+},
+"Aw4rwburg": {
+"verdict": "own_area",
+"kind": "station",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "สถานีกรมทหารราบที่ 11",
+"nameEn": "11th Infantry Regiment Station",
+"how": "d"
+},
+"Aw4rwcc7x": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ซอยมัยลาภ",
+"nameEn": "Soi Maiyalap",
+"how": "u",
+"source": [
+"LivingInsider",
+"https://www.livinginsider.com/detail/land-for-sale-kaset-nawaminladplakao-2485027"
+]
+},
+"Aw4rwcek4": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บิ๊กซี เอ็กซ์ตร้า รามอินทรา"
+},
+"Aw4rwd5yp": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดเครือบุญ",
+"nameEn": "Khruea Bun Market",
+"how": "u",
+"source": [
+"ไทยแลนด์ เยลโล่เพจเจส",
+"https://www.yellowpages.co.th/profile/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%99%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%9A%E0%B8%B8%E0%B8%8D-naekaz"
+]
+},
+"Aw4rwd6km": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดปัฐวิกรณ์",
+"nameEn": "Patthawikon Market",
+"how": "u",
+"source": [
+"ไทยรัฐ",
+"https://www.thairath.co.th/news/politic/2937961"
+]
+},
+"Aw4rwd7w6": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยนวมินทร์ 74",
+"nameEn": "Soi Nawamin 74",
+"how": "s"
+},
+"Aw4rwdsf5": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "โลตัส สุขาภิบาล 1"
+},
+"Aw4rwdwe1": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ไปรษณีย์จรเข้บัว",
+"nameEn": "Chorakhe Bua Post Office",
+"how": "u",
+"source": [
+"Transit Bangkok",
+"https://www.transitbangkok.com/th/lines/bangkok-bus-line/156"
+]
+},
+"Aw4rweqv2": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพระยาสุเรนทร์",
+"nameEn": "Phraya Suren Road",
+"how": "s"
+},
+"Aw4rwf4hq": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนวัชรพล",
+"nameEn": "Watcharaphon Road",
+"how": "s"
+},
+"Aw4rwf4z0": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดถนอมมิตร",
+"nameEn": "Thanom Mit Market",
+"how": "u",
+"source": [
+"dit.go.th",
+"https://www.dit.go.th/th/market/fresh-market/%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87/%E0%B8%81%E0%B8%A3-%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%96%E0%B8%99%E0%B8%AD%E0%B8%A1%E0%B8%A1-%E0%B8%95%E0%B8%A3/"
+]
+},
+"Aw4rwf8kb": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนคู้บอน",
+"nameEn": "Khu Bon Road",
+"how": "s"
+},
+"Aw4rwfenm": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยคู้บอน 27",
+"nameEn": "Soi Khu Bon 27",
+"how": "s"
+},
+"Aw4rwggq7": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเลียบคลองสอง",
+"nameEn": "Liap Khlong Song Road",
+"how": "s"
+},
+"Aw4rwh659": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดบัญญัติทรัพย์",
+"nameEn": "Banyat Sap Market",
+"how": "d"
+},
+"Aw4rwk1k9": {
+"verdict": "part_of_registry",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเกรียงไกร",
+"nameEn": "Kriangkrai Fresh Market",
+"how": "u",
+"source": [
+"บ้านเมือง",
+"https://www.banmuang.co.th/news/economy/152818"
+]
+},
+"Aw4rwk5r7": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "เคหะร่มเกล้า",
+"nameEn": "Kheha Rom Klao",
+"how": "u",
+"source": [
+"กรุงเทพมหานคร",
+"https://commu.bangkok.go.th/stat/chumreport/report.php?p=15&r=list"
+]
+},
+"Aw4rwmsnq": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยฉลองกรุง 53",
+"nameEn": "Soi Chalong Krung 53",
+"how": "s"
+},
+"Aw4rws19f": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "โลตัส สุขาภิบาล 3"
+},
+"Aw4rws7bh": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสุวินทวงศ์",
+"nameEn": "Suwinthawong Road",
+"how": "s"
+},
+"Aw4rwtcvm": {
+"verdict": "single_place",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ปตท. สุวินทวงศ์ 40"
+},
+"Aw4rwz40j": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "บิ๊กซี หนองจอก",
+"nameEn": "Big C Nong Chok",
+"how": "u",
+"source": [
+"busmaps.com",
+"https://busmaps.com/th/thailand/public_transit-stop-%E0%B8%9A%E0%B8%B4-%E0%B8%81%E0%B8%8B%E0%B8%B5%E0%B8%AB%E0%B8%99%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%AD%E0%B8%81-18123348806190099361"
+]
+},
+"Aw4rx01bk": {
+"verdict": "own_area",
+"kind": "station",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "สถานีเมืองทองธานี",
+"nameEn": "Mueang Thong Thani Station",
+"how": "d"
+},
+"Aw4rx08mj": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยเบญจมิตร",
+"nameEn": "Soi Benchamit",
+"how": "s"
+},
+"Aw4rx0ft6": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนโกสุมรวมใจ",
+"nameEn": "Kosum Ruam Chai Road",
+"how": "s"
+},
+"Aw4rx0squ": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดโกสุมรวมใจ",
+"nameEn": "Kosum Ruam Chai Market",
+"how": "d"
+},
+"Aw4rx0zk7": {
+"verdict": "part_of_registry",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "สรงประภา",
+"nameEn": "Song Prapha",
+"how": "s"
+},
+"Aw4rx18ng": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยพหลโยธิน 52",
+"nameEn": "Soi Phahon Yothin 52",
+"how": "s"
+},
+"Aw4rx1geg": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยพหลโยธิน 54/1",
+"nameEn": "Soi Phahon Yothin 54/1",
+"how": "s"
+},
+"Aw4rx1mb5": {
+"verdict": "single_place",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ท่าอากาศยานดอนเมือง"
+},
+"Aw4rx33xx": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "หมู่บ้านธนินทร",
+"nameEn": "Thaninthon Village",
+"how": "d"
+},
+"Aw4rx3c15": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หมู่บ้านแอนเนกซ์",
+"nameEn": "Annex Village",
+"how": "u",
+"source": [
+"ไทยแลนด์ เยลโล่เพจเจส",
+"https://www.yellowpages.co.th/profile/หมู่บ้านแอนเนกซ์-nadaLZ"
+]
+},
+"Aw4rx3f20": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพหลโยธิน",
+"nameEn": "Phahon Yothin Road",
+"how": "s"
+},
+"Aw4rx3n7f": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "เมืองเอก",
+"nameEn": "Mueang Ek",
+"how": "u",
+"source": [
+"องค์การบริหารส่วนจังหวัดปทุมธานี",
+"https://pathumpao.go.th/activity/%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B9%88%E0%B8%A7%E0%B8%99%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB-61/"
+]
+},
+"Aw4rx3zmq": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสิริทรัพย์",
+"nameEn": "Siri Sap Market",
+"how": "d"
+},
+"Aw4rx49d3": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดออเงิน",
+"nameEn": "Or Ngern Market",
+"how": "u",
+"source": [
+"ไทยแลนด์ เยลโล่เพจเจส",
+"https://www.yellowpages.co.th/profile/ตลาดออเงิน-nad0kY"
+]
+},
+"Aw4rx4nmz": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดเอซี สายไหม",
+"nameEn": "AC Market Sai Mai",
+"how": "u",
+"source": [
+"กรมการค้าภายใน",
+"https://www.dit.go.th/th/market/fresh-market/ภาคกลาง/กร-งเทพมหานคร/ตลาดเอซ-สายไหม/"
+]
+},
+"Aw4rx4w4s": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "สายไหม 56",
+"nameEn": "Sai Mai 56",
+"how": "s"
+},
+"Aw4rx5qq1": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนหทัยราษฎร์",
+"nameEn": "Hathai Rat Road",
+"how": "s"
+},
+"Aw4rx5wre": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดมารวย หทัยราษฎร์ 54",
+"nameEn": "Maruai Hathai Rat 54 Market",
+"how": "u",
+"source": [
+"thailand.worldplaces.me",
+"https://thailand.worldplaces.me/th/review/85605129-54.html"
+]
+},
+"Aw4rx5z8s": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดมารวย ไนท์มาร์เก็ต",
+"nameEn": "Maruay Night Market",
+"how": "d"
+},
+"Aw4rx6sju": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนชลมาร์คพิจารณ์",
+"nameEn": "Chonlamak Phichan Road",
+"how": "s"
+},
+"Aw4rx7hkb": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเลียบคลองสี่",
+"nameEn": "Liap Khlong Si Road",
+"how": "s"
+},
+"Aw4rx7j6r": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดกลางลาดสวาย",
+"nameEn": "Klang Lat Sawai Market",
+"how": "d"
+},
+"Aw4rx8fnp": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนรังสิต–ปทุมธานี",
+"nameEn": "Rangsit–Pathum Thani Road",
+"how": "s"
+},
+"Aw4rx8jrp": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "แยกตลาดพูนทรัพย์",
+"nameEn": "Phun Sap Intersection Market",
+"how": "u",
+"source": [
+"rd.go.th",
+"https://www.rd.go.th/fileadmin/eMagazines/Aug14_emag_edit.pdf#page=33"
+]
+},
+"Aw4rxct8t": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ซอยคุณพระ",
+"nameEn": "Soi Khun Phra",
+"how": "u",
+"source": [
+"Soikunpra",
+"https://joyrung99.wixsite.com/soikunpra"
+]
+},
+"Aw4rxd49t": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "รังสิต คลอง 1",
+"nameEn": "Rangsit Khlong 1",
+"how": "u",
+"source": [
+"Homenayoo",
+"https://www.homenayoo.com/chuanchuen-town-rangsit-klong-1/"
+]
+},
+"Aw4rxd4kp": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "รังสิต คลอง 1",
+"nameEn": "Rangsit Khlong 1",
+"how": "u",
+"source": [
+"Thailand Tourism Directory",
+"https://www.thailandtourismdirectory.go.th/th/restaurants/97283"
+]
+},
+"Aw4rxd77f": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "รังสิต คลอง 2",
+"nameEn": "Rangsit Khlong 2",
+"how": "d"
+},
+"Aw4rxd7x7": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "รังสิต คลอง 2",
+"nameEn": "Rangsit Khlong 2",
+"how": "d"
+},
+"Aw4rxdext": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดดีดี มาร์เช่",
+"nameEn": "Di Di Marche Market",
+"how": "d"
+},
+"Aw4rxf9uu": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาด อบต. คลองสาม",
+"nameEn": "Khlong Sam Local Administration Market",
+"how": "d"
+},
+"Aw4rxfdse": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเลียบคลองสาม",
+"nameEn": "Liap Khlong Sam Road",
+"how": "s"
+},
+"Aw4rxfshy": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดจัมโบ้คลอง 3",
+"nameEn": "Jumbo Market, Khlong 3",
+"how": "d"
+},
+"Aw4rxkw1x": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดชัชวาล คลอง 7",
+"nameEn": "Chatchawan Khlong 7 Market",
+"how": "d"
+},
+"Aw4rxu5pw": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ซอยพรธิสาร",
+"nameEn": "Soi Phonthisan",
+"how": "u",
+"source": [
+"rmutt.ac.th",
+"https://www.rmutt.ac.th/contact/"
+]
+},
+"Aw4rxv71g": {
+"verdict": "no_name",
+"kind": "",
+"grade": "",
+"readOn": "2027-01-01"
+},
+"Aw4ry3np0": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดฉินสุวินทวงศ์",
+"nameEn": "Chin Suwinthawong Market",
+"how": "d"
+},
+"Aw4ryg8eh": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดบางน้ำเปรี้ยว",
+"nameEn": "Bang Nam Priao Market",
+"how": "d"
+},
+"Aw4rz3qqv": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดคลอง 16",
+"nameEn": "Khlong 16 Market",
+"how": "u",
+"source": [
+"เทศบาลตำบลดอนฉิมพลี",
+"https://www.dcp.go.th/index.php/s/cust-001-dcp/page/dcp-general-2"
+]
+},
+"Aw4rzxkh9": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดไนท์พลาซ่า บ้านสร้าง",
+"nameEn": "Nai Phlasa Ban Sang Market",
+"how": "d"
+},
+"Aw4w5uktg": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดทองผาภูมิ",
+"nameEn": "Thong Pha Phum Market",
+"how": "d"
+},
+"Aw4wuktb8": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดด่านช้าง",
+"nameEn": "Dan Chang Market",
+"how": "d"
+},
+"Aw4x0uqew": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดบางลี่",
+"nameEn": "Bang Li Market",
+"how": "u",
+"source": [
+"ศูนย์มานุษยวิทยาสิรินธร",
+"https://wikicommunity.sac.or.th/community/2469"
+]
+},
+"Aw4x2d4q3": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดบิ๊กฮ้อ",
+"nameEn": "Bik Ho Market",
+"how": "d"
+},
+"Aw4x4q3eh": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนหมื่นหาญ",
+"nameEn": "Muen Han Road",
+"how": "s"
+},
+"Aw4x4q4q7": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดเทศบาลสุพรรณบุรี",
+"nameEn": "Suphan Buri Municipal Market",
+"how": "d"
+},
+"Aw4x4qkh6": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "สี่แยกเณรแก้ว",
+"nameEn": "Nen Kaeo Intersection",
+"how": "u",
+"source": [
+"suphancity.go.th",
+"https://suphancity.go.th/kaosal/22.pdf#page=12"
+]
+},
+"Aw4x65zy3": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ผักไห่",
+"nameEn": "Phak Hai",
+"how": "u",
+"source": [
+"Thai PBS",
+"https://www.thaipbs.or.th/program/Nicetomeetyou/episodes/68199"
+]
+},
+"Aw4x814p8": {
+"verdict": "part_of_registry",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนตลาดวิชา",
+"nameEn": "Wicha Road Market",
+"how": "s"
+},
+"Aw4x81exh": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดผัก",
+"nameEn": "Vegetable Market",
+"how": "u",
+"source": [
+"pathumpao.go.th",
+"https://pathumpao.go.th/wp-content/uploads/2025/10/%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7-69.pdf#page=26"
+]
+},
+"Aw4x81gdh": {
+"verdict": "same_name",
+"kind": "market",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดไท",
+"nameEn": "Talaad Thai",
+"how": "u",
+"source": [
+"pathumpao.go.th",
+"https://pathumpao.go.th/wp-content/uploads/2025/10/%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7-69.pdf#page=26"
+]
+},
+"Aw4x81gps": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดไอยรา",
+"nameEn": "Iyara Market",
+"how": "u",
+"source": [
+"thakhlongvichakan69.com",
+"https://thakhlongvichakan69.com/attractions/11"
+]
+},
+"Aw4x83te7": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพหลโยธิน",
+"nameEn": "Phahon Yothin Road",
+"how": "s"
+},
+"Aw4x8428g": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนคลองหลวง",
+"nameEn": "Khlong Luang Road",
+"how": "s"
+},
+"Aw4x8985y": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพหลโยธิน",
+"nameEn": "Phahon Yothin Road",
+"how": "s"
+},
+"Aw4x8c3kj": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "พอร์โต้ โก บางปะอิน"
+},
+"Aw4x8gyud": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "แยกวังน้อย",
+"nameEn": "Wang Noi Intersection",
+"how": "d"
+},
+"Aw4x93qhs": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดดำรัส",
+"nameEn": "Damrat Market",
+"how": "d"
+},
+"Aw4x986cx": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนอู่ทอง",
+"nameEn": "U Thong Road",
+"how": "s"
+},
+"Aw4x98tbt": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนนเรศวร",
+"nameEn": "Naresuan Road",
+"how": "s"
+},
+"Aw4x98wng": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดเจ้าพรหม",
+"nameEn": "Chao Phrom Market",
+"how": "u",
+"source": [
+"Go Ayutthaya",
+"https://go.ayutthaya.go.th/%E0%B9%81%E0%B8%99%E0%B8%B0%E0%B8%99%E0%B8%B3%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7/%E0%B8%AB%E0%B8%B2%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%82%E0%B8%AD%E0%B8%87/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%9E%E0%B8%A3%E0%B8%AB%E0%B8%A1/"
+]
+},
+"Aw4x994dd": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเทศบาลเมืองอโยธยา 3",
+"nameEn": "Thetsaban Mueang Ayothaya 3 Road",
+"how": "s"
+},
+"Aw4x997ec": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนโรจนะ",
+"nameEn": "Rochana Road",
+"how": "s"
+},
+"Aw4x99jp4": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "แยกวัดพระญาติ",
+"nameEn": "Wat Phra Yat Intersection",
+"how": "u",
+"source": [
+"Wongnai",
+"https://www.wongnai.com/restaurants/720663Ly-%E0%B8%A4%E0%B8%97%E0%B8%98%E0%B8%B4%E0%B9%8C%E0%B9%80%E0%B8%A1%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87%E0%B8%9B%E0%B8%A5%E0%B8%B2%E0%B9%80%E0%B8%9C%E0%B8%B2-%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%8D-%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B9%81%E0%B8%A2%E0%B8%81%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%8D%E0%B8%B2%E0%B8%95%E0%B8%B4"
+]
+},
+"Aw4x99k6t": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดแกรนด์",
+"nameEn": "Grand Market",
+"how": "u",
+"source": [
+"ThaiFranchiseCenter",
+"https://www.thaifranchisecenter.com/market/detail.php?market=643"
+]
+},
+"Aw4x9q1m0": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพหลโยธิน",
+"nameEn": "Phahon Yothin Road",
+"how": "s"
+},
+"Aw4x9x6c4": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดเช้าหนองแค",
+"nameEn": "Chao Nong Khae Market",
+"how": "d"
+},
+"Aw4xdhnc4": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดภาชี",
+"nameEn": "Phachi Market",
+"how": "d"
+},
+"Aw4xev8ve": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดโต้รุ่งพระพุทธบาท",
+"nameEn": "To Rung Phra Phutthabat Market",
+"how": "d"
+},
+"Aw4xf87yn": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ตลาดสดสระบุรี",
+"nameEn": "Saraburi Fresh Market",
+"how": "d"
+},
+"Aw4xf8gft": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดหลังโรงพยาบาลเกษมราษฎร์ สระบุรี",
+"nameEn": "Market behind Kasemrad Hospital Saraburi",
+"how": "d"
+},
+"Aw4xf8qhf": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ถนนเทศบาล 4",
+"nameEn": "Thetsaban 4 Road",
+"how": "s"
+},
+"Aw4xgqfhx": {
+"verdict": "named_part",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ชุมชนศาลเจ้าพ่อมวกเหล็ก",
+"nameEn": "San Chao Pho Muak Lek community",
+"how": "u",
+"source": [
+"เทศบาลตำบลมวกเหล็ก",
+"https://ossthai.com/mldashboard/market/index.php"
+]
+},
+"Aw4xgqg5z": {
+"verdict": "named_part",
+"kind": "station",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "สถานีรถไฟมวกเหล็ก",
+"nameEn": "Rotfai Muak Lek Station",
+"how": "d"
+},
+"Aw4xh13zd": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดหนองหญ้าไซ",
+"nameEn": "Nat Nong Ya Sai Market",
+"how": "d"
+},
+"Aw4xj5z6q": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดหันคา",
+"nameEn": "Hankha Market",
+"how": "u",
+"source": [
+"radiochainat.prd.go.th",
+"https://radiochainat.prd.go.th/th/content/category/detail/id/9/iid/511961"
+]
+},
+"Aw4xkdtv5": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "แยกไหสี่หู",
+"nameEn": "Hai Si Hu Intersection",
+"how": "u",
+"source": [
+"OpenStreetMap",
+"https://www.openstreetmap.org/#map=16/14.88562/100.31212"
+]
+},
+"Aw4xkr1mg": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาลตำบลท่าวุ้ง",
+"nameEn": "Tha Wung Municipal Market",
+"how": "u",
+"source": [
+"เดลินิวส์",
+"https://www.dailynews.co.th/news/4928848/"
+]
+},
+"Aw4xmxfk1": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเทศบาล",
+"nameEn": "Thetsaban Road",
+"how": "s"
+},
+"Aw4xnqkt1": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "B",
+"readOn": "2026-12-31",
+"name": "หน้าเทศบาลเมืองชัยนาท",
+"nameEn": "In front of Chai Nat Town Municipality",
+"how": "u",
+"source": [
+"chainatcity.go.th",
+"https://www.chainatcity.go.th/files_report%20New%20%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B8%E0%B8%A1%E0%B8%AA%E0%B8%A0%E0%B8%B2/660926_2.pdf#page=71"
+]
+},
+"Aw4xpkpbe": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ถนนท่าช้าง",
+"nameEn": "Tha Chang Road",
+"how": "u",
+"source": [
+"กระทรวงสาธารณสุข",
+"https://hcode.moph.go.th/code/30986/"
+]
+},
+"Aw4xps14u": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ตลาดนัดคลองถม อุทัยธานี",
+"nameEn": "Khlong Thom Market, Uthai Thani",
+"how": "d"
+},
+"Aw4xrqcdp": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดนิคมตากฟ้า",
+"nameEn": "Nikhom Tak Fa Fresh Market",
+"how": "d"
+},
+"Aw4xs3fu3": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดนัดสิรัญญา",
+"nameEn": "Siranya Market Lopburi",
+"how": "d"
+},
+"Aw4xs4v5j": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "บิ๊กซี ลพบุรี"
+},
+"Aw4xu2qdx": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดเจริญทรัพย์",
+"nameEn": "Charoen Sap Market",
+"how": "u",
+"source": [
+"สยามรัฐ",
+"https://siamrath.co.th/regional/e938d58c-1a0c-4435-a99f-58967ba3069f"
+]
+},
+"Aw4xyt26u": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางแยกลำนารายณ์",
+"nameEn": "Lam Narai Intersection",
+"how": "d"
+},
+"Aw4ycwg3b": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ตลาดลาดยาว",
+"nameEn": "Lat Yao Market",
+"how": "d"
+},
+"Aw4ygp0k6": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "สลกบาตร",
+"nameEn": "Salok Bat",
+"how": "d"
+},
+"Aw4yum7r0": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาลท่ามะเขือ",
+"nameEn": "Tha Makhuea Fresh Market",
+"how": "d"
+},
+"Aw4yv8yyu": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเจริญสุข",
+"nameEn": "Charoen Suk Road",
+"how": "s"
+},
+"Aw4z0t0hu": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 3005",
+"nameEn": "Highway 3005",
+"how": "s"
+},
+"Aw4z0w7u3": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพหลโยธิน",
+"nameEn": "Phahonyothin Road",
+"how": "s"
+},
+"Aw4z1q9c4": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสวรรค์วิถี",
+"nameEn": "Sawan Withi Road",
+"how": "s"
+},
+"Aw4z1qjxp": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "แยกนวมินทร์",
+"nameEn": "Nawamin Intersection",
+"how": "d"
+},
+"Aw4z2yx0v": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "แยกท่าตะโก",
+"nameEn": "Tha Tako Intersection",
+"how": "d"
+},
+"Aw4z4jm0c": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดเก้าเลี้ยว",
+"nameEn": "Kao Liao Market",
+"how": "d"
+},
+"Aw4z66krg": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนแสงสุจริตธรรม",
+"nameEn": "Saeng Sucharit Tham Road",
+"how": "s"
+},
+"Aw4zcf3kf": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ซับสมอทอด",
+"nameEn": "Sap Samo Thot",
+"how": "u",
+"source": [
+"Mapcarta",
+"https://mapcarta.com/N1721526864"
+]
+},
+"Aw4zebxs3": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 113",
+"nameEn": "Thang Luang Mai Lek 113",
+"how": "s"
+},
+"Aw4zfgy8r": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "แยกหนองไผ่",
+"nameEn": "Nong Phai Intersection",
+"how": "d"
+},
+"Aw4zmbhum": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 115",
+"nameEn": "Thang Luang Mai Lek 115",
+"how": "s"
+},
+"Aw4zme2f2": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนสระหลวง",
+"nameEn": "Sa Luang Road",
+"how": "s"
+},
+"Aw4zmy3y8": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 11",
+"nameEn": "Thang Luang Mai Lek 11",
+"how": "s"
+},
+"Aw4zpq4qc": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดบางระกำ",
+"nameEn": "Bang Rakam Market",
+"how": "d"
+},
+"Aw4zr20k1": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ประตู 4 ม.นเรศวร",
+"nameEn": "Naresuan University Gate 4",
+"how": "u",
+"source": [
+"RentHub",
+"https://www.renthub.in.th/%E0%B8%AB%E0%B8%AD%E0%B8%9E%E0%B8%B1%E0%B8%81%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%A1%E0%B9%81%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C%E0%B8%97%E0%B8%B5%E0%B9%81%E0%B8%A1%E0%B8%99%E0%B8%8A%E0%B8%B1%E0%B9%88%E0%B8%99"
+]
+},
+"Aw4zr21bd": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ประตู 5 ม.นเรศวร",
+"nameEn": "Naresuan University Gate 5",
+"how": "u",
+"source": [
+"Globuya",
+"https://www.globuya.com/TH/Phitsanulok/1581284715487437/%E0%B9%84%E0%B8%99%E0%B8%97%E0%B9%8C%E0%B8%9E%E0%B8%A5%E0%B8%B2%E0%B8%8B%E0%B9%88%E0%B8%B2-%E0%B8%A1%E0%B8%AD%E0%B8%99%E0%B8%AD-%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%95%E0%B8%B95"
+]
+},
+"Aw4zr9pzq": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดบ้านคลอง",
+"nameEn": "Ban Khlong Market",
+"how": "u",
+"source": [
+"phsmun.go.th",
+"https://phsmun.go.th/news/facebook-post-108823165577429-1022402510877043"
+]
+},
+"Aw4zr9rj0": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสิงหวัฒน์",
+"nameEn": "Singhawat Road",
+"how": "s"
+},
+"Aw4zr9txn": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดโคกมะตูม",
+"nameEn": "Khok Matum Market",
+"how": "u",
+"source": [
+"เทศบาลนครพิษณุโลก",
+"https://phsmun.go.th/news/facebook-post-108823165577429-776028078847822?lang=th"
+]
+},
+"Aw4zr9vnm": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพิชัยสงคราม",
+"nameEn": "Phichai Songkhram Road",
+"how": "s"
+},
+"Aw4zr9vvv": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนมิตรภาพ",
+"nameEn": "Mittraphap Road",
+"how": "s"
+},
+"Aw4zr9w63": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "สะพานสูงท็อปแลนด์",
+"nameEn": "Topland flyover",
+"how": "u",
+"source": [
+"องค์การบริหารส่วนจังหวัดพิษณุโลก",
+"https://www.ppao.go.th/%E0%B8%AD%E0%B8%9A%E0%B8%88-%E0%B8%9E%E0%B8%B4%E0%B8%A9%E0%B8%93%E0%B8%B8%E0%B9%82%E0%B8%A5%E0%B8%81-%E0%B8%94%E0%B8%B3%E0%B9%80%E0%B8%99%E0%B8%B4%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A5%E0%B8%B2/"
+]
+},
+"Aw4zrdjk8": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บิ๊กซี พิษณุโลก",
+"nameEn": "Big C Phitsanulok",
+"how": "u",
+"source": [
+"พรอมิส",
+"https://www.promise.co.th/branch/490.html"
+]
+},
+"Aw4zsp540": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 113",
+"nameEn": "Highway 113",
+"how": "s"
+},
+"Aw4zvmufg": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนพระพุทธบาท",
+"nameEn": "Phra Phutthabat Road",
+"how": "s"
+},
+"Aw4zvqh0r": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดพัฒนา",
+"nameEn": "Phatthana Market",
+"how": "u",
+"source": [
+"ThaiThurkic",
+"https://www.thaithurkic.com/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2_1c"
+]
+},
+"Aw5mtv0r2": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "กาดติ๊ด",
+"nameEn": "Tit Market",
+"how": "u",
+"source": [
+"สำนักงานประชาสัมพันธ์จังหวัดแม่ฮ่องสอน",
+"https://maehongson.prd.go.th/th/content/category/detail/id/9/iid/56371"
+]
+},
+"Aw5mtv3bc": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดสายหยุด",
+"nameEn": "Sai Yut Market",
+"how": "u",
+"source": [
+"กรมการค้าภายใน",
+"https://www.dit.go.th/th/market/fresh-market/%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B9%80%E0%B8%AB%E0%B8%99-%E0%B8%AD/%E0%B9%81%E0%B8%A1-%E0%B8%AE-%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%AD%E0%B8%99/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%AA%E0%B8%B2%E0%B8%A2%E0%B8%AB%E0%B8%A2-%E0%B8%94/"
+]
+},
+"Aw5mtv4xd": {
+"verdict": "part_of_registry",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนขุนลุมประพาส",
+"nameEn": "Khun Lum Praphat Road",
+"how": "u",
+"source": [
+"Thailand Tourism Directory",
+"https://www.thailandtourismdirectory.go.th/th/restaurants/80673"
+]
+},
+"Aw5mypcuw": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 1395",
+"nameEn": "Highway 1395",
+"how": "s"
+},
+"Aw5mypgxf": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดแสงทองอร่าม",
+"nameEn": "Saeng Thong Aram Market",
+"how": "u",
+"source": [
+"ไทยแลนด์ เยลโล่เพจเจส",
+"https://www.yellowpages.co.th/profile/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B9%81%E0%B8%AA%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87%E0%B8%AD%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%A1-naeiig"
+]
+},
+"Aw5mypvzh": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเขตเขลางค์",
+"nameEn": "Khet Khelang Road",
+"how": "s"
+},
+"Aw5n2yjvw": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 1107",
+"nameEn": "Thang Luang Mai Lek 1107",
+"how": "s"
+},
+"Aw5nby2ub": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "B",
+"readOn": "2026-12-31",
+"name": "หน้าบิ๊กซี สุโขทัย",
+"nameEn": "In front of Big C Sukhothai",
+"how": "u",
+"source": [
+"fa2.naxapi.com",
+"https://fa2.naxapi.com/sktmun.go.th/dnm_file/project/65771359_center.pdf#page=8"
+]
+},
+"Aw5nm7969": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บ้านวังดินใหม่",
+"nameEn": "Ban Wang Din Mai",
+"how": "u",
+"source": [
+"amphoeli.go.th",
+"https://amphoeli.go.th/index.php?p=hotels"
+]
+},
+"Aw5nxzz04": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนซุปเปอร์ไฮเวย์ลำปาง-งาว",
+"nameEn": "Lampang–Ngao Super Highway",
+"how": "s"
+},
+"Aw5nzgwzz": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดซอย 5",
+"nameEn": "Soi 5 Market",
+"how": "u",
+"source": [
+"WorldPlaces",
+"https://thailand.worldplaces.me/review/220506282-5-at.html"
+]
+},
+"Aw5p06yn9": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสิงหวัฒน์",
+"nameEn": "Singhawat Road",
+"how": "s"
+},
+"Aw5phjwp6": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเจริญธรรม",
+"nameEn": "Charoen Tham Road",
+"how": "s"
+},
+"Aw5phjwtn": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดคลองโพ",
+"nameEn": "Khlong Pho Market",
+"how": "u",
+"source": [
+"KarnDernTang",
+"https://www.karnderntang.com/sector/detail?go=230"
+]
+},
+"Aw5phjx3n": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "โรงพยาบาลอุตรดิตถ์",
+"nameEn": "Uttaradit Hospital",
+"how": "u",
+"source": [
+"ศูนย์แพทยศาสตรศึกษาชั้นคลินิก โรงพยาบาลอุตรดิตถ์",
+"https://mecutth.com/contact/"
+]
+},
+"Aw5phm89m": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเจษฎาบดินทร์",
+"nameEn": "Chetsadabodin Road",
+"how": "s"
+},
+"Aw5ppnu5j": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "บิ๊กซี แพร่"
+},
+"Aw5ppnuz1": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "กาดน้ำทอง",
+"nameEn": "Kad Nam Thong",
+"how": "u",
+"source": [
+"ไทยแลนด์ เยลโล่เพจเจส",
+"https://www.yellowpages.co.th/profile/%E0%B8%81%E0%B8%B2%E0%B8%94%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%97%E0%B8%AD%E0%B8%87-naehBE"
+]
+},
+"Aw5ppnv27": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเหมืองหิต",
+"nameEn": "Mueang Hit Road",
+"how": "s"
+},
+"Aw5ppnycm": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาลเมืองแพร่",
+"nameEn": "Phrae Municipal Fresh Market",
+"how": "u",
+"source": [
+"Mapcarta",
+"https://mapcarta.com/N4321370906"
+]
+},
+"Aw5q20e5k": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "บ้านห้วยกาน",
+"nameEn": "Ban Huai Kan",
+"how": "d"
+},
+"Aw5q3svw5": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ตลาดหนองดอก",
+"nameEn": "Nong Dok Market",
+"how": "d"
+},
+"Aw5q3tzw6": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดสันป่าฝ้าย",
+"nameEn": "San Pa Fai Market",
+"how": "u",
+"source": [
+"yellowpages.co.th",
+"https://www.yellowpages.co.th/profile/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%AA%E0%B8%94%E0%B8%99%E0%B8%B4%E0%B8%84%E0%B8%A1%E0%B8%AF-%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%AA%E0%B8%B1%E0%B8%99%E0%B8%9B%E0%B9%88%E0%B8%B2%E0%B8%9D%E0%B9%89%E0%B8%B2%E0%B8%A2-naeex7"
+]
+},
+"Aw5q6euju": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "แยกแม่เหียะสมานสามัคคี",
+"nameEn": "Mae Hia Saman Samakkhi Intersection",
+"how": "u",
+"source": [
+"otp.go.th",
+"https://www.otp.go.th/uploads/tiny_uploads/Newspaper/2561/APRIL/25610910/15.pdf#page=2"
+]
+},
+"Aw5q6gv0j": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "หลัง มช.",
+"nameEn": "Behind Chiang Mai University",
+"how": "u",
+"source": [
+"renthub.in.th",
+"https://www.renthub.in.th/%E0%B9%82%E0%B8%AE%E0%B8%A1%E0%B9%81%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C%E0%B8%AE%E0%B8%B4%E0%B8%A5%E0%B8%A5%E0%B9%8C-%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%AA-%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87-%E0%B8%A1%E0%B8%8A"
+]
+},
+"Aw5q6mwfp": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสุขาภิบาลยางเนิ้ง",
+"nameEn": "Sukhaphiban Yang Noeng Market",
+"how": "d"
+},
+"Aw5q6snvw": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บ้านร้องเรือคำ",
+"nameEn": "Ban Rong Ruea Kham",
+"how": "u",
+"source": [
+"ไทยแลนด์ เยลโล่เพจเจส",
+"https://www.yellowpages.co.th/profile/%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%84%E0%B8%B3-nagmul"
+]
+},
+"Aw5q6u0pf": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเชียงใหม่-หางดง",
+"nameEn": "Chiang Mai–Hang Dong Road",
+"how": "s"
+},
+"Aw5q6u3nu": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "ศรีปิงเมือง",
+"nameEn": "Si Ping Mueang",
+"how": "u",
+"source": [
+"rsuir-library.rsu.ac.th",
+"https://rsuir-library.rsu.ac.th/bitstream/123456789/2537/1/JAKKRIT%20WUTTISRI.pdf#page=41"
+]
+},
+"Aw5q6udbx": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ประตูเชียงใหม่",
+"nameEn": "Chiang Mai Gate",
+"how": "u",
+"source": [
+"กรมการค้าภายใน",
+"https://www.dit.go.th/th/market/fresh-market/%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B9%80%E0%B8%AB%E0%B8%99-%E0%B8%AD/%E0%B9%80%E0%B8%8A-%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%95-%E0%B9%80%E0%B8%8A-%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1/"
+]
+},
+"Aw5q6ueds": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนราชมรรคา",
+"nameEn": "Ratchamankha Road",
+"how": "s"
+},
+"Aw5q6ugwp": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ขัวเหล็ก",
+"nameEn": "Khua Lek (Iron Bridge)",
+"how": "u",
+"source": [
+"Chiang Mai Travel Hub",
+"https://www.chiangmaitravelhub.com/attractions/iron-bridge-chiang-mai"
+]
+},
+"Aw5q6ukt1": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "วัดพระสิงห์",
+"nameEn": "Wat Phra Sing",
+"how": "u",
+"source": [
+"ถนนหนทางเจียงใหม่",
+"https://motdang.net/roads/th/roads/ratchadamnoen-road/"
+]
+},
+"Aw5q6uqz0": {
+"verdict": "part_of_registry",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนช้างเผือก",
+"nameEn": "Chang Phueak Road",
+"how": "s"
+},
+"Aw5q6usjp": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ประตูท่าแพ",
+"nameEn": "Tha Phae Gate",
+"how": "u",
+"source": [
+"Thailand Tourism Directory",
+"https://www.thailandtourismdirectory.go.th/th/attraction/5283"
+]
+},
+"Aw5q6uth4": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดสมเพชร",
+"nameEn": "Sompet Market",
+"how": "u",
+"source": [
+"สำนักงานส่งเสริมเศรษฐกิจสร้างสรรค์",
+"https://creativecity.cea.or.th/th/districts/chang-moi/about"
+]
+},
+"Aw5q6v7te": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "แยกหนองประทีป",
+"nameEn": "Nong Prathip Intersection",
+"how": "u",
+"source": [
+"sanklangcm.go.th",
+"https://sanklangcm.go.th/article-detail/969/"
+]
+},
+"Aw5q6vh03": {
+"verdict": "named_part",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "สันป่าข่อย",
+"nameEn": "San Pa Khoi",
+"how": "u",
+"source": [
+"กาดทองคำบน Globuya",
+"https://www.globuya.com/TH/Chiang-Mai/100993261523744/%E0%B8%81%E0%B8%B2%E0%B8%94%E0%B8%97%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B3-%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%99%E0%B8%9B%E0%B9%88%E0%B8%B2%E0%B8%82%E0%B9%88%E0%B8%AD%E0%B8%A2"
+]
+},
+"Aw5q6vnx9": {
+"verdict": "named_part",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "อาเขต",
+"nameEn": "Arcade",
+"how": "u",
+"source": [
+"Wongnai",
+"https://www.wongnai.com/restaurants/warp-bar"
+]
+},
+"Aw5q6vq1v": {
+"verdict": "named_part",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "เชียงใหม่บิสสิเนสพาร์ค",
+"nameEn": "Chiang Mai Business Park",
+"how": "u",
+"source": [
+"Living CM",
+"https://livingcm.com/rent-condos.html?bedrooms=2"
+]
+},
+"Aw5q7e9hc": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "เดอะ กาดฝรั่ง แม่ริม"
+},
+"Aw5q7h3ks": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดบริบูรณ์",
+"nameEn": "Boribun Market",
+"how": "d"
+},
+"Aw5q8pbs4": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "แยกเพ็ญทรัพย์",
+"nameEn": "Phen Sap Intersection",
+"how": "u",
+"source": [
+"9CarThai",
+"https://www.9carthai.com/mitsubishi-dealer-67/"
+]
+},
+"Aw5q8pckm": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดอัศวิน",
+"nameEn": "Asawin Market",
+"how": "u",
+"source": [
+"ผู้จัดการออนไลน์",
+"https://mgronline.com/local/detail/9620000040761"
+]
+},
+"Aw5qb01sf": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดออมสิน",
+"nameEn": "Omsin Market",
+"how": "u",
+"source": [
+"ลานนาโพสต์",
+"https://www.lannapost.net/2020/12/blog-post_45.html"
+]
+},
+"Aw5qb02c4": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนป่าขาม",
+"nameEn": "Pa Kham Road",
+"how": "s"
+},
+"Aw5qb04mg": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดรัษฎา",
+"nameEn": "Ratsada Market",
+"how": "u",
+"source": [
+"อพท.",
+"https://cbtthailand.dasta.or.th/webapp/relattraction/content/3260/"
+]
+},
+"Aw5qn0h55": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนคนเดินปาย",
+"nameEn": "Pai Walking Street",
+"how": "u",
+"source": [
+"AmazingThailand.com",
+"https://amazingthailand.com/th/%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%84%E0%B8%99%E0%B9%80%E0%B8%94-%E0%B8%99%E0%B8%9B%E0%B8%B2%E0%B8%A2"
+]
+},
+"Aw5qq5uze": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนโชตนา",
+"nameEn": "Chotana Road",
+"how": "s"
+},
+"Aw5qqhjb1": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "กาดเจียงดาว",
+"nameEn": "Chiang Dao Market",
+"how": "d"
+},
+"Aw5qw1mqj": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บ้านแจ่งกู่เรือง",
+"nameEn": "Ban Chaeng Ku Rueang",
+"how": "u",
+"source": [
+"โรงเรียนบ้านแจ่งกู่เรือง",
+"https://school.nongkhai2.go.th/web/index_view.php?School_ID=1050130247&page=info"
+]
+},
+"Aw5qzjxj4": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพหลโยธิน",
+"nameEn": "Phahon Yothin Road",
+"how": "s"
+},
+"Aw5r9ss0p": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 1026",
+"nameEn": "Highway 1026",
+"how": "s"
+},
+"Aw5rduf3v": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "บิ๊กซี น่าน"
+},
+"Aw5rdv1s7": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ข่วงเมืองน่าน",
+"nameEn": "Khuang Mueang Nan",
+"how": "u",
+"source": [
+"nan.mots.go.th",
+"https://nan.mots.go.th/news/2423"
+]
+},
+"Aw5rdv46h": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "มหาพรหม ซอย 3",
+"nameEn": "Maha Phrom Soi 3",
+"how": "s"
+},
+"Aw5rdv4u5": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนอนันตวรฤทธิเดช",
+"nameEn": "Anantaworaritthidet Road",
+"how": "s"
+},
+"Aw5rdv4w2": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดตั้งจิตนุสรณ์",
+"nameEn": "Tang Chit Nuson Market",
+"how": "u",
+"source": [
+"mapcarta.com",
+"https://mapcarta.com/th/N6281080485"
+]
+},
+"Aw5rdv79q": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนสุมนเทวราช",
+"nameEn": "Sumon Thewarat Road",
+"how": "s"
+},
+"Aw5rdvkck": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "สี่แยกช้างเผือก",
+"nameEn": "Chang Phueak Intersection",
+"how": "u",
+"source": [
+"Glotels",
+"https://www.glotels.com/TH/Nan/1718637661695006/Nornnan-Hotel"
+]
+},
+"Aw5rdvmrs": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หน้าโรงพยาบาลน่าน",
+"nameEn": "In front of Nan Hospital",
+"how": "u",
+"source": [
+"Glotels",
+"https://www.glotels.com/TH/Nan/101632396362491/C%26C-Hotel-Nan"
+]
+},
+"Aw5rj1hsk": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ท็อปส์ พลาซ่า พะเยา"
+},
+"Aw5rnn2v1": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 1021",
+"nameEn": "Thang Luang Mai Lek 1021",
+"how": "s"
+},
+"Aw5rr46rn": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพิศาล",
+"nameEn": "Phisan Road",
+"how": "s"
+},
+"Aw5rrbpbr": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเทิง-เชียงของ",
+"nameEn": "Thoeng–Chiang Khong Road",
+"how": "s"
+},
+"Aw5rtxpmm": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาลตำบลเชียงกลาง",
+"nameEn": "Chiang Klang Municipal Fresh Market",
+"how": "d"
+},
+"Aw5wcptn7": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดป่าก่อ",
+"nameEn": "Phar Koh Market",
+"how": "u",
+"source": [
+"ไทยแลนด์ เยลโล่เพจเจส",
+"https://www.yellowpages.co.th/profile/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%AA%E0%B8%94%E0%B8%9B%E0%B9%88%E0%B8%B2%E0%B8%81%E0%B9%88%E0%B8%AD-naee53"
+]
+},
+"Aw5wcpu0q": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "เซ็นทรัล เชียงราย"
+},
+"Aw5wcpymg": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดศรีทรายมูล",
+"nameEn": "Sri Sai Mun Market",
+"how": "u",
+"source": [
+"bluesky.co.th",
+"https://www.bluesky.co.th/sri-sai-mun-market"
+]
+},
+"Aw5wcpz85": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "เชียงรายไนท์บาซาร์",
+"nameEn": "Chiang Rai Night Bazaar",
+"how": "u",
+"source": [
+"Thailand Tourism Directory",
+"https://www.thailandtourismdirectory.go.th/attraction/5123"
+]
+},
+"Aw5wcr8q4": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาล 1",
+"nameEn": "Municipal Fresh Market 1",
+"how": "u",
+"source": [
+"กรมการค้าภายใน",
+"https://www.dit.go.th/th/market/fresh-market/%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B9%80%E0%B8%AB%E0%B8%99-%E0%B8%AD/%E0%B9%80%E0%B8%8A-%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%AA%E0%B8%94%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B8%9A%E0%B8%B2%E0%B8%A5-1/"
+]
+},
+"Aw5x11grj": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดสดกลางเวียง",
+"nameEn": "Klang Wiang Fresh Market",
+"how": "u",
+"source": [
+"กรมการค้าภายใน",
+"https://www.dit.go.th/th/market/fresh-market/%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B9%80%E0%B8%AB%E0%B8%99-%E0%B8%AD/%E0%B9%80%E0%B8%8A-%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%AA%E0%B8%94%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%A7-%E0%B8%A2%E0%B8%87/"
+]
+},
+"Aw5x1220s": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพ่อขุน",
+"nameEn": "Pho Khun Road",
+"how": "s"
+},
+"Aw5x5m6xr": {
+"verdict": "part_of_registry",
+"kind": "area",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "เมืองเชียงแสน",
+"nameEn": "Mueang Chiang Saen",
+"how": "u",
+"source": [
+"archaeology.sac.or.th",
+"https://archaeology.sac.or.th/archaeology/520"
+]
+},
+"Aw5x7kb9u": {
+"verdict": "named_part",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บ้านเวียงดอนชัย",
+"nameEn": "Ban Wiang Don Chai",
+"how": "u",
+"source": [
+"DataForThai",
+"https://www.dataforthai.com/gproject/69109377633"
+]
+},
+"Aw5x7kc90": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสายกลาง",
+"nameEn": "Sai Klang Road",
+"how": "s"
+},
+"Aw60sz733": {
+"verdict": "same_name",
+"kind": "beach",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หาดทรายขาว",
+"nameEn": "White Sand Beach",
+"how": "u",
+"source": [
+"phuketferry.com",
+"https://www.phuketferry.com/th/white-sand-beach-koh-chang.html"
+]
+},
+"Aw60szhpt": {
+"verdict": "same_name",
+"kind": "beach",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หาดทรายขาว",
+"nameEn": "White Sand Beach",
+"how": "u",
+"source": [
+"phuketferry.com",
+"https://www.phuketferry.com/th/white-sand-beach-koh-chang.html"
+]
+},
+"Aw60vstn7": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดไร่รั้ง",
+"nameEn": "Rai Rang Market",
+"how": "d"
+},
+"Aw60vswvv": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสุขุมวิท",
+"nameEn": "Sukhumvit Road",
+"how": "s"
+},
+"Aw60wy5pn": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ชุมชนตลาดขลุง",
+"nameEn": "Khlung Market community",
+"how": "u",
+"source": [
+"สผ.",
+"https://culturalenvi.onep.go.th/site/detail/2699"
+]
+},
+"Aw60wyk2n": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "แยกขลุง",
+"nameEn": "Khlung Intersection",
+"how": "d"
+},
+"Aw60xc1kt": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "จบ.5029",
+"nameEn": "Road Cho Bo 5029",
+"how": "s"
+},
+"Aw60xc4p8": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ชุมชนตลาดท่าใหม่",
+"nameEn": "Tha Mai Market community",
+"how": "u",
+"source": [
+"กศน.อำเภอท่าใหม่",
+"https://sites.google.com/dei.ac.th/thamai-jariya/%E0%B9%81%E0%B8%AB%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%A2%E0%B8%A7/%E0%B8%8A%E0%B8%A1%E0%B8%8A%E0%B8%99%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%97%E0%B8%B2%E0%B9%83%E0%B8%AB%E0%B8%A1"
+]
+},
+"Aw60y3v0v": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดแสนตุ้ง",
+"nameEn": "Saen Tung Market",
+"how": "d"
+},
+"Aw6200snu": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดวัดลุ่ม",
+"nameEn": "Wat Lum Market",
+"how": "u",
+"source": [
+"SoiDB",
+"https://th.soidb.com/rayong/market/wat-lum-market.html"
+]
+},
+"Aw6229jgf": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเทศบาล 2",
+"nameEn": "Thetsaban 2 Road",
+"how": "s"
+},
+"Aw6229nfh": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "แยกวัดสารนาถ",
+"nameEn": "Wat Saranat Intersection",
+"how": "d"
+},
+"Aw622dyzm": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสุขุมวิท",
+"nameEn": "Sukhumvit Road",
+"how": "s"
+},
+"Aw62827y9": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ห้วยสะท้อน",
+"nameEn": "Huai Sathon",
+"how": "u",
+"source": [
+"ไทยแลนด์ เยลโล่เพจเจส",
+"https://www.yellowpages.co.th/profile/%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%AA%E0%B8%B0%E0%B8%97%E0%B9%89%E0%B8%AD%E0%B8%99-naduV4"
+]
+},
+"Aw62h0v45": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดเกาะโพธิ์",
+"nameEn": "Ko Pho Market",
+"how": "d"
+},
+"Aw62n4qdt": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนบางคล้า–พนมสารคาม",
+"nameEn": "Bang Khla–Phanom Sarakham Road",
+"how": "s"
+},
+"Aw62ppdh6": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 3079",
+"nameEn": "Thang Luang Mai Lek 3079",
+"how": "s"
+},
+"Aw62ppmkm": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาด 304 พลาซ่า",
+"nameEn": "304 Phlasa Market",
+"how": "d"
+},
+"Aw62re9u0": {
+"verdict": "own_area",
+"kind": "station",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "บขส.กบินทร์บุรี",
+"nameEn": "Bo Kho So Kabin Buri",
+"how": "d"
+},
+"Aw62re9x6": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสุวรรณศร",
+"nameEn": "Suwannason Road",
+"how": "s"
+},
+"Aw62sv5fe": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ตลาดสดวังน้ำเย็น",
+"nameEn": "Wang Nam Yen Fresh Market",
+"how": "d"
+},
+"Aw62wdesz": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ตลาดสดเมืองสระแก้ว",
+"nameEn": "Mueang Sa Kaeo Fresh Market",
+"how": "d"
+},
+"Aw6813j96": {
+"verdict": "no_name",
+"kind": "",
+"grade": "",
+"readOn": "2026-12-31"
+},
+"Aw68gt3jh": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสีคิ้ว–เดชอุดม",
+"nameEn": "Sikhio–Det Udom Road",
+"how": "s"
+},
+"Aw68mpcyv": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาลตำบลขามทะเลสอ",
+"nameEn": "Kham Thale So Municipal Fresh Market",
+"how": "d"
+},
+"Aw68rf542": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสุรนารายณ์",
+"nameEn": "Suranarai Road",
+"how": "s"
+},
+"Aw68t5rub": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "mpark มหาราช"
+},
+"Aw68t72bk": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดสุรนคร",
+"nameEn": "Suranakhon Market",
+"how": "u",
+"source": [
+"koratdaily.com",
+"https://www.koratdaily.com/blog.php?id=13604"
+]
+},
+"Aw68t7dn8": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "เซ็นทรัล โคราช"
+},
+"Aw68tkpyu": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "สามแยกจอหอ",
+"nameEn": "Cho Ho Junction",
+"how": "d"
+},
+"Aw68v6mmg": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาลตำบลจักราช",
+"nameEn": "Chakkarat Municipal Fresh Market",
+"how": "d"
+},
+"Aw68wqfbd": {
+"verdict": "own_area",
+"kind": "station",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "สถานีโนนสูง",
+"nameEn": "Non Sung Station",
+"how": "d"
+},
+"Aw691uqzs": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 2120",
+"nameEn": "Highway 2120",
+"how": "s"
+},
+"Aw6955pfw": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนประจันตเขต",
+"nameEn": "Prachantakhet Road",
+"how": "s"
+},
+"Aw69e1pe5": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสีคิ้ว-เดชอุดม",
+"nameEn": "Si Khio–Det Udom Road",
+"how": "s"
+},
+"Aw69e30d3": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนภักดีชุมพล",
+"nameEn": "Phakdi Chumphon Road",
+"how": "s"
+},
+"Aw69g7328": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ถนนโล่ห์สุวรรณ",
+"nameEn": "Lo Suwan Road",
+"how": "u",
+"source": [
+"สกร.ระดับอำเภอสังขะ",
+"https://surin.dole.go.th/dolesangkha/%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B9%88%E0%B8%AD/"
+]
+},
+"Aw69j7zpb": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนสหนพมาศ",
+"nameEn": "Saha Nopphamat Road",
+"how": "s"
+},
+"Aw69m3cru": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนบุลำดวน",
+"nameEn": "Bu Lamduan Road",
+"how": "s"
+},
+"Aw69m3cvw": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนธานี",
+"nameEn": "Thani Road",
+"how": "s"
+},
+"Aw69m641k": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดทองกู้เกียรติกุล",
+"nameEn": "Thong Ku Kiattikun Market",
+"how": "d"
+},
+"Aw69m65ps": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนนิวาศ",
+"nameEn": "Niwat Road",
+"how": "s"
+},
+"Aw69rn82h": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ตลาดสตึก",
+"nameEn": "Satuek Market",
+"how": "d"
+},
+"Aw69se7mn": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "สี่แยกบิ๊กซี",
+"nameEn": "Big C Intersection",
+"how": "u",
+"source": [
+"fa4.naxapi.com",
+"https://fa4.naxapi.com/mosurin.go.th/dnm_file/news/44383140_center.pdf#page=5"
+]
+},
+"Aw69tvqhg": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนปัทมานนท์",
+"nameEn": "Patthamanon Road",
+"how": "s"
+},
+"Aw69v18rm": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเทพนิมิต",
+"nameEn": "Thep Nimit Road",
+"how": "s"
+},
+"Aw69xpjy3": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดสดท่าตูม",
+"nameEn": "Tha Tum Fresh Market",
+"how": "u",
+"source": [
+"สำนักงานประชาสัมพันธ์จังหวัดสุรินทร์",
+"https://surin.prd.go.th/th/content/category/detail/id/171/iid/147630"
+]
+},
+"Aw6b2t8uj": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนชัยภูมิ–สีคิ้ว",
+"nameEn": "Chaiyaphum–Sikhio Road",
+"how": "s"
+},
+"Aw6b3eeqr": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาลตำบลหนองบัวระเหว",
+"nameEn": "Nong Bua Rawe Municipal Fresh Market",
+"how": "d"
+},
+"Aw6b7kwvp": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 2359",
+"nameEn": "Thang Luang Mai Lek 2359",
+"how": "s"
+},
+"Aw6bbdtz3": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนนิเวศรัตน์",
+"nameEn": "Niwet Rat Road",
+"how": "s"
+},
+"Aw6bbdx5q": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนนิเวศรัตน์",
+"nameEn": "Niwet Rat Road",
+"how": "s"
+},
+"Aw6bcyydj": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "เมืองพล",
+"nameEn": "Mueang Phon",
+"how": "u",
+"source": [
+"สผ. ฐานข้อมูลย่านชุมชนเก่า",
+"https://nced.onep.go.th/list_yanchumchon.html"
+]
+},
+"Aw6bewupj": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนชัยภูมิ-ชุมแพ",
+"nameEn": "Chaiyaphum-Chum Phae Road",
+"how": "s"
+},
+"Aw6bgtrg3": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาลตำบลมัญจาคีรี",
+"nameEn": "Mancha Khiri Municipal Fresh Market",
+"how": "d"
+},
+"Aw6bvg400": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "B",
+"readOn": "2026-12-31",
+"name": "หน้าที่ว่าการอำเภอหนองเรือ",
+"nameEn": "In front of Nong Ruea District Office",
+"how": "u",
+"source": [
+"siamsport.co.th",
+"https://www.siamsport.co.th/news/pr/77315/"
+]
+},
+"Aw6bw57gg": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "B",
+"readOn": "2026-12-31",
+"name": "สี่แยกไฟแดงหน้า รพ.ชุมแพ",
+"nameEn": "Traffic lights at Chum Phae Hospital",
+"how": "u",
+"source": [
+"fm91bkk.com",
+"https://www.fm91bkk.com/index.php/newsarticle/2346"
+]
+},
+"Aw6by9xg8": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาลตำบลภูเวียง",
+"nameEn": "Phu Wiang Municipality Fresh Market",
+"how": "d"
+},
+"Aw6c2k2cw": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนวิชิตราษฎร์บำรุง",
+"nameEn": "Wichit Rat Bamrung Road",
+"how": "s"
+},
+"Aw6cdhkpn": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาลจตุรพักตรพิมาน",
+"nameEn": "Chaturaphak Phiman Municipal Market",
+"how": "u",
+"source": [
+"สำนักงานประชาสัมพันธ์จังหวัดร้อยเอ็ด",
+"https://roiet.prd.go.th/th/content/category/detail/id/877/iid/447784"
+]
+},
+"Aw6cemgsn": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "โรบินสัน ร้อยเอ็ด"
+},
+"Aw6ceq6er": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2026-12-31",
+"name": "ถนนเทวาภิบาล",
+"nameEn": "Thewaphiban Road",
+"how": "s"
+},
+"Aw6ceq9qd": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนรณชัยชาญยุทธ",
+"nameEn": "Ronnachai Chanyut Road",
+"how": "s"
+},
+"Aw6cj7wn9": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บิ๊กซี ขอนแก่น 1"
+},
+"Aw6cj7ze0": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "เซ็นทรัล ขอนแก่น"
+},
+"Aw6cjknzn": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนศรีจันทร์",
+"nameEn": "Si Chan Road",
+"how": "s"
+},
+"Aw6ckmgdr": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บ้านท่าขอนยาง",
+"nameEn": "Ban Tha Khon Yang",
+"how": "u",
+"source": [
+"เทศบาลตำบลท่าขอนยาง",
+"https://www.thakhonyang.go.th/pages/travel_detail/6"
+]
+},
+"Aw6ckmsmj": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดโต้รุ่งท่าขอนยาง",
+"nameEn": "Tha Khon Yang Night Market",
+"how": "d"
+},
+"Aw6ckn7qb": {
+"verdict": "no_name",
+"kind": "",
+"grade": "",
+"readOn": "2027-01-01"
+},
+"Aw6cknccz": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนนครสวรรค์",
+"nameEn": "Nakhon Sawan Road",
+"how": "s"
+},
+"Aw6cqyenw": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดเทศบาลตำบลหนองกุงศรี",
+"nameEn": "Nong Kung Si Municipal Market",
+"how": "d"
+},
+"Aw6cr18qs": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บิ๊กซี กระนวน"
+},
+"Aw6cuwpg6": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดเทศบาลตำบลแวง",
+"nameEn": "Waeng Municipal Market",
+"how": "d"
+},
+"Aw6cybwqh": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนถีนานนท์",
+"nameEn": "Thinanon Road",
+"how": "s"
+},
+"Aw6cybz3u": {
+"verdict": "same_name",
+"kind": "market",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาลตำบลสมเด็จ",
+"nameEn": "Somdet Municipal Market",
+"how": "u",
+"source": [
+"กรมการค้าภายใน",
+"https://www.dit.go.th/th/market/fresh-market/%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B8%95%E0%B8%B0%E0%B8%A7-%E0%B8%99%E0%B8%AD%E0%B8%AD%E0%B8%81%E0%B9%80%E0%B8%89-%E0%B8%A2%E0%B8%87%E0%B9%80%E0%B8%AB%E0%B8%99-%E0%B8%AD/%E0%B8%81%E0%B8%B2%E0%B8%AC%E0%B8%AA-%E0%B8%99%E0%B8%98/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%AA%E0%B8%94%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B8%95%E0%B8%B3%E0%B8%9A%E0%B8%A5%E0%B8%AA%E0%B8%A1%E0%B9%80%E0%B8%94-%E0%B8%88/"
+]
+},
+"Aw6cypf8d": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บัวขาว",
+"nameEn": "Bua Khao",
+"how": "u",
+"source": [
+"เทศบาลเมืองกุฉินารายณ์",
+"https://www.kuchinarai-municipality.go.th/pages/travel_detail/5"
+]
+},
+"Aw6d7m4rh": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนสินประดิษฐ์",
+"nameEn": "Sin Pradit Road",
+"how": "s"
+},
+"Aw6dnj8dn": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บิ๊กซี ศรีสะเกษ"
+},
+"Aw6dw9yyu": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนชยางกูร",
+"nameEn": "Chayangkun Road",
+"how": "s"
+},
+"Aw6dwc8db": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนสุขาอุปถัมภ์",
+"nameEn": "Sukha Uppatham Road",
+"how": "u",
+"source": [
+"Wongnai",
+"https://www.wongnai.com/restaurants/646503xO-%E0%B8%AA%E0%B9%89%E0%B8%A1%E0%B8%95%E0%B8%B3%E0%B8%8B%E0%B8%AD%E0%B8%A2%E0%B8%9A%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%84%E0%B8%81%E0%B9%88-%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2-2-%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%B2%E0%B8%AD%E0%B8%B8%E0%B8%9B%E0%B8%96%E0%B8%B1%E0%B8%A1%E0%B8%A0%E0%B9%8C"
+]
+},
+"Aw6dwceyj": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "อุบลสแควร์"
+},
+"Aw6f0k41z": {
+"verdict": "no_name",
+"kind": "",
+"grade": "",
+"readOn": "2027-01-01"
+},
+"Aw6f6kg0t": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2026-12-31",
+"name": "หน้าบิ๊กซี อำนาจเจริญ",
+"nameEn": "In front of Big C Amnat Charoen",
+"how": "u",
+"source": [
+"mueangamnatcharoen.amnatcharoen.police.go.th",
+"https://mueangamnatcharoen.amnatcharoen.police.go.th/wp-content/uploads/2025/04/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B3%E0%B9%80%E0%B8%94%E0%B8%B7%E0%B8%AD%E0%B8%99-%E0%B8%98.%E0%B8%84.67.pdf#page=21"
+]
+},
+"Aw6f8vftd": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 2050",
+"nameEn": "Highway 2050",
+"how": "s"
+},
+"Aw6fd7kq5": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนอรุณประเสริฐ",
+"nameEn": "Arun Prasoet Road",
+"how": "s"
+},
+"Aw6fg62hc": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนอรุณประเสริฐ",
+"nameEn": "Arun Prasoet Road",
+"how": "u",
+"source": [
+"ไทยแลนด์ เยลโล่เพจเจส",
+"https://www.yellowpages.co.th/profile/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99-%E0%B8%8A%E0%B8%B1%E0%B8%A2%E0%B8%9E%E0%B8%A4%E0%B8%81%E0%B8%A9%E0%B9%8C-936Jr0OD1"
+]
+},
+"Aw6fk5nsc": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนชยางกูร",
+"nameEn": "Chayangkun Road",
+"how": "s"
+},
+"Aw6fnbwdc": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "เขาวง",
+"nameEn": "Khao Wong",
+"how": "d"
+},
+"Aw6fqneqx": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "แยกเมืองใหม่",
+"nameEn": "Mueang Mai Intersection",
+"how": "u",
+"source": [
+"WorldPlaces",
+"https://thailand.worldplaces.me/review/92918141-7-11-6205.html"
+]
+},
+"Aw6fqnu55": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนชยางกูร",
+"nameEn": "Chayangkun Road",
+"how": "s"
+},
+"Aw6fqp1x8": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดไนท์บอคซ์",
+"nameEn": "Night Box Market",
+"how": "u",
+"source": [
+"กระทรวงการท่องเที่ยวและกีฬา",
+"https://www.thailandtourismdirectory.go.th/attraction/84598"
+]
+},
+"Aw6fqp5ef": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ตลาดราตรี",
+"nameEn": "Ratri Market",
+"how": "u",
+"source": [
+"อพท.",
+"https://cbtthailand.dasta.or.th/webapp/relattraction/content/2894/"
+]
+},
+"Aw7076u55": {
+"verdict": "single_place",
+"kind": "centre",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "บิ๊กซี เลย"
+},
+"Aw7076zbq": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดไทเลย",
+"nameEn": "Thai Loei Market",
+"how": "u",
+"source": [
+"Wongnai",
+"https://www.wongnai.com/restaurants/3823460GM-%E0%B8%9B%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B9%80%E0%B8%AA%E0%B9%89%E0%B8%99%E0%B8%AA%E0%B8%94-%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B9%84%E0%B8%97%E0%B9%80%E0%B8%A5%E0%B8%A2"
+]
+},
+"Aw7076zg4": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนร่วมพัฒนา",
+"nameEn": "Ruam Phatthana Road",
+"how": "s"
+},
+"Aw7076zz4": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเอื้ออารีย์",
+"nameEn": "Uea Ari Road",
+"how": "s"
+},
+"Aw70m9pys": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 201",
+"nameEn": "Highway 201",
+"how": "s"
+},
+"Aw70mc1tf": {
+"verdict": "same_name",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนชายโขง",
+"nameEn": "Chai Khong Road",
+"how": "u",
+"source": [
+"Chiang Khan River Mountain",
+"https://www.chiangkhanrivermountain.com/Chiang_Khan_Walking_Street/60dc026f6415900013fb8f04"
+]
+},
+"Aw70mc3cn": {
+"verdict": "same_name",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนชายโขง",
+"nameEn": "Chai Khong Road",
+"how": "u",
+"source": [
+"Chiang Khan River Mountain",
+"https://www.chiangkhanrivermountain.com/Chiang_Khan_Walking_Street/60dc026f6415900013fb8f04"
+]
+},
+"Aw70tj6hm": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "บ้านนางัว",
+"nameEn": "Ban Na Ngua",
+"how": "u",
+"source": [
+"buddhaparisa.org",
+"https://www.buddhaparisa.org/temple/4430/"
+]
+},
+"Aw70vw1nh": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ทางหลวงหมายเลข 211",
+"nameEn": "Highway 211",
+"how": "s"
+},
+"Aw70vw312": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดท่าบ่อ",
+"nameEn": "Tha Bo Fresh Market",
+"how": "d"
+},
+"Aw716f0wp": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนอภัยสำราญ",
+"nameEn": "Aphai Samran Road",
+"how": "s"
+},
+"Aw71fbjtv": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนนิตโย",
+"nameEn": "Nittayo Road",
+"how": "s"
+},
+"Aw71j9s9c": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพนังชลประทาน",
+"nameEn": "Phanang Chonlaprathan Road",
+"how": "s"
+},
+"Aw71q98jy": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ถนนหนองคาย-บึงกาฬ",
+"nameEn": "Nong Khai–Bueng Kan Road",
+"how": "u",
+"source": [
+"เทศบาลเมืองโพนพิสัย",
+"https://www.phonphisai.go.th/index/?page=article1932"
+]
+},
+"Aw71un47w": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนราษฎร์พัฒนา",
+"nameEn": "Rat Phatthana Road",
+"how": "u",
+"source": [
+"gsb.or.th",
+"https://www.gsb.or.th/contacts/gsbbranch/?branch_district=&branch_province=&branch_type=&page=72&search="
+]
+},
+"Aw71wxch5": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนพรเจริญ–โซ่พิสัย",
+"nameEn": "Phon Charoen–So Phisai Road",
+"how": "s"
+},
+"Aw7419try": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนนิตโย",
+"nameEn": "Nittayo Road",
+"how": "u",
+"source": [
+"pwa.co.th",
+"https://pwa.co.th/news/call1662/2024062000000047"
+]
+},
+"Aw747ur0d": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ตลาดสดเทศบาลตำบลท่าอุเทน",
+"nameEn": "Tha Uthen Municipal Fresh Market",
+"how": "d"
+},
+"Aw74hk1r7": {
+"verdict": "own_area",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดศรีสงคราม",
+"nameEn": "Si Songkhram Market",
+"how": "u",
+"source": [
+"mgronline.com",
+"https://mgronline.com/local/detail/9690000088560"
+]
+},
+"Aw74n5t8y": {
+"verdict": "own_area",
+"kind": "area",
+"grade": "B",
+"readOn": "2027-01-01",
+"name": "ชุมชนบ้านแพง (เมืองท่า)",
+"nameEn": "Ban Phaeng (Mueang Tha) community",
+"how": "u",
+"source": [
+"nced.onep.go.th",
+"https://nced.onep.go.th/list_yanchumchon.html"
+]
+}
+}
+}

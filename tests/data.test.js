@@ -22,8 +22,8 @@ test('one row per outline: the registry\'s 358 closed outlines, the 37 lodging a
   assert.equal(t.reviewDrawn, 373);   // 0.10.3: r28 — 44 of the 66 admitted proposals, 4 new codes of PR #69 with สามยอด, 4 new codes of the cases (52 more) (321 in 0.10.2); 0.10.2: r25 — 12 held codes drawn along their trading streets (r24–r25) (309 in 0.10.1); 0.10.1: r22 — 24 held codes drawn (285 in 0.10.0); 0.10.0: the review's r11 — 8 new codes for the owner's areas and 2 held codes drawn, less 2 merged into new ones (277 in 0.9.1); 0.9.1: the review's r02 drew 93 more (184 in 0.8.0)
   assert.equal(model.rows.filter(r => r.kind === 'review').length, t.reviewDrawn);
   // (0.23.0) the 69 places outside every outline where three kinds of business or more gather, admitted on 31 Dec 2026
-  assert.equal(t.gatheringDrawn, 69);
-  assert.equal(t.gatheringOpened, 5, 'codes the registry held without an outline');
+  assert.equal(t.gatheringDrawn, 115);   // 0.24.0: 46 more along commercial streets and at places people name (69 in 0.23.0)
+  assert.equal(t.gatheringOpened, 10, 'codes the registry held without an outline');
   assert.equal(model.rows.filter(r => r.kind === 'gathering').length, t.gatheringDrawn);
   assert.equal(t.outlined, t.closed + t.lodgingDrawn + t.screenDrawn + t.reviewDrawn + t.gatheringDrawn);
   assert.equal(model.rows.filter(r => r.kind === 'registry').length, t.closed);
@@ -140,8 +140,8 @@ test('metadata names the registry read, its export and the bundle by SHA-256, an
   // the one he took off the screen (remove it because it does not qualify as a commercial district): still a code of the registry, not on the page
   // (0.8.0) and the outlines of the registry's review: every principal code drawn or held, its collection names, the one removed
   assert.equal(m.totals.closed + m.totals.lodgingDrawn + m.totals.screenDrawn + m.totals.reviewDrawn + m.totals.gatheringDrawn + m.totals.held + m.totals.collections + m.totals.screenHeld + m.totals.screenRemoved, m.totals.codes);
-  assert.equal(m.totals.codes, 1164);   // 0.23.0: 64 new codes where business gathers, 5 held ones opened (1,100 in 0.22.0); 0.10.3: 73 principal codes the registry admitted on 29 Nov (66 proposals, 3 cases, 4 of PR #69); CE16AB755E merged and 3E5C526AF0 principal again (1027 in 0.10.2); 0.10.1: 9 principal codes the registry admitted after the review was cut (1,018 in 0.10.0); 0.10.0: 8 new codes for the owner's areas, 1,007 principal (2 merged into new ones, now aliases: 71), 10 collection names, 1 removed; 0.8.0: 1,001 principal codes, 10 collection names, 1 removed (677 in 0.7.8)
-  assert.equal(m.totals.principal, 1153); // 0.23.0: the same 64 (1,089 in 0.22.0); 0.10.3: the 73 codes the registry admitted on 29 Nov (66 proposals, 3 cases, 4 of PR #69) (1016 in 0.10.2); 0.10.2: the same codes; the 9 of 0.10.1 now in the review (r23), held by it, none unreviewed; 0.10.1: the 9 unreviewed, held as names (1,007 in 0.10.0); 0.10.0: 8 new codes, 2 merged into them (1,001 in 0.8.0–0.9.1)
+  assert.equal(m.totals.codes, 1205);   // 0.24.0: 41 new codes, 5 held ones opened (1,164 in 0.23.0); 0.23.0: 64 new codes where business gathers, 5 held ones opened (1,100 in 0.22.0); 0.10.3: 73 principal codes the registry admitted on 29 Nov (66 proposals, 3 cases, 4 of PR #69); CE16AB755E merged and 3E5C526AF0 principal again (1027 in 0.10.2); 0.10.1: 9 principal codes the registry admitted after the review was cut (1,018 in 0.10.0); 0.10.0: 8 new codes for the owner's areas, 1,007 principal (2 merged into new ones, now aliases: 71), 10 collection names, 1 removed; 0.8.0: 1,001 principal codes, 10 collection names, 1 removed (677 in 0.7.8)
+  assert.equal(m.totals.principal, 1194); // 0.24.0: the same 41 (1,153 in 0.23.0); 0.23.0: the same 64 (1,089 in 0.22.0); 0.10.3: the 73 codes the registry admitted on 29 Nov (66 proposals, 3 cases, 4 of PR #69) (1016 in 0.10.2); 0.10.2: the same codes; the 9 of 0.10.1 now in the review (r23), held by it, none unreviewed; 0.10.1: the 9 unreviewed, held as names (1,007 in 0.10.0); 0.10.0: 8 new codes, 2 merged into them (1,001 in 0.8.0–0.9.1)
   assert.equal(m.totals.admitted, 79);
   assert.equal(m.registry.admitted.codes, 79);
   assert.equal(m.registry.admitted.on, '2026-11-18');

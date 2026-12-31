@@ -459,7 +459,8 @@ def main():
     # ---- price readings and their levels (mid-rank among every neighbourhood that has the reading; trading sites read
     # against the neighbourhoods but are nobody's peer)
     peer = {r['id']: r.get('peer') is not False for r in rows}
-    ref = {i: peer[i] and i not in new for i in peer}      # (0.23.0) who the levels are read against
+    # (0.23.0) who the levels are read against: every neighbourhood of the data build of 29 Nov 2026, so that a level stays what it was when more are admitted
+    ref = {r['id']: peer[r['id']] and r['id'] not in new and r.get('kind') != 'gathering' for r in rows}
 
     def reading(i):
         n = near[i]

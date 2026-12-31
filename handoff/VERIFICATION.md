@@ -1,5 +1,11 @@
 # CityMETER Commercial District — verification
 
+**Release 0.24.0 (2027-01-01, cache tag `20270101-r2`):** a commercial neighbourhood is read in three levels. A wide neighbourhood tells the places of shops inside it, numbered on the map (176 in 66 neighbourhoods); 471 places outside every outline are drawn as proposals; 46 along commercial streets joined the registry with draft outlines, 1,022 in all (`data/areas.json`, DATA_METHOD section 33). This demo's own tests pass.
+
+The earlier 976 against the release before: people files, packs, weeks, roads and nearby evidence equal in every one; the profile and the character counted again and equal; ranks and highlights worked out again among 1,022. The 46: every one holds at least twenty places, has a province, a district and a subdistrict, and every outline holds its reference point. A code the registry held whose outline comes this way leaves the counts of codes without one, and a second batch between two data rounds adds to the first where the page says «not counted yet».
+
+**Release 0.23.2 (2027-01-01, cache tag `20270101-r1`):** citymeter-shell 0.14.0. The line under the answer that says use is counted also names the page of terms of use of the data. Otherwise shared code only: this page looks and works as before. This demo's own tests pass.
+
 **Release 0.23.1 (2026-12-31, cache tag `20261231-r7`):** citymeter-shell 0.13.0. Optical Shops joins the kinds of business that are read together: 26 kinds, 141 neighbourhoods gain it. This demo's own tests pass.
 
 **Release 0.23.0 (2026-12-31, cache tag `20261231-r5`):** citymeter-shell 0.12.0: how much the page is used is counted in totals, without knowing who; a line under the answer says what is counted and turns it off. 69 neighbourhoods where business gathers join the registry and the page, with a draft outline along their buildings and the figures of the others; 18 datasets say «not counted yet» for them until the next round. This demo's own tests pass.

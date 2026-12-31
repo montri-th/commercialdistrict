@@ -35,7 +35,7 @@ test('the lodging screen: 268 proposals, 193 supported, 75 held; its 79 new area
   }
   assert.equal(model.canonicalId('CMN-TH-0001'), 'CMN-TH-0001');
   // (0.8.0) the registry's national review drew one of the 42 left without an outline
-  assert.equal(model.pending.filter(p => p.screen === 'lodging').length, 39);   // 0.9.1: the review's r02 drew two more (41 in 0.8.0)
+  assert.equal(model.pending.filter(p => p.screen === 'lodging').length, 38);   // 0.24.0: ชุมชนตลาดอู่ทอง drawn along its buildings (39 in 0.9.1); 0.9.1: the review's r02 drew two more (41 in 0.8.0)
   assert.equal(model.rows.filter(r => r.kind === 'review' && r.review?.was === 'lodging').length, 3);
   assert.ok(model.pending.filter(p => p.screen === 'lodging').every(p => p.status === 'held'));
   assert.equal(lm.revision, 'lodging-held78-recovery-2026-11-18-r1');
@@ -55,7 +55,7 @@ test('the lodging screen: 268 proposals, 193 supported, 75 held; its 79 new area
   // every lodging area of the demo has its screen; the drawn ones have a draft, the others none
   for (const r of model.rows.filter(r => r.kind === 'lodging')) assert.ok(r.lodging?.draft, r.id);
   const undrawn = model.pending.filter(p => p.screen === 'lodging');
-  assert.equal(undrawn.length, 39);   // 0.9.1: the review's r02 drew two more (41 in 0.8.0; 0.7.10: 42)
+  assert.equal(undrawn.length, 38);   // 0.24.0: ชุมชนตลาดอู่ทอง drawn (39 in 0.9.1); 0.9.1: the review's r02 drew two more (41 in 0.8.0; 0.7.10: 42)
   for (const p of undrawn) { assert.ok(p.lodging && !p.lodging.draft, p.id); assert.match(p.id, /^CMN-TH-[0-9A-F]{10}$/); assert.match(p.province, /^[A-Z]{3}$/, p.id); }
 });
 
@@ -74,10 +74,10 @@ test('the kind filter: registry, lodging, screen, added; pending names follow it
   const {model} = load();
   assert.equal(scopeRows(model, {kind: 'registry'}).length, 358);
   assert.equal(scopeRows(model, {kind: 'lodging'}).length, 37);
-  assert.equal(scopeRows(model, {kind: 'gathering'}).length, 69);   // 0.23.0: 69 neighbourhoods admitted where business gathers
-  assert.equal(scopeRows(model, {kind: 'added'}).length, 633);   // 0.23.0: the 69 as well (564 in 0.22.0) = 15 + 37 + 139 + the review's 373 (0.10.2: 512 with its 321 · 0.10.1: 500 with its 309 · 0.10.0: 476 with its 285 · 0.9.1: 468 with its 277 · 0.8.0: 375 with its 184 · 0.7.10: 191 · 0.6.1: 126)
+  assert.equal(scopeRows(model, {kind: 'gathering'}).length, 115);   // 0.24.0: 46 neighbourhoods along commercial streets and at places people name (69 in 0.23.0); 0.23.0: 69 neighbourhoods admitted where business gathers
+  assert.equal(scopeRows(model, {kind: 'added'}).length, 679);   // 0.24.0: the 46 as well (633 in 0.23.0); 0.23.0: the 69 as well (564 in 0.22.0) = 15 + 37 + 139 + the review's 373 (0.10.2: 512 with its 321 · 0.10.1: 500 with its 309 · 0.10.0: 476 with its 285 · 0.9.1: 468 with its 277 · 0.8.0: 375 with its 184 · 0.7.10: 191 · 0.6.1: 126)
   assert.equal(scopeRows(model, {kind: 'review'}).length, 373);   // 0.10.3: r28 (321 in 0.10.2); 0.10.2: r25 (309 in 0.10.1); 0.10.1: r22 (285 in 0.10.0); 0.10.0: r11 (277 in 0.9.1's r02, 184 in 0.8.0)
-  assert.equal(scopeRows(model).length, 976);   // 0.23.0 (907 in 0.22.0); 0.10.3: r28 (855 in 0.10.2); 0.10.2: r25 (843 in 0.10.1); 0.10.1 (819 in 0.10.0 · 811 in 0.9.1 · 718 in 0.8.0 · 0.7.10: 534 · 0.6.1: 469)
+  assert.equal(scopeRows(model).length, 1022);   // 0.24.0 (976 in 0.23.0); 0.23.0 (907 in 0.22.0); 0.10.3: r28 (855 in 0.10.2); 0.10.2: r25 (843 in 0.10.1); 0.10.1 (819 in 0.10.0 · 811 in 0.9.1 · 718 in 0.8.0 · 0.7.10: 534 · 0.6.1: 469)
   assert.ok(model.rows.every(r => kindMatch(r, '')));
   const lp = model.pending.find(p => p.screen === 'lodging');
   assert.deepEqual(scopePending(model, {search: lp.name, kind: 'registry'}).filter(p => p.id === lp.id), []);
@@ -117,7 +117,7 @@ test('the national overview names what is new and offers the filter', () => {
   const {model} = load();
   const html = renderOverview(buildOverview(model, {rows: model.rows}), model, {ctx: ctx(model)});
   assert.match(html, /ย่านที่เพิ่มเข้ามา/);
-  assert.match(html, /ย่านที่ธุรกิจเกาะกลุ่ม รับเข้าทะเบียน 69 ย่าน/);
+  assert.match(html, /ย่านที่ธุรกิจเกาะกลุ่ม รับเข้าทะเบียน 115 ย่าน/);
   assert.match(html, /data-action="set-kind" data-value="gathering"/);
   assert.match(html, /ขอบปิดใหม่ในทะเบียน 15 ย่าน/);
   assert.match(html, /ย่านที่พักรับเข้าทะเบียน 37 ย่าน/);

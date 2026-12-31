@@ -228,14 +228,18 @@ def main():
                'aliases': al, 'roles': p['roles'], 'kind': KIND, 'c': {d['id']: g['c'][d['id']] for d in datasets if d['id'] in g['c']},
                'm': g['m'], 's': g['s'], 'r': {}, 'hl': [], 'pairs': [], 'added': True, 'later': later,
                'gathering': {'on': p['admitted_on'], 'kinds': p['kinds'], **({'opened': True} if p['opened_held_code'] else {}), **({'partOf': p['part_of']} if p['part_of'] else {}),
-                             **({'pieces': p['pieces']} if p['pieces'] > 1 else {})}}
+                             **({'pieces': p['pieces']} if p['pieces'] > 1 else {}), **({'places': p['places']} if p.get('places') else {})}}
         if p.get('local_name_th'):
             row['local'] = p['local_name_th']
+        if was.get('lodging'):                                      # what the lodging screen measured round the code stays with it, as in a data build
+            row['lodging'] = was['lodging']
         if not poly.covers(Point(*p['reference_point'])):
             sys.exit(f"{x['id']}: the reference point is outside the outline")
         added.append(row)
     rows += added
     opened = {x['id'] for x in new if x['p']['opened_held_code']}
+    # a code of the two screens that waited for an outline and has one now leaves their counts of codes without one
+    by_screen = collections.Counter(p.get('screen') for p in nb['pending'] if p['id'] in opened)
     nb['pending'] = [p for p in nb['pending'] if p['id'] not in opened]
     for d in core + [d for d in datasets if d['id'] in points]:
         n = [r['c'].get(d['id'], 0) for r in added]
@@ -243,16 +247,24 @@ def main():
         d['neighbourhoodsWith'] += sum(1 for v in n if v)
     nb['pairs'] = comparisons(bd, datasets, rows)
     T = meta['totals']
+    if by_screen['lodging']:
+        T['lodgingUndrawn'] -= by_screen['lodging']
+    if by_screen['commercial']:
+        T['screenUndrawn'] -= by_screen['commercial']
+        meta['screen']['undrawn'] -= by_screen['commercial']
+        meta['screen']['drawnByGathering'] = meta['screen'].get('drawnByGathering', 0) + by_screen['commercial']
     T.update({'outlined': len(rows), 'held': T['held'] - len(opened), 'added': T['added'] + len(added), 'codes': T['codes'] + len(added) - len(opened), 'principal': T['principal'] + len(added) - len(opened),
               'areaKm2': round(sum(r['areaM2'] for r in rows) / 1e6, 2), 'provinces': len({r['province'] for r in rows}), 'insidePoints': T['insidePoints'] + sum(len(g['rec']) for g in got),
-              'gatheringDrawn': len(added), 'gatheringOpened': len(opened)})
+              'gatheringDrawn': T.get('gatheringDrawn', 0) + len(added), 'gatheringOpened': T.get('gatheringOpened', 0) + len(opened)})
     if T['outlined'] + T['held'] != T['principal']:
         sys.exit(f'totals do not add up: {T}')
     meta['registry'] = {**meta['registry'], 'principal': T['principal'], 'gathering': {'readOn': a.read_on, **({'exportSha256': a.registry_sha256} if a.registry_sha256 else {})}}
     meta['builtOn'] = a.built_on
-    meta['gathering'] = {'on': a.read_on, 'admitted': len(added), 'opened': len(opened), 'file': 'amendments/' + os.path.basename(a.outlines), 'sha256': bd.sha256_file(a.outlines), 'countsOf': '2026-11-29',
-                         'later': later, 'note': "places outside every outline of the registry where at least three kinds of business gather (data/gatherings.json), admitted at the owner's request; counted on the pinned files of the data build of 2026-11-29; "
-                                                 'the datasets named in `later` are counted with every neighbourhood in the next round'}
+    was, batch = meta.get('gathering') or {}, {'on': a.read_on, 'admitted': len(added), 'opened': len(opened), 'file': 'amendments/' + os.path.basename(a.outlines), 'sha256': bd.sha256_file(a.outlines)}
+    batches = (was.get('batches') or ([{k: was[k] for k in batch}] if was else [])) + [batch]
+    meta['gathering'] = {'on': a.read_on, 'admitted': sum(b['admitted'] for b in batches), 'opened': sum(b['opened'] for b in batches), 'batches': batches, 'countsOf': '2026-11-29',
+                         'later': later, 'note': "places outside every outline of the registry where business gathers (at least three kinds of neighbourhoods, data/gatherings.json; or twenty places and a name people use, DATA_METHOD.md §33), "
+                                                 "admitted at the owner's request; counted on the pinned files of the data build of 2026-11-29; the datasets named in `later` are counted with every neighbourhood in the next round"}
     # ---- the outlines the map draws: the release's, then the new ones as they were given
     disp['features'] += [{'type': 'Feature', 'properties': {'id': x['id'], 'kind': KIND}, 'geometry': x['geometry']} for x in new]
     disp['metadata']['features'] = len(disp['features'])
@@ -260,7 +272,7 @@ def main():
     if chk['invalid'] or chk['pairsOver001m2']:
         sys.exit(f'the display outlines are not clean: {chk}')
     disp['metadata']['check'] = chk
-    disp['metadata']['gathering'] = {'features': len(new), 'file': meta['gathering']['file'], 'note': 'kind=gathering: drawn and counted on the same line, never simplified'}
+    disp['metadata']['gathering'] = {'features': meta['gathering']['admitted'], 'files': [b['file'] for b in batches], 'note': 'kind=gathering: drawn and counted on the same line, never simplified'}
     def dump(name, obj):
         path = os.path.join(out, name)
         os.makedirs(os.path.dirname(path), exist_ok=True)
