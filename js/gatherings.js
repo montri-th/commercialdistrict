@@ -1,7 +1,7 @@
 /**
  * CityMETER · Commercial District — what gathers in a neighbourhood, what it stands with and where it is heading (0.22.0).
  *
- * data/gatherings.json (`citymeter-gatherings/1`, scripts/build-gatherings.py, DATA_METHOD.md §30) lays the neighbourhoods of 25 kinds of
+ * data/gatherings.json (`citymeter-gatherings/1`, scripts/build-gatherings.py, DATA_METHOD.md §30) lays the neighbourhoods of 26 kinds of
  * business, drawn one kind at a time by CityMETER · Administrative Area, over the outlines of this page. It says, for a neighbourhood of
  * the registry, which kinds gather there and what more than half of their shops stand with; and it lists the places where three kinds or
  * more gather that the registry does not have. Those are proposals: a draft name, a draft outline, and a plain word when nearly all of the

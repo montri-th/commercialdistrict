@@ -9,7 +9,7 @@ const read = f => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), '
 const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), row = name => model.rows.find(r => r.name === name);
 
 test('gatherings: every neighbourhood named is in the registry, every kind has a name, every id opens a neighbourhood of its kind', () => {
-  assert.equal(data.of, 25); assert.ok(data.byId.size > 400);
+  assert.equal(data.of, 26); assert.ok(data.byId.size > 400);
   for (const [id, g] of data.byId) {
     assert.ok(model.byId.has(id), id); assert.equal(new Set(g.kinds.map(k => k.kind)).size, g.kinds.length, `${id}: a kind once`);
     for (const k of g.kinds) { assert.match(k.id, OUT_ID); assert.ok(k.shops >= 3 && data.names[k.kind] && CONTEXTS[k.how], `${id} ${k.kind} ${k.how}`); }
@@ -56,12 +56,12 @@ test('gatherings: the order is by kinds, then by shops; each province has one fi
 
 test('gatherings: a neighbourhood says what gathers, what it stands with, since when and where it is heading, with its source', () => {
   const r = row('สยาม'), html = gatherSection(data, model, r), said = plain(html), g = data.byId.get(r.id);
-  assert.match(said, new RegExp(`${g.kinds.length} จาก 25 ชนิด`)); assert.match(said, /อยู่ในศูนย์การค้า/); assert.match(said, /แห่งแรกเปิดปี 2516/); assert.match(said, /คนในทะเบียนของ(เขต|แขวง)นี้ [+−]/); assert.match(said, /ไม่ได้บอกว่าอะไรเป็นสาเหตุ/);
+  assert.match(said, new RegExp(`${g.kinds.length} จาก 26 ชนิด`)); assert.match(said, /อยู่ในศูนย์การค้า/); assert.match(said, /แห่งแรกเปิดปี 2516/); assert.match(said, /คนในทะเบียนของ(เขต|แขวง)นี้ [+−]/); assert.match(said, /ไม่ได้บอกว่าอะไรเป็นสาเหตุ/);
   assert.match(said, /ข้อมูล ณ .+ ถึง .+ · คนในทะเบียน กรมการปกครอง .+ · ขอบเขต ขอบของสยามในทะเบียนย่าน/);
   assert.equal((html.match(/class="ga-chip"/g) || []).length, g.kinds.length); assert.ok(html.includes(`href="../${g.kinds[0].kind}/?z=${g.kinds[0].id}"`));
   assert.ok(byContext(g).reduce((s, c) => s + c.kinds.length, 0) === g.kinds.length); assert.ok(!/undefined|NaN|null/.test(html));
   for (const x of model.rows) { const t = gatherSection(data, model, x); assert.ok(t.includes('id="nb-gather"') && !/undefined|NaN|\bnull\b/.test(t), x.id); }
-  const none = model.rows.find(x => !data.byId.get(x.id)?.kinds.length); assert.match(plain(gatherSection(data, model, none)), /ยังไม่มีธุรกิจชนิดใดใน 25 ชนิดเกาะกลุ่ม/); assert.equal(gatherSection(null, model, r), '');
+  const none = model.rows.find(x => !data.byId.get(x.id)?.kinds.length); assert.match(plain(gatherSection(data, model, none)), /ยังไม่มีธุรกิจชนิดใดใน 26 ชนิดเกาะกลุ่ม/); assert.equal(gatherSection(null, model, r), '');
 });
 
 test('gatherings: a place outside says that it is a draft, why the registry does not have it, and what is near', () => {
@@ -76,6 +76,6 @@ test('gatherings: the words of a change, an opening year and a habit keep to wha
   assert.deepEqual(headingWords({change: ['D', 3, 1.2], soon: [['ประตูน้ำ', '', 'สายสีส้ม', 'Orange Line']]}, 'BKK'), ['คนในทะเบียนของเขตนี้ +3% จาก ธ.ค. 2561 ถึงล่าสุด และคาดว่า +1.2% ถึง ธ.ค. 2573', 'สถานีประตูน้ำ (สายสีส้ม) กำลังก่อสร้างใน 1 กม.']);
   assert.deepEqual(headingWords({change: null, soon: []}, 'CRI'), []);
   assert.equal(openedWords([1997, 1997, 1, 1]), 'ศูนย์การค้าที่ยังเปิดอยู่ในขอบนี้เปิดปี 2540'); assert.match(openedWords([1973, 2005, 4, 5]), /แห่งแรกเปิดปี 2516 แห่งล่าสุดปี 2548 \(รู้ปี 4 จาก 5 แห่ง\)/); assert.equal(openedWords(null), '');
-  assert.equal(habitOf(data, {kinds: []}), ''); assert.match(sourceOf(data, 'ก'), /25 ชนิด/);
+  assert.equal(habitOf(data, {kinds: []}), ''); assert.match(sourceOf(data, 'ก'), /26 ชนิด/);
   for (const [k, list] of Object.entries(data.said)) for (const s of list) assert.match(s[5], /^https?:\/\//, k);
 });
