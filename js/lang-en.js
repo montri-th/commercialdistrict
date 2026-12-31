@@ -53,6 +53,8 @@ export default {
     'อาคาร 3 มิติ: เข้ม = ในย่านที่เปิดและรอบ ๆ · จาง = ทั่วเมือง': '3D buildings: strong = in and round the open neighbourhood · faint = elsewhere in the city',
     'อาคาร': 'Buildings',
     'ระบบราง': 'Rail',
+    'ยังไม่อยู่ในทะเบียน': 'Not in the registry',
+    'ที่ที่ธุรกิจตั้งแต่ 3 ชนิดเกาะกลุ่มกัน แต่ยังไม่อยู่ในทะเบียนย่าน ชื่อและขอบเป็นร่าง': 'Places where three kinds of business or more gather that the registry does not have; names and outlines are drafts',
     // «ขอบเดินถึง» (0.4.0): the key's line; its distance is written where it is shown (js/app.js renderLegend)
     'แนวขอบเดินถึง': 'Walkable edge',
     'ปรับแผนที่ให้เห็นย่านที่เลือก หรือย่านในจังหวัดที่เลือก': 'Fit the map to the open neighbourhood, or to the province’s neighbourhoods',

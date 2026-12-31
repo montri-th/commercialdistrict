@@ -1,5 +1,7 @@
 # CityMETER Commercial District — verification
 
+**Release 0.22.0 (2026-12-31, cache tag `20261231-r1`):** citymeter-shell 0.11.0: a name typed opens what it means, every view has a short link to send, a place can be kept and set beside another, and the market section says its findings as cards with the people who live round a point. Each neighbourhood says which of 25 kinds of business gather there, what they stand with and where it is heading, and the places the registry does not have are drawn as proposals (`data/gatherings.json`). This demo's own tests pass.
+
 ## Release 0.21.0 — live (2026-12-25)
 
 - **GitHub Pages:** `npm run handoff:manifest`, then `npm run verify:live` **1,856 ok, 0 failed** at `01a91b8`
