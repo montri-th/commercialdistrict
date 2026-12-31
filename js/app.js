@@ -23,6 +23,7 @@ import {provinces as provinceList, provinceByCode, provinceCodeFrom, provinceNam
 import {buildOverview, buildNeighborhood, buildCompare} from './profile.js';
 import {decodeAround, aroundDistance, aroundMatches} from './around.js';
 import {decodeCharacter} from './character.js';
+import {decodeGatherings, gatherSection, installOutside, keySection, lineOf, boxOf, outsideAt, renderOutside, OUT_ID} from './gatherings.js';
 import {decodeProfile} from './personas.js';
 import {renderOverview, renderNeighborhood, renderCompare, renderFilterChips, tableHeadHTML, tableRowHTML, esc, L, dens, sharePct, thaiDate, heading} from './panel.js';
 import {decodePeople, validReach, validMap, mapTabOf, DEFAULT_REACH, DEFAULT_MAP, reachWords, watchMapNames} from './people.js';
@@ -49,8 +50,10 @@ import {guardRetainedTiles, guardElevationFreeze, mapBudget, budgetPixelRatio, w
 import {buildBreadcrumb, renderBreadcrumb, breadcrumbText, DATASET} from './breadcrumb.js';
 import {buildDensityRamp, classify, rampLegendHTML} from './scales.js';
 import {cueMarkup} from './cues.js';
-import {createCodec, createNavigator} from './shell/url.js';
+import {createCodec, createNavigator, setBeside} from './shell/url.js';
 import {pageTitle} from './shell/title.js';
+import {installFinder} from './shell/finder.js';
+import * as FIND from './find.js';
 import {LANG} from './shell/i18n.js';
 import {createMarket} from './shell/market.js';
 import {pageFreshness} from './shell/fresh-line.js';
@@ -99,6 +102,8 @@ const state = {
   character: null, characterLoading: false, characterErr: false,
   // (0.19.0) the evidence cards «โอกาส อุปสรรค ความเสี่ยง» (data/lens-cards.json once, when a panel first asks for it)
   lensCards: {doc: null, state: 'idle'},
+  // (0.22.0) what gathers where (data/gatherings.json once, after the page reads) and the open place outside the registry (`z`)
+  gather: null, out: '', outAsked: '', outLayers: null,
   // (0.9.0) the profile of every neighbourhood (data/profile.json once): price level, who stands out, the most alike
   profile: null, profileLoading: false, profileErr: false,
   map: null, loaded: false, mapTheme: '', initialCameraDone: false, tileTemplate: '', budget: null,
@@ -128,10 +133,12 @@ function saveURL() {
   if (state.compare.length) p.set('compare', state.compare.join(','));
   if (!state.view3d) p.set('view3d', '0');
   nav.commit(p);
+  if (!state.outAsked) setBeside('z', state.out);
 }
 
 /* ---------- helpers ---------- */
 const rowById = id => (id && state.model?.byId.get(id)) || null;
+const openPlace = () => (state.out && state.gather?.outById.get(state.out)) || null;
 /** The words of a group filter (0.2.0; outline words 0.2.1, when the registry admitted the lodging areas). */
 const kindLabel = kind => ({registry: L('ขอบตามหลักเกณฑ์ทะเบียน', 'Outlines by the registry\'s rules'), lodging: L('ขอบร่างจากผลคัดที่พัก', 'Draft outlines from the lodging screen'),
   screen: L('ขอบร่างจากผลคัดย่านการค้า', 'Draft outlines from the commercial screen'), review: L('ขอบจากผลตรวจของทะเบียน', 'Outlines of the registry\'s review'),
@@ -206,6 +213,7 @@ function computeFills() {
 
 function update({fit = false} = {}) {
   refreshScope();
+  if (state.nb || (state.out && openPlace()?.province !== state.province)) state.out = '';
   if (state.nb && !openRow()) state.nb = '';
   state.compare = state.compare.filter(id => rowById(id)).slice(0, COMPARE_MAX);
   if (!state.around && state.distance !== 'in') state.distance = 'in';
@@ -227,12 +235,12 @@ function update({fit = false} = {}) {
 /* ---------- breadcrumb ---------- */
 function renderCrumbs() {
   const r = openRow();
-  const crumbs = buildBreadcrumb({province: state.province, zone: r ? {id: r.id, name: r.name, province: r.province} : null});
+  const g = openPlace(), crumbs = buildBreadcrumb({province: state.province, zone: r ? {id: r.id, name: r.name, province: r.province} : g ? {id: g.id, name: g.name, province: g.province} : null});
   $('crumbs').innerHTML = renderBreadcrumb(crumbs);
   // Tab title: what the view shows, then the product, ≤ 60 characters (LDS FAVICON-01, js/shell/title.js).
   const ds = lensDs();
   const place = state.province ? provinceName(state.province) : L('ประเทศไทย', 'Thailand');
-  document.title = pageTitle(r ? L(`ย่าน${r.name}`, r.name) : ds ? `${dsName(ds)} ${L('ในย่าน', 'in neighbourhoods,')} ${place}` : L(`ย่าน${place}`, `Neighbourhoods · ${place}`));
+  document.title = pageTitle(r ? L(`ย่าน${r.name}`, r.name) : g ? g.name : ds ? `${dsName(ds)} ${L('ในย่าน', 'in neighbourhoods,')} ${place}` : L(`ย่าน${place}`, `Neighbourhoods · ${place}`));
   return crumbs;
 }
 
@@ -245,6 +253,8 @@ const market = createMarket({fetchJSON, dataset: 'commercialdistrict'});
 function marketView() {
   const r = openRow(), at = r && String(hoodAt(r)).split('/');
   if (r) return {lon: r.ref[0], lat: r.ref[1], province: r.province, district: at[2]?.slice(0, 4) || '', hoodId: r.id, self: false, answer: state.lensCards.state === 'error', skip: ['around', 'inside', 'week']};
+  const g = state.out && state.gather?.outById.get(state.out);
+  if (g) return {lon: g.lon, lat: g.lat, province: g.province, district: g.district, self: false};
   return {code: state.province || 'TH'};
 }
 
@@ -254,7 +264,7 @@ function renderPanel() {
   const r = openRow();
   let html;
   if (r) {
-    html = renderNeighborhood(buildNeighborhood(state.model, r), state.model, {contextHTML: lensHTML(r) + placesHTML(r.id) + adminHTML(r) + provinceHTML(r.province) + contextHTML(hoodAt(r)), inCompare: state.compare.includes(r.id), compareFull: state.compare.length >= COMPARE_MAX,
+    html = renderNeighborhood(buildNeighborhood(state.model, r), state.model, {contextHTML: lensHTML(r) + placesHTML(r.id) + adminHTML(r) + provinceHTML(r.province) + contextHTML(hoodAt(r)), gatherHTML: gatherSection(state.gather, state.model, r), inCompare: state.compare.includes(r.id), compareFull: state.compare.length >= COMPARE_MAX,
       fillOf: ds => (state.lens === ds.id ? fillOfRow(r) : ''), ctx: panelCtx(), recordsHTML: panelListHTML(state.records.get(r.id) ?? null, {open: state.recordsOpen}),
       around: state.around, distance: state.distance, venueLogo: id => state.logoShards.get(r.id)?.venues.get(id) || null,
       people: state.people.get(r.id) || null, peopleMeta: state.peopleMeta, peopleState: state.peopleErr.has(r.id) ? 'error' : 'loading', reach: state.reach, mapTab: state.mapTab,
@@ -264,26 +274,27 @@ function renderPanel() {
   } else {
     state.overview = buildOverview(state.model, {rows: state.rows, province: state.province, ds: lensDs(), pending: state.pending});
     state.overview.searching = Boolean(state.search || state.kind);
-    html = renderOverview(state.overview, state.model, {fillOf: fillOfRow, ctx: panelCtx(), around: state.around, contextHTML: contextHTML(state.province || 'TH')});
+    const g = openPlace();
+    html = g ? renderOutside(state.gather, state.model, g) + keySection(state.gather, state.model, state.province, {limit: 5}) : renderOverview(state.overview, state.model, {keyHTML: state.search || state.kind ? '' : keySection(state.gather, state.model, state.province), fillOf: fillOfRow, ctx: panelCtx(), around: state.around, contextHTML: contextHTML(state.province || 'TH')});
     renderMapAha(state.overview);
   }
   // (0.7.0) a re-render of the same view (a file arriving, a switch pressed) keeps the folds the reader opened and the
   // control that had the focus; a new view starts closed at the top
-  const same = renderPanel.lastKey === `${r ? 'neighborhood' : 'overview'}:${state.nb}:${state.province}:${state.lens}`;
+  const same = renderPanel.lastKey === `${r || openPlace() ? 'neighborhood' : 'overview'}:${state.nb}${state.out}:${state.province}:${state.lens}`;
   const kept = same ? keepPlace(view) : null;
   view.innerHTML = html;
   if (kept) restorePlace(view, kept);
   watchMapNames(view);   // (0.7.2) the names over the round map, fitted at the width the panel draws it
   market.mount(view, marketView());
   if (r) { ensureLogos(r); ensurePeople(r); ensureResidents(r.id); ensurePlaces(r.id); ensureCharacter(); ensureProfile(); }
-  const mode = r ? 'neighborhood' : 'overview';
+  const mode = r || openPlace() ? 'neighborhood' : 'overview';
   view.dataset.mode = mode;
   $('panel').dataset.mode = mode;
   $('sheet-back').hidden = !r && !state.province;
   // (0.4.0, D-5) a neighbourhood: the dataset heading, the search and the filters step aside (kept for screen
   // readers, styles.css) and the back button sits in the breadcrumb's row, as Shopping Center's venue panel
-  $('panel-back').hidden = !r;
-  const key = `${mode}:${state.nb}:${state.province}:${state.lens}`;
+  $('panel-back').hidden = !r && !openPlace();
+  const key = `${mode}:${state.nb}${state.out}:${state.province}:${state.lens}`;
   if (key !== renderPanel.lastKey) { $('panel').scrollTop = 0; setSheet(restSheet()); state.readerPitch = false; state.readerMovedAt = 0; }
   renderPanel.lastKey = key;
 }
@@ -361,10 +372,37 @@ function selectNb(id, {fit = true} = {}) {
   announce(`${L('ย่าน', 'Neighbourhood')} · ${r.name} · ${provinceName(r.province)}`);
 }
 
+/** (0.22.0) A place the registry does not have: its draft outline on the map, what gathers there in the panel. */
+function openOutside(id, {fit = true} = {}) {
+  const g = state.gather?.outById.get(id);
+  if (!g) return;
+  state.nb = ''; state.search = ''; state.kind = ''; state.province = g.province; state.out = g.id;
+  openMobilePanel({frame: false});
+  update({fit});
+  announce(g.name);
+}
+function closeOutside() { state.out = ''; update({fit: true}); }
+/** data/gatherings.json once, after the page reads: the blocks and the dashed outlines come when it does; without it the page is as before. */
+function loadGatherings() {
+  fetchJSON(`data/gatherings.json${V()}`).then(json => {
+    state.gather = decodeGatherings(json);
+    for (const g of state.gather.outside) state.outlineById.set(g.id, {type: 'Feature', properties: {id: g.id}, geometry: {type: 'Polygon', coordinates: [lineOf(g)]}});
+    const asked = state.outAsked; state.outAsked = '';
+    installOutsideLayers();
+    if (asked && state.gather.outById.has(asked) && !state.nb) openOutside(asked); else { update(); }
+  }).catch(e => { state.outAsked = ''; console.warn('Gatherings unavailable', e); });
+}
+function installOutsideLayers() {
+  if (!state.loaded || !state.gather || state.outLayers) return;
+  try { state.outLayers = installOutside(state.map, state.gather, {before: MASSING_BEFORE, ink: cssVar('--text-secondary', '#4E5B52'), selected: cssVar('--map-selected-stroke', '#176B82')}); state.outLayers.select(state.out); }
+  catch (e) { console.warn('Outside outlines unavailable', e); }
+  $('legend-outside').hidden = false;
+}
+
 function selectProvince(code) {
   const p = provinceByCode(code);
   if (!p) return;
-  state.province = p.code; state.nb = '';
+  state.province = p.code; state.nb = ''; state.out = '';
   update({fit: true});
   announce(provinceName(p.code));
 }
@@ -376,6 +414,7 @@ function leaveProvince() {
 
 function goBack() {
   if (state.nb) { state.nb = ''; update({fit: true}); return; }
+  if (state.out) { closeOutside(); return; }
   if (state.province) leaveProvince();
 }
 
@@ -628,9 +667,11 @@ function onPanelAction(event) {
   if (el.tagName === 'A' && el.getAttribute('href')) return;
   event.preventDefault();
   if (action === 'select-nb') selectNb(id);
+  else if (action === 'open-outside') openOutside(id);
+  else if (action === 'close-outside') closeOutside();
   else if (action === 'select-province' || action === 'crumb-province') { if (action === 'crumb-province' && !state.nb && state.province === id) return; selectProvince(id); }
   else if (action === 'crumb-country' || action === 'leave-province') leaveProvince();
-  else if (action === 'crumb-zone') { if (state.nb) fitMap(); }
+  else if (action === 'crumb-zone') { if (state.nb || state.out) fitMap(); }
   else if (action === 'set-lens') { setLens(state.lens === value && el.closest('.share-list') ? '' : value); }
   else if (action === 'set-around') setDistance(value);
   else if (action === 'set-reach') setReach(value);
@@ -916,6 +957,8 @@ function fitMap({instant = false} = {}) {
   if (!state.loaded) return;
   const r = openRow();
   if (r) { fitNb(r, {instant}); return; }
+  const g = openPlace();
+  if (g) { fitNb({id: g.id, bbox: boxOf(g)}, {instant}); return; }
   // The comparison open: frame the neighbourhoods side by side.
   if (state.compare.length > 1 && !$('insight-content').hidden) { fitRows(compareRows(), {maxZoom: 14, instant}); return; }
   if (state.province) {
@@ -954,6 +997,13 @@ function nbLabelItems() {
     return {id: r.id, name: r.name, value, title, state: kind, selected: r.id === state.nb, quiet: false, center: r.ref,
       swatch: state.fills.get(r.id)?.fill || '', rank: r.id === state.nb ? 1e9 : state.compare.includes(r.id) ? 1e8 : ds ? (c.density || 0) : r.strong * 100 + (r.hl?.length || 0)};
   });
+  // (0.22.0) the places the registry does not have, after its neighbourhoods; the open one first
+  for (const g of ds ? [] : state.gather?.outside || []) {
+    if (state.province && g.province !== state.province) continue;
+    const kinds = L(`${num(g.kinds.length)} ชนิด`, `${num(g.kinds.length)} kinds`);
+    items.push({id: g.id, name: g.name, value: kinds, title: `${g.name} · ${L('ยังไม่อยู่ในทะเบียนย่าน', 'not in the registry')} · ${L(`ธุรกิจ${kinds}เกาะกลุ่ม`, `${kinds} of business gather`)}`, state: 'none', selected: g.id === state.out, quiet: false,
+      center: [g.lon, g.lat], swatch: '', rank: g.id === state.out ? 1e9 : g.kinds.length});
+  }
   return items.sort((a, b) => b.rank - a.rank);
 }
 
@@ -983,7 +1033,7 @@ function massingProvinces(regions) {
  * buildings stay quiet and fade with distance (js/massing.js SCENE and FADE_*), as in the Hotel demo.
  */
 function subjectRegions() {
-  const r = openRow();
+  const r = openRow() || openPlace();
   const f = r ? state.outlineById.get(r.id) : null;
   return f ? outerRings(f) : [];
 }
@@ -1019,6 +1069,7 @@ function updateSpatialLayers() {
   L_.paint(state.fills);
   L_.setPins(pinCollection(state.model.rows, r => state.fills.get(r.id)?.icon || 'pin:none', r => state.fills.get(r.id)?.sort || 0));
   L_.select(state.nb);
+  state.outLayers?.select(state.out);
   L_.setCompare(state.compare);
   L_.setProvince(state.province);
   const r = openRow();
@@ -1032,6 +1083,7 @@ function updateSpatialLayers() {
   renderFocusBar();
   state.provinceLabels?.update(provinceLabelItems());
   state.nbLabels?.update(nbLabelItems());
+  state.recordLabels?.layout();
   const regions = massingRegions();
   const codes = massingProvinces(regions);
   state.buildingUnits?.ensureMany(codes);
@@ -1055,6 +1107,7 @@ function onMapClick(e) {
   if (state.poiPopup) { closePoiCard(); return; }
   const id = state.layers?.hitTest(e.point);
   if (id) { if (id !== state.nb) selectNb(id); return; }
+  if (state.gather && state.map.getZoom() >= OUTLINE_MIN_ZOOM) { const at = state.map.unproject(e.point), g = outsideAt(state.gather, at.lng, at.lat); if (g) { if (g.id !== state.out) openOutside(g.id); return; } }
   if (state.map.getZoom() < OUTLINE_MIN_ZOOM) {
     const code = provinceAt(e.point);
     if (code && code !== state.province) selectProvince(code);
@@ -1427,6 +1480,7 @@ function installSpatialLayers() {
   });
   state.rail = null;
   installRail();
+  state.outLayers = null; installOutsideLayers();
   updateSpatialLayers();
   if (!state.initialCameraDone) {
     state.initialCameraDone = true;
@@ -1516,7 +1570,7 @@ function initMap() {
     state.legendObserver ||= trackLegend();
     document.fonts?.ready?.then(() => spaceTicks($('map-legend')));
     state.provinceLabels = installAreaLabels(state.map, $('map'), {className: 'province-label', hostId: 'province-labels', hostLabel: L('จังหวัดบนแผนที่', 'Provinces on the map'), minZoom: 4, maxZoom: 8.5, verb: L('กดเพื่อดูจังหวัด', 'open the province'), onSelect: code => selectProvince(code), reservedBottom: labelBottomSpace, maxLabels: mobilePortrait() ? 10 : 18, avoid: '.focus-bar'});
-    state.nbLabels = installAreaLabels(state.map, $('map'), {className: 'neighborhood-label', hostId: 'nb-labels', hostLabel: L('ย่านบนแผนที่', 'Neighbourhoods on the map'), minZoom: 11.5, maxZoom: 24, verb: L('กดเพื่อดูย่าน', 'open the neighbourhood'), onSelect: id => selectNb(id), reservedBottom: labelBottomSpace, maxLabels: 36, avoid: '#province-labels .area-label:not([hidden]), .focus-bar'});
+    state.nbLabels = installAreaLabels(state.map, $('map'), {className: 'neighborhood-label', hostId: 'nb-labels', hostLabel: L('ย่านบนแผนที่', 'Neighbourhoods on the map'), minZoom: 11.5, maxZoom: 24, verb: L('กดเพื่อดูย่าน', 'open the neighbourhood'), onSelect: id => (OUT_ID.test(id) ? openOutside(id) : selectNb(id)), reservedBottom: labelBottomSpace, maxLabels: 36, avoid: '#province-labels .area-label:not([hidden]), .focus-bar'});
     state.recordLabels = installRecordLabels(state.map, $('map'), {onSelect: id => {
       const spot = typeof id === 'string' && id.startsWith('c') ? state.condoSpots[+id.slice(1)] : state.spots[id];
       if (spot) openPoiCard([spot]);
@@ -1743,6 +1797,10 @@ function restoreFromURL() {
   state.view3d = p.get('view3d') !== '0';
   const r = openRow();
   if (r) state.province = r.province;
+  // (0.22.0) `z`: a place outside the registry, once data/gatherings.json is here
+  const z = new URLSearchParams(window.location.search).get('z') || '';
+  state.out = ''; state.outAsked = '';
+  if (!state.nb && OUT_ID.test(z)) { if (!state.gather) state.outAsked = z; else if (state.gather.outById.has(z)) { state.out = z; state.province = state.gather.outById.get(z).province; } }
 }
 
 function restoreFromHistory() {
@@ -1857,12 +1915,15 @@ async function init() {
     try { $('theme').value = localStorage.getItem(THEME_KEY) || 'auto'; } catch {}
     applyTheme();
     wireEvents();
+    // A name typed opens what it names (js/shell/finder.js; the names of this page: js/find.js).
+    state.finder = installFinder({register: FIND, context: () => ({model: state.model, outside: state.gather?.outside || [], provinceName: code => (state.provincesGeo?.features || []).filter(f => (f.id || f.properties.code) === code).flatMap(f => [f.properties.name, f.properties.nameEn])})});
     update();
     if (state.compare.length) openInsights(true, {fit: false});
     if (state.nb) openMobilePanel({frame: false});
     window.dispatchEvent(new CustomEvent('citymeter:ready'));
     startMap();
     loadRail();
+    loadGatherings();
   } catch (e) {
     window.dispatchEvent(new CustomEvent('citymeter:load-error', {detail: {message: L('โหลดข้อมูลย่านไม่สำเร็จ กรุณาลองอีกครั้ง', 'The neighbourhood data did not load; please try again'), resource: e.resource, status: e.status, phase: e.phase || 'startup', diagnostic: e.message}}));
     console.error(e);
