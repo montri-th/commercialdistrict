@@ -95,7 +95,7 @@ test('the corners print the tiles’ numbers; no url(#…); the reading without 
       });
       assert.deepEqual(corners, want, `${id} ${reach}`);
       assert.match(sec, new RegExp(`ย่านนี้เป็นแบบ “${TYPES[m.type][0].replace(/[+]/g, '\\+')}”`));
-      assert.match(sec, new RegExp(`${m.count.toLocaleString('en-US')} จาก ${m.n} ย่านเป็นแบบนี้`));
+      assert.match(sec, new RegExp(`${m.count.toLocaleString('en-US')} จาก ${m.n.toLocaleString('en-US')} ย่านเป็นแบบนี้`));
       assert.match(sec, /<title id="chr-t">ระดับของย่านนี้/, 'the picture has its words');
       assert.equal((sec.match(/data-action="select-nb"/g) || []).length, 5, 'the five nearest open their neighbourhood');
       assert.match(sec, /class="hint panel-foot provenance">.*ความเป็นย่าน รุ่น/);

@@ -27,7 +27,7 @@ const REMOVED = 'CMN-TH-33E737E0D0'; // ชุมชนซอยพหลโย�
 // 0.6.1: 74, 66, 88, 0, 0 · 0.5.0: 56, 17, 154, 1, 0); those 21 are on the page as the review's neighbourhoods
 // (0.9.1) the review's r02 drew 22 more of the screen's codes: 43 drawn by the review, 45 still without an outline (0.8.0: 21 and 67)
 // (0.10.1) the review's r16–r17 drew 3 more of the screen's codes (undrawn 45, by the review 43 in 0.10.0)
-const SCREEN = {admitted: 228, drawn: 139, review: 0, undrawn: 42, byReview: 46, heldOwner: 0, removedOwner: 1};
+const SCREEN = {admitted: 228, drawn: 139, review: 0, undrawn: 41, byGathering: 1, byReview: 46, heldOwner: 0, removedOwner: 1};
 const usedAsDrawn = () => new Set([...readJSON('amendments/outline-new-choices-2026-11-26.json').ticks.use,
   ...readJSON('amendments/outline-new-choices-2026-11-27.json').ticks.use]);
 
@@ -37,7 +37,8 @@ test('the screen\'s codes add up: drawn, waiting for the owner\'s tick, without 
   assert.equal(m.admitted, SCREEN.admitted);
   assert.deepEqual([m.drawn, m.review, m.undrawn, m.drawnByReview, m.heldOwner, m.removedOwner],
     [SCREEN.drawn, SCREEN.review, SCREEN.undrawn, SCREEN.byReview, SCREEN.heldOwner, SCREEN.removedOwner]);
-  assert.equal(m.drawn + m.review + m.undrawn + m.drawnByReview + m.heldOwner + m.removedOwner, m.admitted);
+  assert.equal(m.drawnByGathering, SCREEN.byGathering, 'พุทธมณฑลสาย 4 waited for an outline and has one along its buildings since 0.24.0');
+  assert.equal(m.drawn + m.review + m.undrawn + m.drawnByReview + m.drawnByGathering + m.heldOwner + m.removedOwner, m.admitted);
   assert.equal(model.rows.filter(r => r.kind === 'review' && r.review?.was === 'commercial').length, SCREEN.byReview);
   assert.deepEqual(m.admittedOn, ['2026-11-25', '2026-11-26']);
   assert.equal(m.outlinedOn, '2026-11-26');

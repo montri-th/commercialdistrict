@@ -758,7 +758,10 @@ def later(path, on):
         s = geo[i]
         write(f'data/places/{i}.json', text({'bkk': 'all' if bk.covers(s) else 'part' if bk.intersects(s) else 'none', 'later': True}))
     meta = load(os.path.join(ROOT, 'data', 'places', 'meta.json'))
-    meta['later'] = {'on': on, 'neighbourhoods': len(ids)}
+    # (0.24.0) a second batch before the next full round adds to the first: the packs say which already wait
+    packs = os.path.join(ROOT, 'data', 'hood')
+    waiting = {i for i in geo if os.path.exists(os.path.join(packs, f'{i}.json')) and (load(os.path.join(packs, f'{i}.json')).get('places') or {}).get('later')}
+    meta['later'] = {'on': on, 'neighbourhoods': len(waiting | set(ids))}
     write('data/places/meta.json', text(meta))
     print(f'{len(ids)} neighbourhoods marked «not yet»: run scripts/pack-hoods.py --add next')
 

@@ -17,7 +17,7 @@ const ids = hoodIds();
 const people = id => readJSON(`data/people/${id}.json`);
 
 test('every neighbourhood has a grid of 168 hours, levels 1–5 with a busiest hour, from rules it names', () => {
-  assert.equal(ids.length, 976);   // 0.23.0: 69 neighbourhoods admitted where business gathers (907 in 0.22.0); 0.10.3: r28 (855 in 0.10.2); 0.10.2: r25 (843 in 0.10.1); 0.10.1: r22 (819 in 0.10.0); 0.10.0: the review's r11 (811 in 0.9.1); 0.9.1: the review's r02 (718 in 0.8.0, 534 in 0.7.10)
+  assert.equal(ids.length, 1022);   // 0.24.0: 46 neighbourhoods along commercial streets and at places people name (976 in 0.23.0); 0.23.0: 69 neighbourhoods admitted where business gathers (907 in 0.22.0); 0.10.3: r28 (855 in 0.10.2); 0.10.2: r25 (843 in 0.10.1); 0.10.1: r22 (819 in 0.10.0); 0.10.0: the review's r11 (811 in 0.9.1); 0.9.1: the review's r02 (718 in 0.8.0, 534 in 0.7.10)
   const lines = new Set();
   for (const id of ids) {
     const dp = daypartOf(people(id));
