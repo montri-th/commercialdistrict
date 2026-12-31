@@ -2,7 +2,7 @@
 """CityMETER · Commercial District — which kinds of business gather in each neighbourhood of the registry, and where several kinds gather
 that the registry does not have: data/gatherings.json (`citymeter-gatherings/1`, DATA_METHOD.md §30).
 
-It lays the neighbourhoods of 25 kinds of business that CityMETER · Administrative Area publishes (data/market/zones/<dataset>.json, its
+It lays the neighbourhoods of 26 kinds of business that CityMETER · Administrative Area publishes (data/market/zones/<dataset>.json, its
 DATA_METHOD §28) over the outlines of this page. Nothing here changes the registry: a place it does not have is a proposal with a draft
 name, and a single centre or market is said to be one, because the registry's rules admit neither as a neighbourhood.
 
@@ -21,6 +21,8 @@ from shapely.strtree import STRtree
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = 'citymeter-gatherings/1'
+# Neighbourhoods Administrative Area publishes that are not of businesses a street is made of: sights, homes, hospitals.
+APART = {'touristdestination', 'artsedutainment', 'hospital', 'condominium', 'housingestate'}
 MEETS = 0.25        # a kind gathers in a neighbourhood when a quarter of its own neighbourhood lies in the outline, or fills a quarter of it
 OUTSIDE = 0.25      # a neighbourhood of a kind stands outside the registry when less than a quarter of it lies in any outline
 LEAST = 3           # kinds that must gather at a place the registry does not have
@@ -75,6 +77,8 @@ def km2(g):
 def zones_of(folder):
     out, kinds, likes, said, asof = [], [], {}, {}, {}
     for f in sorted(Path(folder).glob('*.json')):
+        if f.stem == 'index' or f.stem in APART:
+            continue
         p = read(f)
         name = p['dataset']
         kinds.append(name)

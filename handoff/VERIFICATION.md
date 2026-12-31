@@ -1,5 +1,7 @@
 # CityMETER Commercial District — verification
 
+**Release 0.23.1 (2026-12-31, cache tag `20261231-r7`):** citymeter-shell 0.13.0. Optical Shops joins the kinds of business that are read together: 26 kinds, 141 neighbourhoods gain it. This demo's own tests pass.
+
 **Release 0.23.0 (2026-12-31, cache tag `20261231-r5`):** citymeter-shell 0.12.0: how much the page is used is counted in totals, without knowing who; a line under the answer says what is counted and turns it off. 69 neighbourhoods where business gathers join the registry and the page, with a draft outline along their buildings and the figures of the others; 18 datasets say «not counted yet» for them until the next round. This demo's own tests pass.
 
 The earlier 907 against the release before: people files, packs, weeks, roads and nearby evidence equal in every one; the profile and the character counted again and equal; ranks and highlights worked out again among 976. The 69: every one holds three kinds of business or more, has a province, a district and a subdistrict, and every outline holds its reference point. Six hundred evidence cards of the earlier 907 changed with the size of the comparison and with company and road-access figures of today.
