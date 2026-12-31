@@ -16,7 +16,10 @@ const words = {title: {th: 'สถานที่ในย่านนี้เ�
 test('the meta names every series, its source and the neighbourhood outline', () => {
   assert.ok(validPlacesMeta(meta));
   assert.equal(meta.target, 'neighbourhood');
-  assert.equal(meta.scopes, ids.length);
+  // (0.23.0) a neighbourhood admitted between two rounds says «not yet»: its histories come with everyone's
+  assert.equal(meta.scopes + (meta.later?.neighbourhoods || 0), ids.length);
+  assert.equal([...entries.values()].filter(e => e.later).length, meta.later?.neighbourhoods || 0);
+  assert.ok([...entries.values()].filter(e => e.later).every(e => !placeViewsOf(e).length && !e.health), 'and shows no figure');
   for (const s of meta.sources) assert.match(s.sha256, /^[0-9a-f]{64}$/);
   assert.ok(!JSON.stringify(meta).match(/docs\.google\.com|drive\.google\.com|landometer\.com\/api/), 'no private or production address');
 });

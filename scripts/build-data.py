@@ -14,10 +14,9 @@ Read only. Inputs:
             edit); the display copy is simplified with shared edges kept.
   lodging   (0.2.0) the bundle's current lodging review (lodging-held78-recovery-2026-11-18): decision-ledger.json (268
             proposals screened from 30,730 lodging records by walking 400/800 m, model only) and boundaries/current-
-            all268-review-drafts.geojson (130 review drafts). Owner 2026-11-18, VERBATIM: “2 และ update เป็นย่านในทะเบียน”:
+            all268-review-drafts.geojson (130 review drafts). Owner 2026-11-18: option 2 and inclusion as registered neighbourhoods:
             the 79 new lodging areas are neighbourhoods of this demo — the 37 with a review draft are drawn and counted
-            like the registry's outlines, the 42 without one are searchable only. (0.2.1) Owner 2026-11-18, VERBATIM:
-            “update เป็นย่านในทะเบียน”, then “ทั้ง 79”: the registry admitted all 79 as central codes the same day
+            like the registry's outlines, the 42 without one are searchable only. (0.2.1) At the owner's request, 2026-11-18, the registry admitted all 79 as central codes the same day
             (tab ชื่อกลาง, code CMN-TH-<the proposal's hex> for LP-NEW-<hex>; --admitted is the read-back of those rows,
             checked by SHA-256 against the sheet); the 37 drafts stay draft outlines, the 42 are held codes. The review's
             walking figures are published per neighbourhood (status, lodging reached, reported rooms/units, services
@@ -101,25 +100,23 @@ ITEM_KIND = {
 }
 
 # (0.8.0) The registry's research datasets that have no demo web yet, and public parks from OpenStreetMap — owner
-# 2026-11-28 20:12, VERBATIM: “… ให้ข้อมูลทั้ง 44 ชุดที่เชื่อมต่อกับ registry นำมาใช้อธิบาย locale insight ของแต่ละย่าน
-# ได้มากที่สุด แม้เป็น dataset ที่ยังไม่ได้สร้าง demo web ครับ … ขอให้ leverage ข้อมูลที่เรามีให้เต็มที่”. Their points come from
+# 2026-11-28 20:12: use all 44 linked datasets as fully as possible for neighbourhood insights, including those without demos. Their points come from
 # scripts/build-registry-points.py (each master by its own count rule), scripts/build-parks.py (ไร่ of park ground,
 # 40 m squares) and scripts/build-worship.py (places of worship of OpenStreetMap: the temple register has no point yet;
-# owner 21:21 “ได้” on downloading its tab) and stay outside the repository: the masters' rights gate keeps their geometry from being redistributed,
+# owner 21:21 approval to download the temple register on downloading its tab) and stay outside the repository: the masters' rights gate keeps their geometry from being redistributed,
 # so these datasets are counted (inside, kinds, coverage, ranks, highlights, pairs) but never written to the records
 # shards; data/around.json reads their inside membership from the private file --members-out (DATA_METHOD.md §20).
 AGGREGATE = ['park', 'bank', 'optical', 'salon', 'nail', 'pet', 'car', 'services', 'furniture', 'gold', 'apparel', 'beauty',
              'sport', 'hobby', 'clinic', 'massage', 'playground', 'arts', 'cinema', 'temple']
 
-# Condominium display points (0.1.3, owner 2026-11-16 “ควรแสดงจุด Condominium ด้วย … เอา condo จาก dataset ใน registry
-# ไง”): the registry's condominium dataset (group Land), tab 07_PRODUCTION of its research master. Only the points the
+# Condominium display points (0.1.3, owner 2026-11-16 show condominium points from the dataset listed in the registry): the registry's condominium dataset (group Land), tab 07_PRODUCTION of its research master. Only the points the
 # source marks as observed in the production map and whose search area is not held for a conflict are drawn; held,
 # duplicate and pointless rows are counted in the report and never drawn. Never counted in a neighbourhood.
 CONDO_SHOWN = 'observed_in_provider_tile_not_independent_site_confirmation'
 CONDO_CELL = 0.1  # degrees: the map loads the cells in view
 
 # Lodging screen of the registry (0.2.0): status codes of its ledger → short codes, in reading order. Thai labels come
-# from the ledger itself (VERBATIM); the English ones are this demo's rendering.
+# from the ledger itself, unchanged; the English ones are this demo's rendering.
 LODGING_STATUS = {'A_compact5_and_services400': 'A', 'B_compact3_and_services400': 'B', 'C_extended800_and_services': 'C',
                   'H_lodging_access_evidence': 'HL', 'H_support_access_evidence': 'HS', 'H_unknown_origin': 'HO'}
 LODGING_STATUS_ORDER = ['A', 'B', 'C', 'HS', 'HL', 'HO']
@@ -506,8 +503,7 @@ def share_rank(items, key):
 
 
 # --------------------------------------------------------------------------------------------------------------- build
-# (0.8.0) The registry's national review of 2026-11-28 (owner 2026-11-28 19:36, VERBATIM: “ใช้ข้อมูลที่ปรับปรุงมาเพิ่ม by
-# ChatGPT ใน sheet”): national-commercial-district-review.geojson of CityMETER-commercial-district-173-boundaries.zip, the
+# (0.8.0) The registry's national review of 2026-11-28 (owner 2026-11-28 19:36: use the updated records ChatGPT added to the sheet): national-commercial-district-review.geojson of CityMETER-commercial-district-173-boundaries.zip, the
 # registry's folder in Drive (one feature per principal code: 828 outlines it checked, 173 it holds for the owner's
 # review). Its states, and the gates it puts on its own outlines, decide what this demo draws and counts:
 REVIEW_SERVED_STATES = {'published_draft': 'base', 'qa_outline_accepted': 'outline', 'qa_site_outline_accepted': 'site',
@@ -874,7 +870,7 @@ def assemble_bundle(a, prov, dopa, province_of):
     # ----- lodging review (0.2.0): the 268 proposals of the registry's lodging screen. The 79 new areas (LP-NEW) become
     # neighbourhoods of this demo (owner 2026-11-18); those with a review draft are appended after the registry's
     # outlines (none overlaps them: measured 0), the others are searchable. (0.2.1) The registry admitted all 79 as
-    # central codes on 2026-11-18 (owner: “ทั้ง 79”): CMN-TH-<hex> replaces LP-NEW-<hex>, the old ids stay as aliases.
+    # central codes on 2026-11-18 (owner: include all 79): CMN-TH-<hex> replaces LP-NEW-<hex>, the old ids stay as aliases.
     lodging, lod_pending, lod_meta = {}, [], None
     admit, admitted_sha = {}, ''
     if a.admitted:
@@ -960,8 +956,8 @@ def assemble_bundle(a, prov, dopa, province_of):
     if deferred:
         sys.exit(f"{deferred[0]['properties']['canonical_id']}: no outline of that code to amend (a lodging draft's needs --lodging)")
     # ----- (0.5.0) the registry's commercial screen: the codes it admitted on 2026-11-25 and 26 (tab ชื่อกลาง, name source
-    # SCREEN_NAME_SOURCE; owner 2026-11-25 01:04 “ใช้ 3 กองเลย …”), with the outlines the owner's rule drew from each code's
-    # reference point (owner 2026-11-26 06:09 “ลุยตามพี่แนะนำเลยครับทุกข้อ”; scripts/rule-outlines.py new). An outline the rule
+    # SCREEN_NAME_SOURCE; owner 2026-11-25 01:04 use all 3 groups), with the outlines the owner's rule drew from each code's
+    # reference point (owner 2026-11-26 06:09 proceed with all four recommended steps; scripts/rule-outlines.py new). An outline the rule
     # drew within 1 km of its seed is a neighbourhood of this demo (kind 'screen', drawn dotted, counted like the others);
     # a code with no outline yet (no buildings reached, a city's fabric, waiting for the owner's tick or his word) is
     # searchable only, like the registry's held codes.

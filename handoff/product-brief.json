@@ -3,7 +3,7 @@
   "schemaVersion": "1.5.0",
   "documentType": "product-brief",
   "productId": "citymeter-commercialdistrict",
-  "productVersion": "0.22.0",
+  "productVersion": "0.23.0",
   "updatedOn": "2026-12-31",
   "datasetCheckedOn": "2026-11-16",
   "language": "th",
@@ -72,7 +72,7 @@
   "buildingJoinContract": {
     "buildings": "OpenStreetMap or CityMETER Building V4 per data/building-units/ (js/massing.js)",
     "points": "none: neighbourhood records are never joined to buildings",
-    "rule": "the open neighbourhood's outline only is the focus (0.1.4; owner 2026-11-16 23:28 ICT, VERBATIM: “กับอาคาร 3d ที่ขึ้นรอบๆผมว่ามันแปลกๆ”): no square of surroundings and no camera square; the camera's cell (js/regions.js#cameraSquare) only adds an anchor of the quiet fade",
+    "rule": "the open neighbourhood's outline only is the focus (0.1.4; owner 2026-11-16 23:28 ICT: surrounding 3D buildings look odd): no square of surroundings and no camera square; the camera's cell (js/regions.js#cameraSquare) only adds an anchor of the quiet fade",
     "click": "buildings are not click targets in this product",
     "neverChanges": "building ids and slots of data/building-units/ (copied unchanged from montri-th/university)"
   },
@@ -166,7 +166,7 @@
     "states": "ranked · few · starred · edge · zero · out (js/levels.js#CELL_KINDS), each with a mark that is not colour"
   },
   "delivery": {
-    "cacheTag": "?v=20261231-r1",
+    "cacheTag": "?v=20261231-r5",
     "shell": "citymeter-shell 0.7.4 (shared trend renderer)"
   }
 }

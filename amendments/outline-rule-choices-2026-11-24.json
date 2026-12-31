@@ -23,34 +23,34 @@
  "owner": [
   {
    "when": "2026-11-24 13:00 ICT",
-   "verbatim": [
-    "เลือกใช้แบบ B โดยมี A เป็นขอบนอกสุดอีกชั้นนึงกั้นไว้ไม่ให้เกิน ยกเว้นถ้ามีกรณีพิเศษให้มาถาม",
-    "ดูย่านอื่นๆทั่วประเทศด้วย ว่าสามารถ apply หลักเดียวกันได้มั้ย ติดตรงไหนให้มาถาม"
+   "gist": [
+    "เลือก B ให้ A กั้นขอบนอก ขอความเห็นก่อนยกเว้น",
+    "test the same rule nationwide and ask about obstacles"
    ]
   },
   {
    "when": "2026-11-24 14:47–15:11 ICT",
    "note": "options written by Claude after the nationwide drawing, chosen by the owner",
    "chose": {
-    "the 45 that reach beyond 1 km": "ให้ผมติ๊กรายย่าน (แนะนำ)",
+    "the 45 that reach beyond 1 km": "let the owner decide individually on the 45 neighbourhoods",
     "the 57 of a city’s continuous fabric": "คงขอบทะเบียนเดิม (แนะนำ)",
     "arms along roads and valleys": "คงแขนไว้ตามหลัก (แนะนำ)"
    }
   },
   {
    "when": "2026-11-24 17:00 ICT",
-   "verbatim": [
-    "ผม update ใน google sheet ให้แล้วพร้อม หมายเหตุ พี่ช่วยศึกษาแล้วมาบอกหน่อยว่าจะปรับยังไงดี"
+   "gist": [
+    "review the updated sheet and notes, then recommend changes"
    ],
    "sheet": "column พี่ตัดสิน: ใช้หลักใหม่ 386 rows, คงขอบเดิม 2, ดูอีกที 7; column หมายเหตุ on the 7 to look at again",
    "notes": {
-    "CMN-TH-09D690F14D": "ขอบเขตใหม่ที่ได้ ได้มาแต่ขอบเขตนิคมอุตสาหกรรม ไม่ใช่ย่านการค้า อยากให้ทบทวนดีๆอีกครั้ง",
-    "CMN-TH-EB2C8E2A3B": "ขอบเขตใหม่ที่ได้ ได้มาแต่ขอบเขตนิคมอุตสาหกรรม ไม่ใช่ย่านการค้า อยากให้ทบทวนดีๆอีกครั้ง",
-    "CMN-TH-6BC59AC5DC": "ควร focus กับ ซอยแบริ่ง จนถึงสถานี BTS แบริ่ง ไม่ข้ามไปลาซาล ไม่ข้ามถนนสุขุมวิทไปทางตะวันออก ไม่ข้ามถนนศรีนครินทร์ไปทางตะวันตก",
-    "CMN-TH-90577B97B3": "ทิศตะวันตกไม่เกินถนนพิทักษ์สันติราษฎร์",
-    "CMN-TH-D9F7AE6095": "ทิศเหนือไม่ควรเหนือกว่าถนนที่ผ่านเส้นหอนาฬิกาเก่า ตะวันออกไม่เกินถนนพหลโยธิน ตะวันตกไม่เกินถนนสนามบิน ใต้ไม่เกินถนนสถานพยาบาล ถนนสันคอกช้าง",
-    "CMN-TH-C5F715F44C": "ตะวันตกไม่เกินโรงพยาบาลปาย ทิศใต้ไม่เกินตลาดสดปาย",
-    "CMN-TH-DA16B18689": "ขยาย strip ตามแนวหาดบ่อผุดตลอดแนว ด้านทิศใต้ไม่เกินบ่อผุด food market"
+    "CMN-TH-09D690F14D": "the new outline caught the industrial estate and not the trading area; draw it again",
+    "CMN-TH-EB2C8E2A3B": "the new outline caught the industrial estate and not the trading area; draw it again",
+    "CMN-TH-6BC59AC5DC": "Soi Bearing up to Bearing station; La Salle, the far side of Sukhumvit and the far side of Srinakarin stay outside",
+    "CMN-TH-90577B97B3": "the western edge stops at Phithak Santirat Road",
+    "CMN-TH-D9F7AE6095": "bounded by the road of the old clock tower in the north, Phahonyothin in the east, Sanambin in the west, and Satharn Phayabarn and San Khok Chang in the south",
+    "CMN-TH-C5F715F44C": "the western edge stops at Pai Hospital, the southern at Pai fresh market",
+    "CMN-TH-DA16B18689": "the strip runs the whole length of Bophut beach; the southern edge stops at Bophut Food Market"
    },
    "conflict": {
     "CMN-TH-A80D6353DE": "the sheet says ใช้หลักใหม่ (taking a share of ห้าแยกลาดพร้าว–พหลโยธิน's drawing, 185 → 272 rai); at 15:00 he kept the registry outline for the 57 whose drawing runs on. Asked at 17:30; it keeps the registry outline until he answers."
@@ -58,9 +58,9 @@
   },
   {
    "when": "2026-11-24 17:43 ICT",
-   "verbatim": [
-    "มุกดาหาร ทิศตะวันตกใช้ ไม่เกินโรงเรียนมุกดาลัยแทน",
-    "ย่านที่เหลือตามที่พี่เสนอได้เลย"
+   "gist": [
+    "limit Mukdahan’s western extent to Mukdalai School",
+    "approved the proposed treatment for the remaining neighbourhoods"
    ],
    "read": "the 7 noted places as drawn again with his limits (pictures outline-rule-owner-notes-adjusted and -round2), Bo Phut with the strip along the whole beach that was proposed, ลาดพร้าว taking its share (272 rai) as ticked in the sheet"
   },
@@ -68,7 +68,7 @@
    "when": "2026-11-24 18:1x ICT",
    "note": "two questions written by Claude after the round-two picture, answered by the owner",
    "chose": {
-    "the industrial land use rule (light ground: OSM landuse=industrial) for every place": "ใช้ทั้งประเทศ ฉลองกรุงคงขอบเดิม (แนะนำ)",
+    "the industrial land use rule (light ground: OSM landuse=industrial) for every place": "apply the industrial land rule nationwide; preserve Chalong Krung’s existing boundary",
     "จอมเทียน, whose first drawing came from incompletely loaded tiles": "100 เมตรเหนือถนนเทพประสิทธิ์"
    }
   }

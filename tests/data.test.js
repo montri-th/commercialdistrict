@@ -21,7 +21,11 @@ test('one row per outline: the registry\'s 358 closed outlines, the 37 lodging a
   // (0.8.0) the 184 outlines the registry's commercial outline review (round 4) delivered beyond 0.7.10's 534
   assert.equal(t.reviewDrawn, 373);   // 0.10.3: r28 — 44 of the 66 admitted proposals, 4 new codes of PR #69 with สามยอด, 4 new codes of the cases (52 more) (321 in 0.10.2); 0.10.2: r25 — 12 held codes drawn along their trading streets (r24–r25) (309 in 0.10.1); 0.10.1: r22 — 24 held codes drawn (285 in 0.10.0); 0.10.0: the review's r11 — 8 new codes for the owner's areas and 2 held codes drawn, less 2 merged into new ones (277 in 0.9.1); 0.9.1: the review's r02 drew 93 more (184 in 0.8.0)
   assert.equal(model.rows.filter(r => r.kind === 'review').length, t.reviewDrawn);
-  assert.equal(t.outlined, t.closed + t.lodgingDrawn + t.screenDrawn + t.reviewDrawn);
+  // (0.23.0) the 69 places outside every outline where three kinds of business or more gather, admitted on 31 Dec 2026
+  assert.equal(t.gatheringDrawn, 69);
+  assert.equal(t.gatheringOpened, 5, 'codes the registry held without an outline');
+  assert.equal(model.rows.filter(r => r.kind === 'gathering').length, t.gatheringDrawn);
+  assert.equal(t.outlined, t.closed + t.lodgingDrawn + t.screenDrawn + t.reviewDrawn + t.gatheringDrawn);
   assert.equal(model.rows.filter(r => r.kind === 'registry').length, t.closed);
   assert.equal(model.rows.filter(r => r.kind === 'lodging').length, t.lodgingDrawn);
   assert.equal(model.rows.filter(r => r.kind === 'screen').length, t.screenDrawn);
@@ -51,6 +55,12 @@ test('a dataset that has no located record in a province is out of scope there (
     assert.ok(ds.located <= ds.records, ds.id);
     for (const r of model.rows) {
       const covered = (ds.byProvince?.[r.province] || 0) > 0;
+      // (0.23.0) a neighbourhood admitted between two rounds names the datasets it is not counted for yet
+      if (r.later?.includes(ds.id)) {
+        assert.ok(ds.aggregate && !(ds.id in r.c), `${ds.id} in ${r.id}`);
+        assert.deepEqual(cell(r, ds), {state: 'out_of_scope', later: true});
+        continue;
+      }
       assert.equal(ds.id in r.c, covered, `${ds.id} in ${r.id}`);
       const c = cell(r, ds);
       assert.equal(c.state, !covered ? 'out_of_scope' : r.c[ds.id] ? 'measured' : 'measured_zero');
@@ -127,11 +137,11 @@ test('metadata names the registry read, its export and the bundle by SHA-256, an
   // (0.2.1) every code of the registry: closed outlines, the admitted lodging areas with a draft outline, held codes
   // (the registry's 2 and the 42 admitted lodging areas without an outline) and collection names; (0.5.0) the commercial
   // screen's outlines, its codes without one (held) and the one held until the owner decides (not on the page); (0.7.8)
-  // the one he took off the screen (“ไม่นับเป็นย่านการค้า ลบทิ้ง”): still a code of the registry, not on the page
+  // the one he took off the screen (remove it because it does not qualify as a commercial district): still a code of the registry, not on the page
   // (0.8.0) and the outlines of the registry's review: every principal code drawn or held, its collection names, the one removed
-  assert.equal(m.totals.closed + m.totals.lodgingDrawn + m.totals.screenDrawn + m.totals.reviewDrawn + m.totals.held + m.totals.collections + m.totals.screenHeld + m.totals.screenRemoved, m.totals.codes);
-  assert.equal(m.totals.codes, 1100);   // 0.10.3: 73 principal codes the registry admitted on 29 Nov (66 proposals, 3 cases, 4 of PR #69); CE16AB755E merged and 3E5C526AF0 principal again (1027 in 0.10.2); 0.10.1: 9 principal codes the registry admitted after the review was cut (1,018 in 0.10.0); 0.10.0: 8 new codes for the owner's areas, 1,007 principal (2 merged into new ones, now aliases: 71), 10 collection names, 1 removed; 0.8.0: 1,001 principal codes, 10 collection names, 1 removed (677 in 0.7.8)
-  assert.equal(m.totals.principal, 1089); // 0.10.3: the 73 codes the registry admitted on 29 Nov (66 proposals, 3 cases, 4 of PR #69) (1016 in 0.10.2); 0.10.2: the same codes; the 9 of 0.10.1 now in the review (r23), held by it, none unreviewed; 0.10.1: the 9 unreviewed, held as names (1,007 in 0.10.0); 0.10.0: 8 new codes, 2 merged into them (1,001 in 0.8.0–0.9.1)
+  assert.equal(m.totals.closed + m.totals.lodgingDrawn + m.totals.screenDrawn + m.totals.reviewDrawn + m.totals.gatheringDrawn + m.totals.held + m.totals.collections + m.totals.screenHeld + m.totals.screenRemoved, m.totals.codes);
+  assert.equal(m.totals.codes, 1164);   // 0.23.0: 64 new codes where business gathers, 5 held ones opened (1,100 in 0.22.0); 0.10.3: 73 principal codes the registry admitted on 29 Nov (66 proposals, 3 cases, 4 of PR #69); CE16AB755E merged and 3E5C526AF0 principal again (1027 in 0.10.2); 0.10.1: 9 principal codes the registry admitted after the review was cut (1,018 in 0.10.0); 0.10.0: 8 new codes for the owner's areas, 1,007 principal (2 merged into new ones, now aliases: 71), 10 collection names, 1 removed; 0.8.0: 1,001 principal codes, 10 collection names, 1 removed (677 in 0.7.8)
+  assert.equal(m.totals.principal, 1153); // 0.23.0: the same 64 (1,089 in 0.22.0); 0.10.3: the 73 codes the registry admitted on 29 Nov (66 proposals, 3 cases, 4 of PR #69) (1016 in 0.10.2); 0.10.2: the same codes; the 9 of 0.10.1 now in the review (r23), held by it, none unreviewed; 0.10.1: the 9 unreviewed, held as names (1,007 in 0.10.0); 0.10.0: 8 new codes, 2 merged into them (1,001 in 0.8.0–0.9.1)
   assert.equal(m.totals.admitted, 79);
   assert.equal(m.registry.admitted.codes, 79);
   assert.equal(m.registry.admitted.on, '2026-11-18');
@@ -181,7 +191,7 @@ test('0.10.3: PR #69 in full — every code in its own outline, the old links an
   const {model} = load();
   const row = id => model.byId.get(model.canonicalId(id));
   const raiOf = id => Number(row(id).areaM2) / 1600;
-  // «สำหรับ CMN-TH-0011 ลิงก์เดิมต้องเปิด «ช่องนนทรี» ประมาณ 331 ไร่ ส่วน «สาทร» ต้องเปิดเป็นย่านแยกด้วยรหัสทะเบียนของตัวเอง»
+  // retain CMN-TH-0011 links to Chong Nonsi (~331 rai), assigning Sathon a separate registry code
   assert.equal(row('CMN-TH-0011').name, 'ช่องนนทรี');
   assert.ok(Math.abs(raiOf('CMN-TH-0011') - 331) < 1, `${raiOf('CMN-TH-0011')} ไร่`);
   assert.equal(row('CMN-TH-36E117BB01').name, 'สาทร');

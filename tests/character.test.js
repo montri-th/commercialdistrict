@@ -1,6 +1,5 @@
 /**
- * «ความเป็นย่าน» (0.7.10; owner 2026-11-27 18:05, VERBATIM: “และ x-y plot แสดงความเป็นย่าน แต่รอบนี้ควรเป็น น่าอยู่ น่าเที่ยว
- * น่าค้าขาย ทำยังไงดีมี 3 แกน”; he chose «คนอยู่ · ผู้มาเยือน · ศูนย์และตลาด (แนะนำ)», D-V11, and «สามเหลี่ยมระดับ (แนะนำ)»,
+ * «ความเป็นย่าน» (0.7.10; owner 2026-11-27 18:05: ขอวิธีปรับกราฟ XY ให้สื่อ 3 แกน ทั้งความน่าอยู่ ความน่าเที่ยว และความน่าค้าขาย; he chose use residents, visitors, and centres and markets, D-V11, and use a tiered triangle,
  * D-V12). data/character.json is the tiles' own levels of every neighbourhood; the corners print what the tiles print; the
  * triangle refers to nothing by url(#…).
  */

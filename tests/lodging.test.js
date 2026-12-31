@@ -1,6 +1,6 @@
 /**
  * 0.2.0 — the registry of 2026-11-17 (358 closed outlines) and its lodging screen (268 proposals, model only). Owner
- * 2026-11-18, VERBATIM: “2 และ update เป็นย่านในทะเบียน”: the 79 new lodging areas are neighbourhoods of this demo (37 drawn
+ * 2026-11-18: option 2 and inclusion as registered neighbourhoods: the 79 new lodging areas are neighbourhoods of this demo (37 drawn
  * with their review draft, 42 searchable). Their walking figures are published; origins, evidence, links, reviewers and
  * field questions are not.
  */
@@ -24,7 +24,7 @@ test('the lodging screen: 268 proposals, 193 supported, 75 held; its 79 new area
   assert.equal(lm.onRegistry + lm.newAreas, lm.proposals);
   assert.equal(lm.newAreas, 79);
   assert.equal(lm.newAreasDrawn, 37);
-  // (0.2.1) owner 2026-11-18 “ทั้ง 79”: every new area is a central code now, its 0.2.0 id an alias of it
+  // (0.2.1) owner 2026-11-18 include all 79: every new area is a central code now, its 0.2.0 id an alias of it
   assert.equal(lm.admitted, 79);
   assert.equal(lm.admittedOn, '2026-11-18');
   assert.equal(Object.keys(lm.aliases).length, 79);
@@ -74,9 +74,10 @@ test('the kind filter: registry, lodging, screen, added; pending names follow it
   const {model} = load();
   assert.equal(scopeRows(model, {kind: 'registry'}).length, 358);
   assert.equal(scopeRows(model, {kind: 'lodging'}).length, 37);
-  assert.equal(scopeRows(model, {kind: 'added'}).length, 564);   // 15 + 37 + 139 + the review's 373 (0.10.2: 512 with its 321 · 0.10.1: 500 with its 309 · 0.10.0: 476 with its 285 · 0.9.1: 468 with its 277 · 0.8.0: 375 with its 184 · 0.7.10: 191 · 0.6.1: 126)
+  assert.equal(scopeRows(model, {kind: 'gathering'}).length, 69);   // 0.23.0: 69 neighbourhoods admitted where business gathers
+  assert.equal(scopeRows(model, {kind: 'added'}).length, 633);   // 0.23.0: the 69 as well (564 in 0.22.0) = 15 + 37 + 139 + the review's 373 (0.10.2: 512 with its 321 · 0.10.1: 500 with its 309 · 0.10.0: 476 with its 285 · 0.9.1: 468 with its 277 · 0.8.0: 375 with its 184 · 0.7.10: 191 · 0.6.1: 126)
   assert.equal(scopeRows(model, {kind: 'review'}).length, 373);   // 0.10.3: r28 (321 in 0.10.2); 0.10.2: r25 (309 in 0.10.1); 0.10.1: r22 (285 in 0.10.0); 0.10.0: r11 (277 in 0.9.1's r02, 184 in 0.8.0)
-  assert.equal(scopeRows(model).length, 907);   // 0.10.3: r28 (855 in 0.10.2); 0.10.2: r25 (843 in 0.10.1); 0.10.1 (819 in 0.10.0 · 811 in 0.9.1 · 718 in 0.8.0 · 0.7.10: 534 · 0.6.1: 469)
+  assert.equal(scopeRows(model).length, 976);   // 0.23.0 (907 in 0.22.0); 0.10.3: r28 (855 in 0.10.2); 0.10.2: r25 (843 in 0.10.1); 0.10.1 (819 in 0.10.0 · 811 in 0.9.1 · 718 in 0.8.0 · 0.7.10: 534 · 0.6.1: 469)
   assert.ok(model.rows.every(r => kindMatch(r, '')));
   const lp = model.pending.find(p => p.screen === 'lodging');
   assert.deepEqual(scopePending(model, {search: lp.name, kind: 'registry'}).filter(p => p.id === lp.id), []);
@@ -115,7 +116,9 @@ test('an admitted lodging area says so where its outline is described', () => {
 test('the national overview names what is new and offers the filter', () => {
   const {model} = load();
   const html = renderOverview(buildOverview(model, {rows: model.rows}), model, {ctx: ctx(model)});
-  assert.match(html, /ย่านใหม่ในข้อมูลรุ่นนี้/);
+  assert.match(html, /ย่านที่เพิ่มเข้ามา/);
+  assert.match(html, /ย่านที่ธุรกิจเกาะกลุ่ม รับเข้าทะเบียน 69 ย่าน/);
+  assert.match(html, /data-action="set-kind" data-value="gathering"/);
   assert.match(html, /ขอบปิดใหม่ในทะเบียน 15 ย่าน/);
   assert.match(html, /ย่านที่พักรับเข้าทะเบียน 37 ย่าน/);
   assert.match(html, /รับเป็นรหัสกลาง 18 พ\.ย\. 2569/);

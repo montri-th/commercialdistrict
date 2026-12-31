@@ -44,4 +44,4 @@
 | เอกสาร | SHA-256 |
 |---|---|
 | Landometer-Design-System-v0.9.7.md (standalone-0.9.7-r1 · v0.9.7-owner.1 · color-srgb-10) | `d3085cbc0a50195f1cbf0c77b1d77c0d19b84364daf2948eb367348d65432d96` |
-| ข้อเสนอ 02-CityMETER__commercialdistrict-neighbourhood-locale-insight-proposal__v1__2026-11-25.md (ภาคผนวก C = `plan.json`) | `plan.json` `d5d37c7c3cbea3ddefb72f14e27cd989fe758f7a2e83ac2fa33de62a51f54f94` |
+| ข้อเสนอ 02-CityMETER__commercialdistrict-neighbourhood-locale-insight-proposal__v1__2026-11-25.md (ภาคผนวก C = `plan.json`) | `plan.json` `02d584aff1dd789c92bb96765610ae215dfef29b83cbccbef75c50a0b23b5ac9` |

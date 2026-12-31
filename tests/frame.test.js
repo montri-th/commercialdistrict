@@ -1,5 +1,5 @@
 /**
- * Framing a chosen neighbourhood (0.2.3; owner 2026-11-18 15:43, VERBATIM: “เวลาเลือกย่านควรต้อง zoom to fit ในแผนที่ด้วย”).
+ * Framing a chosen neighbourhood (0.2.3; owner 2026-11-18 15:43: fit the map to the selected neighbourhood).
  * The fit itself runs in a browser (js/shell/camera.js#fitBuilding); measured on the real map with the stubbed
  * basemap (handoff/VERIFICATION.md 0.2.3): every outline inside the free map, 73–78 % of it for every outline over
  * 200 m, desktop and 393 px, 3D and plan.

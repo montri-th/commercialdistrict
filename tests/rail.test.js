@@ -1,7 +1,6 @@
 /**
  * Rail context of the map (0.2.3): data/rail.json as Transit publishes it, drawn quiet and never counted.
- * Owner 2026-11-18 15:32, VERBATIM: “ในแผนที่อยากให้แสดง สถานีและแนวเส้นทางระบบรางเพิ่มเติม เพื่อให้เห็น context และการเชื่อมโยง
- * รอบๆและระหว่างแต่ละย่านการค้า ใน visual อาจจะให้ quiet กว่าตัวย่านการค้าเล็กน้อย”.
+ * Owner 2026-11-18 15:32: map rail stations and routes around and between commercial districts to show connections; keep them slightly less prominent than districts.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -155,7 +154,7 @@ test('drawn quiet: one neutral ink, no identity or series colour, no opacity; li
   for (const id of HIDDEN_BASEMAP) assert.equal(map.getLayoutProperty(id, 'visibility'), 'visible', id);
 });
 
-test('0.2.4 legible (owner 17:05 “ระบบรางเงียบไปนิดครับ แทบมองไม่เห็น ปรับหน่อย”): the darker neutral ink, wider lines and dots, still under the outlines', () => {
+test('0.2.4 legible (owner 17:05 make barely visible rail lines easier to see): the darker neutral ink, wider lines and dots, still under the outlines', () => {
   const map = fakeMap();
   installRailLayers(map, decodeRail(rail), {beforeGround: 'massing-city', beforeLabels: 'water-name'});
   const paint = id => map.getLayer(id).paint;

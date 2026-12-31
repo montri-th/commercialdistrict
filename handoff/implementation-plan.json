@@ -3,7 +3,7 @@
   "schemaVersion": "1.5.0",
   "documentType": "implementation-plan",
   "productId": "citymeter-commercialdistrict",
-  "productVersion": "0.22.0",
+  "productVersion": "0.23.0",
   "updatedOn": "2026-12-31",
   "language": "en",
   "architecture": {
@@ -69,7 +69,7 @@
     "done041": ["D-11 centre pins on top, piles across datasets, centres named in the all view", "D-10 the 400/800 m named «ขอบเดินถึง»"],
     "next": ["NL-03", "NL-08", "NL-09", "NL-10", "NL-11", "NL-12", "NL-13", "NL-14", "NL-15"],
     "amendments": {
-      "by": "owner 2026-11-25 23:01 “ทำตามที่พี่เสนอเลยครับ” (D-10, handoff/around/decisions.json)",
+      "by": "owner 2026-11-25 23:01 proceed as proposed (D-10, handoff/around/decisions.json)",
       "NL-08": "residents (modelled, variant A) inside the outline and within the service area 1, 3 and 5 km from its edge — not the 400/800 m edge",
       "NL-09": "office workers (modelled range) inside the outline and within the service area 1, 3 and 5 km from its edge",
       "NL-11": "the panel «คนในย่าน» in three groups — คนอยู่อาศัย · คนเดินทางเข้ามา (ทำงานและเรียน) · คนมาเยือน — each with its people figures (registry or model, labelled), what draws the group, and its level against the release's neighbourhoods; never one total across groups or datasets (INV-01)",
@@ -83,7 +83,7 @@
   ],
   "v07": {
     "title": "น่าอยู่ · น่าเที่ยว · น่าค้าขาย ด้วยปริมาณคน แผนที่วงกลม และระยะตามทางจริง",
-    "owner": "2026-11-26 14:03 (D-V6b, the request), 14:13, 14:31–14:40 (D-12 … D-15); VERBATIM in handoff/visual/decisions.json and handoff/around/decisions.json",
+    "owner": "2026-11-26 14:03 (D-V6b, the request), 14:13, 14:31–14:40 (D-12 … D-15); in short in handoff/visual/decisions.json and handoff/around/decisions.json",
     "staging": {
       "0.7.0": "done 2026-11-26: V7-01 … V7-06 (distances straight line from the edge, said on the page); residents inside the outlines and within 400 m · 800 m · 1 km (the first part of V7-07)",
       "0.7.1": "done 2026-11-26: V7-11 (D-17, owner 17:51) roads, rail, water and the sea on the round maps from the Shopping Center page's OpenStreetMap file, which is now in hand (same SHA-256)",
@@ -268,11 +268,11 @@
           "js/people.js",
           "tests/crossing.test.js"
         ],
-        "status": "done 2026-11-27 (0.7.5): the Shopping Center page's D70 rule (its DATA_METHOD §32) from the same file (thailand-261124.osm.pbf, the same SHA-256, outside the repository) — on the neighbourhood's bank straight, across a barrier river through the nearest crossing; 400/800 m too (owner 2026-11-27 06:51, VERBATIM “คิดด้วย”, D-13); ferries as that page counts them (D-18); after the owner's 07:09 words on ปุณณวิถี and Bang Krachao. The rule, not a route along every road: expressways, rail and canals are not barriers (DATA_METHOD.md §17)",
+        "status": "done 2026-11-27 (0.7.5): the Shopping Center page's D70 rule (its DATA_METHOD §32) from the same file (thailand-261124.osm.pbf, the same SHA-256, outside the repository) — on the neighbourhood's bank straight, across a barrier river through the nearest crossing; 400/800 m too (owner 2026-11-27 06:51 account for barriers at both 400 and 800 m, D-13); ferries as that page counts them (D-18); after the owner's 07:09 words on ปุณณวิถี and Bang Krachao. The rule, not a route along every road: expressways, rail and canals are not barriers (DATA_METHOD.md §17)",
         "acceptance": [
           "the same SHA-256 as the Shopping Center's OpenStreetMap file",
           "the same rules for bridges, crossings, expressways, rivers and rail",
-          "«ขอบเดินถึง» 400/800 m along the same paths as 1 · 3 · 5 km (owner 2026-11-27: “คิดด้วย”)",
+          "«ขอบเดินถึง» 400/800 m along the same paths as 1 · 3 · 5 km (owner 2026-11-27: account for barriers at both 400 and 800 m)",
           "the page drops the words “เส้นตรง” only then (0.7.5: “วัดจากขอบย่าน อีกฝั่งแม่น้ำนับผ่านทางข้าม”)"
         ]
       },
@@ -281,7 +281,7 @@
         "release": "0.7.1",
         "title": "โครงร่างถนน ราง ลำน้ำ ทะเล และแหล่งน้ำบนแผนที่รอบย่าน แบบเดียวกับหน้าศูนย์การค้า (D-17)",
         "dependsOn": [
-          "the Shopping Center's OpenStreetMap file (owner: “ดึงจาก Mac ของผม (แนะนำ)”)"
+          "the Shopping Center's OpenStreetMap file (owner: retrieve the file from the owner’s Mac)"
         ],
         "files": [
           "scripts/build-context-map.py",
@@ -316,8 +316,8 @@
         ],
         "status": "done 2026-11-27 (0.7.4)",
         "acceptance": [
-          "the tiles and the map tabs in the owner's order (owner 2026-11-27 07:15: “Resident > Visitor > Commutor”), the residents map first",
-          "no English words added on the Thai page; English is the English page behind EN (owner 2026-11-27 08:23: “EN บนเวบผมคลิกไม่ได้”)"
+          "the tiles and the map tabs in the owner's order (owner 2026-11-27 07:15: show residents first, then visitors, then commuters), the residents map first",
+          "no English words added on the Thai page; English is the English page behind EN (owner 2026-11-27 08:23: the EN control does not respond)"
         ]
       },
       {

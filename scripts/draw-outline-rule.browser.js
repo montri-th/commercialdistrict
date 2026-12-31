@@ -13,7 +13,7 @@
  * 'take' (a ring): an area the owner names as part of the place, e.g. the strip between a beach and the road behind it —
  * its land joins the area whatever the buildings, still inside his other limits.
  * redo — draw again places already drawn in this page (otherwise a place drawn once is kept).
- * cm — (0.6.1, owner 2026-11-26 10:02 “ใช้ Building v4”) inside a CityMETER unit of the demo's map (an อปท., in Bangkok a
+ * cm — (0.6.1, owner 2026-11-26 10:02 use Building v4) inside a CityMETER unit of the demo's map (an อปท., in Bangkok a
  * เขต, where CityMETER Building V4 holds at least 1.15 × the OpenStreetMap buildings; data/building-units) the buildings
  * are CityMETER Building V4's, read from the production tiles the map reads (js/shell/building-units.js), in place of
  * the OpenStreetMap buildings whose interior point stands in the unit — the buildings the map draws there. Ground (A)

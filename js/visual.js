@@ -1,7 +1,7 @@
 /**
  * CityMETER · Commercial District — the visual-first parts of the panel (0.6.0; pure: HTML strings, no DOM, no map).
  *
- * Owner 2026-11-26 11:43, VERBATIM: “ทำตามที่เสนอให้ครบทุกข้อพร้อม publish” — every recommended option of the proposal
+ * Owner 2026-11-26 11:43: implement every proposal and publish — every recommended option of the proposal
  * 02-CityMETER__commercialdistrict-visual-first-panel-proposal__v1__2026-11-26 (handoff/visual/decisions.json):
  *   the fingerprint of 16 cells (§4.1) · highlight cards (§4.2) · what comes together in one row each (§4.3) · the axes
  *   อยู่ · เที่ยว · ค้าขาย as cards in place of the table, the table folded under them (§4.9, D-V5, D-V7 A) · one matrix of
@@ -16,7 +16,7 @@
  * its words, in a title or in a column key (LDS ICON-01).
  */
 import {LANG} from './shell/i18n.js';
-import {PILLARS, PILLAR_SERIES, num, dsName, dsUnit, dsUnitN, provinceName, rai, lowLocated} from './model.js';
+import {PILLARS, PILLAR_SERIES, num, dsName, dsUnit, dsUnitN, provinceName, rai, lowLocated, outWords} from './model.js';
 import {cellOf, cellsOf, cellCounts, levelFill, levelModel} from './levels.js';
 import {AXES, dsIcon, AXIS_LEAD_MIN} from './axes.js';
 import {COUNT_SCALE, inkFor} from './scales.js';
@@ -48,7 +48,7 @@ export function cellWords(x, {hl = false} = {}) {
   else if (x.kind === 'site') t = `${name} ${countText(x)} · ${L('ขอบเฉพาะแหล่งค้า ไม่เทียบอันดับกับย่าน', 'an outline of the trading site only, not ranked against neighbourhoods')}`;
   else if (x.kind === 'edge') t = `${name} ${L('ไม่พบในย่าน', 'none inside')} · ${L(`นอกขอบไม่เกิน 800 ม. ${num(x.r800)} ${dsUnitN(x.ds, x.r800)}`, `${num(x.r800)} ${dsUnitN(x.ds, x.r800)} outside within 800 m`)}`;
   else if (x.kind === 'zero') t = `${name} ${x.edgeKnown ? L('ไม่พบในย่านและขอบเดินถึง 800 ม.', 'none inside or within the 800 m walkable edge') : L(`ไม่พบในย่าน (0 ${dsUnit(x.ds)})`, `none inside (0 ${dsUnit(x.ds)})`)}`;
-  else t = `${name} ${L('ไม่มีข้อมูลในจังหวัดนี้', 'no data in this province')}`;
+  else t = `${name} ${outWords(x.c, 'ไม่มีข้อมูลในจังหวัดนี้', 'no data in this province')}`;
   return hl ? `${t} · ${L('จุดเด่นของย่าน', 'a highlight of this neighbourhood')}` : t;
 }
 
@@ -65,7 +65,7 @@ export function cellShort(x, {hl = false} = {}) {
   else if (x.kind === 'site') t = `${countText(x)} · ${L('ไม่จัดอันดับ', 'not ranked')}`;
   else if (x.kind === 'edge') t = L('เฉพาะนอกขอบ ≤800 ม.', 'only beyond the edge ≤800 m');
   else if (x.kind === 'zero') t = L('ไม่พบ', 'none');
-  else t = L('ไม่มีข้อมูลในจังหวัด', 'no data in the province');
+  else t = outWords(x.c, 'ไม่มีข้อมูลในจังหวัด', 'no data in the province');
   return hl ? `${t} · ${L('จุดเด่น', 'highlight')}` : t;
 }
 
@@ -76,7 +76,7 @@ export function stateWords(x) {
   if (x.kind === 'starred') return `${countText(x)}* ${L('ไม่จัดอันดับ', 'not ranked')}`;
   if (x.kind === 'site') return `${countText(x)} ${L('ไม่จัดอันดับ', 'not ranked')}`;
   if (x.kind === 'edge' || x.kind === 'zero') return L('ไม่พบในย่าน', 'none inside');
-  return L('ไม่มีข้อมูลในจังหวัด', 'no data in the province');
+  return outWords(x.c, 'ไม่มีข้อมูลในจังหวัด', 'no data in the province');
 }
 
 /* ---------- the fingerprint (§4.1) ---------- */
@@ -97,6 +97,7 @@ function keyWords(n, around) {
     n.edge ? {kinds: ['edge'], words: L(`เฉพาะขอบเดินถึง 800 ม. ${dsCount(n.edge)}`, `only within the 800 m walkable edge: ${dsCount(n.edge)}`)} : null,
     n.zero ? {kinds: ['zero'], words: around ? L(`ไม่พบ ${dsCount(n.zero)}`, `none: ${dsCount(n.zero)}`) : L(`ไม่พบในย่าน ${dsCount(n.zero)}`, `none inside: ${dsCount(n.zero)}`)} : null,
     n.out ? {kinds: ['out'], words: L(`ไม่มีข้อมูลในจังหวัด ${dsCount(n.out)}`, `no data in the province: ${dsCount(n.out)}`)} : null,
+    n.later ? {kinds: ['out'], words: L(`ยังไม่ได้นับ ${dsCount(n.later)}`, `not counted yet: ${dsCount(n.later)}`)} : null,
   ].filter(Boolean);
 }
 
@@ -130,7 +131,7 @@ export function matrixLegend(model, {columns = true} = {}) {
     <li>${swatch('few')}${L('มี แต่ไม่จัดอันดับ', 'present, not ranked')}</li>
     <li>${swatch('edge')}${L('เฉพาะนอกขอบ ≤800 ม.', 'only beyond the edge ≤800 m')}</li>
     <li>${swatch('zero')}${L('ไม่พบ', 'none')}</li>
-    <li>${swatch('out')}${L('ไม่มีข้อมูลในจังหวัด', 'no data in the province')}</li>
+    <li>${swatch('out')}${model.rows.some(r => r.later) ? L('ไม่มีข้อมูลในจังหวัด หรือยังไม่ได้นับ', 'no data in the province, or not counted yet') : L('ไม่มีข้อมูลในจังหวัด', 'no data in the province')}</li>
     <li>${swatch('ranked', COUNT_SCALE.lut[36], true)}${L('กรอบหนา = จุดเด่นของย่าน', 'thick ring = a highlight')}</li></ul>`;
   const cols = columns ? `<p class="mx-cols">${PILLARS.map(p => `<span class="mx-cols-group"><b class="eyebrow-cue">${cueMarkup(PILLAR_SERIES[p])}${esc(p.toUpperCase())}</b> ${model.datasets.filter(d => d.group === p).map(d => nw(`${dsPic(d)}${esc(dsName(d))}`)).join(' · ')}</span>`).join('')}</p>` : '';
   return `${states}${cols}`;
@@ -210,11 +211,11 @@ function axisRow(x, {distance, hl, demo, edgeRow = false}) {
 export function axisCards(model, row, around, {distance = 'in', hl = new Set(), demoOf = () => null, topics = null} = {}) {
   const byId = new Map(cellsOf(model, row, around).map(x => [x.ds.id, x]));
   return AXES.map(a => {
-    const rows = [], edgeRows = [], none = [], out = [], lead = [];
+    const rows = [], edgeRows = [], none = [], out = [], later = [], lead = [];
     for (const id of a.datasets) {
       const x = byId.get(id);
       if (!x) continue;
-      if (x.kind === 'out') { out.push(x); continue; }
+      if (x.kind === 'out') { (x.c?.later ? later : out).push(x); continue; }
       if (x.kind === 'edge' || x.kind === 'zero') {
         if (distance !== 'in' && reachOf(x, distance) > 0) edgeRows.push(axisRow(x, {distance, demo: demoOf(x.ds), edgeRow: true}));
         else none.push(x);
@@ -229,7 +230,7 @@ export function axisCards(model, row, around, {distance = 'in', hl = new Set(), 
     const leadLine = lead.length ? `<p class="ax-lead">${esc(L('ระดับสูง:', 'High level:'))} ${lead.map(x => esc(dsName(x.ds))).join(' · ')}</p>` : '';
     const list = rows.length || edgeRows.length ? `<ul class="ax-rows" aria-labelledby="ax-${a.id}-name">${rows.join('')}${edgeRows.length ? `<li class="ax-sub">${esc(L(`พบเฉพาะนอกขอบ ไม่เกิน ${num(+distance)} ม.`, `Only beyond the edge, within ${num(+distance)} m`))}</li>${edgeRows.join('')}` : ''}</ul>` : '';
     const noneLine = none.length ? `<p class="ax-line"><span class="ax-line-head">${esc(distance === 'in' ? L('ไม่พบในย่าน', 'None inside') : L(`ไม่พบในย่านและ${reachWords(distance)}`, `None inside or within ${reachWords(distance)}`))}</span> ${names(none)}</p>` : '';
-    const outLine = out.length ? `<p class="ax-line"><span class="ax-line-head">${esc(L('ไม่มีข้อมูลในจังหวัด', 'No data in the province'))}</span> ${names(out)}</p>` : '';
+    const outLine = `${out.length ? `<p class="ax-line"><span class="ax-line-head">${esc(L('ไม่มีข้อมูลในจังหวัด', 'No data in the province'))}</span> ${names(out)}</p>` : ''}${later.length ? `<p class="ax-line"><span class="ax-line-head">${esc(L('ยังไม่ได้นับ', 'Not counted yet'))}</span> ${names(later)}</p>` : ''}`;
     // (0.7.0, D-V6b) the topics answer the axis's “น่า” first; the datasets with their levels fold beneath them
     if (topics) {
       const count = rows.length + edgeRows.length;

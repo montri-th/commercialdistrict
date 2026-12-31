@@ -1,6 +1,5 @@
 /**
- * The round maps refer to nothing by url(#…) (0.7.9; owner 2026-11-27 16:10, VERBATIM: “heatmap นี้ไม่ขึ้นใน mobile นะครับ
- * (safari) เช็คที่ citymeter.pages.dev”, then his choice «แก้แบบกันไว้ก่อนเลย»). Chrome draws the map at 393 px; Safari on
+ * The round maps refer to nothing by url(#…) (0.7.9; owner 2026-11-27 16:10: check why the live heatmap fails to appear in mobile Safari, then his choice «แก้แบบกันไว้ก่อนเลย»). Chrome draws the map at 393 px; Safari on
  * his phone showed none. A guard against the references Safari most often gets wrong — the cause is not confirmed:
  *   frame  what lies past the 5 km line is covered by one path in the panel's own paper (an outer square and the 5 km
  *          line, even-odd), never a <clipPath>

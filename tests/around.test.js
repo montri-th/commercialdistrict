@@ -1,5 +1,5 @@
 /**
- * «รอบย่านนี้» and «ในย่านนี้» (0.4.0; owner 2026-11-25 08:15 “พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ”, handoff/around/):
+ * «รอบย่านนี้» and «ในย่านนี้» (0.4.0; owner 2026-11-25 08:15 ปรับเดโมตามข้อเสนอ, handoff/around/):
  * the shipped data/around.json pairs with the shipped inside counts, never adds two datasets or two neighbourhoods,
  * keeps out-of-scope datasets out, freezes its reference set, copies the level rule of «รอบศูนย์นี้» verbatim, and every
  * neighbourhood renders the glance and the table whole — with the file, and without it (a file that did not load).
@@ -45,7 +45,7 @@ test('every neighbourhood: a figure pair for every dataset in scope and none out
       assert.ok(v[0] >= 0 && v[0] <= v[1], `${r.id} ${ds}: the 800 m figure holds the 400 m one`);
     }
   }
-  assert.equal(cells, 28338); // 0.10.3: the review's r28, 907 outlines (44 of the 66 proposals the owner admitted, PR #69, 10 of the 16 cases) (26473 in 0.10.2); 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (26034 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn), 26,034; 0.10.0: 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones), cinemas placed 293 — 25,125; 0.9.1: 811 outlines, cinemas placed 237 (in scope in 63 provinces) — 24,119; 0.9.0: cinema gains points (0 → 4) and so a scope in 131 outlines, nail a province (12 more) — 20,784; 0.8.0: 718 outlines × the 38 datasets in their provinces (20,641; 19,923 with 37 · 6,478 for 534 × 16 in 0.7.8; 5,747 for the 469 of 0.6.1; 5,533 for the 451 of 0.5.0; 4,806 for the 395 of 0.4.0)
+  assert.equal(cells, 29632); // 0.23.0: 69 neighbourhoods admitted where business gathers (28,338 in 0.22.0); 0.10.3: the review's r28, 907 outlines (44 of the 66 proposals the owner admitted, PR #69, 10 of the 16 cases) (26473 in 0.10.2); 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (26034 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn), 26,034; 0.10.0: 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones), cinemas placed 293 — 25,125; 0.9.1: 811 outlines, cinemas placed 237 (in scope in 63 provinces) — 24,119; 0.9.0: cinema gains points (0 → 4) and so a scope in 131 outlines, nail a province (12 more) — 20,784; 0.8.0: 718 outlines × the 38 datasets in their provinces (20,641; 19,923 with 37 · 6,478 for 534 × 16 in 0.7.8; 5,747 for the 469 of 0.6.1; 5,533 for the 451 of 0.5.0; 4,806 for the 395 of 0.4.0)
   assert.ok(!/"total"|"sum"/i.test(JSON.stringify(rows)), 'no total or sum anywhere');
 });
 
@@ -84,7 +84,7 @@ test('levels: the rule of «รอบศูนย์นี้» verbatim, mid-ra
   const {meta, rows} = raw();
   // D-8: the reference set of 0.4.0 stays (395 outlines, in order); the commercial screen's outlines of 0.5.0 take a level
   // against it without joining it
-  const ref = model.rows.filter(r => !['screen', 'review'].includes(r.kind));   // (0.8.0) the review's outlines join after the set, as the screen's did
+  const ref = model.rows.filter(r => !['screen', 'review', 'gathering'].includes(r.kind));   // (0.23.0) nor do the ones admitted where business gathers · (0.8.0) the review's outlines join after the set, as the screen's did
   const codes = ref.map(r => r.id).join('\n');
   assert.equal(meta.referenceSet.n, 395);
   assert.equal(meta.referenceSet.id, 'commercialdistrict-0.4.0-outlined');
@@ -147,10 +147,10 @@ test('centres with a «รอบศูนย์นี้» page: one outline at 
     const keys = new Set(readJSON(`data/records/${id}.json`).rows.map(rec => String(rec[4])));
     assert.ok(keys.has(v) || notPinned.has(v), `${v} listed inside ${id} but not counted there`);
   }
-  assert.equal(seen.size, 202); // 0.10.3: the review's r28: 3 more centres with a «รอบศูนย์นี้» page inside an outline (199 in 0.10.2); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn); 0.10.0: 193 — 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones); 0.9.1: 811 outlines (185 in 0.8.0); 0.8.0: 718 outlines (181 for 534 in 0.7.8, 180 in 0.6.1, 176 in 0.5.0, 166 in 0.4.0)
+  assert.equal(seen.size, 238); // 0.23.0: 69 neighbourhoods admitted where business gathers: 36 centres inside them (202 in 0.22.0); 0.10.3: the review's r28: 3 more centres with a «รอบศูนย์นี้» page inside an outline (199 in 0.10.2); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn); 0.10.0: 193 — 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones); 0.9.1: 811 outlines (185 in 0.8.0); 0.8.0: 718 outlines (181 for 534 in 0.7.8, 180 in 0.6.1, 176 in 0.5.0, 166 in 0.4.0)
   // 0.7.5: across a river through the crossings — บางพลัด no longer has ศูนย์การค้าสุพรีม and ไฮมอลล์ สามเสน (across the
   // Chao Phraya) within 800 m; 363 in a straight line (0.6.1), 361 in 0.5.0, 356 in 0.4.0
-  assert.equal(Object.values(A.rows).reduce((s, x) => s + (x.v?.near.length || 0), 0), 698); // 0.10.3: the review's r28, 907 outlines (44 of the 66 proposals the owner admitted, PR #69, 10 of the 16 cases) (582 in 0.10.2); 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (572 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn) (510 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) — most in Bangkok's new outlines (สุขุมวิท 24–26 11, สี่พระยา 7, สุรวงศ์ 6) — and the Shopping Center demo's 1c15945, 505 centres (441 in 0.9.1); 0.9.1: 811 outlines, without ferries (D-19; 449 with them; 429 in 0.8.0); 0.8.0: 718 outlines (363 for 534 in 0.7.8, 361 for the 469 of 0.7.5)
+  assert.equal(Object.values(A.rows).reduce((s, x) => s + (x.v?.near.length || 0), 0), 784); // 0.23.0: 69 neighbourhoods admitted where business gathers (698 in 0.22.0); 0.10.3: the review's r28, 907 outlines (44 of the 66 proposals the owner admitted, PR #69, 10 of the 16 cases) (582 in 0.10.2); 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (572 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn) (510 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) — most in Bangkok's new outlines (สุขุมวิท 24–26 11, สี่พระยา 7, สุรวงศ์ 6) — and the Shopping Center demo's 1c15945, 505 centres (441 in 0.9.1); 0.9.1: 811 outlines, without ferries (D-19; 449 with them; 429 in 0.8.0); 0.8.0: 718 outlines (363 for 534 in 0.7.8, 361 for the 469 of 0.7.5)
   assert.equal(A.meta.venues.n, 505); // 0.10.0: the Shopping Center demo's 1c15945 (492 at 3711e6e)
 });
 
@@ -176,13 +176,13 @@ test('the lines of the map: one file per neighbourhood, 400 m inside 800 m, both
   }
 });
 
-test('ties: a count highlight says how many neighbourhoods share its rank (0.10.3: 746 of 915 have at least 3)', () => {
+test('ties: a count highlight says how many neighbourhoods share its rank (0.23.0: 848 of 1022 have at least 3)', () => {
   const {model} = load();
   // the file's own highlights (hlBuild); since 0.6.0 the page draws them again without the starred datasets (D-V2)
   let count = 0, three = 0;
   for (const r of model.rows) for (const h of r.hlBuild || []) if (h.k === 'count') { count++; if (sharedBy(model, r, h) >= 3) three++; }
-  assert.equal(count, 915); // 0.10.3: the review's r28, 907 outlines (44 of the 66 proposals the owner admitted, PR #69, 10 of the 16 cases) (858 in 0.10.2); 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (855 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn) (823 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (810 in 0.9.1); 0.9.1: 811 outlines (748 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline, 5,626 ไร่ (745 in 0.8.0); 0.8.0: 718 outlines, 38 datasets (places of worship joined: 721 with 37) (558 for 534 in 0.7.8, 467 for the 469 of 0.6.1, 437 in 0.5.0 and 0.6.0, 390 in 0.4.0)
-  assert.equal(three, 746); // 0.10.3: the review's r28, 907 outlines (44 of the 66 proposals the owner admitted, PR #69, 10 of the 16 cases) (690 in 0.10.2); 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (687 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn) (662 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (644 in 0.9.1); 0.9.1: 811 outlines (584 in 0.8.2); 0.8.2 (581 in 0.8.0); 0.8.0 (563 with 37 datasets; 454 in 0.7.8, 363 in 0.6.1, 336 in 0.5.0 and 0.6.0, 289 in 0.4.0)
+  assert.equal(count, 1022); // 0.23.0: 69 neighbourhoods admitted where business gathers (915 in 0.22.0); 0.10.3: the review's r28, 907 outlines (44 of the 66 proposals the owner admitted, PR #69, 10 of the 16 cases) (858 in 0.10.2); 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (855 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn) (823 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (810 in 0.9.1); 0.9.1: 811 outlines (748 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline, 5,626 ไร่ (745 in 0.8.0); 0.8.0: 718 outlines, 38 datasets (places of worship joined: 721 with 37) (558 for 534 in 0.7.8, 467 for the 469 of 0.6.1, 437 in 0.5.0 and 0.6.0, 390 in 0.4.0)
+  assert.equal(three, 848); // 0.23.0: 69 neighbourhoods admitted where business gathers (746 in 0.22.0); 0.10.3: the review's r28, 907 outlines (44 of the 66 proposals the owner admitted, PR #69, 10 of the 16 cases) (690 in 0.10.2); 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (687 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn) (662 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (644 in 0.9.1); 0.9.1: 811 outlines (584 in 0.8.2); 0.8.2 (581 in 0.8.0); 0.8.0 (563 with 37 datasets; 454 in 0.7.8, 363 in 0.6.1, 336 in 0.5.0 and 0.6.0, 289 in 0.4.0)
   // (0.8.0) สยาม's four now include furniture; the first neighbourhood whose file keeps a fitness count highlight stands in
   const siam = model.rows.find(r => (r.hlBuild || []).some(h => h.d === 'fitness' && h.k === 'count' && h.v > 1 && sharedBy(model, r, h) > 1)), fit = siam.hlBuild.find(h => h.d === 'fitness');
   assert.ok(!siam.hl.some(h => h.d === 'fitness'), 'fitness, a starred dataset, is no highlight on the page (D-V2)');
@@ -211,7 +211,8 @@ test('every neighbourhood renders «ใครอยู่ตรงนี้» an
       // one row group per pillar (each pillar header heads its own rows)
       assert.equal((html.match(/<tbody><tr class="pillar-row">/g) || []).length, 3, r.id);
       // out of scope: the dash and the scope words, never 0
-      for (const ds of model.datasets) if (!(ds.id in r.c)) assert.match(html, new RegExp(`id="around-${ds.id}"[\\s\\S]*?— นอกขอบเขตข้อมูล`), `${r.id} ${ds.id}`);
+      // (0.23.0) and a dataset not counted yet says that, never that the province has none
+      for (const ds of model.datasets) if (!(ds.id in r.c)) assert.match(html, new RegExp(`id="around-${ds.id}"[\\s\\S]*?— ${r.later?.includes(ds.id) ? 'ยังไม่ได้นับ' : 'นอกขอบเขตข้อมูล'}`), `${r.id} ${ds.id}`);
       // the section ends with its own provenance line: dataset · source · date · boundary · method
       const section = html.slice(html.indexOf('id="nb-around"'));
       for (const part of ['dataset', 'source', 'date', 'boundary']) assert.match(section, new RegExp(`data-prov="${part}"`), `${r.id} ${part}`);
@@ -235,28 +236,28 @@ test('the reading of the address: in · 400 · 800, anything else reads inside',
   assert.match(app, /if \(state\.nb && state\.distance !== 'in'\) p\.set\('around', state\.distance\);/, 'inside is never written');
 });
 
-test('handoff/around: the plan byte for byte, the owner’s words verbatim, the invariants as the brief holds them', () => {
-  assert.equal(sha256(readBytes('handoff/around/plan.json')), 'd5d37c7c3cbea3ddefb72f14e27cd989fe758f7a2e83ac2fa33de62a51f54f94');
+test('handoff/around: the plan byte for byte, what the owner asked for in short, the invariants as the brief holds them', () => {
+  assert.equal(sha256(readBytes('handoff/around/plan.json')), '02d584aff1dd789c92bb96765610ae215dfef29b83cbccbef75c50a0b23b5ac9');
   const dec = readJSON('handoff/around/decisions.json');
-  assert.equal(dec.ownerWords[0].verbatim, 'พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ');
+  assert.equal(dec.ownerAsked[0].gist, 'ปรับเดโมตามข้อเสนอ');
   assert.deepEqual(dec.decisions.slice(0, 11).map(d => [d.id, d.status, d.decision]), ['D-1', 'D-2', 'D-3', 'D-4', 'D-5', 'D-6', 'D-7', 'D-8', 'D-9', 'D-10', 'D-11'].map(id => [id, 'decided', 'ก']));
-  assert.ok(dec.ownerWords.some(w => w.verbatim === 'ทำตามที่พี่เสนอเลยครับ'), 'D-10 and D-11 (2026-11-25 23:01)');
+  assert.ok(dec.ownerAsked.some(w => w.gist === 'เห็นชอบให้ดำเนินการตามข้อเสนอ'), 'D-10 and D-11 (2026-11-25 23:01)');
   // 0.7.0 (2026-11-26 14:03–14:40): D-12 people figures, D-13 distances, D-14 the shared OSM file, D-15 business type and brand
   // 0.7.1 (2026-11-26 17:51): D-17 the roads, rail, water and the sea of the round maps, from the same OSM file
   // 0.7.5 (2026-11-27): D-18 ferries count as crossings, as the Shopping Center page counts them
   assert.deepEqual(dec.decisions.slice(11).map(d => [d.id, d.status]), [...['D-12', 'D-13', 'D-14', 'D-15'].map(id => [id, 'decided']), ['D-16', 'authorJudgement'], ['D-17', 'decided'], ['D-18', 'decided'], ['D-19', 'decided']]);
   // 0.9.0 (2026-11-29): D-19 ferries no longer count — recorded; its rebuild waits for the OpenStreetMap file of D-14
-  assert.ok(dec.ownerWords.some(w => w.verbatim.includes('«ไม่นับเรือ (แนะนำ)»')), 'D-19 in the owner’s words');
+  assert.ok(dec.ownerAsked.some(w => /^exclude boats/.test(w.gist)), 'D-19 as the owner decided');
   assert.equal(dec.decisions.find(d => d.id === 'D-19').applied.release, null, 'not applied until the rivers are rebuilt');
-  assert.ok(dec.ownerWords.some(w => w.verbatim === 'คนอยู่ไม่น่าจะข้ามแม่น้ำจากบางกระเจ้ามาที่ปุณณวิถีได้นะครับ'), 'V7-09 in the owner’s words (07:09)');
-  assert.ok(dec.ownerWords.some(w => w.verbatim === 'นับเรือแบบหน้าศูนย์การค้า'), 'D-18 in the owner’s words');
+  assert.ok(dec.ownerAsked.some(w => /บางกระเจ้า/.test(w.gist)), 'V7-09, the owner’s question of 07:09');
+  assert.ok(dec.ownerAsked.some(w => w.gist === 'count boats as Shopping Center does'), 'D-18 as the owner decided');
   assert.equal(dec.decisions.find(d => d.id === 'D-13').applied?.release, '0.7.5');
-  assert.ok(dec.ownerWords.some(w => w.verbatim === 'แผนที่รัศมีควรจะมี โครงร่างถนน ทะเล ลำน้ำ กายภาพ ให้ดูแบบเดียวกับ shopping center ด้วยได้มั้ยครับ'), 'D-17 in the owner’s words');
-  assert.ok(dec.ownerWords.some(w => w.verbatim === 'ดึงจาก Mac ของผม (แนะนำ)'), 'the file, in the owner’s words');
+  assert.ok(dec.ownerAsked.some(w => /^เพิ่มถนน ทะเล ทางน้ำ/.test(w.gist)), 'D-17 as the owner asked');
+  assert.ok(dec.ownerAsked.some(w => /^retrieve the file/.test(w.gist)), 'where the file comes from');
   // D-16 is Claude's reading under the owner's 14:03 words until he checks it: it says so and names what it amends
   const d16 = dec.decisions.find(d => d.id === 'D-16');
   assert.ok(d16.delegatedToAuthor && /pending/.test(d16.ownerCheck) && /INV-01/.test(d16.amends));
-  assert.ok(dec.ownerWords.some(w => w.verbatim === 'A ตัวเลขทางการแบ่งลงย่าน (แนะนำ)'), 'D-12 in the owner’s words');
+  assert.ok(dec.ownerAsked.some(w => /^เลือก A/.test(w.gist)), 'D-12 as the owner decided');
   const inv = readJSON('handoff/around/contracts.json').invariants.items;
   assert.deepEqual(inv, readJSON('handoff/product-brief.json').invariants);
 });
@@ -266,7 +267,7 @@ test('a neighbourhood with no highlight says what there is in words (0.9.0: the 
   const A = around();
   const profile = decodeProfile(readJSON('data/profile.json'));
   const thin = model.rows.filter(r => !(r.hl || []).length);
-  assert.equal(thin.length, 382); // 0.10.3: the review's r28, 907 outlines (44 of the 66 proposals the owner admitted, PR #69, 10 of the 16 cases) (374 in 0.10.2); 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (367 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn), 80 trading sites (396 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones), 135 trading sites (397 in 0.9.1); 0.9.1: 811 outlines, 137 trading sites (347 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline (348 in 0.8.0); 0.8.0 (350 before places of worship joined): 718 outlines, of which 124 are trading sites without peers (205 for 534 in 0.7.8) (198 for the 469 of 0.6.1, 196 in 0.6.0), D-V2: highlights only on datasets with points for ≥ 90 % (183 with every dataset in 0.5.0)
+  assert.equal(thin.length, 389); // 0.23.0: 69 neighbourhoods admitted where business gathers (382 in 0.22.0); 0.10.3: the review's r28, 907 outlines (44 of the 66 proposals the owner admitted, PR #69, 10 of the 16 cases) (374 in 0.10.2); 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (367 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn), 80 trading sites (396 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones), 135 trading sites (397 in 0.9.1); 0.9.1: 811 outlines, 137 trading sites (347 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline (348 in 0.8.0); 0.8.0 (350 before places of worship joined): 718 outlines, of which 124 are trading sites without peers (205 for 534 in 0.7.8) (198 for the 469 of 0.6.1, 196 in 0.6.0), D-V2: highlights only on datasets with points for ≥ 90 % (183 with every dataset in 0.5.0)
   for (const r of thin) {
     const html = renderNeighborhood(buildNeighborhood(model, r), model, {ctx: ctx(), around: A, profile});
     const head = html.slice(0, html.indexOf('</section>'));

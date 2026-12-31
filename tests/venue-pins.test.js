@@ -1,5 +1,5 @@
 /**
- * (0.4.1, owner 2026-11-25 23:01 “ทำตามที่พี่เสนอเลยครับ”, D-11) A shopping centre or market counted in a neighbourhood is
+ * (0.4.1, owner 2026-11-25 23:01 proceed as proposed, D-11) A shopping centre or market counted in a neighbourhood is
  * never hidden by another pin in the all view: at its own point and within 15 m of it, its pin is drawn above every
  * other record's pin (symbol-sort-key, higher on top); a point holding records of several datasets reads as a pile;
  * and the all view names every centre. Checked over every neighbourhood's records (data/records/).

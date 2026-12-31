@@ -5,11 +5,7 @@
         --venues <montri-th/shoppingcenter data/venues.json at the commit the data build pins> --out <private folder>
         [--built-on YYYY-MM-DD]
 
-Owner 2026-11-28 20:12, VERBATIM: “ในขอบเขต 800 เมตรของย่านศูนย์สิริกิติ ควรจะมีสวนเบญจกิตติ ถูกนับด้วย / Parks
-ขนาดใหญ่ขนาดนี้ควรมีผลกับความ "น่าอยู่" ของย่านมากๆ มากกว่า fitness เราจะมีวิธีปรับ logic อย่างไรให้ข้อมูลทั้ง 44 ชุดที่
-เชื่อมต่อกับ registry [the Dataset Registry] นำมาใช้อธิบาย locale insight ของแต่ละย่านได้มากที่สุด แม้เป็น dataset ที่ยัง
-ไม่ได้สร้าง demo web ครับ / เรื่องสวนสาธารณะเป็นตัวอย่างนึง หากมี logic ส่วนอื่นควรปรับด้วย ขอให้ leverage ข้อมูลที่เรามีให้
-เต็มที่”
+Owner 2026-11-28 20:12: count Benjakitti Park within 800 m of Queen Sirikit district; give large parks more weight than gyms for livability; review other rules to draw neighbourhood insights from all 44 linked datasets, including those without demos
 
 Each master is read by its own count rule, never by one of ours: the rule its tab MCP_SPATIAL_POLICY states
 (`count_eligibility`), or the countable list it already prepared for Yolk MCP (MCP_COUNT_VIEW). A record is placed

@@ -1,8 +1,8 @@
 /**
  * CityMETER · Commercial District — «ช่วงไหนน่าจะคึก», the 7 × 24 grid of a neighbourhood (0.7.10; pure).
  *
- * Owner 2026-11-27 18:04 (VERBATIM): “และ side panel ยังขาด heatmap ใน 7x24 daypart”; on Claude's question he chose the
- * hypothesis from rules as «รอบศูนย์นี้» makes it, VERBATIM: “เลือก 1 แต่ช่วยใช้ style เหมือน demo = shopping center”
+ * Owner 2026-11-27 18:04: the side panel lacks a 7×24 daypart heatmap; on Claude's question he chose the
+ * hypothesis from rules as «รอบศูนย์นี้» makes it: option 1 styled like Shopping Center
  * (D-V10 in handoff/visual/decisions.json). The family's datasets carry almost no opening hours, so no hour of a
  * neighbourhood is measured: the grid is a Hypothesis, a generated prior on observed and modelled figures, read relative
  * to the neighbourhood's own busiest hour — never people, footfall, customers or sales (MBB §3.7).

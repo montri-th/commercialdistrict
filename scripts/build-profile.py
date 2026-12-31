@@ -4,14 +4,13 @@ to stand out in it, and the neighbourhoods most alike in mix, scale and price (r
 
     python3 -I scripts/build-profile.py --repos <folder of the demo clones at the commits data/neighborhoods.json pins>
         [--registry-points <private points of the counted-only datasets>] [--crossing <rivers cache> --crossing-kinds no-ferry]
-        [--repo .] [--out data] [--built-on YYYY-MM-DD]
+        [--repo .] [--out data] [--built-on YYYY-MM-DD] [--add ids.txt]
 
-Owner 2026-11-29 00:41, VERBATIM (items 1 and 2 of his message):
-  “1) ย่านที่ส่วนผสมคล้ายกัน มันควรจะดูด้านขนาดด้วยนะ เช่น จำนวนคน ความถี่ และด้านคุณภาพ จำนวนเงิน ระดับราคา อย่างย่าน
-  ศูนย์สิริกิติ์ กับ ตลาดเมืองนครนายก กุดป่องเลย เรืองราษฎร์ระนอง จำนวนคน กับ ระดับราคาของสินค้าในพื้นที่มันใกล้กันตรงไหน
-  พี่มองด้านนี้บ้างสิ ระดับราคาของโรงเรียน โรงแรม คอนโด บ้านจัดสรร etc พวกนี้ ควรจะใช้ infer ได้
-  2) ที่อยากให้ทำได้มากๆคือระบุ persona เด่นๆ ในย่าน ออกมาให้เห็นชัดว่าเป็นใคร ใน traffic แต่ละประเภท ทั้ง คนอยู่, ผู้มาเยือน,
-  คนทำงาน_เรียน อยู่ในย่านช่วงไหน ว่าซื้ออะไรหรือมาทำอะไรในย่านบ้าง”
+(0.23.0) --add ids.txt: the neighbourhoods a release adds between two rounds. They are read against the neighbourhoods of the
+released file — the same pools, the same centring, their likes picked among them — and every released profile stays as it is.
+
+Owner 2026-11-29 00:41 (items 1 and 2 of his message):
+  compare districts by headcount, frequency, spending and price levels inferred from schools, hotels, condominiums and housing estates; profile residents, visitors and workers/students by time, purchases and purpose
 
 Reads only, except data/profile.json. Inputs, all already pinned by the release:
   data/neighborhoods.json   rows (scope: a dataset with no key in rows[].c is out of the province), densities for the mix
@@ -325,7 +324,9 @@ def main():
     ap.add_argument('--crossing-kinds', default='no-ferry', choices=('all', 'no-ferry'))
     ap.add_argument('--out', default=None)
     ap.add_argument('--built-on', default=date.today().isoformat())
+    ap.add_argument('--add', default='')
     a = ap.parse_args()
+    new = set(open(a.add, encoding='utf-8').read().split()) if a.add else set()
     repo = os.path.abspath(a.repo)
     out_dir = os.path.abspath(a.out or os.path.join(repo, 'data'))
     spec = importlib.util.spec_from_file_location('build_data', os.path.join(repo, 'scripts', 'build-data.py'))
@@ -458,6 +459,7 @@ def main():
     # ---- price readings and their levels (mid-rank among every neighbourhood that has the reading; trading sites read
     # against the neighbourhoods but are nobody's peer)
     peer = {r['id']: r.get('peer') is not False for r in rows}
+    ref = {i: peer[i] and i not in new for i in peer}      # (0.23.0) who the levels are read against
 
     def reading(i):
         n = near[i]
@@ -483,7 +485,7 @@ def main():
         return out
 
     readings = {i: reading(i) for i in order}
-    pool = {c: [readings[i][c][0] for i in order if peer[i] and c in readings[i]] for c in PRICE_ORDER}
+    pool = {c: [readings[i][c][0] for i in order if ref[i] and c in readings[i]] for c in PRICE_ORDER}
     price = {}
     for i in order:
         comp = {}
@@ -507,7 +509,7 @@ def main():
     pers = {i: personas(near[i], ((people[i] or {}).get('s', {}).get(SCALE_AT) or {})) for i in order}
     strength, held = defaultdict(list), Counter()
     for i in order:
-        if not peer[i]:
+        if not ref[i]:
             continue
         for grp, lst in pers[i].items():
             for pid, st, _f in lst:
@@ -542,7 +544,7 @@ def main():
         picks[i] = g_out
 
     # ---- likeness: mix, scale, price
-    cover = {d['id']: [r for r in rows if d['id'] in r['c']] for d in datasets}
+    cover = {d['id']: [r for r in rows if d['id'] in r['c'] and r['id'] not in new] for d in datasets}
     dens = {r['id']: {d: (r['c'][d] / (r['areaM2'] / 1e6)) for d in r['c']} for r in rows}
     mean = {d: (sum(math.log1p(dens[r['id']][d]) for r in cover[d]) / len(cover[d]) if cover[d] else 0) for d in ds_by}
     vec = {i: {d: math.log1p(v) - mean[d] for d, v in dens[i].items()} for i in order}
@@ -570,11 +572,11 @@ def main():
 
     sim = {}
     for i in order:
-        if not peer[i]:
+        if not peer[i] or (new and i not in new):
             continue
         cand = []
         for j in order:
-            if j == i or not peer[j]:
+            if j == i or not ref[j]:
                 continue
             m = mix(i, j)
             if m is None or m <= 0:
@@ -595,6 +597,27 @@ def main():
     out_rows = {}
     for i in order:
         out_rows[i] = {'sc': scale[i], 'pr': price[i], 'pe': picks[i], 'sim': sim.get(i, [])}
+    if new:
+        path = os.path.join(out_dir, 'profile.json')
+        released = json.load(open(path, encoding='utf-8'))
+        kept = [i for i in order if i not in new]
+        if sorted(kept) != sorted(i for i in released['rows'] if i not in new):
+            sys.exit('the released file holds other neighbourhoods')
+        # the parts of a released profile this run can count again (the counted-only datasets' private kinds are not at hand)
+        same = {k: sum(1 for i in kept if out_rows[i][k] == released['rows'][i][k]) for k in ('sc', 'pr')}
+        same['pe'] = sum(1 for i in kept if {g: [x[:3] for x in v] for g, v in out_rows[i]['pe'].items()} == {g: [x[:3] for x in v] for g, v in released['rows'][i]['pe'].items()})
+        print(f'counted again as released, of {len(kept)}: {same}', file=sys.stderr)
+        meta = dict(released['meta'])
+        meta['added'] = {'on': a.built_on, 'neighbourhoods': len(new), 'countedAgain': same,
+                         'sources': {'neighborhoods': sha256_file(os.path.join(repo, 'data', 'neighborhoods.json')),
+                                     'boundaries': sha256_file(os.path.join(repo, 'data', 'boundaries.geojson')),
+                                     'around': sha256_file(os.path.join(repo, 'data', 'around.json'))}}
+        with open(path, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump({'meta': meta, 'rows': {i: out_rows[i] if i in new else released['rows'][i] for i in order}}, f, ensure_ascii=False, separators=(',', ':'))
+            f.write('\n')
+        got = [out_rows[i] for i in sorted(new)]
+        print(f'{len(new)} profiles added · price level {sum(1 for x in got if x["pr"]["lv"] is not None)} · people who stand out {sum(1 for x in got if x["pe"])} · likes {sum(1 for x in got if x["sim"])}', file=sys.stderr)
+        return
     meta = {
         'schema': SCHEMA, 'release': RELEASE, 'builtOn': a.built_on, 'near': NEAR, 'scaleAt': int(SCALE_AT),
         'distance': ({'th': 'ในย่านและไม่เกิน 800 ม. จากขอบ ฝั่งเดียวกับย่านวัดเส้นตรง อีกฝั่งแม่น้ำวัดผ่านสะพาน อุโมงค์ หรือรถไฟฟ้า (ไม่นับเรือข้ามฟาก)',

@@ -3,11 +3,11 @@
  * DOM, no map).
  *
  * Owner 2026-11-26 (proposal 02-CityMETER__commercialdistrict-visual-first-panel-proposal__v1__2026-11-26, handoff/visual/):
- *   D-V1 = D (10:26, VERBATIM “ดูดีนะ  ลุยเลยครับ ตามที่พี่แนะนำ”): a dot or a cell stands at the mean of two levels in
+ *   D-V1 = D (10:26 proceed as recommended): a dot or a cell stands at the mean of two levels in
  *          one peer group — the count level and the density level, each the mid-rank percentile 0–100 among the
  *          neighbourhoods holding at least `minCount` records of the dataset, nationwide (the peers of “แน่นอันดับ k/N”).
  *   D-V1c (10:26): the same value everywhere in the panel — the fingerprint, the matrix, the axis rows, the comparison.
- *   D-V1d (11:26, VERBATIM “ใช้ A ใน V1 แล้วทำ C ใน LDS รุ่นถัดไป”): its colour is the LDS 0.9.7 `count` LUT (41 samples),
+ *   D-V1d (11:26 use A for V1 and implement C in the next LDS release): its colour is the LDS 0.9.7 `count` LUT (41 samples),
  *          an exception to DATAVIZ-02 for these dots and cells only, until the next LDS release has a scale for a level
  *          within a declared group; the map keeps `density.area` among the neighbourhoods in view (D-V1b).
  * A dataset with points for under 90 % of its records (D-4) has no level, dot or colour: its count is shown, starred.
@@ -85,6 +85,6 @@ export const cellsOf = (model, row, around = null) => model.datasets.map(ds => c
 /** How many datasets stand in each state of the fingerprint's key: inside · only beyond the edge · none · no data. */
 export function cellCounts(cells) {
   const n = {in: 0, edge: 0, zero: 0, out: 0};
-  for (const x of cells) n[x.kind === 'ranked' || x.kind === 'few' || x.kind === 'starred' || x.kind === 'site' ? 'in' : x.kind]++;
+  for (const x of cells) if (x.c?.later) n.later = (n.later || 0) + 1; else n[x.kind === 'ranked' || x.kind === 'few' || x.kind === 'starred' || x.kind === 'site' ? 'in' : x.kind]++;
   return n;
 }

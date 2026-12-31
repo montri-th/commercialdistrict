@@ -33,8 +33,7 @@ from collections import defaultdict
 
 warnings.filterwarnings('ignore', category=DeprecationWarning)  # shapely.ops.transform, kept for shapely 2.0
 
-OWNER_TH = ('แทนขอบเดิมไปเลย เรียบง่ายกว่า / ใช้ชื่อป่าตอง / แบ่งเป็น 2 ย่าน / เลือกใช้แบบ B โดยมี A เป็นขอบนอกสุดอีกชั้นนึง'
-            'กั้นไว้ไม่ให้เกิน ยกเว้นถ้ามีกรณีพิเศษให้มาถาม / ดูย่านอื่นๆทั่วประเทศด้วย ว่าสามารถ apply หลักเดียวกันได้มั้ย ติดตรงไหนให้มาถาม')
+ASKED_TH = 'ขอบใหม่แทนขอบเก่า; ป่าตองคงชื่อ; แยกเป็นสองย่าน; ยึดเส้นอาคาร (B) ภายในพื้นดินมืด (A); ใช้หลักนี้กับทุกย่านในประเทศ และถามเมื่อหลักใช้ไม่ได้'  # what the owner asked for, in short
 
 GROWS = lambda c: c['areaM2'] > c['coreM2'] * 1.02 + 200  # the same test as the drawing's (run(): grows)
 
@@ -285,7 +284,7 @@ def cmd_amend(a):
         opts = places[by].get('opts') or {}  # what the drawing was made with: light land uses, the owner's limits by name
         words = rule_words(opts.get('lightLanduse') or [])
         feats_out.append({'type': 'Feature', 'geometry': mapping(new), 'properties': {
-            'canonical_id': pid, 'name_th': rows[pid]['name'], 'amended_on': a.on, 'by': 'owner', 'owner_words_th': OWNER_TH,
+            'canonical_id': pid, 'name_th': rows[pid]['name'], 'amended_on': a.on, 'by': 'owner', 'asked_th': ASKED_TH,
             **({'owner_note_th': note_of[pid]} if pid in note_of else {}), **({'choice': group_of[pid]} if pid in group_of else {}),
             **({'drawing': drawn_from} if drawn_from else {}),
             'registry_geometry_sha256': gsha(base[pid]), 'registry_area_m2': round(reg_a, 2), 'area_m2': round(new_a, 2),
@@ -317,7 +316,7 @@ WIDE_M = 40  # where that reaches no building, a second drawing from a 24-gon of
 WIDE_MIN = 2.5  # … is used only when its outline is at least 2.5 times that seed: never a circle with a building or two
 CM_WORDS = ('CityMETER Building V4 (Landometer production tiles, layer building-detail) inside the units of data/building-units, '
             'where it holds at least 1.15 times the OpenStreetMap buildings; owner 2026-11-01 for the map, 2026-11-26 10:02 for the outlines')
-REVIEW_M = 1000  # owner 2026-11-24 15:00 (“ให้ผมติ๊กรายย่าน”): an outline reaching more than 1 km waits for his tick
+REVIEW_M = 1000  # owner 2026-11-24 15:00 (let the owner decide separately for each neighbourhood): an outline reaching more than 1 km waits for his tick
 
 
 def seed_polygon(lat, lon, radius=None):
@@ -334,8 +333,7 @@ def seed_polygon(lat, lon, radius=None):
 
 
 def cmd_new(a):
-    """(0.5.0) Outlines for the codes the registry admitted from its commercial screen (owner 2026-11-26 06:09, “ลุยตามพี่
-    แนะนำเลยครับทุกข้อ”, on “วาดขอบ … ย่านใหม่ตามหลักเกณฑ์ของพี่”): the owner's rule of 2026-11-24 drawn from a seed round each
+    """(0.5.0) Outlines for the codes the registry admitted from its commercial screen (owner 2026-11-26 06:09, proceed with all recommendations including drawing new neighbourhood boundaries, on draw the new neighbourhoods by the rule): the owner's rule of 2026-11-24 drawn from a seed round each
     code's reference point, every outline the build already draws left out, one drawing per shared area (the first new code
     of it in the registry's order), and the reach that he ticks himself beyond 1 km."""
     import os
@@ -437,7 +435,7 @@ def cmd_new(a):
         words = rule_words(opts.get('lightLanduse') or [])
         feats.append({'type': 'Feature', 'geometry': mapping(new), 'properties': {
             'canonical_id': code, 'name_th': x.get('name', ''), 'province_th': x.get('province', ''), 'district_th': x.get('district', ''),
-            'reference_point': [lon, lat], 'drawn_on': meta['drawnOn'], 'outlined_on': a.on, 'by': 'owner', 'owner_words_th': OWNER_TH,
+            'reference_point': [lon, lat], 'drawn_on': meta['drawnOn'], 'outlined_on': a.on, 'by': 'owner', 'asked_th': ASKED_TH,
             'status': status, 'area_m2': rec['areaM2'], 'reach_m': reach, 'metric_crs': 'EPSG:32647' if new.centroid.x < 102 else 'EPSG:32648',
             'seed': {'shape': '24-gon', 'radius_m': WIDE_M if source == 'wide' else SEED_M, 'centre': 'the registry\'s reference point (05_REVIEW_QUEUE, column จุดอ้างอิงย่าน)'},
             'rules': ['BUILDINGS', 'DARK-GROUND'] + (['HALFWAY'] if by != code or c['sharers'] else []),
@@ -594,7 +592,7 @@ def cmd_revise(a):
             report.append({'id': code, 'status': 'rejected', 'from': '0.5.0', 'reachM': p_['reach_m']})
             continue
         geom = shape(f['geometry'])
-        p_['decided'] = {'on': owner['on'], 'words_th': owner['ticks_th'], 'choice': 'use' if code in use else 'trimArms'}
+        p_['decided'] = {'on': owner['on'], 'gist_th': owner['ticks_th'], 'choice': 'use' if code in use else 'trimArms'}
         if code in use:
             p_['status'] = 'apply'
         else:
@@ -686,8 +684,8 @@ def cmd_revise(a):
         drawn_on = (wide_meta if source == 'wide' else meta)['drawnOn']
         feats.append({'type': 'Feature', 'geometry': mapping(new), 'properties': {
             'canonical_id': code, 'name_th': x['name'], 'province_th': x['province'], 'district_th': x['district'],
-            'reference_point': [lon, lat], 'drawn_on': drawn_on, 'outlined_on': a.on, 'by': 'owner', 'owner_words_th': OWNER_TH,
-            'decided': {'on': owner['on'], 'words_th': owner['buildings_th'], 'choice': 'buildingsV4'},
+            'reference_point': [lon, lat], 'drawn_on': drawn_on, 'outlined_on': a.on, 'by': 'owner', 'asked_th': ASKED_TH,
+            'decided': {'on': owner['on'], 'gist_th': owner['buildings_th'], 'choice': 'buildingsV4'},
             'status': status, 'area_m2': rec['areaM2'], 'reach_m': reach, 'metric_crs': 'EPSG:32647' if new.centroid.x < 102 else 'EPSG:32648',
             'seed': {'shape': '24-gon', 'radius_m': WIDE_M if source == 'wide' else SEED_M, 'centre': 'the registry\'s reference point (05_REVIEW_QUEUE, column จุดอ้างอิงย่าน)'},
             'rules': ['BUILDINGS', 'DARK-GROUND'] + (['HALFWAY'] if by != code or c['sharers'] else []),
@@ -737,8 +735,8 @@ def cmd_revise(a):
         feats.append({'type': 'Feature', 'geometry': mapping(new), 'properties': {
             'canonical_id': code, 'name_th': x['name'], 'province_th': x['province'], 'district_th': x['district'],
             'reference_point': list(pts[0]), 'reference_point_th': k['reference_th'],
-            'drawn_on': special_meta['drawnOn'], 'outlined_on': a.on, 'by': 'owner', 'owner_words_th': OWNER_TH,
-            'decided': {'on': owner['on'], 'words_th': owner['keep_th'], 'choice': 'keep'},
+            'drawn_on': special_meta['drawnOn'], 'outlined_on': a.on, 'by': 'owner', 'asked_th': ASKED_TH,
+            'decided': {'on': owner['on'], 'gist_th': owner['keep_th'], 'choice': 'keep'},
             'status': status, 'area_m2': rec['areaM2'], 'reach_m': reach, 'metric_crs': 'EPSG:32647' if new.centroid.x < 102 else 'EPSG:32648',
             'seed': {'shape': '24-gon', 'radius_m': k['seedM'], 'points': k['seeds']},
             'rules': ['BUILDINGS', 'DARK-GROUND'] + (['HALFWAY'] if pl['check']['sharers'] else []) + ['OWNER-LIMITS'],
@@ -770,7 +768,7 @@ def cmd_revise(a):
     print(json.dumps({f'{k[0]}:{k[1]}': v for k, v in sorted(tally.items())}), f'{len(feats)} outlines', file=sys.stderr)
 
 
-CUT_M = 1000  # (0.7.8) owner 2026-11-27 10:44 “2 รับ”: an outline may be cut to the part within 1 km of its reference point
+CUT_M = 1000  # (0.7.8) owner 2026-11-27 10:44 accept the rule in item 2: an outline may be cut to the part within 1 km of its reference point
 
 
 def cut_within(drawn, lon, lat, metres=CUT_M):
@@ -859,7 +857,7 @@ def cmd_ticks(a):
         words = {'use': ('ใช้ตามภาพ', 'used as drawn'), 'trimArms': ('ตัดแขนแคบ', 'narrow arms taken off'),
                  'cut1km': ('ตัดเหลือในวง 1 กม. จากจุดอ้างอิง', 'cut to within 1 km of the reference point')}[choice]
         p['status'] = 'apply'
-        p['ticked'] = {'on': owner['on'], 'choice': choice, 'recommended_th': words[0], 'owner_th': t.get('ownerWords', {}).get(code, t['ownerWordsDefault']),
+        p['ticked'] = {'on': owner['on'], 'choice': choice, 'recommended_th': words[0], 'owner_th': t.get('ownerAsked', {}).get(code, t['ownerAskedDefault']),
                        'sheet': f"{ch['sheet']['title']} · {ch['sheet']['tab']}", 'left': left}
         p['status_th'] = (f'ขอบวาดตามหลักที่เจ้าของกำหนด ด้วยอาคาร CityMETER (Building V4) · เจ้าของติ๊ก 27 พ.ย. 2569: {words[0]} '
                           '· รอทะเบียนรับในรุ่นถัดไป') if p.get('buildings', {}).get('cm') else (

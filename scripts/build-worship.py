@@ -4,8 +4,8 @@
     python3 -I scripts/build-worship.py --osm <thailand-261124.osm.pbf> --temple-master <01_PLACES .csv>
         --provinces data/provinces.geojson --out <private folder>
 
-Owner 2026-11-28 20:12, VERBATIM: “… ขอให้ leverage ข้อมูลที่เรามีให้เต็มที่”; 21:21, on downloading the temple master's
-tab `01_PLACES` through his Chrome: “ได้”.
+Owner 2026-11-28 20:12: make full use of available data; 21:21, on downloading the temple master's
+tab `01_PLACES` through his Chrome: approved.
 
 The registry's temple dataset (research.TH.temple, tab 01_PLACES, 53,045 rows of the National Office of Buddhism's and the
 churches' and mosques' registers) has no point for any row: `geometry_status` is `not_collected` and `latitude` empty on

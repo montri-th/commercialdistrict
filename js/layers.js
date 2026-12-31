@@ -14,7 +14,7 @@
  *
  * Outlines: data/boundaries.geojson — the registry's closed draft outlines simplified for display (shared edges kept).
  *
- * Records (0.1.3, owner 2026-11-16 “เลือกดูทีละชุด”): one pin per spot (js/records.js#spotsOf) in its pillar's shape and
+ * Records (0.1.3, owner 2026-11-16 show one dataset at a time): one pin per spot (js/records.js#spotsOf) in its pillar's shape and
  * series colour; a spot holding more records of its dataset has a second outline behind (no number). With one dataset
  * chosen (the map's dataset bar, `f.show`) its pins are larger and on top, with their names beside them (HTML labels,
  * js/map-layers.js#installRecordLabels), and every other record is a small neutral dot that still answers the pointer.
@@ -172,7 +172,8 @@ export function installNeighborhoodLayers(map, {provinces, outlines, rows, iconO
   map.addLayer({id: LAYERS.around, type: 'line', source: SRC.around, layout: {'line-join': 'round'},
     paint: {'line-color': cssVar('--text-secondary', '#4E5B52'), 'line-width': AROUND_WIDTH, 'line-dasharray': AROUND_DASH}}, LAYERS.edge);
   // (0.5.0) the commercial screen's outlines are drafts too (drawn by the owner's rule, not yet confirmed on site): dotted alike
-  const drafted = ['in', ['get', 'kind'], ['literal', ['lodging', 'screen']]];
+  // (0.23.0) and so are the outlines along the buildings where business gathers
+  const drafted = ['in', ['get', 'kind'], ['literal', ['lodging', 'screen', 'gathering']]];
   map.addLayer({id: LAYERS.line, type: 'line', source: SRC.outlines, minzoom: OUTLINE_MIN_ZOOM, filter: ['!', drafted],
     paint: {'line-color': lineColor, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.6, 13, 1.1, 16, 1.6]}});
   map.addLayer({id: LAYERS.lodging, type: 'line', source: SRC.outlines, minzoom: OUTLINE_MIN_ZOOM, filter: drafted,
@@ -287,7 +288,7 @@ export function installNeighborhoodLayers(map, {provinces, outlines, rows, iconO
 }
 
 /**
- * Framing a chosen neighbourhood (0.2.3; owner 2026-11-18 15:43, VERBATIM: “เวลาเลือกย่านควรต้อง zoom to fit ในแผนที่ด้วย”):
+ * Framing a chosen neighbourhood (0.2.3; owner 2026-11-18 15:43: fit the map to the selected neighbourhood):
  * the view fits the outline itself, a margin of FIT_MARGIN of its size on each side, never narrower than FIT_MIN_SPAN m
  * (the smallest outlines keep the streets that reach them) and never closer than FIT_MAX_ZOOM. Until 0.2.2 the view
  * framed a square of at least 880 m round the outline: measured on the 3D view of a desktop, the outline took 4–42 % of

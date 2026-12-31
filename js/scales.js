@@ -14,7 +14,7 @@
  * (0.7.0) The round map of registered residents takes `density.area` (people per 250 m cell), as «รอบศูนย์นี้».
  * The EVID-05 treatments (zero outline, no-data ground) are the base `dataState` values.
  *
- * All 41 samples (owner standing rule “Color scale ขอให้ใช้ 41 scales ตาม LDS เสมอ”, the CityMETER · Shopping centers
+ * All 41 samples (owner standing rule always use all 41 LDS colour samples, the CityMETER · Shopping centers
  * method of 2026-10-25, `buildRamp`): the colour of a value is the LUT sample of its rank among the measured nonzero
  * values of the neighbourhoods being read. Equal values share one sample; the highest value closes the ramp; the
  * renderer, the legend and the lists read the same `levels`. Zero is a measured fact (sample 0 + the zero outline),
@@ -48,8 +48,8 @@ export const DENSITY_SCALE = freeze({
 
 /**
  * `activity` (0.7.0) — the round map of the places visitors use, as «รอบศูนย์นี้» draws it (montri-th/shoppingcenter
- * js/scales.js ACTIVITY_SCALE, D60 there: “เปลี่ยนเป็นฟ้า-เขียว (activity) เลย”), so the two pages read alike (owner
- * 2026-11-26 14:03, 2.4: “ยังไม่ consistent กับ venue locale insight เท่าที่ควร”). LDS gives the family to activity or use
+ * js/scales.js ACTIVITY_SCALE, D60 there: the blue-green activity scale), so the two pages read alike (owner
+ * 2026-11-26 14:03, 2.4: the display still differs too much from Venue Locale Insight). LDS gives the family to activity or use
  * over a time; here it is listed places per 250 m cell, the legend says so.
  */
 export const ACTIVITY_SCALE = freeze({

@@ -19,7 +19,7 @@
  * province or a neighbourhood adds a browser history entry.
  */
 import {registerDataNames, registerPlaceNames} from './lang.js';
-import {provinces as provinceList, provinceByCode, provinceCodeFrom, provinceName, setProvinces, decodeData, scopeRows, scopePending, KINDS, kindMatch, cell, rowsBounds, dsName, dsUnit, dsUnitN, num, PILLARS, PILLAR_SERIES} from './model.js';
+import {provinces as provinceList, provinceByCode, provinceCodeFrom, provinceName, setProvinces, decodeData, scopeRows, scopePending, KINDS, kindMatch, cell, rowsBounds, dsName, dsUnit, dsUnitN, outWords, num, PILLARS, PILLAR_SERIES} from './model.js';
 import {buildOverview, buildNeighborhood, buildCompare} from './profile.js';
 import {decodeAround, aroundDistance, aroundMatches} from './around.js';
 import {decodeCharacter} from './character.js';
@@ -142,7 +142,7 @@ const openPlace = () => (state.out && state.gather?.outById.get(state.out)) || n
 /** The words of a group filter (0.2.0; outline words 0.2.1, when the registry admitted the lodging areas). */
 const kindLabel = kind => ({registry: L('ขอบตามหลักเกณฑ์ทะเบียน', 'Outlines by the registry\'s rules'), lodging: L('ขอบร่างจากผลคัดที่พัก', 'Draft outlines from the lodging screen'),
   screen: L('ขอบร่างจากผลคัดย่านการค้า', 'Draft outlines from the commercial screen'), review: L('ขอบจากผลตรวจของทะเบียน', 'Outlines of the registry\'s review'),
-  added: L('ใหม่ในรุ่นนี้', 'New in this release')}[kind] || '');
+  gathering: L('ย่านที่ธุรกิจเกาะกลุ่ม ใหม่ในรุ่นนี้', 'Where business gathers, new in this release'), added: L('เพิ่มตั้งแต่ 16 พ.ย. 2569', 'Added since 16 Nov 2026')}[kind] || '');
 const lensDs = () => (state.lens && state.model?.dsById.get(state.lens)) || null;
 const openRow = () => rowById(state.nb);
 const compareRows = () => state.compare.map(rowById).filter(Boolean);
@@ -522,6 +522,8 @@ function ensureResidents(id) {
  */
 function placesHTML(id) {
   const p = state.places;
+  // (0.23.0) admitted between two data rounds: its places' histories are counted with everyone's in the next one
+  if (p.byId.get(id)?.later) return `<section class="trend place-history" id="place-history"><h4>${L('สถานที่ในย่านนี้เปลี่ยนไปอย่างไร', 'How the places in the neighbourhood have changed')}</h4><p class="hint" data-state="not_yet">${L('ย่านนี้เพิ่งรับเข้าทะเบียน ประวัติโรงเรียน สถานี และศูนย์จะนับพร้อมทุกย่านในรอบข้อมูลถัดไป', 'Admitted to the registry in this release: the histories of its schools, stations and centres are counted with every neighbourhood in the next data round')}</p></section>`;
   return placesSection(p.byId.get(id), p.meta, {
     title: {th: 'สถานที่ในย่านนี้เปลี่ยนไปอย่างไร', en: 'How the places in the neighbourhood have changed'},
     scope: {th: 'ในขอบย่าน', en: 'inside the neighbourhood outline'},
@@ -756,7 +758,7 @@ function renderLegend() {
     const out = state.rows.filter(r => cell(r, ds).state === 'out_of_scope').length;
     const zero = state.rows.some(r => cell(r, ds).state === 'measured_zero');
     steps.innerHTML = state.ramp?.levels.length
-      ? `${rampLegendHTML(state.ramp, {zero, zeroTitle: L(`0 ${dsUnit(ds)} ในขอบย่าน`, `0 ${dsUnit(ds)} inside the outline`)})}${out ? `<span class="legend-step legend-out" title="${esc(L('ชุดนี้ไม่มีข้อมูลในจังหวัดของย่าน', 'This dataset has no data in the neighbourhood’s province'))}"><i class="legend-outline" aria-hidden="true"></i>${L('ไม่มีข้อมูล', 'No data')}</span>` : ''}`
+      ? `${rampLegendHTML(state.ramp, {zero, zeroTitle: L(`0 ${dsUnit(ds)} ในขอบย่าน`, `0 ${dsUnit(ds)} inside the outline`)})}${out ? `<span class="legend-step legend-out" title="${esc(state.rows.some(r => r.later?.includes(ds.id)) ? L('ชุดนี้ไม่มีข้อมูลในจังหวัดของย่าน หรือยังไม่ได้นับในย่านที่เพิ่มรุ่นนี้', 'This dataset has no data in the neighbourhood’s province, or is not counted yet in one new in this release') : L('ชุดนี้ไม่มีข้อมูลในจังหวัดของย่าน', 'This dataset has no data in the neighbourhood’s province'))}"><i class="legend-outline" aria-hidden="true"></i>${L('ไม่มีข้อมูล', 'No data')}</span>` : ''}`
       : `<span class="hint">${esc(L(`ไม่มี${ds.nameTh}ในขอบย่าน`, `No ${dsName(ds)} inside the outlines`))}</span>`;
   } else {
     steps.innerHTML = `${PILLARS.map(p => `<span class="legend-cat">${cueMarkup(PILLAR_SERIES[p])}${esc(p)}</span>`).join('')}<span class="legend-cat" title="${esc(L('ยังไม่มีชุดข้อมูลไหนเด่นเกินเกณฑ์', 'No dataset stands out above the threshold'))}">${cueMarkup(8, {className: 'cue-none'})}${L('ยังไม่เด่น', 'None yet')}</span>`;
@@ -991,7 +993,7 @@ function nbLabelItems() {
     const first = !ds && r.hl?.[0] ? state.model.dsById.get(r.hl[0].d) : null;
     const value = ds ? (c.state === 'measured' ? dens(c.density) : c.state === 'measured_zero' ? '0' : '—') : first ? dsName(first) : '';
     const title = ds
-      ? `${r.name} · ${c.state === 'out_of_scope' ? L('ไม่มีข้อมูลในจังหวัด', 'no data in the province') : `${num(c.count || 0)} ${dsUnitN(ds, c.count || 0)} · ${dens(c.density || 0)} ${L('ต่อ ตร.กม.', 'per km²')}`}`
+      ? `${r.name} · ${c.state === 'out_of_scope' ? outWords(c, 'ไม่มีข้อมูลในจังหวัด', 'no data in the province') : `${num(c.count || 0)} ${dsUnitN(ds, c.count || 0)} · ${dens(c.density || 0)} ${L('ต่อ ตร.กม.', 'per km²')}`}`
       : `${r.name}${first ? ` · ${L('เด่นเรื่อง', 'stands out for')} ${dsName(first)}` : ''}`;
     const kind = ds ? (c.state === 'measured_zero' ? 'zero' : c.state === 'out_of_scope' ? 'out' : 'measured') : value ? 'text' : 'none';
     return {id: r.id, name: r.name, value, title, state: kind, selected: r.id === state.nb, quiet: false, center: r.ref,
@@ -1028,7 +1030,7 @@ function massingProvinces(regions) {
 
 /**
  * Where buildings are drawn in full (0.1.4): inside the open neighbourhood's outline only. Owner 2026-11-16 23:28,
- * VERBATIM: “กับอาคาร 3d ที่ขึ้นรอบๆผมว่ามันแปลกๆ” — the University square of surroundings (1 km and more round the
+ *: surrounding 3D buildings look odd — the University square of surroundings (1 km and more round the
  * subject) rose round every neighbourhood as a block wider than the neighbourhood itself. Round it the basemap's
  * buildings stay quiet and fade with distance (js/massing.js SCENE and FADE_*), as in the Hotel demo.
  */
@@ -1343,7 +1345,7 @@ function updateRecordLabels() {
     : labelItems(state.spots, chosen));
 }
 
-/** The dataset bar on the map: “ทั้งหมด” and the sets of the open neighbourhood (owner 2026-11-16 “เลือกดูทีละชุด”). */
+/** The dataset bar on the map: “ทั้งหมด” and the sets of the open neighbourhood (owner 2026-11-16 show one dataset at a time). */
 function renderFocusBar() {
   const bar = $('focus-bar'), r = openRow();
   const recs = r ? state.records.get(r.id) : null;

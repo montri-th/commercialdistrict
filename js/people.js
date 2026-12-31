@@ -1,10 +1,8 @@
 /**
  * CityMETER · Commercial District — «ใครอยู่ตรงนี้» and the round 250 m maps of a neighbourhood (0.7.0; pure HTML).
  *
- * Owner 2026-11-26 14:03 (VERBATIM in handoff/around/decisions.json): “ทำยังไงถึงจะเห็นปริมาณคน residents, visitors,
- * commuters ได้ อยากได้วิธีง่ายๆตรงไปตรงมาไม่ซับซ้อนมาก” — 14:31 “A ตัวเลขทางการแบ่งลงย่าน (แนะนำ)” (D-12); “charts ใน sidebar
- * ตอนนี้ยังดูยากอยู่มาก ตัวเล็ก ตัวเลขต่างไม่รู้ว่ามีความหมายอย่างไร ยังไม่ consistent กับ venue locale insight เท่าที่ควร พวก
- * heatmap กลมๆก็ไม่มี” (2.4); 14:40 1 · 3 · 5 กม. “จากขอบย่าน (แนะนำ)” (D-13).
+ * Owner 2026-11-26 14:03 (in short in handoff/around/decisions.json): find a straightforward way to display resident, visitor and commuter counts — 14:31 option A allocates official figures to neighbourhoods (D-12); the charts of the panel are small and hard to read
+ * and differ from Venue Locale Insight, and the round heatmaps are missing (2.4); 14:40 1 · 3 · 5 กม. เริ่มวัดที่แนวเขตย่าน (D-13).
  *
  * The figures come from data/people/<id>.json (scripts/build-people.py, DATA_METHOD.md §15): one group, one figure, its
  * words and its label (แบบจำลอง · ที่แหล่งบันทึก), never one total across groups (INV-01; D-12 lets the group คนมาทำงานและเรียน
@@ -29,8 +27,7 @@ export const REACHES = Object.freeze(['in', '1000', '3000', '5000']);
 /** Author judgement (0.7.0): a neighbourhood opens at 1 km, the nearest service distance; the reader picks another. */
 export const DEFAULT_REACH = '1000';
 /**
- * The groups in the owner's order, tiles and map tabs alike (0.7.4; owner 2026-11-27 07:15, VERBATIM: “ควรจะเรียงลำดับ
- * Resident > Visitor > Commutor และให้มีภาษาอังกฤษด้วย ตอนนี้คลิกไม่ได้”): คนอยู่ › ผู้มาเยือน › คนมาทำงานและเรียน.
+ * The groups in the owner's order, tiles and map tabs alike (0.7.4; owner 2026-11-27 07:15: order groups as Resident, Visitor, Commuter; enable the unresponsive English option): คนอยู่ › ผู้มาเยือน › คนมาทำงานและเรียน.
  * The residents map opens first; a neighbourhood without one opens the next tab that has its data.
  */
 export const MAP_TABS = Object.freeze(['res', 'visit', 'work']);
@@ -166,8 +163,7 @@ export function peopleSection(row, rec, meta, {reach = DEFAULT_REACH, refN = 395
 }
 
 /**
- * Across a river (0.7.5, V7-09; owner 2026-11-27 06:51 on 400/800 m, VERBATIM “คิดด้วย”, and 07:09 “คนอยู่ไม่น่าจะข้าม
- * แม่น้ำจากบางกระเจ้ามาที่ปุณณวิถีได้นะครับ”): the data built with scripts/crossing/ say so in their meta, and the page's words
+ * Across a river (0.7.5, V7-09; owner 2026-11-27 06:51 on 400/800 m: account for barriers at both 400 and 800 m, and 07:09 question whether residents can cross the river from Bang Kachao to Punnawithi): the data built with scripts/crossing/ say so in their meta, and the page's words
  * follow the data — the straight line only where the files were built without it.
  */
 export const crossingRule = meta => Boolean(meta?.crossing);
@@ -220,7 +216,7 @@ const riverNameHTML = ([th, en]) => (EN
 /**
  * The river under the tiles (0.7.5), as «รอบศูนย์นี้» writes it: who lives across a river within the distance (a share of
  * the straight-line residents) and the crossing through which the distance of most of those counted is measured (a distance,
- * never people carried: owner 2026-11-27 08:57, VERBATIM “เรือขนได้ 16,000 คนเลยเหรอ”) — or the nearest one when none is
+ * never people carried: owner 2026-11-27 08:57 question whether boats really carry 16,000 people) — or the nearest one when none is
  * counted at this distance — and, folded, the four figures through the crossings against the straight line, with the rule.
  * Only where a barrier river parts the 5 km round the outline and the files were built with the rule.
  */
@@ -359,8 +355,7 @@ export function mapSectors(map, tab) {
 const isPale = fill => contrastRatio(fill, '#FFFFFF') < 1.25;
 
 /**
- * What a reader finds the way by (0.7.1; owner 2026-11-26 17:51, VERBATIM: “แผนที่รัศมีควรจะมี โครงร่างถนน ทะเล ลำน้ำ
- * กายภาพ ให้ดูแบบเดียวกับ shopping center ด้วยได้มั้ยครับ”): map.ctx from scripts/build-context-map.py, OpenStreetMap of
+ * What a reader finds the way by (0.7.1; owner 2026-11-26 17:51: consider showing roads, sea, waterways and terrain on radius maps as in Shopping Center): map.ctx from scripts/build-context-map.py, OpenStreetMap of
  * the Shopping Center page's extract, in the map's own 25 m units. The sea and the water areas fill the ground under the
  * cells (a cell keeps its colour where it meets water); rivers, roads, rail and stations are drawn over the cells in the
  * ink and paper of the map's label chips, as «รอบศูนย์นี้» draws them — never a data colour, never a count.
@@ -585,7 +580,7 @@ function mapTable(sec, cfg, tab = '') {
 }
 
 /** «แผนที่รอบย่าน»: three tabs, the map of the chosen one, its legend and key, the top direction and the table. */
-export function mapSection(row, rec, meta, {tab = DEFAULT_MAP, prov = null, outOfScope = null, reach = DEFAULT_REACH} = {}) {
+export function mapSection(row, rec, meta, {tab = DEFAULT_MAP, prov = null, outOfScope = null, notYet = null, reach = DEFAULT_REACH} = {}) {
   if (!rec?.map) return '';
   const map = rec.map;
   const has = t => t !== 'res' || Array.isArray(map.res);
@@ -608,6 +603,7 @@ export function mapSection(row, rec, meta, {tab = DEFAULT_MAP, prov = null, outO
     : L(`ทิศ${sec.top.th}มีมากที่สุด ${num(Math.round(sec.top.share))}% ของทั้งแผนที่`, `${sec.top.en} holds the most, ${num(Math.round(sec.top.share))}% of the map`))}</span></p>` : '';
   const legend = ramp.levels.length ? `<div class="pm-legend"><span class="pm-legend-title">${esc(L(`${cfg.unit[0]} 250 × 250 ม. · สีเทียบเฉพาะในแผนที่นี้`, `${cfg.unit[1]}, 250 × 250 m · colours compare within this map only`))}</span>${rampLegendHTML(ramp)}</div>` : '';
   const lacking = res || !outOfScope ? [] : outOfScope(MAP_GROUP_IDS[current] || []);
+  const later = res || !notYet ? [] : notYet(MAP_GROUP_IDS[current] || []);   // (0.23.0) counted in the next data round
   const rule = crossingRule(meta) && crossOf(map) ? reach : null;
   const hatched = rule != null && crossOutPath(map, rule);
   const R = REACHES.includes(String(reach)) && reach !== 'in' ? +reach : 5000;
@@ -615,7 +611,7 @@ export function mapSection(row, rec, meta, {tab = DEFAULT_MAP, prov = null, outO
   const what = res
     ? L(`${cfg.what[0]} · คนของอาคารที่อยู่ห่างขอบย่านไม่เกิน 5 กม. เส้นตรง รวมลงช่อง${across}`, `${cfg.what[1]} · the residents of buildings within 5 km of the edge, straight line, added per cell${across}`)
     : L(`${cfg.what[0]} · สถานที่ที่อยู่ห่างขอบย่านไม่เกิน 5 กม. เส้นตรง นับลงช่อง · ไม่ใช่จำนวนคนหรือจำนวนครั้งที่มา${across}`, `${cfg.what[1]} · places within 5 km of the edge, straight line, counted in cells · not people or visits${across}`);
-  const source = `<p class="hint pm-source">${esc(what)}${lacking.length ? `<br>${esc(L(`ไม่มีข้อมูลในจังหวัดนี้: ${lacking.join(' · ')}`, `no data in this province: ${lacking.join(' · ')}`))}` : ''}</p>${typeof prov === 'function' ? prov(current) : ''}`;
+  const source = `<p class="hint pm-source">${esc(what)}${lacking.length ? `<br>${esc(L(`ไม่มีข้อมูลในจังหวัดนี้: ${lacking.join(' · ')}`, `no data in this province: ${lacking.join(' · ')}`))}` : ''}${later.length ? `<br>${esc(L(`ยังไม่ได้นับ: ${later.join(' · ')}`, `not counted yet: ${later.join(' · ')}`))}` : ''}</p>${typeof prov === 'function' ? prov(current) : ''}`;
   return `<section class="panel-section map-section" id="nb-map" aria-labelledby="nb-map-title"><div class="section-heading"><h3 id="nb-map-title">${pic('maps')}${esc(L('แผนที่รอบย่าน ช่อง 250 ม.', 'Around the neighbourhood, 250 m cells'))} <span class="glance-tag">${esc(current === 'res' ? L('แบบจำลอง', 'modelled') : L('อนุมาน', 'inferred'))}</span></h3></div>
     ${tabs}<p class="pm-lead">${lead}</p>${mapSVG(row, map, current, {title, reach: rule})}${legend}${mapKey(map, rule)}${dir}${mapTable(sec, cfg, current)}${source}</section>`;
 }

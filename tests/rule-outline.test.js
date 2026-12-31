@@ -1,7 +1,7 @@
 /**
- * Outlines redrawn by the owner's rule (0.3.0). Owner 2026-11-24 13:00, VERBATIM: “แทนขอบเดิมไปเลย เรียบง่ายกว่า” ·
- * “ใช้ชื่อป่าตอง” · “แบ่งเป็น 2 ย่าน” · “เลือกใช้แบบ B โดยมี A เป็นขอบนอกสุดอีกชั้นนึงกั้นไว้ไม่ให้เกิน ยกเว้นถ้ามีกรณีพิเศษให้มาถาม” ·
- * “ดูย่านอื่นๆทั่วประเทศด้วย ว่าสามารถ apply หลักเดียวกันได้มั้ย ติดตรงไหนให้มาถาม”.
+ * Outlines redrawn by the owner's rule (0.3.0). Owner 2026-11-24 13:00: replace the previous boundary for simplicity ·
+ * keep the name Patong · two neighbourhoods · option B with A as the outer bound, asking before any exception ·
+ * look at the other neighbourhoods of the country for the same rule, and ask where it does not fit.
  *
  * amendments/outline-amendments.geojson carries them (`rule` set; scripts/draw-outline-rule.browser.js drew them in the
  * live demo, scripts/rule-outlines.py amend wrote them); the build applies them like the 0.2.4 amendment
@@ -15,7 +15,7 @@ import {ROOT, readJSON, readBytes, sha256, load} from './helpers.js';
 
 const amendments = readJSON('amendments/outline-amendments.geojson');
 const rule = amendments.features.filter(f => f.properties.rule);
-const WORDS = /แทนขอบเดิมไปเลย เรียบง่ายกว่า.*ใช้ชื่อป่าตอง.*แบ่งเป็น 2 ย่าน.*เลือกใช้แบบ B โดยมี A เป็นขอบนอกสุด/;
+const ASKED = /ขอบใหม่แทนขอบเก่า.*ป่าตองคงชื่อ.*แยกเป็นสองย่าน.*ยึดเส้นอาคาร/;
 
 test('the drawing script and the amend step are in the repository, the trial is gone', () => {
   const js = readFileSync(join(ROOT, 'scripts/draw-outline-rule.browser.js'), 'utf8');
@@ -26,13 +26,13 @@ test('the drawing script and the amend step are in the repository, the trial is 
   for (const gone of ['js/extents.js', 'data/extents.json']) assert.throws(() => readBytes(gone), `${gone} (the two-layer trial) never shipped`);
 });
 
-test('every rule amendment: the owner\'s words, the rule, the registry outline it was drawn from, only adding area', {skip: !rule.length && 'no outline redrawn by the rule yet'}, () => {
+test('every rule amendment: what the owner asked for, the rule, the registry outline it was drawn from, only adding area', {skip: !rule.length && 'no outline redrawn by the rule yet'}, () => {
   const seen = new Set();
   for (const f of rule) {
     const p = f.properties;
     assert.ok(!seen.has(p.canonical_id), `${p.canonical_id} once`); seen.add(p.canonical_id);
     assert.equal(p.by, 'owner');
-    assert.match(p.owner_words_th, WORDS, 'VERBATIM');
+    assert.match(p.asked_th, ASKED, 'what the owner asked for, in short');
     assert.match(p.registry_geometry_sha256, /^[0-9a-f]{64}$/);
     assert.ok(p.area_m2 > p.registry_area_m2, `${p.canonical_id} only adds`);
     assert.deepEqual(p.includes, [], 'no named places: the rule');
@@ -102,12 +102,12 @@ test('the owner\'s picks: the drawing they read, one group per code, and only th
   assert.equal(new Set(all).size, all.length, 'a code in one group only');
   assert.deepEqual(new Set(all), new Set(drawing.places.map(p => p.id)), 'every drawn code has a group');
   for (const id of ch.apply) assert.ok(ch.reachM[id] <= ch.reachLimitM, `${id} reaches within ${ch.reachLimitM} m`);
-  assert.ok(ch.owner.some(o => /ให้ผมติ๊กรายย่าน/.test(o.chose?.['the 45 that reach beyond 1 km'] ?? '')));
+  assert.ok(ch.owner.some(o => /decide individually/.test(o.chose?.['the 45 that reach beyond 1 km'] ?? '')));
   for (const id of ch.applyTicked) assert.ok(!ch.apply.includes(id), `${id} ticked row by row, outside the automatic group`);
-  assert.ok(ch.owner.some(o => o.when === '2026-11-24 17:00 ICT' && /google sheet/.test(o.verbatim.join(' '))), 'the row-by-row ticks are his');
+  assert.ok(ch.owner.some(o => o.when === '2026-11-24 17:00 ICT' && /sheet/.test(o.gist.join(' '))), 'the row-by-row ticks are his');
   const lim = readJSON(ch.redraw.limits);
   for (const id of ch.applyNoted) assert.ok(lim.places[id], `${id} noted by the owner, its limits recorded`);
-  assert.ok(ch.owner.some(o => o.when === '2026-11-24 17:43 ICT' && o.verbatim.includes('ย่านที่เหลือตามที่พี่เสนอได้เลย')), 'the noted places accepted in his words');
+  assert.ok(ch.owner.some(o => o.when === '2026-11-24 17:43 ICT' && o.gist.some(x => /remaining neighbourhoods/.test(x))), 'the noted places accepted by him');
   const picked = new Set([...ch.apply, ...ch.applyTicked, ...ch.applyNoted, ...ch.trimArms]);
   for (const f of rule) assert.ok(picked.has(f.properties.canonical_id), `${f.properties.canonical_id} redrawn only on the owner's pick`);
 });
