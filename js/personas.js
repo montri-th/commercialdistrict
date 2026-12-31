@@ -2,12 +2,8 @@
  * CityMETER · Commercial District — who stands out in a neighbourhood, its price level and the neighbourhoods most alike
  * (0.9.0; pure: HTML strings from data/profile.json, no DOM, no map).
  *
- * Owner 2026-11-29 00:41, VERBATIM (items 1–3 of his message):
- *   “1) ย่านที่ส่วนผสมคล้ายกัน มันควรจะดูด้านขนาดด้วยนะ เช่น จำนวนคน ความถี่ และด้านคุณภาพ จำนวนเงิน ระดับราคา … ระดับราคาของ
- *   โรงเรียน โรงแรม คอนโด บ้านจัดสรร etc พวกนี้ ควรจะใช้ infer ได้
- *   2) ที่อยากให้ทำได้มากๆคือระบุ persona เด่นๆ ในย่าน ออกมาให้เห็นชัดว่าเป็นใคร ใน traffic แต่ละประเภท ทั้ง คนอยู่, ผู้มาเยือน,
- *   คนทำงาน_เรียน อยู่ในย่านช่วงไหน ว่าซื้ออะไรหรือมาทำอะไรในย่านบ้าง
- *   3) ส่วนลายมือย่านที่เป็น icon เยอะๆ คือผมดูไม่รู้เรื่องเลย … อย่าหวังว่า first-time user จะไม่งง”
+ * Owner 2026-11-29 00:41 (items 1–3 of his message):
+ *   compare districts by headcount, frequency, spending and price levels inferred from schools, hotels and housing; profile residents, visitors and workers/students by time, purchases and purpose; simplify the icon-heavy district fingerprint for newcomers
  *
  * Rules (DATA_METHOD.md §22): a profile is an Inference — its rule holds on counted records within the walkable edge (800 m)
  * and the people figures within 1 km; its week is a Hypothesis (no hour is measured); never people counts, customers, footfall

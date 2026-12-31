@@ -44,11 +44,63 @@ MEASURES = {   # Administrative Area scripts/build-trend.py MEASURES (TS-13), th
 def args():
     ap = argparse.ArgumentParser()
     ap.add_argument('--repo', default='.')
-    ap.add_argument('--cache', required=True)
+    ap.add_argument('--cache', default='')
     ap.add_argument('--shares', required=True)
+    ap.add_argument('--register', default='', help='(0.23.0) data/subdistricts of CityMETER · Population: add the neighbourhoods of --shares (scripts/residents/build-residents.py --table) to the release')
     ap.add_argument('--built-on', default=None)
     ap.add_argument('--check', action='store_true', help='build in memory and compare with the files in data/residents')
     return ap.parse_args()
+
+
+BANDS = {'age-0-14': (0, 3), 'age-15-59': (3, 12), 'age-60-plus': (12, 21)}   # five-year groups of a pyramid: 21 of men, then 21 of women
+
+
+def add_from_register(a, repo):
+    """(0.23.0) The neighbourhoods a release adds, from the register CityMETER · Population publishes (data/subdistricts): the
+    total of every month; the age bands only where it has a pyramid (each December and the newest month), null in the other
+    months until the next full round. Every other neighbourhood keeps its series."""
+    sh = json.load(open(a.shares, encoding='utf-8'))
+    code, shares = sh['codes'], sh['shares']
+    out = os.path.join(repo, 'data', 'residents')
+    meta = json.load(open(os.path.join(out, 'meta.json'), encoding='utf-8'))
+    have = {r['id']: r['province'] for r in json.load(open(os.path.join(repo, 'data', 'neighborhoods.json'), encoding='utf-8'))['rows']}
+    months = months_between(meta['start'], meta['end'])
+    areas, digest = {}, hashlib.sha256()
+    for f in sorted(os.listdir(a.register)):
+        if len(f) == 8 and f.endswith('.json'):
+            raw = open(os.path.join(a.register, f), 'rb').read()
+            doc = json.loads(raw)
+            if doc['segments'][0]['from'] != meta['start'] or doc['segments'][-1]['to'] != meta['end']:
+                sys.exit(f'{f}: the register runs over other months')
+            digest.update(raw)
+            areas.update({k.split('/S/')[1]: v for k, v in doc['areas'].items() if '/S/' in k})
+    at = {f'{int(meta["start"][:4]) + k}-12': k for k in range(13)}
+    at[meta['end']] = 13
+    n = 0
+    for i, sm in sorted(shares.items()):
+        if i not in have:
+            sys.exit(f'{i} is not in data/neighborhoods.json')
+        w = [(areas[code[s]], v) for s, v in sm.items()]
+        tot = [int(round(sum(v * x['tot'][k] for x, v in w))) if all(x['tot'][k] is not None for x, _ in w) else None for k in range(len(months))]
+        series = {'population': tot}
+        for band in ('age-0-14', 'age-15-59', 'age-60-plus', 'female-15-59'):
+            lo, hi = BANDS.get(band) or BANDS['age-15-59']
+            line = [None] * len(months)
+            for m, k in at.items():
+                if all(x['pyr'][k] for x, _ in w):
+                    line[months.index(m)] = int(round(sum(v * (sum(x['pyr'][k][21 + lo:21 + hi]) + (0 if band.startswith('female') else sum(x['pyr'][k][lo:hi]))) for x, v in w)))
+            series[band] = line
+        with open(os.path.join(out, f'{i}.json'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(dumps({'schema': SCHEMA, 'id': i, 'basis': 'modelled', 'start': months[0], 'end': months[-1], 'subdistricts': len(sm), 'series': series if sm else None}))
+        n += bool(sm)
+    meta['neighbourhoods'] = len(have)
+    meta['withSeries'] += n
+    meta['added'] = {'on': a.built_on, 'neighbourhoods': len(shares), 'register': 'montri-th/population data/subdistricts', 'registerSha256': digest.hexdigest(),
+                     'buildings': {k: sh['meta'][k] for k in ('populationMonth', 'responses', 'responseCount')},
+                     'note': 'the total of every month; the age bands of each December and the newest month only, null in between until the next full round'}
+    with open(os.path.join(out, 'meta.json'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(dumps(meta))
+    print(f'wrote data/residents: {n} neighbourhoods added · {months[0]} … {months[-1]}')
 
 
 def month(r):
@@ -71,6 +123,10 @@ def dumps(obj):
 def main():
     a = args()
     repo = os.path.abspath(a.repo)
+    if a.register:
+        return add_from_register(a, repo)
+    if not a.cache:
+        sys.exit('--cache is needed unless --register is given')
     for what, p in (('--cache', a.cache), ('--shares', a.shares)):
         if os.path.realpath(p).startswith(os.path.realpath(repo) + os.sep):
             sys.exit(f'{what} must be outside the repository')

@@ -2,13 +2,13 @@
  "schema": "citymeter-commercialdistrict-around-contracts/1",
  "plan": {
   "file": "handoff/around/plan.json",
-  "sha256": "d5d37c7c3cbea3ddefb72f14e27cd989fe758f7a2e83ac2fa33de62a51f54f94"
+  "sha256": "02d584aff1dd789c92bb96765610ae215dfef29b83cbccbef75c50a0b23b5ac9"
  },
  "decisions": "handoff/around/decisions.json",
  "boundary": {
   "inside": "รายการที่จุดอยู่ในขอบย่านของรุ่นข้อมูลนั้น (ขอบร่างของทะเบียนย่านกลาง หรือขอบที่เจ้าของให้ปรับ)",
   "around": "รายการที่อยู่นอกขอบของย่านนั้น และห่างจากเส้นขอบไม่เกินระยะที่เลือก วัดเส้นตรง · ค่า 800 ม. รวมค่า 400 ม. · รวมรายการที่อยู่ในย่านข้างเคียง",
-  "aroundAmended": {"in": "0.7.5", "by": "D-13 (owner 2026-11-26 14:40; 400/800 m: 2026-11-27 06:51 “คิดด้วย”), D-18", "th": "วัดเส้นตรงฝั่งเดียวกับย่าน อีกฝั่งแม่น้ำวัดระยะผ่านทางข้ามที่ใกล้ที่สุด (DATA_METHOD.md §17)", "en": "a straight line on the neighbourhood’s bank; across a river, the distance through the nearest crossing (DATA_METHOD.md §17)"},
+  "aroundAmended": {"in": "0.7.5", "by": "D-13 (owner 2026-11-26 14:40; 400/800 m: 2026-11-27 06:51 คิดผลสิ่งกีดขวางที่ระยะ 400 และ 800 เมตร), D-18", "th": "วัดเส้นตรงฝั่งเดียวกับย่าน อีกฝั่งแม่น้ำวัดระยะผ่านทางข้ามที่ใกล้ที่สุด (DATA_METHOD.md §17)", "en": "a straight line on the neighbourhood’s bank; across a river, the distance through the nearest crossing (DATA_METHOD.md §17)"},
   "ringsM": [
    400,
    800

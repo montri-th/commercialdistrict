@@ -3,151 +3,151 @@
  "plan": {
   "file": "handoff/around/plan.json",
   "id": "02-CityMETER__commercialdistrict-neighbourhood-locale-insight-proposal__v1__2026-11-25",
-  "sha256": "d5d37c7c3cbea3ddefb72f14e27cd989fe758f7a2e83ac2fa33de62a51f54f94"
+  "sha256": "02d584aff1dd789c92bb96765610ae215dfef29b83cbccbef75c50a0b23b5ac9"
  },
- "ownerWords": [
+ "ownerAsked": [
   {
    "at": "2026-11-25T08:15:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ"
+   "gist": "ปรับเดโมตามข้อเสนอ"
   },
   {
    "at": "2026-11-25T08:15:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "และพี่ช่วยสั่ง ChatGPT ปรับปรุง Google sheet [ทะเบียนย่านกลาง CityMETER] ตอนนี้ชีทนี้ จัด tab ได้สับสนมาก อยากให้จัดใหม่ให้สะอาดเรียบร้อย ในรูปแบบที่เทียบเคียงเข้ากันได้กับ dataset อื่นๆที่เชื่อมโยงกันใน registry ด้วย ให้รองรับการปรับปรุงนี้",
+   "gist": "ask ChatGPT to reorganise the central neighbourhood registry tabs to align with related datasets and support the changes",
    "note": "the sheet address in the message is replaced by its name here (INV-11: the registry address never enters the repository)"
   },
   {
    "at": "2026-11-25T23:01:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "ทำตามที่พี่เสนอเลยครับ",
+   "gist": "เห็นชอบให้ดำเนินการตามข้อเสนอ",
    "note": "answers Claude's table of 2026-11-25 22:21: centre pins (0.4.1), the neighbourhood's distances, PR #27"
   },
   {
    "at": "2026-11-26T14:03:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "ดีขึ้นนะครับ และมีข้อปรึกษาเพื่อปรับปรุงให้ดีขึ้นดังนี้ / 1) คนอยู่ แบบจำลองยังไม่ถึงรอบข้อมูลรอรุ่นแบบจำลองผู้อยู่อาศัย (รอบ 2) ทำยังไงถึงจะเห็นปริมาณคน residents, visitors, commuters ได้ อยากได้วิธีง่ายๆตรงไปตรงมาไม่ซับซ้อนมาก ช่วยนำเสนอมาให้เลือกหน่อย / 2) น่าอยู่ น่าเที่ยว น่าค้าขาย ผมว่าน่าจะคงคำไว้แบบนี้แล้วเรามาพยายามทำข้อมูลให้สามารถตอบความ \"น่า\" ให้ได้จริง เพิ่มเติมจากข้อมูลที่พี่ทำขึ้นมาแล้ว ให้เห็นทั้ง เชิงปริมาณ และ คุณภาพ / 2.1) น่าอยู่ ความน่าอยู่ควรจะเน้นไปที่กิจกรรมที่คนที่อยู่ในย่านนี้จะต้องเจอทุกวัน เช่น การกิน, การนอน, ความแออัด, ความคึกคักมีสีสัน, ความสงบ, คุณภาพชีวิตที่ดี, อากาศดี, การเดินทางมีทางเลือกมาก หลาย mode mode ละหลายๆ option และทางเลือกมีคุณภาพ, การออกกำลังกาย, พื้นที่สีเขียว, ใกล้ของจำเป็นครบครัน etc / 2.2) น่าเที่ยว ความน่าเที่ยว คือมีการเที่ยวหลายๆอย่าง ที่ inspiring เช่น museum, edutainment, arts, concert, สถานท่องเที่ยวทางประวัติศาสตร์, nightlife, ธรรมชาติ, หาด, ภูเขา, น้ำตก, เดินป่า, โรงแรม รีสอท ที่พักค้างแรมประเภทต่างๆ, ย่านคูลๆ, shopping, fashion / 2.3) น่าค้าขาย มีกำลังซื้อสูง ทั้งปริมาณผู้ซื้อ และ ระดับราคาความเต็มใจจ่ายในหลายๆระดับราคา, มีคู่แข่งมากน้อย, มีพันธมิตรมากน้อย, มี present ของสาขาของเราแล้วหรือยัง, มีกิจกรรมที่ดึงดูด traffic ที่มี preference ที่ตรงกับสินค้าและบริการของเรา / 2.4) charts ใน sidebar ตอนนี้ยังดูยากอยู่มาก ตัวเล็ก ตัวเลขต่างไม่รู้ว่ามีความหมายอย่างไร ยังไม่ consistent กับ venue locale insight เท่าที่ควร พวก heatmap กลมๆก็ไม่มี ทำยังไงจะมีได้และ relevant กับ case ของ commercial district นี้ด้วย / ขอปรึกษา แล้วพี่ปรับ brief และแผน และลงมือปรับเลย",
-   "note": "item 1 asks for options on people figures; line breaks shown as “ / ”"
+   "gist": "offer simple resident, visitor and commuter counts pending model round 2, substantiate living, visiting and trade appeal quantitatively and qualitatively, improve sidebar charts and circular heatmaps, then discuss, replan and implement",
+   "note": "item 1 asks for options on people figures"
   },
   {
    "at": "2026-11-26T14:13:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "รัศมีการนับ 400m ,800 m ควรดูเรื่อง physical barrier ด้วยนะครับ เพราะคนจะข้ามฝั่งไม่ได้ง่ายๆ / และสงสัยว่า 1,3,5km แบบ venue เรายังจะมีอยู่มั้ยนะ",
-   "note": "line breaks shown as “ / ”"
+   "gist": "account for barriers at 400/800 m and check whether 1/3/5 km rings remain",
+   "note": ""
   },
   {
    "at": "2026-11-26T14:31:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "A ตัวเลขทางการแบ่งลงย่าน (แนะนำ)",
+   "gist": "เลือก A กระจายยอดทางการลงแต่ละย่าน",
    "note": "the option chosen in Claude's question box on people figures (the minute is approximate: the answer came just before the 14:32 message)"
   },
   {
    "at": "2026-11-26T14:31:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "คิดว่าควรใช้ 1,3,5 km เหมือน venue มั้ย จะได้ใช้ datasource ชุดเดียวกัน ทั้งเรื่องข้ามสะพานด้วย",
+   "gist": "consider Venue’s 1/3/5 km distances to share data and bridge crossing rules",
    "note": "typed as the answer to the question on how to get the OpenStreetMap file for the barriers"
   },
   {
    "at": "2026-11-26T14:32:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "สองข้อนี้ถามมาใหม่ครับ",
+   "gist": "ask both questions again",
    "note": "the questions on where 1 · 3 · 5 km is measured from and how the page knows the reader's business had no answer; asked again"
   },
   {
    "at": "2026-11-26T14:40:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "ศูนย์การค้ากำลังจะใช้ 1,3,5 กม แบบคิดเรื่องสะพานและสิ่งกีดขวาง เราใช้แบบเดียวกันได้มั้ย",
+   "gist": "ใช้เกณฑ์ศูนย์การค้าที่ 1/3/5 กม. รวมสะพานกับอุปสรรค",
    "note": "typed as the answer to “which distances”; the minute is approximate"
   },
   {
    "at": "2026-11-26T14:40:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "จากขอบย่าน (แนะนำ)",
+   "gist": "เริ่มวัดที่แนวเขตย่าน",
    "note": "the option chosen on where 1 · 3 · 5 km is measured from"
   },
   {
    "at": "2026-11-26T14:40:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "venue, shopping center กำลังโหลด รอใช้ไฟล์เดียวกันครับ",
+   "gist": "รอใช้ไฟล์ร่วมกับ Venue และ Shopping Center",
    "note": "typed as the answer on the OpenStreetMap file"
   },
   {
    "at": "2026-11-26T14:40:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "เลือกประเภทธุรกิจและแบรนด์ (แนะนำ)",
+   "gist": "ให้เลือกหมวดธุรกิจกับแบรนด์ได้",
    "note": "the option chosen on how the page knows the reader's business"
   },
   {
    "at": "2026-11-26T17:51:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "แผนที่รัศมีควรจะมี โครงร่างถนน ทะเล ลำน้ำ กายภาพ ให้ดูแบบเดียวกับ shopping center ด้วยได้มั้ยครับ",
+   "gist": "เพิ่มถนน ทะเล ทางน้ำและภูมิประเทศในแผนที่วงรัศมีตามแบบศูนย์การค้า",
    "note": "sent with a screenshot of the round map of ป่าตอง (0.7.0)"
   },
   {
    "at": "2026-11-26",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "ดึงจาก Mac ของผม (แนะนำ)",
+   "gist": "retrieve the file from the owner’s Mac",
    "note": "the option chosen, minutes after 17:51, on where the OpenStreetMap file comes from: the copy in his Downloads folder, staged with his approval and checked by SHA-256 against the Shopping Center page's (the minute of the answer was not recorded)"
   },
   {
    "at": "2026-11-27T06:51:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "ระยะ 400/800 ม. จะคิดเรื่องสิ่งกีดขวางด้วยไหม\nคิดด้วย",
-   "note": "two lines in one message: the first is the open question as he wrote it, the second (“คิดด้วย”) is his answer; it arrived while Claude was publishing 0.7.3"
+   "gist": "account for barriers at both 400 and 800 m",
+   "note": "two lines in one message: the first is the open question as he wrote it, the second (account for barriers at both 400 and 800 m) is his answer; it arrived while Claude was publishing 0.7.3"
   },
   {
    "at": "2026-11-27T07:09:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "คนอยู่ไม่น่าจะข้ามแม่น้ำจากบางกระเจ้ามาที่ปุณณวิถีได้นะครับ",
+   "gist": "สงสัยว่าชาวบางกระเจ้าจะข้ามน้ำไปปุณณวิถีได้จริงหรือไม่",
    "note": "with his screenshot of ปุณณวิถี's residents map (0.7.3 live): the cells of Bang Krachao across the Chao Phraya were counted within 3 and 5 km in a straight line"
   },
   {
    "at": "2026-11-27",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "นับเรือแบบหน้าศูนย์การค้า",
+   "gist": "count boats as Shopping Center does",
    "note": "the option chosen in Claude's question “กฎข้ามแม่น้ำของย่าน: นับเรือข้ามฟากเป็นทางข้ามไหม?”, answered between 08:31 and 08:40 (the minute was not recorded). The question showed ปุณณวิถี within 5 km: 18,777 residents across the river (modelled); with ferries 16,588 still counted (453,771 → 451,583), without them none (434,994). It named the ferry as บางกะเจ้า–วัดคลองเตยนอก, which was wrong: the build brings 15,494 of the 16,588 through เรือข้ามฟากวัดบางน้ำผึ้งนอก - วัดบางนานอก (OpenStreetMap way 40346702); Claude told the owner after the answer. The other option was «ไม่นับเรือ». On whether the Shopping Center page should change too, asked only for «ไม่นับเรือ», he gave no answer."
   },
   {
    "at": "2026-11-27T08:57:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, Project 02 CityMETER",
-   "verbatim": "เรือขนได้ 16,000 คนเลยเหรอ",
+   "gist": "ขอทวนว่าเรือรองรับได้ถึง 16,000 คนจริงหรือไม่",
    "note": "after Claude's correction that the distance of most of the 16,588 is measured through เรือข้ามฟากวัดบางน้ำผึ้งนอก–วัดบางนานอก (Claude had written “พาคนส่วนใหญ่ข้าม”). Claude answered that the figure is how many registered residents live within 5 km of the edge when the way is measured through the ferry's crossing — never people carried, trips or capacity — and offered «ไม่นับเรือ» again (434,994); the page's line now reads “วัดระยะผ่าน …” instead of “ข้ามที่ …”. D-18 stands unless he changes it."
   },
   {
    "at": "2026-11-29T00:41:00+07:00",
    "by": "owner (Montri)",
    "channel": "Claude chat, with three screenshots (ศูนย์ฯ สิริกิติ์–พระราม 4: the similar mixes, the fingerprint, the residents map)",
-   "verbatim": "มีเรื่องอยากให้ปรับมากๆดังนี้ / 1) ย่านที่ส่วนผสมคล้ายกัน มันควรจะดูด้านขนาดด้วยนะ เช่น จำนวนคน ความถี่ และด้านคุณภาพ จำนวนเงิน ระดับราคา อย่างย่านศูนย์สิริกิติ์ กับ ตลาดเมืองนครนายก กุดป่องเลย เรืองราษฎร์ระนอง จำนวนคน กับ ระดับราคาของสินค้าในพื้นที่มันใกล้กันตรงไหน พี่มองด้านนี้บ้างสิ ระดับราคาของโรงเรียน โรงแรม คอนโด บ้านจัดสรร etc พวกนี้ ควรจะใช้ infer ได้ / 2) ที่อยากให้ทำได้มากๆคือระบุ persona เด่นๆ ในย่าน ออกมาให้เห็นชัดว่าเป็นใคร ใน traffic แต่ละประเภท ทั้ง คนอยู่, ผู้มาเยือน, คนทำงาน_เรียน อยู่ในย่านช่วงไหน ว่าซื้ออะไรหรือมาทำอะไรในย่านบ้าง / 3) ส่วนลายมือย่านที่เป็น icon เยอะๆ คือผมดูไม่รู้เรื่องเลย ไม่รู้จะเข้าใจมันได้ยังไง ขนาดผมอยู่กับพี่ ทำเรื่องนี้มาเป็นเดือน ยังไม่เข้าใจ อย่าหวังว่า first-time user จะไม่งง / 4) heatmap แผนที่รอบย่านต้องคิดผลของแม่น้ำ, physical barrier ด้วย เคยทำใน dataset อื่นไปแล้วนี่ครับ ทำไมไม่จัดการให้เรียบร้อย บางกระเจ้าจะข้ามมาฝั่งนี้ได้ยังไง หรืออย่างน้อยๆก็ต้องอ้อมไกลมาก หรือพี่เห็นต่างช่วยอธิบายหน่อย / 5) dataset ต่างๆที่เชื่อมกับ registry นั้น ChatGPT มีการปรับปรุงเพิ่มเมื่อกี๊อีกหลายอัน จับคู่พิกัดเพิ่มขึ้นได้มาก พี่ช่วยตรวจสอบและ update ทั้งหมดด้วย",
-   "note": "release 0.9.0; line breaks shown as “ / ”"
+   "gist": "compare volumes, frequency and price levels, describe resident, visitor and worker/student profiles by time, purchases and purpose, simplify district icons, account for river barriers in heatmaps and refresh linked datasets",
+   "note": "release 0.9.0"
   },
   {
    "at": "2026-11-29",
    "by": "owner (Montri)",
    "channel": "Claude chat, his answers to Claude's two questions",
-   "verbatim": "«ไม่นับเรือ (แนะนำ)» · «ตรวจผ่านแล้ว publish เลย (แนะนำ)»",
+   "gist": "exclude boats and publish immediately after checks pass",
    "note": "D-19 (ferries) and the publication of 0.9.0"
   }
  ],
  "reading": {
-  "th": "“ตามที่แนะนำ” อ่านว่าเจ้าของรับทางที่ข้อเสนอแนะนำ (ทาง ก) ของคำตัดสิน D-1 ถึง D-9 · D-6 อ่านคู่กับประโยคที่สองที่ให้สั่ง ChatGPT",
+  "th": "คำตอบของเจ้าของ อ่านว่าเจ้าของรับทางที่ข้อเสนอแนะนำ (ทาง ก) ของคำตัดสิน D-1 ถึง D-9 · D-6 อ่านคู่กับประโยคที่สองที่ให้สั่ง ChatGPT",
   "en": "“as recommended” is read as the owner taking the recommended option (option ก) of decisions D-1 to D-9; D-6 is read with the second sentence that asks for ChatGPT",
   "label": "Inference (Claude) · the owner can correct it"
  },
@@ -160,7 +160,7 @@
    "option": "ก) 400 และ 800 ม. เส้นตรงจากขอบย่าน",
    "decidedAt": "2026-11-25T08:15:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ",
+   "ownerAsked": "ปรับเดโมตามข้อเสนอ",
    "delegatedToAuthor": false,
    "meaning": "ระยะเดียวกับที่ผลคัดย่านที่พักของทะเบียนใช้ และทับกันระหว่างย่านน้อยที่สุดในสามทาง",
    "appliedAs": "ระยะ 400 และ 800 ม. วัดเส้นตรงจากขอบย่าน",
@@ -174,7 +174,7 @@
    "option": "ก) ชื่อ «รอบย่านนี้» เป็นส่วนหนึ่งของชุดข้อมูลย่านการค้า ยังไม่ตั้งเป็น Locale ชนิดที่สี่",
    "decidedAt": "2026-11-25T08:15:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ",
+   "ownerAsked": "ปรับเดโมตามข้อเสนอ",
    "delegatedToAuthor": false,
    "meaning": "ครอบครัวเดโมอ่านเหมือนกัน («รอบศูนย์นี้» · «รอบย่านนี้») และไม่ปนค่าเทียบของ Master Locale",
    "appliedAs": "ชื่อส่วน «รอบย่านนี้» เป็นส่วนหนึ่งของชุดข้อมูลย่านการค้า ไม่ตั้งเป็น Locale ชนิดใหม่",
@@ -188,7 +188,7 @@
    "option": "ก) คงกติกา: หนึ่งช่องหนึ่งตัววัดของชุดเดียว",
    "decidedAt": "2026-11-25T08:15:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ",
+   "ownerAsked": "ปรับเดโมตามข้อเสนอ",
    "delegatedToAuthor": false,
    "meaning": "ตัวเลขทุกตัวมีหน่วยเดียวและตรวจย้อนถึงชุดเดียวได้",
    "appliedAs": "คงกติกาไม่บวกจำนวนข้ามชุดข้อมูล: หนึ่งช่อง หนึ่งชุดข้อมูล หนึ่งหน่วย",
@@ -202,7 +202,7 @@
    "option": "ก) ส่วนใหม่แสดงจำนวนพร้อมเครื่องหมาย ไม่จัดอันดับ และเสนอทบทวนจุดเด่นเดิมเป็นงานแยก",
    "decidedAt": "2026-11-25T08:15:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ",
+   "ownerAsked": "ปรับเดโมตามข้อเสนอ",
    "delegatedToAuthor": false,
    "meaning": "เข้มกว่า «รอบศูนย์นี้» ซึ่งไม่ให้ชุดกลุ่มนี้ขึ้นเป็นจุดเด่นและงดระดับเฉพาะช่องที่ตัวเลขมาจากชุดกลุ่มนี้ตั้งแต่ครึ่งหนึ่ง โดยไม่เปลี่ยนจุดเด่นที่เผยแพร่แล้วในรอบเดียวกัน",
    "appliedAs": "ชุดที่มีพิกัดไม่ถึง 90% ของรายการติดดาว แสดงจำนวน ไม่จัดอันดับหรือระดับในส่วนใหม่ · จุดเด่นเดิมไม่เปลี่ยนในรุ่นนี้ การทบทวนเป็นงานแยก",
@@ -216,7 +216,7 @@
    "option": "ก) แบบเดียวกับหน้าศูนย์การค้า: เมื่อเปิดย่าน ซ่อนหัวชุดข้อมูล ช่องค้น และตัวกรอง แล้ววางแถว 4 ช่องต่อจากตัวเลขของย่าน",
    "decidedAt": "2026-11-25T08:15:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ",
+   "ownerAsked": "ปรับเดโมตามข้อเสนอ",
    "delegatedToAuthor": false,
    "meaning": "แถว 4 ช่องอยู่ในจอแรกทั้งแถว และหน้าย่านกับหน้าศูนย์การค้าจัดหัวของหน้ารายละเอียดแบบเดียวกัน",
    "appliedAs": "เมื่อเปิดย่าน ซ่อนหัวชุดข้อมูล ช่องค้น และตัวกรอง (คงไว้ให้โปรแกรมอ่านจอ) ปุ่มกลับอยู่แถวเส้นทางนำ แถว 4 ช่องต่อจากตัวเลขของย่าน",
@@ -230,7 +230,7 @@
    "option": "ก) ChatGPT เขียนตามบรีฟคำต่อคำ หลังเจ้าของยืนยันว่ารอบคัดย่านการค้าจบแล้ว แล้ว Claude อ่านกลับ",
    "decidedAt": "2026-11-25T08:15:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "และพี่ช่วยสั่ง ChatGPT ปรับปรุง Google sheet [ทะเบียนย่านกลาง CityMETER] ตอนนี้ชีทนี้ จัด tab ได้สับสนมาก อยากให้จัดใหม่ให้สะอาดเรียบร้อย ในรูปแบบที่เทียบเคียงเข้ากันได้กับ dataset อื่นๆที่เชื่อมโยงกันใน registry ด้วย ให้รองรับการปรับปรุงนี้",
+   "ownerAsked": "ask ChatGPT to reorganise the central neighbourhood registry tabs to align with related datasets and support the changes",
    "delegatedToAuthor": false,
    "meaning": "มีผู้เขียนชีตทีละคน และใช้วิธีเดียวกับแท็บ 26_VENUE_LOCALE_RELEASES ของชีตศูนย์การค้า",
    "appliedAs": "ChatGPT เขียนชีตตามบรีฟคำต่อคำ แล้ว Claude อ่านกลับ · เริ่มเมื่อรอบตรวจผู้สมัครย่านที่ ChatGPT กำลังเขียนชีตอยู่จบแล้ว",
@@ -244,7 +244,7 @@
    "option": "ก) ต่อยอดบทบาทย่าน 8 บทบาทที่หน้าเว็บมีอยู่ ด้วยกติกาที่เปิดให้อ่าน",
    "decidedAt": "2026-11-25T08:15:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ",
+   "ownerAsked": "ปรับเดโมตามข้อเสนอ",
    "delegatedToAuthor": false,
    "meaning": "ไม่มีคำศัพท์สองชุดสำหรับเรื่องเดียวกัน และทุกข้อสรุปชี้กลับไปที่หลักฐานที่นับได้",
    "appliedAs": "ชั้นสมมติฐานต่อยอดบทบาทย่าน 8 บทบาทที่หน้าเว็บมีอยู่ (รอบ 3 หลังทดสอบกับผู้อ่าน)",
@@ -258,7 +258,7 @@
    "option": "ก) ตรึงตามรุ่นข้อมูล: 395 ย่านของทะเบียนที่อ่าน 24 พ.ย. 2569 จนกว่าจะออกรุ่นใหม่ที่ระบุรุ่นที่แทน",
    "decidedAt": "2026-11-25T08:15:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ",
+   "ownerAsked": "ปรับเดโมตามข้อเสนอ",
    "delegatedToAuthor": false,
    "meaning": "อันดับของย่านเดิมไม่ขยับเองเมื่อทะเบียนเพิ่มรหัส",
    "appliedAs": "ชุดย่านที่ใช้เทียบระดับตรึงตามรุ่น: 395 ย่านของรุ่น 0.4.0",
@@ -272,7 +272,7 @@
    "option": "ก) รันด้วยวิธีเดียวกับศูนย์การค้า (variant A) โดยผู้ที่เข้าถึงฐาน production แล้วเผยแพร่ค่าระดับย่านพร้อมป้ายแบบจำลอง",
    "decidedAt": "2026-11-25T08:15:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ",
+   "ownerAsked": "ปรับเดโมตามข้อเสนอ",
    "delegatedToAuthor": false,
    "meaning": "ได้ตัวเลข «คนอยู่» ที่เทียบกับหน้าศูนย์การค้าได้ เพราะวิธีและเดือนประชากรเดียวกัน",
    "appliedAs": "แบบจำลองผู้อยู่อาศัยใช้วิธีเดียวกับศูนย์การค้า (variant A) แล้วเผยแพร่ค่าระดับย่านพร้อมป้ายแบบจำลอง (รอบ 2)",
@@ -292,7 +292,7 @@
    "recommendation": "ก",
    "decidedAt": "2026-11-25T23:01:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "ทำตามที่พี่เสนอเลยครับ",
+   "ownerAsked": "เห็นชอบให้ดำเนินการตามข้อเสนอ",
    "delegatedToAuthor": false,
    "amends": "D-1 (adds a distance; 400/800 m stay)",
    "meaning": "พื้นที่ให้บริการของย่านคลุมพื้นที่ให้บริการของทุก venue ในย่านเสมอ ตัวเลขคนของย่านเทียบกับหน้าศูนย์การค้าได้ตามเจตนาของ D-9 และ 400/800 ม. ไม่ถูกอ่านเป็นพื้นที่ให้บริการ",
@@ -309,7 +309,7 @@
    "recommendation": "ก",
    "decidedAt": "2026-11-25T23:01:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "ทำตามที่พี่เสนอเลยครับ",
+   "ownerAsked": "เห็นชอบให้ดำเนินการตามข้อเสนอ",
    "delegatedToAuthor": false,
    "meaning": "หลักการนับเหมือนเดิม (ทุกรายการที่พิกัดอยู่ในขอบร่าง) การวาดเหมือนกันทุกย่าน",
    "evidence": "data 0.4.0: ศูนย์และตลาด 627 แห่งใน 227 ย่าน · 68 แห่งพิกัดเดียวกับหมุดชุดที่วาดทีหลังจึงถูกทับมิด · อีก 73 แห่งมีหมุดอื่นห่างไม่เกิน 15 ม. · 10 ย่านหมุดศูนย์ทุกแห่งถูกทับ รวมปุณณวิถี",
@@ -331,7 +331,7 @@
    ],
    "decidedAt": "2026-11-26T14:31:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "A ตัวเลขทางการแบ่งลงย่าน (แนะนำ)",
+   "ownerAsked": "เลือก A กระจายยอดทางการลงแต่ละย่าน",
    "delegatedToAuthor": false,
    "amends": "INV-01 (contracts.json) for the group คนมาทำงานและเรียน only: the parts are added into one figure read as “อย่างน้อย” (at least), each part shown beside it with its own source and date; no other total across groups or datasets",
    "meaning": "สามกลุ่ม สามตัวเลข ติดป้ายแบบจำลอง ปัดเป็น “ราว” และบอกชุดข้อมูล · แหล่ง · วันที่ · ขอบเขต ทุกตัว · ไม่ใช่ footfall ไม่ใช่จำนวนลูกค้า · คนมาแบบเช้าไปเย็นกลับยังนับไม่ได้ จึงแสดงเป็นจำนวนสถานที่ที่ผู้มาเยือนใช้",
@@ -346,7 +346,7 @@
    "decision": "1 · 3 · 5 กม. วัดจากขอบย่าน แบบเดียวกับหน้าศูนย์การค้าที่คิดเรื่องสะพานและสิ่งกีดขวาง ใช้ไฟล์และวิธีเดียวกัน",
    "decidedAt": "2026-11-26T14:40:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "ศูนย์การค้ากำลังจะใช้ 1,3,5 กม แบบคิดเรื่องสะพานและสิ่งกีดขวาง เราใช้แบบเดียวกันได้มั้ย · จากขอบย่าน (แนะนำ)",
+   "ownerAsked": "consider Shopping Center bridge and barrier rules at 1/3/5 km from neighbourhood edges",
    "delegatedToAuthor": false,
    "amends": "D-10 (the service area stays 1 · 3 · 5 km from the edge; it is measured along real paths like the venue page instead of a straight line)",
    "authorJudgement": "400/800 ม. «ขอบเดินถึง» คงไว้ (D-10) และใช้กติกาสะพานและสิ่งกีดขวางชุดเดียวกัน ตามที่เจ้าของบอก 14:13 ว่าควรคิดเรื่องนี้ เจ้าของไม่ได้สั่งให้ตัดระยะนี้ และได้แจ้งในแชทแล้วว่าถ้าจะตัดให้บอก",
@@ -355,7 +355,7 @@
    "where": "scripts/build-people.py · scripts/build-around.py (when the method arrives)",
    "ownerConfirmed": {
     "at": "2026-11-27T06:51:00+07:00",
-    "verbatim": "คิดด้วย",
+    "gist": "คิดผลสิ่งกีดขวางที่ระยะ 400 และ 800 เมตร",
     "meaning": "400/800 ม. «ขอบเดินถึง» คิดเรื่องสะพานและสิ่งกีดขวางด้วย ชุดกติกาเดียวกับ 1 · 3 · 5 กม. — authorJudgement ข้อนี้กลายเป็นคำตัดสินของเจ้าของ · ทำใน V7-09 (แผนเดิม 0.7.4 ทำจริงใน 0.7.5) จนกว่าจะถึงตอนนั้นทุกระยะยังวัดเส้นตรงจากขอบ"
    },
    "applied": {
@@ -372,7 +372,7 @@
    "decision": "รอไฟล์เดียวกับที่หน้าศูนย์การค้ากำลังโหลด แล้วตรวจ SHA-256 ให้ตรงกัน",
    "decidedAt": "2026-11-26T14:40:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "venue, shopping center กำลังโหลด รอใช้ไฟล์เดียวกันครับ",
+   "ownerAsked": "รอใช้ไฟล์ร่วมกับ Venue และ Shopping Center",
    "delegatedToAuthor": false,
    "meaning": "Commercial District ไม่โหลดไฟล์ของตัวเอง · ใช้ hash เดียวกับหน้าศูนย์การค้า",
    "where": "DATA_METHOD.md §16"
@@ -390,18 +390,18 @@
    ],
    "decidedAt": "2026-11-26T14:40:00+07:00",
    "decidedBy": "owner",
-   "ownerWords": "เลือกประเภทธุรกิจและแบรนด์ (แนะนำ)",
+   "ownerAsked": "ให้เลือกหมวดธุรกิจกับแบรนด์ได้",
    "delegatedToAuthor": false,
    "meaning": "คู่แข่ง พันธมิตร และสาขาของเรานับตามประเภทที่ผู้อ่านเลือก ไม่ใช่คำแนะนำให้เปิดสาขา · แบรนด์ที่ไม่อยู่ในชุดข้อมูลบอกว่ายังไม่มีข้อมูล ไม่บอกว่าไม่มีสาขา",
    "where": "js/trade.js · ?biz=&brand= in the address"
   },
   {
    "id": "D-16",
-   "question": "แผนที่วงกลมของย่านนับอะไรต่อช่อง (เจ้าของ 14:03 ข้อ 2.4: “พวก heatmap กลมๆก็ไม่มี ทำยังไงจะมีได้และ relevant กับ case ของ commercial district นี้ด้วย” และให้ consistent กับ venue locale insight)",
+   "question": "แผนที่วงกลมของย่านนับอะไรต่อช่อง (เจ้าของ 14:03 ข้อ 2.4: how could circular heatmaps be adapted for commercial districts และให้ consistent กับ venue locale insight)",
    "status": "authorJudgement",
    "decision": "แบบเดียวกับ «รอบศูนย์นี้» (หน้าศูนย์การค้า D55 · D59): ที่ผู้มาเยือนใช้ = สถานที่ที่มีพิกัดของ 8 ชุด (ที่พัก ศูนย์การค้าและตลาด ร้านของชำ ร้านอาหาร ร้านยา ฟิตเนส แบรนด์หรู ร้านกล้อง) ต่อช่อง 250 × 250 ม. · ที่ทำงานและที่เรียน = สถานที่ของ 7 ชุด (สำนักงาน หน่วยงานรัฐ โรงงาน นิคมอุตสาหกรรม มหาวิทยาลัย สถานพยาบาล สถานศึกษา) ต่อช่อง · คนอยู่ = คนในทะเบียนบ้าน (แบบจำลอง) ต่อช่อง เมื่อข้อมูลรอบ 5 กม. พร้อม",
    "decidedAt": "2026-11-26T15:30:00+07:00",
-   "decidedBy": "author (Claude), under the owner's 14:03 “ขอปรึกษา แล้วพี่ปรับ brief และแผน และลงมือปรับเลย”",
+   "decidedBy": "author (Claude), under the owner's 14:03 discuss first, then revise the brief and plan and implement the changes",
    "delegatedToAuthor": true,
    "rejectedAlternatives": [
     "แผนที่ทีละชุดข้อมูล: ไม่ต้องรวมข้ามชุด แต่ไม่สอดคล้องกับ «รอบศูนย์นี้» ที่เจ้าของขอ และแผนที่หลักอ่านทีละชุดได้อยู่แล้ว",
@@ -418,7 +418,7 @@
    "status": "decided",
    "decision": "มี: ถนนสายหลัก 4 ชั้น ราง ลำน้ำ และชื่อไม่กี่ชื่อ แบบเดียวกับ «รอบศูนย์นี้» (สี เส้น และกติกาวางชื่อ) จากไฟล์ OpenStreetMap ไฟล์เดียวกับหน้าศูนย์การค้า (thailand-261124.osm.pbf, SHA-256 62b496bf…, D-14) เพิ่มทะเลและแหล่งน้ำ (เต็มพื้นใต้ช่อง) และสถานีรถไฟทางไกลที่แผนที่หลักของหน้านี้วาด · เส้นใช้อ่านตำแหน่ง ไม่ใช้นับ ไม่ใช้วัดระยะ และไม่ใช่สิ่งกีดขวางที่หน้าคำนวณ · ระยะ 400/800 ม. และ 1 · 3 · 5 กม. ยังวัดเส้นตรงจนกว่าจะมีวิธีตามทางจริง (D-13)",
    "decidedAt": "2026-11-26T17:51:00+07:00",
-   "decidedBy": "owner (Montri): the request and the file; the drawing is Claude's reading of “ให้ดูแบบเดียวกับ shopping center”",
+   "decidedBy": "owner (Montri): the request and the file; the drawing is Claude's reading of match the Shopping Center presentation",
    "delegatedToAuthor": true,
    "authorJudgement": "ทะเล และแหล่งน้ำตั้งแต่ 10,000 ตร.ม. (6.25 ไร่) วาดเป็นพื้นใต้ช่อง เพราะเจ้าของเอ่ยคำว่า ทะเล และหน้าศูนย์การค้ามีแต่เส้นแม่น้ำ · สถานีรถไฟทางไกลที่มีเที่ยววิ่ง (ชุดเดียวกับแผนที่หลัก) เพิ่มจากสถานีที่เปิดให้บริการของ CityMETER Transit · ชื่อ ≤ 1 ทะเล 1 ลำน้ำ 4 ถนน 3 สถานี ไม่ทับกันที่ความกว้าง 360 px และไม่ทับขอบย่าน",
    "rejectedAlternatives": [
@@ -436,7 +436,7 @@
    "decision": "นับ ตามกติกาหน้าศูนย์การค้า (D70): เรือข้ามฟากยาวไม่เกิน 1.6 กม. ที่ไม่ใช่เรือด่วน",
    "decidedAt": "2026-11-27",
    "decidedBy": "owner",
-   "ownerWords": "นับเรือแบบหน้าศูนย์การค้า",
+   "ownerAsked": "count boats as Shopping Center does",
    "delegatedToAuthor": false,
    "rejectedAlternatives": [
     "ไม่นับเรือ (ปุณณวิถี 5 กม. 434,994 แทน 451,583; built for the question with --crossing-kinds no-ferry, not published)"
@@ -448,14 +448,14 @@
    "id": "D-19",
    "question": "ข้ามแม่น้ำ: นับเรือข้ามฟากเป็นทางข้ามต่อไปไหม (บางกระเจ้า → ปุณณวิถี)",
    "options": [
-    "ไม่นับเรือ (แนะนำ)",
-    "นับเรือแบบหน้าศูนย์การค้า (D-18, as shipped)"
+    "exclude boats",
+    "count boats as Shopping Center does (D-18, as shipped)"
    ],
    "status": "decided",
    "decision": "ferries are not crossings: bridges, tunnels, footways, fords and metro lines only (--crossing-kinds no-ferry in every builder)",
    "decidedAt": "2026-11-29",
    "decidedBy": "owner",
-   "ownerWords": "ไม่นับเรือ (แนะนำ)",
+   "ownerAsked": "exclude boats",
    "delegatedToAuthor": false,
    "supersedes": "D-18",
    "meaning": "ปุณณวิถี within 5 km: 434,994 residents instead of 451,583 (its nearest crossings within 5 km are three ferries, so all of Bang Krachao falls beyond)",
@@ -522,7 +522,7 @@
   "decisions": [
    "D-13"
   ],
-  "scope": "the owner confirms the barrier rule for 400/800 m (2026-11-27 06:51, “คิดด้วย”); no page change until V7-09"
+  "scope": "the owner confirms the barrier rule for 400/800 m (2026-11-27 06:51, account for barriers at both 400 and 800 m); no page change until V7-09"
  },
  "amendedIn7": {
   "version": "0.7.5",

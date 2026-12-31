@@ -6,10 +6,9 @@
         [--built-on YYYY-MM-DD] [--residents <people-residents.json from scripts/residents/>]
         [--context <context.json from scripts/build-context-map.py>]
 
-Owner 2026-11-26 14:03 (VERBATIM in handoff/around/decisions.json): “ทำยังไงถึงจะเห็นปริมาณคน residents, visitors,
-commuters ได้ อยากได้วิธีง่ายๆตรงไปตรงมาไม่ซับซ้อนมาก”, then 14:31 “A ตัวเลขทางการแบ่งลงย่าน (แนะนำ)” (D-12) and 14:40
-“จากขอบย่าน (แนะนำ)” for 1 · 3 · 5 km (D-13); “พวก heatmap กลมๆก็ไม่มี ทำยังไงจะมีได้และ relevant กับ case ของ commercial
-district นี้ด้วย” (2.4) for the maps.
+Owner 2026-11-26 14:03 (in short in handoff/around/decisions.json): find a straightforward way to display resident, visitor and commuter counts, then 14:31 option A allocates official figures to neighbourhoods (D-12) and 14:40
+เริ่มวัดที่แนวเขตย่าน for 1 · 3 · 5 km (D-13); round heatmaps that say something about a commercial district (2.4)
+for the maps.
 
 Read only, except the files it writes. Inputs:
   repo            data/neighborhoods.json (rows, the 16 datasets and the inside measures), data/boundaries.geojson (the
@@ -220,7 +219,7 @@ def main():
             for f in json.load(open(os.path.join(repo, 'data', 'boundaries.geojson'), encoding='utf-8'))['features']}
     if set(outl) != set(order):
         sys.exit('data/boundaries.geojson and data/neighborhoods.json do not hold the same neighbourhoods')
-    ref_order = [r['id'] for r in rows if r.get('kind') not in ('screen', 'review')]  # (0.8.0) the review's outlines join after the set, as the screen's did
+    ref_order = [r['id'] for r in rows if r.get('kind') not in ('screen', 'review', 'gathering')]  # (0.8.0) the review's outlines join after the set, as the screen's did
     if len(ref_order) != ba.REFERENCE['n'] or ba.sha256_text('\n'.join(ref_order)) != ba.REFERENCE['codesSha256']:
         sys.exit('the reference set changed: a release must name the set it replaces (D-8)')
     low = {d['id'] for d in datasets if d['records'] and d['located'] / d['records'] < LOW_LOCATED}

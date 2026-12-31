@@ -4,9 +4,8 @@ CityMETER · Commercial District — the rivers that part the land and the ways 
 
     python3 -I scripts/crossing/rivers.py --osm <thailand-261124.osm.pbf> --out <cache.pkl outside the repository>
 
-The rule is the Shopping Center page's D70 (montri-th/shoppingcenter DATA_METHOD.md §32, release 0.12.0, VERBATIM from
-its owner 2026-11-26 14:12: “รัศมี 1,3,5km ถ้ากรณีคร่อมไปคนละฝั่งแม่น้ำ หรือมี physical barrier ขวางแบบนี้เราควรนับคน/จุด/
-context ฝั่งตรงข้ามยังไงครับ”, his answer “อ้อมผ่านทางข้าม (Recommended)”), on the very OpenStreetMap file it used (D-14:
+The rule is the Shopping Center page's D70 (montri-th/shoppingcenter DATA_METHOD.md §32, release 0.12.0 from
+its owner 2026-11-26 14:12: how should 1, 3 and 5 km counts handle people, points and surroundings across rivers or physical barriers, his answer route via a crossing), on the very OpenStreetMap file it used (D-14:
 Geofabrik thailand-latest, data to 2026-11-24T21:21:23Z, SHA-256 62b496bf…12d24, outside this repository). Its scripts
 live in that page's bundle outside both repositories, so this is a reading of the written rule, checked against the
 Shopping Center's published results by scripts/crossing/parity.py (DATA_METHOD.md §17):

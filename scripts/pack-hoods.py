@@ -13,6 +13,7 @@ Each member is the former file's JSON, unchanged. The page reads one file per ne
 The build scripts still write the loose files (data/<kind>/<id>.json) and read either form; run this after any of them:
 
     python3 -I scripts/pack-hoods.py           fold the loose files into the packs, then remove the loose files
+    python3 -I scripts/pack-hoods.py --add     (0.23.0) the loose files are of a few neighbourhoods only: every other pack stays
     python3 -I scripts/pack-hoods.py --check   no loose file left, every pack whole, one pack per neighbourhood
 
 A kind written in this build replaces that kind in every pack (an id its writer no longer writes loses that member),
@@ -56,7 +57,7 @@ def neighbourhoods():
     return {r['id'] for r in load(os.path.join(ROOT, 'data', 'neighborhoods.json'))['rows']}
 
 
-def pack():
+def pack(add=False):
     parts = {k: loose(k) for k in KINDS}
     have, want = packs(), neighbourhoods()
     written = 0
@@ -69,7 +70,7 @@ def pack():
         old = load(have[i]) if i in have else {}
         new = {'schema': SCHEMA, 'id': i}
         for k in KINDS:
-            if parts[k]:                       # this kind was written in this build: it replaces the packs' copies
+            if parts[k] and not (add and i not in parts[k]):   # this kind was written in this build: it replaces the packs' copies
                 if i in parts[k]:
                     new[k] = load(parts[k][i])
             elif k in old:
@@ -103,4 +104,4 @@ def check():
 
 
 if __name__ == '__main__':
-    check() if '--check' in sys.argv[1:] else pack()
+    check() if '--check' in sys.argv[1:] else pack('--add' in sys.argv[1:])

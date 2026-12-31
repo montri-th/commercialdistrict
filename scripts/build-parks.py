@@ -4,8 +4,7 @@
     python3 -I scripts/build-parks.py --osm <thailand-261124.osm.pbf> --park-master <park research master .xlsx>
         --provinces data/provinces.geojson --neighborhoods data/boundaries.geojson --out <private folder> --public data
 
-Owner 2026-11-28 20:12, VERBATIM: “ในขอบเขต 800 เมตรของย่านศูนย์สิริกิติ ควรจะมีสวนเบญจกิตติ ถูกนับด้วย / Parks
-ขนาดใหญ่ขนาดนี้ควรมีผลกับความ "น่าอยู่" ของย่านมากๆ มากกว่า fitness …”
+Owner 2026-11-28 20:12: count Benjakitti Park within 800 m of Queen Sirikit district; give large parks more influence on livability than gyms
 
 The registry's park dataset (research.TH.park, tab 02_PARKS) names 2,227 parks but has no checked point for any of them
 (`latitude` empty; Bangkok's 148 have none at all, สวนเบญจกิติ PRK-BMA-86fb52c8b836 says `unselected;not_collected`).

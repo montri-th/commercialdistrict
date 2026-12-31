@@ -1,9 +1,8 @@
 /**
  * CityMETER · Commercial District — «ความเป็นย่าน», the three levels of a neighbourhood as one triangle (0.7.10; pure).
  *
- * Owner 2026-11-27 18:05 (VERBATIM): “และ x-y plot แสดงความเป็นย่าน แต่รอบนี้ควรเป็น น่าอยู่ น่าเที่ยว น่าค้าขาย ทำยังไงดีมี
- * 3 แกน”; on Claude's questions he chose «คนอยู่ · ผู้มาเยือน · ศูนย์และตลาด (แนะนำ)» for the value of each axis (D-V11)
- * and «สามเหลี่ยมระดับ (แนะนำ)» for the chart (D-V12; handoff/visual/decisions.json, DATA_METHOD.md §18).
+ * Owner 2026-11-27 18:05: how should the XY plot show 3 axes of appeal for living, visiting and trading; on Claude's questions he chose use residents, visitors, and centres and markets for the value of each axis (D-V11)
+ * and use a tiered triangle for the chart (D-V12; handoff/visual/decisions.json, DATA_METHOD.md §18).
  *
  * The Shopping Center page places a centre on two ranks, people living and people working nearby, and names its quarter
  * (montri-th/shoppingcenter js/venue-locale.js compareBlock). Here the three corners are อยู่ · เที่ยว · ค้าขาย, each read by

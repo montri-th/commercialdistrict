@@ -1,6 +1,5 @@
 /**
- * Owner amendment of a registry outline (0.2.4). Owner 2026-11-18 17:05, VERBATIM: “ขอปรับย่าน นิมมาน-เมญ่า เชียงใหม่
- * ควรรวม ศูนย์การค้า Maya, กาดรินคำ, วิทยาลัยสารพัดช่างเชียงใหม่เข้าเป็นส่วนหนึ่งของย่านนี้ด้วย”.
+ * Owner amendment of a registry outline (0.2.4). Owner 2026-11-18 17:05: extend Chiang Mai’s Nimman–Maya district to include Maya shopping centre, Rin Kham Market and Chiang Mai Polytechnic College.
  *
  * amendments/outline-amendments.geojson (scripts/draw-outline-amendment.py) replaces the registry outline of
  * CMN-TH-FB55C19EF1 in the build (scripts/build-data.py --outline-amendments); DATA_METHOD.md §2b.
@@ -13,7 +12,7 @@ import {ROOT, readJSON, readBytes, sha256, load} from './helpers.js';
 import {pointInRing} from '../js/shell/geometry.js';
 
 const ID = 'CMN-TH-FB55C19EF1';
-const WORDS = 'ขอปรับย่าน นิมมาน-เมญ่า เชียงใหม่ ควรรวม ศูนย์การค้า Maya, กาดรินคำ, วิทยาลัยสารพัดช่างเชียงใหม่เข้าเป็นส่วนหนึ่งของย่านนี้ด้วย';
+const ASKED = 'ให้ขอบของนิมมาน–เมญ่าครอบเมญ่า กาดรินคำ และวิทยาลัยสารพัดช่างเชียงใหม่';   // in short
 // A point inside each OpenStreetMap way the amendment takes in (shapely representative_point of the way's ring).
 const SITES = {
   'way/249154472': [98.967298, 18.802432], // เมญ่า (Maya Lifestyle Shopping Center)
@@ -29,13 +28,13 @@ const inside = (pt, geometry) => {
   return polys.some(([outer, ...holes]) => pointInRing(pt, outer) && !holes.some(h => pointInRing(pt, h)));
 };
 
-test('the amendment file: one outline, the owner\'s words, the places he named, drawn from the registry outline it replaces', () => {
+test('the amendment file: one outline, what the owner asked for, the places he named, drawn from the registry outline it replaces', () => {
   assert.equal(amendments.features.filter(f => !f.properties.rule).length, 1, 'one amendment by named places; the rule\'s are tests/rule-outline.test.js');
   const p = am.properties;
   assert.equal(p.canonical_id, ID);
   assert.equal(p.by, 'owner');
   assert.equal(p.amended_on, '2026-11-18');
-  assert.equal(p.owner_words_th, WORDS, 'VERBATIM');
+  assert.equal(p.asked_th, ASKED, 'what he asked for, in short');
   assert.deepEqual(p.includes.map(x => x.source_id).sort(), Object.keys(SITES).sort());
   for (const name of ['เมญ่า', 'กาดรินคำ', 'วิทยาลัยสารพัดช่างเชียงใหม่']) assert.ok(p.includes.some(x => x.name_th === name), name);
   assert.match(p.registry_geometry_sha256, /^[0-9a-f]{64}$/, 'the registry outline it was drawn from');

@@ -1,8 +1,7 @@
 /**
  * CityMETER · Commercial District — the topics of น่าอยู่ · น่าเที่ยว · น่าค้าขาย (0.7.0; pure).
  *
- * Owner 2026-11-26 14:03 (VERBATIM in handoff/visual/decisions.json, D-V6b): “น่าอยู่ น่าเที่ยว น่าค้าขาย ผมว่าน่าจะคงคำไว้แบบนี้
- * แล้วเรามาพยายามทำข้อมูลให้สามารถตอบความ "น่า" ให้ได้จริง … ให้เห็นทั้ง เชิงปริมาณ และ คุณภาพ” and the topics of 2.1–2.3.
+ * Owner 2026-11-26 14:03 (in short in handoff/visual/decisions.json, D-V6b): retain the terms for living, visiting and trading appeal; support each with quantitative and qualitative evidence and the topics of 2.1–2.3.
  * Each topic is one row: what is counted (quantity) and, where the data allows, how varied or how complete it is
  * (quality), with its unit and its label. The guard D-V6 kept by leaving “น่า” off the screen moves into these rows
  * (D-V6b, binding): a number, a unit and what it means on every row; no score, total or rank of a neighbourhood per
@@ -11,7 +10,7 @@
  */
 import {LANG} from './shell/i18n.js';
 import {keepNames} from './lang.js';
-import {num, dsName, dsUnitN, lowLocated} from './model.js';
+import {num, dsName, dsUnitN, lowLocated, isLater} from './model.js';
 import {cellsOf} from './levels.js';
 import {aboutPeople, atLeastPeople} from './people.js';
 
@@ -68,11 +67,15 @@ export function topicsOf(axisId, {row, model, around, people = null, peopleMeta 
   const join = parts => parts.filter(Boolean).join(' · ');
   // the datasets of a row that do not reach the province, named
   const gap = ids => {
-    const out = ids.filter(id => model.dsById.has(id) && !(id in (row.c || {}))).map(id => dsName(ds(id)));
-    return out.length ? esc(L(`ยังไม่มีข้อมูลในจังหวัดนี้: ${out.join(' · ')}`, `no data in this province yet: ${out.join(' · ')}`)) : '';
+    const gone = ids.filter(id => model.dsById.has(id) && !(id in (row.c || {}))), named = list => list.map(id => dsName(ds(id))).join(' · ');
+    const out = gone.filter(id => !isLater(row, id)), later = gone.filter(id => isLater(row, id));
+    return [out.length ? esc(L(`ยังไม่มีข้อมูลในจังหวัดนี้: ${named(out)}`, `no data in this province yet: ${named(out)}`)) : '', later.length ? esc(L(`ยังไม่ได้นับ: ${named(later)}`, `not counted yet: ${named(later)}`)) : ''].filter(Boolean).join(' · ');
   };
   const small = parts => { const t = join(parts); return t ? `<br><small>${t}</small>` : ''; };
-  const T = (id, icon, th, en, text, wait = null) => ({id, icon, th, en, text: text || null, wait: text ? null : wait});
+  // (0.23.0) a row whose only datasets are not counted yet in this neighbourhood says so, not that the province has none
+  const WAITS = {well: ['massage'], night: ['cinema'], family: ['playground'], history: ['temple']};
+  const waitOf = (id, wait) => { const ids = (WAITS[id] || []).filter(x => isLater(row, x)); return ids.length ? [`ยังไม่ได้นับ: ${ids.map(x => dsName(ds(x))).join(' · ')}`, `not counted yet: ${ids.map(x => dsName(ds(x))).join(' · ')}`] : wait; };
+  const T = (id, icon, th, en, text, wait = null) => ({id, icon, th, en, text: text || null, wait: text ? null : waitOf(id, wait)});
   const cells = new Map(cellsOf(model, row, around).map(x => [x.ds.id, x]));
   // the people figures: still loading, failed, a scale not built yet, or built without a building here
   const peopleWait = peopleState === 'error' ? ['ยังไม่มีข้อมูล: โหลดตัวเลขคนไม่สำเร็จ', 'no data: the people figures did not load']
@@ -84,7 +87,7 @@ export function topicsOf(axisId, {row, model, around, people = null, peopleMeta 
 
   // (0.8.0) a counted-only dataset (its points stay private) that has no point in the province can still have records the
   // master names there without a point: said as such, never a 0 of the neighbourhood (the masters' null_zero_rule)
-  const unplaced = id => { const d = ds(id); const n = d?.unplaced?.[row.province] || 0; return n ? esc(L(`${dsName(d)}: ทะเบียนมี ${num(n)} ${dsUnitN(d, n)} ในจังหวัดนี้ที่ยังไม่มีพิกัด`, `${dsName(d)}: the register lists ${num(n)} ${dsUnitN(d, n)} in this province without a point`)) : ''; };
+  const unplaced = id => { const d = ds(id); const n = isLater(row, id) ? 0 : d?.unplaced?.[row.province] || 0; return n ? esc(L(`${dsName(d)}: ทะเบียนมี ${num(n)} ${dsUnitN(d, n)} ในจังหวัดนี้ที่ยังไม่มีพิกัด`, `${dsName(d)}: the register lists ${num(n)} ${dsUnitN(d, n)} in this province without a point`)) : ''; };
   // the datasets of a list that hold something at the axis distance, largest first, each with its unit and star
   const present = (ids, max = 6) => {
     const got = ids.filter(id => (at(id) || 0) > 0).sort((a_, b_) => at(b_) - at(a_));

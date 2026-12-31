@@ -1,8 +1,7 @@
 /**
  * CityMETER · Commercial District — the three axes น่าอยู่ · น่าเที่ยว · น่าค้าขาย and the pictogram of each dataset (0.6.0; names 0.7.0; pure).
  *
- * Owner 2026-11-26 07:56 (VERBATIM): “ปรับเพิ่มอีกหน่อย / แกนหลักในการอธิบายแต่ละย่าน / อยากในเริ่มอธิบายใน 3 แกน แบบนี้จะดีมั้ย /
- * 1) น่าอยู่ / 2) น่าเที่ยว / 3) น่าค้าขาย / …”; 09:56 D-V6: the words on screen are อยู่ · เที่ยว · ค้าขาย (“ค้าขาย”, not
+ * Owner 2026-11-26 07:56: consider describing each district along 3 axes of appeal for living, visiting and trading; 09:56 D-V6: the words on screen are อยู่ · เที่ยว · ค้าขาย (“ค้าขาย”, not
  * “ค้า”); 11:43 D-V7 A: one main axis per dataset, by the proposal's table (§4.9); 14:03 D-V6b: the words go back to
  * น่าอยู่ · น่าเที่ยว · น่าค้าขาย, and every axis answers its “น่า” with topics in numbers (js/indicators.js). Placing a dataset on an axis is this
  * demo's reading (an Inference, DATA_METHOD.md §14), not a definition of the source. An axis has no score and no total

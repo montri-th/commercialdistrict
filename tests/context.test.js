@@ -1,7 +1,5 @@
 /**
- * What a reader finds the way by on the round maps (0.7.1; owner 2026-11-26 17:51, VERBATIM: “แผนที่รัศมีควรจะมี
- * โครงร่างถนน ทะเล ลำน้ำ กายภาพ ให้ดูแบบเดียวกับ shopping center ด้วยได้มั้ยครับ”; the OpenStreetMap file: “ดึงจาก Mac
- * ของผม (แนะนำ)”):
+ * What a reader finds the way by on the round maps (0.7.1; owner 2026-11-26 17:51: consider showing roads, sea, waterways and terrain on radius maps as in Shopping Center; the OpenStreetMap file: read the file from the owner’s own computer):
  *   source  the Shopping Center page's extract by SHA-256 (D-14), with its date, licence and attribution
  *   shape   map.ctx per neighbourhood: sea and water areas, rivers, four road classes, rail, stations, a few names
  *   draw    water under the cells, lines over them, never a data colour and never a change to a cell's colour

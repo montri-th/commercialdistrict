@@ -1,8 +1,7 @@
 /**
  * Pure lon/lat helpers for the focus tier of js/massing.js (js/app.js).
  *
- * The focus tier draws the open neighbourhood's outline only (0.1.4; owner 2026-11-16 23:28, VERBATIM: “กับอาคาร 3d
- * ที่ขึ้นรอบๆผมว่ามันแปลกๆ”). The University square of a campus's surroundings (siteContextRegions, 1 km and more round
+ * The focus tier draws the open neighbourhood's outline only (0.1.4; owner 2026-11-16 23:28: the surrounding 3D buildings look odd). The University square of a campus's surroundings (siteContextRegions, 1 km and more round
  * the subject) is no longer used here: round a neighbourhood it rose as a block wider than the neighbourhood itself.
  * The camera's cell (cameraSquare, CAMERA_CELL_M) still tells js/app.js when the reader has moved away, so the quiet
  * buildings fade round the camera too; its square (CAMERA_REACH_M) is no longer drawn in full.

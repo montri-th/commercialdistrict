@@ -1,13 +1,12 @@
 /**
- * 0.5.0 — the registry's commercial screen. Owner 2026-11-25 01:04 (“ใช้ 3 กองเลย … ให้ได้จำนวนย่านครบสมบูรณ์ที่สุด ในมาตรฐานที่
- * Yolk MCP นำไปใช้งานได้ด้วย”) and 2026-11-26 06:09 (“ลุยตามพี่แนะนำเลยครับทุกข้อ” — “วาดขอบ 228 ย่านใหม่ตามหลักเกณฑ์ของพี่” and
- * “อัปเดตเว็บ”): the codes the registry admitted from the screen are neighbourhoods of this demo where the owner's rule of
+ * 0.5.0 — the registry's commercial screen. Owner 2026-11-25 01:04 (use all 3 groups; maximise neighbourhood coverage while meeting downstream service requirements) and 2026-11-26 06:09 (proceed with all four recommended steps — the outlines of the 228 new neighbourhoods by the owner's rule and
+ * the update of the page): the codes the registry admitted from the screen are neighbourhoods of this demo where the owner's rule of
  * 2026-11-24 drew them an outline from their reference point within 1 km; the others are searchable names. One code is
  * held until the owner decides (its name does not match the place its point marks) and is not on the page at all.
- * 0.6.1 — the owner's answers of 2026-11-26 10:02 (“1) ตามที่พี่แนะนำ” · “2) ใช้ Building v4” · “3) … อยากคงไว้ …”): the
+ * 0.6.1 — the owner's answers of 2026-11-26 10:02 (item 1 as recommended · item 2: adopt Building v4 · item 3: retain it): the
  * outlines over 1 km he chose to use are neighbourhoods too, the codes without buildings were drawn again with CityMETER
  * Building V4, and ย่านตลาดไท is kept (no longer held); amendments/outline-new-2026-11-26-r2.geojson.
- * 0.7.8 — the owner's ticks of 2026-11-27 10:44 (“1 แก้แล้วในช่องสีเหลือง / 2 รับ / 3 แก้ / 4 ลบ”) on the 66 outlines 0.6.1
+ * 0.7.8 — the owner's ticks of 2026-11-27 10:44 (item 1 corrected in yellow cells, 2 accepted, 3 revise, 4 delete) on the 66 outlines 0.6.1
  * left waiting: 13 used as drawn (ย่านตลาดไท among them), 11 with their narrow arms off, 41 cut to the part within 1 km of
  * their reference point (the rule he accepted), and CMN-TH-33E737E0D0 taken off the screen — neither drawn nor listed;
  * amendments/outline-new-2026-11-27-r3.geojson. The 0.5.0 drawing exports are deleted from the repository (“4 ลบ”).
@@ -22,8 +21,8 @@ import {renderOverview, renderNeighborhood, tableRowHTML, thaiDates} from '../js
 
 const holes = /undefined|NaN|\[object Object\]|Infinity/;
 const ctx = model => ({meta: model.meta, datasetCount: 16});
-const TALAD = 'CMN-TH-BAFFB5235F'; // ย่านตลาดไท: held in 0.5.0; kept by the owner on 2026-11-26 10:02 (“อยากคงไว้”)
-const REMOVED = 'CMN-TH-33E737E0D0'; // ชุมชนซอยพหลโยธิน 94: “ไม่นับเป็นย่านการค้า ลบทิ้ง” (owner's tick, 2026-11-27)
+const TALAD = 'CMN-TH-BAFFB5235F'; // ย่านตลาดไท: held in 0.5.0; kept by the owner on 2026-11-26 10:02 (retain Talad Thai)
+const REMOVED = 'CMN-TH-33E737E0D0'; // ชุมชนซอยพหลโยธิน 94: not a commercial district (owner's tick, 2026-11-27)
 // 0.8.0: the registry's national review of 28 Nov drew 21 of the 88 left without an outline (0.7.8: 139, 0, 88, 0, 1 ·
 // 0.6.1: 74, 66, 88, 0, 0 · 0.5.0: 56, 17, 154, 1, 0); those 21 are on the page as the review's neighbourhoods
 // (0.9.1) the review's r02 drew 22 more of the screen's codes: 43 drawn by the review, 45 still without an outline (0.8.0: 21 and 67)
@@ -48,8 +47,8 @@ test('the screen\'s codes add up: drawn, waiting for the owner\'s tick, without 
   assert.equal(t.screenUndrawn, m.review + m.undrawn);
   assert.equal(t.screenHeld, m.heldOwner);
   assert.equal(t.screenRemoved, m.removedOwner);
-  assert.equal(t.closed + t.lodgingDrawn + t.screenDrawn + t.reviewDrawn + t.held + t.collections + t.screenHeld + t.screenRemoved, t.codes);
-  assert.equal(t.outlined, t.closed + t.lodgingDrawn + t.screenDrawn + t.reviewDrawn);
+  assert.equal(t.closed + t.lodgingDrawn + t.screenDrawn + t.reviewDrawn + t.gatheringDrawn + t.held + t.collections + t.screenHeld + t.screenRemoved, t.codes);
+  assert.equal(t.outlined, t.closed + t.lodgingDrawn + t.screenDrawn + t.reviewDrawn + t.gatheringDrawn);
 });
 
 test('the outlines file is the one the build read, byte for byte, and every drawn code is in it', () => {
@@ -72,7 +71,7 @@ test('the outlines file is the one the build read, byte for byte, and every draw
   const answers = readJSON('amendments/' + r2.answers.file), used = usedAsDrawn();
   for (const f of file.features) {
     const p = f.properties, id = p.canonical_id;
-    // over 1 km only where the owner chose it, on 26 Nov (“ตามที่พี่แนะนำ”) or by his tick of 27 Nov: used as drawn
+    // over 1 km only where the owner chose it, on 26 Nov (accept the recommended approach) or by his tick of 27 Nov: used as drawn
     if (p.reach_m > 1000) assert.ok(used.has(id), id);
     assert.ok(!answers.ticks.reject.includes(id), id);
   }
@@ -102,7 +101,7 @@ test('ย่านตลาดไท is a neighbourhood (0.7.8): no code is held
   const {model} = load();
   assert.equal(model.meta.screen.heldOwner, 0);
   assert.equal(model.meta.totals.screenHeld, 0);
-  // drawn from the market's own points; used as drawn by his tick of 27 Nov, and its point is the registry's since then (“3 แก้”)
+  // drawn from the market's own points; used as drawn by his tick of 27 Nov, and its point is the registry's since then (revise item 3)
   const row = model.byId.get(TALAD);
   assert.equal(row?.kind, 'screen');
   assert.ok(!model.pendingById.has(TALAD));
@@ -124,7 +123,7 @@ test('the kind filter has the screen: its outlines, and its names in a search', 
   const {model} = load();
   assert.ok(KINDS.includes('screen'));
   assert.equal(scopeRows(model, {kind: 'screen'}).length, SCREEN.drawn);
-  assert.equal(['registry', 'lodging', 'screen', 'review'].reduce((n, kind) => n + scopeRows(model, {kind}).length, 0), model.rows.length);
+  assert.equal(['registry', 'lodging', 'screen', 'review', 'gathering'].reduce((n, kind) => n + scopeRows(model, {kind}).length, 0), model.rows.length);
   assert.ok(model.rows.every(r => kindMatch(r, '')));
   const p = model.pending.find(x => x.screen === 'commercial');
   assert.ok(scopePending(model, {search: p.name, kind: 'screen'}).some(x => x.id === p.id));
@@ -169,8 +168,8 @@ test('D-8: the glance ranks the screen\'s neighbourhoods against the reference s
   assert.equal(ref.id, 'commercialdistrict-0.4.0-outlined');
   assert.equal(ref.n, 395);
   // (0.8.0) the review's outlines are new to the page too, so they join the screen's outside the frozen set
-  assert.equal(ref.added, SCREEN.drawn + model.meta.totals.reviewDrawn);
-  const order = model.rows.filter(r => r.kind !== 'screen' && r.kind !== 'review').map(r => r.id);
+  assert.equal(ref.added, SCREEN.drawn + model.meta.totals.reviewDrawn + model.meta.totals.gatheringDrawn);
+  const order = model.rows.filter(r => !['screen', 'review', 'gathering'].includes(r.kind)).map(r => r.id);
   assert.equal(sha256(Buffer.from(order.join('\n'))), ref.codesSha256);
   assert.equal(around.meta.glance.universe.centers.n, 395);
   for (const r of model.rows.filter(x => x.kind === 'screen' || x.kind === 'review')) assert.ok(around.rows[r.id], r.id);
@@ -179,8 +178,8 @@ test('D-8: the glance ranks the screen\'s neighbourhoods against the reference s
 test('0.6.1: the owner\'s answers of 26 Nov 10:02 — the outlines he chose to use are neighbourhoods, the ones he set aside are names, V4 says so', () => {
   const {model} = load();
   const answers = readJSON('amendments/outline-new-choices-2026-11-26.json');
-  assert.equal(answers.owner.ticks_th, '1) ตามที่พี่แนะนำ');
-  assert.equal(answers.owner.buildings_th, '2) ใช้ Building v4');
+  assert.equal(answers.owner.ticks_th, 'ข้อ 1 รับตามข้อเสนอ');
+  assert.equal(answers.owner.buildings_th, 'ข้อ 2 เลือก Building v4');
   for (const id of answers.ticks.use) assert.equal(model.byId.get(id)?.kind, 'screen', id);
   for (const id of answers.ticks.reject) {
     // (0.8.0) the drawing he set aside stays off; the registry's national review of 28 Nov may have drawn the code since
@@ -202,14 +201,14 @@ test('0.6.1: the owner\'s answers of 26 Nov 10:02 — the outlines he chose to u
 test('0.7.8: the owner\'s ticks of 27 Nov 10:44 — each outline once; cut ones within 1 km of their point; the one he took off is nowhere', () => {
   const {model} = load();
   const ticks = readJSON('amendments/outline-new-choices-2026-11-27.json');
-  assert.equal(ticks.owner.words_th, '1 แก้แล้วในช่องสีเหลือง\n2 รับ\n3 แก้\n4 ลบ');
-  assert.equal(ticks.rule.cut1km.accepted_th, '2 รับ');
+  assert.equal(ticks.owner.gist_th, 'item 1 corrected in yellow cells, 2 accepted, 3 revise, 4 delete');
+  assert.equal(ticks.rule.cut1km.accepted_th, 'ข้อ 2 รับ');
   assert.equal(ticks.rule.cut1km.metres, 1000);
   const t = ticks.ticks;
   const named = [...t.use, ...t.trimArms, ...t.cut1km, ...t.remove.map(x => x.code)];
   assert.deepEqual([t.use.length, t.trimArms.length, t.cut1km.length, t.remove.length], [13, 11, 41, 1]);
   assert.equal(new Set(named).size, named.length, 'each code once');
-  assert.equal(t.ownerWords[REMOVED], 'ไม่นับเป็นย่านการค้า ลบทิ้ง');
+  assert.equal(t.ownerAsked[REMOVED], 'remove it because it does not qualify as a commercial district');
   for (const id of [...t.use, ...t.trimArms, ...t.cut1km]) assert.equal(model.byId.get(id)?.kind, 'screen', id);
   const rows = model.rows.filter(r => r.kind === 'screen');
   const cut = rows.filter(r => r.screen.tick === 'cut1km'), trim = rows.filter(r => r.screen.tick === 'trimArms');
@@ -222,7 +221,7 @@ test('0.7.8: the owner\'s ticks of 27 Nov 10:44 — each outline once; cut ones 
   assert.ok(rows.filter(r => t.use.includes(r.id)).every(r => r.screen.tick == null), 'used as drawn: the row says nothing of a tick');
   // the code he took off: not drawn, not listed, counted apart so the registry's codes still add up
   const file = readJSON(model.meta.screen.outlines.file);
-  assert.deepEqual(file.removed.map(x => [x.canonical_id, x.owner_th]), [[REMOVED, 'ไม่นับเป็นย่านการค้า ลบทิ้ง']]);
+  assert.deepEqual(file.removed.map(x => [x.canonical_id, x.owner_th]), [[REMOVED, readJSON('amendments/outline-new-choices-2026-11-27.json').ticks.ownerAsked[REMOVED]]]);
   assert.ok(!file.features.some(f => f.properties.canonical_id === REMOVED));
   assert.ok(!model.byId.has(REMOVED) && !model.pendingById.has(REMOVED));
   assert.equal(model.meta.totals.screenRemoved, 1);

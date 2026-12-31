@@ -1,8 +1,8 @@
 /**
  * Across a river through the crossings (0.7.5, V7-09; DATA_METHOD.md §17).
  *
- * Owner 2026-11-27 06:51, VERBATIM: “ระยะ 400/800 ม. จะคิดเรื่องสิ่งกีดขวางด้วยไหม / คิดด้วย”; 07:09, on ปุณณวิถี's map of
- * residents: “คนอยู่ไม่น่าจะข้ามแม่น้ำจากบางกระเจ้ามาที่ปุณณวิถีได้นะครับ”. D-13: 1 · 3 · 5 km from the edge, the Shopping
+ * Owner 2026-11-27 06:51: account for barriers at both 400 and 800 m; 07:09, on ปุณณวิถี's map of
+ * residents: question whether residents can cross the river from Bang Kachao to Punnawithi. D-13: 1 · 3 · 5 km from the edge, the Shopping
  * Center page's rule (D70) on its very OpenStreetMap file (D-14). The files say they were built with the rule; the counts
  * through the crossings never exceed the straight ones; the maps keep every cell within 5 km and mark the ones beyond.
  */
@@ -39,7 +39,7 @@ test('the people, residents and around files were built with one rule, on the pi
   assert.equal(pm.crossing.kinds, pm.residents.crossing.kinds);
   assert.ok(pm.crossing.neighbourhoods.acrossInMap > 0 && pm.crossing.neighbourhoods.figuresChanged > 0);
   assert.ok(am.crossing.datasetCountsMoved > 0);
-  assert.match(am.crossing.owner, /คิดด้วย/);
+  assert.match(am.crossing.owner, /account for barriers/);
 });
 
 test('every river record of a map is well formed, and band 4 is exactly a cell within 5 km in a straight line and beyond it through the crossings', () => {
@@ -116,7 +116,7 @@ test('ปุณณวิถี: the river line names the Chao Phraya, no ferry (
   const html5 = at('5000');
   const sec = html5.slice(html5.indexOf('id="nb-people"'), html5.indexOf('id="nb-map"'));
   assert.match(text(sec), /อีกฝั่ง ?แม่น้ำเจ้าพระยา 4\.1% ของคนอยู่ใน 5 กม\./);
-  // (0.9.1, D-19: owner 2026-11-29 «ไม่นับเรือ (แนะนำ)») without ferries no part of Bang Krachao is within 5 km through a
+  // (0.9.1, D-19: owner 2026-11-29 exclude boats) without ferries no part of Bang Krachao is within 5 km through a
   // crossing: no crossing is named, and the 5 km figure is the one without it (451,583 with the ferries of D-18)
   assert.doesNotMatch(text(sec), /วัดระยะผ่าน/);
   assert.match(text(sec), /และรถไฟฟ้า \(ไม่นับเรือข้ามฟาก\)/, 'the rule says ferries are not counted');

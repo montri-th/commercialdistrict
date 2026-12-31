@@ -1,5 +1,9 @@
 # CityMETER Commercial District — verification
 
+**Release 0.23.0 (2026-12-31, cache tag `20261231-r5`):** citymeter-shell 0.12.0: how much the page is used is counted in totals, without knowing who; a line under the answer says what is counted and turns it off. 69 neighbourhoods where business gathers join the registry and the page, with a draft outline along their buildings and the figures of the others; 18 datasets say «not counted yet» for them until the next round. This demo's own tests pass.
+
+The earlier 907 against the release before: people files, packs, weeks, roads and nearby evidence equal in every one; the profile and the character counted again and equal; ranks and highlights worked out again among 976. The 69: every one holds three kinds of business or more, has a province, a district and a subdistrict, and every outline holds its reference point. Six hundred evidence cards of the earlier 907 changed with the size of the comparison and with company and road-access figures of today.
+
 **Release 0.22.0 (2026-12-31, cache tag `20261231-r1`):** citymeter-shell 0.11.0: a name typed opens what it means, every view has a short link to send, a place can be kept and set beside another, and the market section says its findings as cards with the people who live round a point. Each neighbourhood says which of 25 kinds of business gather there, what they stand with and where it is heading, and the places the registry does not have are drawn as proposals (`data/gatherings.json`). This demo's own tests pass.
 
 ## Release 0.21.0 — live (2026-12-25)
@@ -136,7 +140,7 @@
 
 ## Release 0.10.3 — 30 พ.ย. 2569: the 66 admitted, PR #69 and the 16 cases (the review's r26–r28)
 
-The owner's words (VERBATIM) are in `AGENTS.md` (0.10.3): 22:52, “รับครับ” (admit the 66) and the attached request.
+The owner's words are in `AGENTS.md` (0.10.3): 22:52, approved admission of all 66 proposals (admit the 66) and the attached request.
 
 - Review: three core zips from ChatGPT, every file of each `SHA256SUMS.txt` checked. r26 (`43b9a5ab…`, 1,087 features): the
   66 written to `01_NEIGHBOURHOODS` rows 1100–1165 and the crosswalk 371–436, 3 codes of the cases in 1166–1168, read back
@@ -185,7 +189,7 @@ The owner's words (VERBATIM) are in `AGENTS.md` (0.10.3): 22:52, “รับค
 
 ## Release 0.10.2 — 29 พ.ย. 2569: held codes along their trading streets (the review's r25)
 
-The owner's words (VERBATIM) are in `AGENTS.md` (0.10.2): 21:04, update the page with ChatGPT's further work.
+What the owner asked for is in `AGENTS.md` (0.10.2): 21:04, update the page with ChatGPT's further work.
 
 - Review r25: the full zip (12.7 MB) is over the Drive connector's 10 MB; ChatGPT packed the core files byte for byte into
   `02-CityMETER__commercialdistrict-national-review-core__v25__2026-11-29.zip` (SHA-256 `cba6d325…`, 4.45 MB), every file of
@@ -229,7 +233,7 @@ The owner's words (VERBATIM) are in `AGENTS.md` (0.10.2): 21:04, update the page
 
 ## Release 0.10.1 — 29 พ.ย. 2569: the single-market outlines along their streets, held codes drawn
 
-The owner's words (VERBATIM) are in `AGENTS.md` (0.10.0 and 0.10.1) and `DATA_METHOD.md` §2g: 09:47 (the single-market
+What the owner asked for is in `AGENTS.md` (0.10.0 and 0.10.1) and `DATA_METHOD.md` §2g: 09:47 (the single-market
 outlines), and 12:4x on how ChatGPT reads the map's roads.
 
 - Claude's check of r12–r17 (the review's first widening of 166 single-market outlines): `check_axis_fit.py` on the
@@ -244,8 +248,8 @@ outlines), and 12:4x on how ChatGPT reads the map's roads.
   outlines, 15 of 0.7.10, 7 gated drafts), and against r11 the 24 held codes of r16–r17 and วชิรา–ถนนทะเลหลวง (row 82 of the
   tick tab: «ตามข้อเสนอ»). Claude's run of `check_axis_fit.py` on the 119: all pass, a median of 0.99, no overlap over 1 m²
   (one sliver of 0.022 m² between two outlines of 0.7.10 in จันทบุรี); 27 renders and the 24 held codes on renders.
-- Registry: exported 13:13 (`f11f3819…`); rows 2 and 84 of the tick tab carry the owner's 10:55 words VERBATIM
-  («ไม่เปลี่ยน», «ไม่รวม»); 9 principal codes admitted after the review was cut (rows 1091–1099) are held names
+- Registry: exported 13:13 (`f11f3819…`); rows 2 and 84 of the tick tab carry the owner's answers of 10:55
+  (no change; left out); 9 principal codes admitted after the review was cut (rows 1091–1099) are held names
   (`--allow-unreviewed`).
 - Registers: the 18 masters exported from Drive at 12:51: massage 126 of 508, pets 153 of 359, nail salons 65 of 131; the
   15 others place the same records as at 11:07.
@@ -283,8 +287,8 @@ outlines), and 12:4x on how ChatGPT reads the map's roads.
 
 ## Release 0.10.0 — 29 พ.ย. 2569: the owner's areas, merged codes, the registers of 11:07
 
-The owner's words (VERBATIM) are in `AGENTS.md` (0.10.0) and `DATA_METHOD.md` §2g: 09:38 (his areas), 09:47 (the
-single-market outlines, not in this release) and 10:55 «การเปลี่ยนชื่อเป็น «สาทร» ไม่เปลี่ยน / และการรวมสุรศักดิ์ร ไม่รวม».
+What the owner asked for is in `AGENTS.md` (0.10.0) and `DATA_METHOD.md` §2g: 09:38 (his areas), 09:47 (the
+single-market outlines, not in this release) and 10:55 keep the name instead of Sathorn and leave Surasak separate.
 
 - Review r11: the zip from Drive, SHA-256 `374ca5ef…`, every file of its `SHA256SUMS.txt` checked;
   `national-commercial-district-review.geojson` `eaf16f9a…` (1,009 features, 819 served); its receipt lists 8 new codes and
@@ -330,8 +334,7 @@ single-market outlines, not in this release) and 10:55 «การเปลี�
 
 ## Release 0.9.1 — 29 พ.ย. 2569: the review's r02, the registers of 04:20 and no ferries
 
-The owner's words (VERBATIM) are in `AGENTS.md` (0.9.1) and `DATA_METHOD.md` §2g, §17, §20: 01:29 “3) 168 ร่าง ผมตอบไปแล้วในชีท
-ตามข้อเสนอทุกข้อ”, “2) ใช้ได้ อนุญาต …” on the cinema register's host links, and «ไม่นับเรือ (แนะนำ)» (D-19). Built on 0.9.0 (#59,
+What the owner asked for is in `AGENTS.md` (0.9.1) and `DATA_METHOD.md` §2g, §17, §20: 01:29 item 3 confirms all 168 draft recommendations in the sheet, item 2 allowed on the cinema register's host links, and exclude boats (D-19). Built on 0.9.0 (#59,
 #60), which another session released while this one had built the same data on 0.8.2 (#61, closed unmerged).
 
 - Review r02: `02-CityMETER__commercialdistrict-national-review__v2__2026-11-29.zip` from Drive, SHA-256 `368cc8df…`, every file
@@ -358,8 +361,8 @@ The owner's words (VERBATIM) are in `AGENTS.md` (0.9.1) and `DATA_METHOD.md` §2
 
 ## Release 0.9.0 — live (2026-11-29)
 
-The owner's words (VERBATIM) are in `AGENTS.md` (0.9.0) and `DATA_METHOD.md` §22: 00:41, five items; his answers
-«ไม่นับเรือ (แนะนำ)» and «ตรวจผ่านแล้ว publish เลย (แนะนำ)».
+What the owner asked for is in `AGENTS.md` (0.9.0) and `DATA_METHOD.md` §22: 00:41, five items; his answers
+exclude boats and «ตรวจผ่านแล้ว publish เลย (แนะนำ)».
 
 - Built on 0.8.2 (#58, released by another session while this one was being built): the recount of the 18 registers on
   0.8.2's exact outlines reproduced all 10,306 demo-dataset counts; cinemas 0 → 4 and nail salons 49 → 51 placed, every
@@ -405,8 +408,7 @@ The owner's words (VERBATIM) are in `AGENTS.md` (0.9.0) and `DATA_METHOD.md` §2
 
 ## Release 0.8.2 — 29 พ.ย. 2569: the owner's outline choice, OpenStreetMap named, the comparison's provenance
 
-The owner's words (VERBATIM) are in `AGENTS.md` (0.8.2) and `DATA_METHOD.md` §2g: 01:29 “1) คลองสานไอคอน ใช้ 426 rai,
-ตลาดโรงเกลือ ใช้ 5,626 ไร่”, and the methods tab with its standing rule.
+What the owner asked for is in `AGENTS.md` (0.8.2) and `DATA_METHOD.md` §2g: 01:29 item 1 sets Khlong San Icon at 426 rai and Rong Kluea Market at 5,626 rai, and the methods tab with its standing rule.
 
 - Data: `scripts/build-data.py` in the delivered mode with `--review-overrides amendments/review-overrides-2026-11-29.json`
   and `--osm-file thailand-261124.osm.pbf` (SHA-256 `62b496bf…`, the file both OpenStreetMap datasets were counted from):
@@ -449,7 +451,7 @@ design. `tests/panel-width.test.js` holds the CSS.
 
 ## Release 0.8.0 — live (2026-11-28)
 
-- Merged on the owner's word of 19:36 (“… แล้ว publish ที่ https://citymeter.pages.dev/commercialdistrict/”): pull request #55,
+- Merged on the owner's word of 19:36 (publish the Commercial District demo): pull request #55,
   merge commit `b76cbf4`, 22:27.
 - GitHub Pages: deployment 8131549707 of `b76cbf4`, success 22:27:59. `npm run verify:live` against a manifest made at
   `b76cbf4` (3,855 files): 3,774 ok, 0 failed.
@@ -463,7 +465,7 @@ design. `tests/panel-width.test.js` holds the CSS.
 
 ## Release 0.8.0 — 28 พ.ย. 2569: the registry's national review, 38 datasets and «ใคร ใช้จ่ายกับอะไร และเมื่อไร»
 
-The owner's words (VERBATIM) are in `AGENTS.md` (0.8.0) and `DATA_METHOD.md` §2g, §20, §21: 19:36 the update and publish,
+What the owner asked for is in `AGENTS.md` (0.8.0) and `DATA_METHOD.md` §2g, §20, §21: 19:36 the update and publish,
 20:00 the codes still without an outline (to ChatGPT), 20:12 parks and the 44 datasets, 21:21 the registers' readiness (to
 ChatGPT) and “ได้” on downloading the temple register's tab.
 
@@ -478,7 +480,7 @@ Checked before the merge (local, not proof of the live site):
 - Counted-only datasets: `scripts/build-registry-points.py` run again with `--worklist` gave the 18 point files byte for
   byte (Shopping Center venues of `3711e6e`); parks 150,267 squares (ไร่) from `thailand-261124.osm.pbf` (`62b496bf…`);
   places of worship 25,611 (`scripts/build-worship.py`, deterministic: two runs byte-identical); the temple register's tab
-  `01_PLACES` downloaded through the owner's Chrome on his “ได้” (53,045 rows, `7da6b760…`, no point in any row), kept
+  `01_PLACES` downloaded through the owner's Chrome on his approval to download the temple register (53,045 rows, `7da6b760…`, no point in any row), kept
   outside the repository.
 - People: residents run for the 191 new or redrawn neighbourhoods (`--reach 5000`, 191 · population month 2026-10); the
   people build reuses 0.7.10's residents and context for the other 527 (`--previous`, `--recompute`), whose files changed
@@ -492,7 +494,7 @@ Checked before the merge (local, not proof of the live site):
 
 ## Release 0.7.10 — live (2026-11-27)
 
-- Merged on the owner's word (19:13, VERBATIM: “merge and publish”): pull request #53, merge commit `63898cf`, 19:14.
+- Merged on the owner's word (19:13: approved merging and publishing): pull request #53, merge commit `63898cf`, 19:14.
 - GitHub Pages: deployment 8109495662 of `63898cf`, success at 19:15. `npm run verify:live` against a manifest made at
   `63898cf` (3,107 files, 55,991,051 bytes): 3,027 ok, 2 failed — `assets/logos/6a08fb0728fec98e1151.svg` and
   `data/people/CMN-TH-D8434E6568.json` answered 503; fetched again at 19:20 both answered 200 with the manifest's bytes
@@ -508,16 +510,15 @@ Checked before the merge (local, not proof of the live site):
   17:00–18:00, 19:00–20:00 น. · ศ. 17:00–20:00 น., the workers' rule ปานกลาง / moderate with 7 places, the provenance's
   words of the fix, no page error, no horizontal overflow, `__citymeterI18n.missing` empty.
 - Not verified by Claude: citymeter.pages.dev in a browser (its deploy's live checks only), Safari, a real phone.
-- The owner, 23:40 (VERBATIM): “ดูได้แล้ว merge เลย” — read by Claude as his check on his iPhone of the link sent
+- The owner, 23:40: now viewable, approved to merge immediately — read by Claude as his check on his iPhone of the link sent
   after the publish (ปุณณวิถี on citymeter.pages.dev, 0.7.10 with the 0.7.9 round map): the page shows. Owner-stated;
   Claude did not see the phone, and which views he opened is not recorded.
 
 ## Release 0.7.10 — 27 พ.ย. 2569: «ความเป็นย่าน» and «ช่วงไหนน่าจะคึก»
 
-The owner's words (VERBATIM): 18:04 “และ side panel ยังขาด heatmap ใน 7x24 daypart”; 18:05 “และ x-y plot แสดงความเป็นย่าน
-แต่รอบนี้ควรเป็น น่าอยู่ น่าเที่ยว น่าค้าขาย ทำยังไงดีมี 3 แกน”; his answers to Claude's three questions, received by 18:23:
-“เลือก 1 แต่ช่วยใช้ style เหมือน demo = shopping center” (D-V10), «คนอยู่ · ผู้มาเยือน · ศูนย์และตลาด (แนะนำ)» (D-V11),
-«สามเหลี่ยมระดับ (แนะนำ)» (D-V12). Method: `DATA_METHOD.md` §18–§19.
+The owner's words: 18:04 แผงข้างยังไม่มีแผนภาพความร้อนรายวันและชั่วโมงแบบ 7×24; 18:05 ขอวิธีปรับกราฟ XY ให้สื่อ 3 แกน ทั้งความน่าอยู่ ความน่าเที่ยว และความน่าค้าขาย; his answers to Claude's three questions, received by 18:23:
+option 1 styled like Shopping Center (D-V10), use residents, visitors, and centres and markets (D-V11),
+use a tiered triangle (D-V12). Method: `DATA_METHOD.md` §18–§19.
 
 - New: `js/character.js` (the triangle under the tiles), `js/daypart.js` (the 7 × 24 hypothesis after the topic rows),
   `scripts/build-character.py` → `data/character.json` (534 neighbourhoods, 88,472 bytes, SHA-256 `b5e9f480b48b2bac…`;
@@ -565,7 +566,7 @@ The owner's words (VERBATIM): 18:04 “และ side panel ยังขาด h
 
 ## Release 0.7.9 — 27 พ.ย. 2569: the round map without url(#…) references
 
-The owner's words (VERBATIM): 16:10 “heatmap นี้ไม่ขึ้นใน mobile นะครับ (safari) เช็คที่ citymeter.pages.dev”; he chose
+The owner's words: 16:10 check the missing heatmap on mobile Safari on the live site; he chose
 «แก้แบบกันไว้ก่อนเลย» in Claude's question (the option: the map stops depending on clip-path and pattern referenced
 through url(#…), he tries it on his iPhone once it is live, and this may not be the cause).
 
@@ -599,8 +600,7 @@ through url(#…), he tries it on his iPhone once it is live, and this may not b
 
 ## Release 0.7.8 — live (2026-11-27)
 
-- Merged on the owner's word of that morning (the option he chose: «ส่งต่อแชท 0.7.x (แนะนำ)», whose text ended “แล้วผมตรวจและ
-  ขึ้นเว็บ”): pull request #49, merge commit `a3c68ea`, 14:17.
+- Merged on the owner's word of that morning (the option he chose: «ส่งต่อแชท 0.7.x (แนะนำ)», whose text ended review and publish after handoff): pull request #49, merge commit `a3c68ea`, 14:17.
 - Preview first: deploy run 45956822440 (14:12–14:13, Commercial District at `c31e367` as the override): family check pass
   (hub 19, shell 0.6.6), 120 / 120 live checks on preview.citymeter.pages.dev. There, in the owner's Chrome: ตลาดแม่กลอง
   (cut to 1 km) in Thai on desktop — the outline words “ตัดเหลือในวง 1 กม. จากจุดอ้างอิง ตามที่เจ้าของติ๊ก 27 พ.ย. 2569”,
@@ -621,7 +621,7 @@ through url(#…), he tries it on his iPhone once it is live, and this may not b
 
 ## Release 0.7.8 — 27 พ.ย. 2569: the owner's ticks on the commercial screen's outlines
 
-The owner's words (VERBATIM): 10:44 “1 แก้แล้วในช่องสีเหลือง / 2 รับ / 3 แก้ / 4 ลบ”, on Claude's four questions of 26 Nov
+The owner's words: 10:44 item 1 corrected in yellow cells, 2 accepted, 3 revise, 4 delete, on Claude's four questions of 26 Nov
 (`amendments/outline-new-choices-2026-11-27.json`, `owner.asked_th`); then, on Claude's questions that morning, «ส่งต่อแชท
 0.7.x (แนะนำ)» (the session that built 0.7.4–0.7.6 rebuilds «รอบย่านนี้», the logos and «ใครอยู่ตรงนี้» with its caches),
 «บันทึกช่อง «พี่ตัดสิน» (แนะนำ)» and, the column taking four words only, «เลือก «ไม่ใช่ย่าน» (แนะนำ)». Method: `DATA_METHOD.md` §2f.
@@ -629,7 +629,7 @@ The owner's words (VERBATIM): 10:44 “1 แก้แล้วในช่อง
 ### The sheets (his Chrome, read back)
 
 - Tick sheet `02-CityMETER__outline-rule-screen-check__v1__2026-11-26`, tab «ติ๊กขอบ V4 (0.6.1)», read at 10:55: 66 rows,
-  column «พี่ตัดสิน» “ตามข้อเสนอ” × 65 and “ไม่นับเป็นย่านการค้า ลบทิ้ง” × 1 (CMN-TH-33E737E0D0); the rows as read hash to
+  column «พี่ตัดสิน» “ตามข้อเสนอ” × 65 and remove it because it does not qualify as a commercial district × 1 (CMN-TH-33E737E0D0); the rows as read hash to
   `13f3f9c5…` (`sheet.readBack` of the ticks file).
 - Registry, tab 05_REVIEW_QUEUE (“3 แก้”), 11:01: the row whose รหัสกลางที่รับ is CMN-TH-BAFFB5235F (checked in the row first):
   «จุดอ้างอิงย่าน» set to the OpenStreetMap point of ตลาดไท its outline starts from, «หมายเหตุ» a dated note with the old
@@ -641,9 +641,9 @@ The owner's words (VERBATIM): 10:44 “1 แก้แล้วในช่อง
 
 ### Outlines and data (container, 27 Nov)
 
-- `scripts/rule-outlines.py ticks` on `outline-new-2026-11-26-r2.geojson` (`09129f0e…`): use 13 · trimArms 11 · cut1km 41 ·
+- `scripts/rule-outlines.py ticks` on `outline-new-2026-11-26-r2.geojson` (`e3430b30…`): use 13 · trimArms 11 · cut1km 41 ·
   remove 1; 139 outlines, every one applied, each holding its point; cut ones 992 m and trimmed ones at most 985 m from
-  their 8 m seeds; the 74 of 0.6.1 unchanged. → `outline-new-2026-11-27-r3.geojson` (`e90f1c4c…`), ticks file `6c0b5a77…`.
+  their 8 m seeds; the 74 of 0.6.1 unchanged. → `outline-new-2026-11-27-r3.geojson` (`769688ec…`), ticks file `ff7fe52a…`.
 - `scripts/build-data.py` with the inputs of 0.6.1 (registry export of 26 Nov `3b9cabbd…`, the bundle, the 16 clones at
   the same commits) and `--screen` r3: 534 outlines (screen 139 drawn, 88 without an outline, 1 removed, none held or
   waiting); 14,513 records inside; 65 new records shards, the 469 others byte for byte unchanged, `data/boundaries.geojson`
@@ -700,7 +700,7 @@ The owner's words (VERBATIM): 10:44 “1 แก้แล้วในช่อง
 
 ## Releases 0.7.4 · 0.7.5 · 0.7.6 — live (2026-11-27)
 
-- Merged on the owner's word (10:13, VERBATIM: “merge and publish”): pull requests #44 (0.7.4, merge `7b32e7a`, 10:14:25),
+- Merged on the owner's word (10:13: approved merging and publishing): pull requests #44 (0.7.4, merge `7b32e7a`, 10:14:25),
   #45 (0.7.5, `63262ee`, 10:14:31) and #46 (0.7.6, `879a4cf`, 10:14:38); citymeter-shell 0.6.5 in the 16 other demo
   repositories (10:14:42 – 10:15:27) and in the hub (montri-th/CityMETER #37, `5c6bde7`, 10:15:30). Pull request #43
   (the 0.7.3 live record and D-13) shows as merged at 10:14:27: #44 carried its commits (`fb1f363`).
@@ -732,7 +732,7 @@ The owner's words (VERBATIM): 10:44 “1 แก้แล้วในช่อง
 
 ## Release 0.7.6 — 27 พ.ย. 2569: citymeter-shell 0.6.5
 
-The owner's words (VERBATIM): 08:23 “EN บนเวบผมคลิกไม่ได้”; 08:47 “citymeter.pages.dev ใน Safari”; he chose «แก้ทุกเดโมพร้อมกัน»
+The owner's words: 08:23 กดปุ่ม EN บนเว็บไม่ได้; 08:47 เว็บ CityMETER ที่เปิดผ่าน Safari; he chose «แก้ทุกเดโมพร้อมกัน»
 in Claude's question. On citymeter.pages.dev (0.7.3, Claude in Chrome, his Chrome at 1,710 px) a real click on EN opened the
 English page; the link is the element at its own centre at every width from 768 to 1,710 px. The cause in Safari is the
 shell's refresh of the link on `pointerdown`: it wrote the words “EN” again, Safari replaces a text node even for the same
@@ -751,8 +751,7 @@ text (WebKit bug 244559) and drops a click whose press landed on a text node rem
 
 ## Release 0.7.5 — 27 พ.ย. 2569
 
-The owner's words (VERBATIM): 07:09, with his screenshot of ปุณณวิถี's residents map, “คนอยู่ไม่น่าจะข้ามแม่น้ำจากบางกระเจ้า
-มาที่ปุณณวิถีได้นะครับ”; on ferries, the option «นับเรือแบบหน้าศูนย์การค้า» (D-18, between 08:31 and 08:40); 08:57 “เรือขนได้
+What the owner asked for: 07:09, with his screenshot of ปุณณวิถี's residents map, question whether residents can cross the river from Bang Kachao to Punnawithi; on ferries, the option count boats as Shopping Center does (D-18, between 08:31 and 08:40); 08:57 “เรือขนได้
 16,000 คนเลยเหรอ” (the river line now says the distance is measured through the crossing). The rule and the counts are in
 `DATA_METHOD.md` §17.
 
@@ -821,8 +820,7 @@ The owner's words (VERBATIM): 07:09, with his screenshot of ปุณณวิ�
 
 ## Release 0.7.4 — 27 พ.ย. 2569
 
-The owner's words (VERBATIM): 07:15 “ควรจะเรียงลำดับ Resident > Visitor > Commutor และให้มีภาษาอังกฤษด้วย
-ตอนนี้คลิกไม่ได้”; 08:23, after each of Claude's two questions, “EN บนเวบผมคลิกไม่ได้”. The release is the order only;
+The owner's words: 07:15 order groups as Resident, Visitor, Commuter; enable the unresponsive English option; 08:23, after each of Claude's two questions, the EN control does not respond. The release is the order only;
 Claude's first reading (English words beside the Thai names, tiles that open their maps; pull request #44 at `b6920fb`)
 was taken out before release (D-V9 in `handoff/visual/decisions.json`).
 
@@ -852,7 +850,7 @@ was taken out before release (D-V9 in `handoff/visual/decisions.json`).
 
 ## Release 0.7.3 — live (2026-11-27)
 
-- Merged on the owner's word (06:50, VERBATIM: “merge and publish”): pull request #42, merge commit `2c73636`.
+- Merged on the owner's word (06:50: approved merging and publishing): pull request #42, merge commit `2c73636`.
 - GitHub Pages: deployment 8098235319 of `2c73636`, success at 06:51 (23:51:20 UTC). `npm run verify:live` against a
   manifest made at `2c73636` (2,835 files, 50,048,951 bytes): 2,765 ok, 0 failed.
 - Cloudflare: run 45913366195 (workflow_dispatch 06:51, success 06:52) published `2c73636`; the demo family check passed on
@@ -898,7 +896,7 @@ residents within 1 · 3 · 5 km and the residents map). No answer from the owner
 
 ## Release 0.7.2 — live (2026-11-26)
 
-- Merged on the owner's word (19:54, VERBATIM: “merge PR #41 และ publish 0.7.2”): pull request #41, merge commit `2948e16`.
+- Merged on the owner's word (19:54: merge PR #41 and release version 0.7.2): pull request #41, merge commit `2948e16`.
 - GitHub Pages: deployment of `2948e16` success at 19:55. `npm run verify:live` against a manifest made at `2948e16`
   (2,835 files, 43,807,001 bytes): 2,765 checks, all equal at the first fetch.
 - Cloudflare: run 45824283714 (dispatched 19:56, success 19:59) published `2948e16`; the demo family check passed on the
@@ -930,7 +928,7 @@ a ring label, the north mark or the outline, or leave the map, is hidden; 2 px o
 
 ## Release 0.7.1 — live (2026-11-26)
 
-- Merged on the owner's word (18:46, VERBATIM: “Merge and publish”): pull request #40, merge commit `ed11410`.
+- Merged on the owner's word (18:46: approved merging and publishing): pull request #40, merge commit `ed11410`.
 - GitHub Pages: deployment of `ed11410` success at 18:47. `npm run verify:live` against a manifest made at `ed11410`
   (2,835 files): 2,765 checks, 2,759 equal at the first fetch; the other 6 answered 503 and were equal byte for byte on a
   second fetch.
@@ -946,8 +944,7 @@ a ring label, the north mark or the outline, or leave the map, is hidden; 2 px o
 
 ## Release 0.7.1 — 26 พ.ย. 2569
 
-Owner 2026-11-26 17:51 ICT (VERBATIM): “แผนที่รัศมีควรจะมี โครงร่างถนน ทะเล ลำน้ำ กายภาพ ให้ดูแบบเดียวกับ shopping center
-ด้วยได้มั้ยครับ”; on the file, “ดึงจาก Mac ของผม (แนะนำ)” (D-17 in `handoff/around/decisions.json`).
+Owner 2026-11-26 17:51 ICT: consider showing roads, sea, waterways and terrain on radius maps as in Shopping Center; on the file, retrieve the file from the owner’s Mac (D-17 in `handoff/around/decisions.json`).
 
 ### Data (container, 2026-11-26)
 
@@ -981,7 +978,7 @@ Owner 2026-11-26 17:51 ICT (VERBATIM): “แผนที่รัศมีค�
 
 ## Release 0.7.0 — 26 พ.ย. 2569
 
-Owner 2026-11-26 14:03 ICT (VERBATIM in `handoff/around/decisions.json` and `handoff/visual/decisions.json`), his question
+Owner 2026-11-26 14:03 ICT (in short in `handoff/around/decisions.json` and `handoff/visual/decisions.json`), his question
 of 14:13 and his answers of 14:31–14:40 (D-12 … D-15); D-16 is Claude's reading of item 2.4 and waits for his check.
 
 ### Data (container, 2026-11-26)
@@ -1041,7 +1038,7 @@ of 14:13 and his answers of 14:31–14:40 (D-12 … D-15); D-16 is Claude's read
 
 ## Release 0.6.1 — 26 พ.ย. 2569
 
-Owner 2026-11-26 10:02 ICT, VERBATIM with line breaks shown as “ / ”: “1) ตามที่พี่แนะนำ / 2) ใช้ Building v4 / 3) ผมไม่เห็นรูปร่างพื้นที่ แต่อยากคงไว้ ควรรวมร้านค้าต่างรอบๆตลาดด้วย และควรเชื่อมโยงไปถึงตลาดไอยรา / 4) ผมไม่เห็นว่าต้องกดตรงไหน” — his answers to Claude's questions of about 08:10 (the fourth is about the Yolk session, not this release). `DATA_METHOD.md` §2e.
+Owner 2026-11-26 10:02 ICT: follow advice, use Building v4, retain shops through Iyara Market, clarify where to click — his answers to Claude's questions of about 08:10 (the fourth is about the Yolk session, not this release). `DATA_METHOD.md` §2e.
 
 ### Drawing (ICT, 2026-11-26)
 
@@ -1059,7 +1056,7 @@ Owner 2026-11-26 10:02 ICT, VERBATIM with line breaks shown as “ / ”: “1) 
 - `node scripts/check-lds-parity.mjs --lds Landometer-Design-System-v0.9.7.md` (SHA-256 `d3085cbc…2d96`): 130 ok, 0 failed.
 ## Release 0.6.0 — 26 พ.ย. 2569
 
-Owner 2026-11-26 11:43 ICT, VERBATIM: “ทำตามที่เสนอให้ครบทุกข้อพร้อม publish” — every recommended option of the proposal `02-CityMETER__commercialdistrict-visual-first-panel-proposal__v1__2026-11-26` (his earlier words of the day and Claude's reading of each decision in `handoff/visual/decisions.json`). Branch `release/0.6.0-visual-first` from `2155352` (0.5.1).
+Owner 2026-11-26 11:43 ICT: implement every proposal and publish — every recommended option of the proposal `02-CityMETER__commercialdistrict-visual-first-panel-proposal__v1__2026-11-26` (his earlier words of the day and Claude's reading of each decision in `handoff/visual/decisions.json`). Branch `release/0.6.0-visual-first` from `2155352` (0.5.1).
 
 ### Local (container, 2026-11-26)
 
@@ -1077,7 +1074,7 @@ An agent that did not write the code reviewed `2155352..5f44bfa` read-only from 
 
 ## Release 0.5.1 — 26 พ.ย. 2569
 
-Owner 2026-11-26 06:14 ICT, VERBATIM: “เช็คหน่อยว่า โลโก้ขึ้นหรือยัง ใน web demo ทุกๆ dataset รวม transit ด้วย / เรื่องโลโก้นี้ ให้แสดงใน Commercial district ในลักษณะเดียวกับ venue ด้วย โดยเฉพาะ venue และ POI สำคัญ / แก้จุดที่แก้ง่ายก่อน / ติดตรงไหนให้ข้ามก่อน แล้วทำข้อเสนอปรับปรุงมาเป็นข้อๆเป็น .md”; on merging and publishing (answered before the merges at 08:45 ICT): “Merge และ publish ทั้งสาม (Recommended)” (with Transit 0.4.0 and Office 0.6.0).
+Owner 2026-11-26 06:14 ICT: check logos across demos including Transit, mirror venue logos in Commercial District for key venues and POIs, fix easy cases first and list deferred issues with recommendations in Markdown; on merging and publishing (answered before the merges at 08:45 ICT): ให้รวมและเผยแพร่ครบ 3 รายการ (with Transit 0.4.0 and Office 0.6.0).
 
 - Logos beside the names (`DATA_METHOD.md` §13): pull request #30 merged as `862069c` after main's own 0.5.0 (#31) was merged into it — the logos release took 0.5.1, cache tag `20261126-r3`, and its shards were rebuilt on the 451 neighbourhoods: 3,186 of 12,975 records inside the outlines, 163 of 537 centre names around them (73 of 270 distinct centres), 452 files, 0 SHA-256 issues; `npm test` 195 / 195.
 - GitHub Pages deployment of `862069c` succeeded; publish run 45738071278 assembled the site at 01:47:33 UTC (`/release.json`: commercialdistrict `862069c` 0.5.1 `20261126-r3`, transit `76d4f83` 0.4.0, office `0cb883c` 0.6.0).
@@ -1088,7 +1085,7 @@ Owner 2026-11-26 06:14 ICT, VERBATIM: “เช็คหน่อยว่า �
 
 ## Release 0.5.0 — 26 พ.ย. 2569
 
-Owner 2026-11-26 06:09 ICT, VERBATIM: “ลุยตามพี่แนะนำเลยครับทุกข้อ” — Claude's four next steps: check the names of round 9 against Google Maps (read only), draw the outlines of the 228 new codes by his rule, make the Yolk import pack, update the web and merge pull request #25 once it reads the renamed tabs. Pull request #25 merged first (`d4393a0`). This release: branch `release-0.5.0-screen-areas` from `d4393a0`.
+Owner 2026-11-26 06:09 ICT: proceed with all four recommended steps — Claude's four next steps: check the names of round 9 against Google Maps (read only), draw the outlines of the 228 new codes by his rule, make the Yolk import pack, update the web and merge pull request #25 once it reads the renamed tabs. Pull request #25 merged first (`d4393a0`). This release: branch `release-0.5.0-screen-areas` from `d4393a0`.
 
 ### Drawing (2026-11-26)
 
@@ -1115,7 +1112,7 @@ Owner 2026-11-26 06:09 ICT, VERBATIM: “ลุยตามพี่แนะน
 
 ## Release 0.4.1 — 25 พ.ย. 2569
 
-Owner 2026-11-25 23:01 ICT, VERBATIM: “ทำตามที่พี่เสนอเลยครับ” — Claude's table of 22:21: centre pins on top (D-11), «ขอบเดินถึง» and the service area for round 2 (D-10), pull request #27 first. Pull request #28, head `4088074`, stacked on pull request #27.
+Owner 2026-11-25 23:01 ICT: proceed as proposed — Claude's table of 22:21: centre pins on top (D-11), «ขอบเดินถึง» and the service area for round 2 (D-10), pull request #27 first. Pull request #28, head `4088074`, stacked on pull request #27.
 
 ### Local
 
@@ -1140,7 +1137,7 @@ Owner 2026-11-25 23:01 ICT, VERBATIM: “ทำตามที่พี่เส
 
 ## Release 0.4.0 — 25 พ.ย. 2569
 
-Owner 2026-11-25 08:15 ICT, VERBATIM: “พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ / และพี่ช่วยสั่ง ChatGPT ปรับปรุง Google sheet [ทะเบียนย่านกลาง CityMETER] / ตอนนี้ชีทนี้ จัด tab ได้สับสนมาก อยากให้จัดใหม่ให้สะอาดเรียบร้อย ในรูปแบบที่เทียบเคียงเข้ากันได้กับ dataset อื่นๆที่เชื่อมโยงกันใน registry ด้วย / ให้รองรับการปรับปรุงนี้”. The web: the recommended option of each of D-1 … D-9 of the proposal (`handoff/around/decisions.json`). The sheet: below. Built on main after 0.3.0 (`24a3017`).
+Owner 2026-11-25 08:15 ICT: update the demo as recommended and ask ChatGPT to reorganise the central neighbourhood registry tabs to match linked datasets and accommodate the changes. The web: the recommended option of each of D-1 … D-9 of the proposal (`handoff/around/decisions.json`). The sheet: below. Built on main after 0.3.0 (`24a3017`).
 
 ### Local
 
@@ -1153,8 +1150,8 @@ Owner 2026-11-25 08:15 ICT, VERBATIM: “พี่ช่วยปรับ web d
 
 ### Live (UTC, 2026-11-25)
 
-- The owner at 11:08 ICT, VERBATIM: “merge และ publish”. Pull request #26 merged 04:09:01 as `f72036b`. `npm run verify:live` (GitHub Pages) 04:15:00: 1206 ok, 0 failed. A first pass had 3 mismatches (`PRODUCT_STATEMENT.md`, `js/app.js`, `js/panel.js`) against a manifest built at `93676c2`; rebuilt at `f72036b`, 1206 / 1206.
-- citymeter.pages.dev: this session's own access to the publisher was refused twice and not worked around. On the owner's word (11:31 ICT, VERBATIM: “ให้ Claude กด Run workflow publish ใน Chrome”), once he had signed in to GitHub in his Chrome (12:39 ICT), the workflow was run there by hand with publish on: run 185 (45555162326), 51 s, success; release assembled 05:40:32; the demo family check passed on the built site and live (hub = 18, shell 0.6.4).
+- The owner at 11:08 ICT: approved merging and publishing. Pull request #26 merged 04:09:01 as `f72036b`. `npm run verify:live` (GitHub Pages) 04:15:00: 1206 ok, 0 failed. A first pass had 3 mismatches (`PRODUCT_STATEMENT.md`, `js/app.js`, `js/panel.js`) against a manifest built at `93676c2`; rebuilt at `f72036b`, 1206 / 1206.
+- citymeter.pages.dev: this session's own access to the publisher was refused twice and not worked around. On the owner's word (11:31 ICT: authorise Claude to start the publishing workflow in Chrome), once he had signed in to GitHub in his Chrome (12:39 ICT), the workflow was run there by hand with publish on: run 185 (45555162326), 51 s, success; release assembled 05:40:32; the demo family check passed on the built site and live (hub = 18, shell 0.6.4).
 - Chrome on citymeter.pages.dev, 05:41–05:51: `release.json` names `f72036b`, version 0.4.0, cache tag `20261125-r1`. Bytes against the manifest of `f72036b`, SHA-256 per file: `data/around.json`, `data/neighborhoods.json`, `data/boundaries.geojson` equal; `data/rings/` and `data/records/`, 395 files each, equal as one sha256sum list each (`5548fe62…`, `51f03665…`); `data/condo/` 227 and `data/building-units/` 77, their paths read from the live index files, equal as one list each; the other 81 published files equal as one list (about 06:44, after a first pass on the start of each hash). Three files are rewritten by the publisher's assembler (its README: modules under versioned `r/<digest>/` paths): `index.html` (88 versioned paths, the site's own origin), `js/shell/datasets.js` (the site's origin), `js/shell/launch.js` (the difference not examined). Not served there (served by GitHub Pages): `AGENTS.md`, `README.md`, `amendments/` (6), `docs/BUILD_CARD.md`, `handoff/` (15). The page sends a Content-Security-Policy and `X-Robots-Tag: noindex, nofollow`.
 - Desktop, 1710 px window: สยาม in Thai and English — «ในย่านนี้» with four tiles (คนอยู่ ยังไม่ถึงรอบข้อมูล · นักเรียน ไม่พบ, สถานศึกษา 0 แห่ง · ห้องพัก 1,261 ห้อง, ที่พัก 7 แห่ง, with its level · ศูนย์และตลาด 5 แห่ง, with its level), the level line naming 394 and 395 neighbourhoods, the highlights with their links to the demos.
 - 393 px: resizing the owner's window to 393 px cut the browser's connection (he brought it back at 13:39 ICT); the walk was then done in a same-origin frame 393 × 852 in one tab. สยาม in Thai (dark, then light) and English (light, then dark), the sheet expanded: «ในย่านนี้» with its four tiles in two columns and the level line; «รอบย่านนี้» with 800 m chosen and the inside column beside it (ที่พัก 7 · 105 · สำนักงาน* 2 · 14 · ศูนย์การค้าและตลาด 5 · 22); in English the three switch buttons wrap to two lines. Scroll width 393 every time; `__citymeterI18n.missing` 0. The demo's theme setting in his browser was put back to «auto», as it was.
@@ -1162,9 +1159,9 @@ Owner 2026-11-25 08:15 ICT, VERBATIM: “พี่ช่วยปรับ web d
 
 ### Registry sheet (ICT, 2026-11-25)
 
-- The owner at 11:08, VERBATIM: “รอบตรวจจบแล้ว จัดแท็บได้” (the condition of D-6: the candidate review no longer writes the sheet). Layout round: ChatGPT (Work mode, the 02 CityMETER project) from the brief `02-CityMETER__neighbourhood-registry-tab-layout-chatgpt-brief__v1__2026-11-25` (Drive, 03_OUTPUTS_AND_EXAMPLES), sent 11:20. It stopped once at its own check on nine display labels of links that still named old tabs (eight open by gid, one a PDF); Claude, who wrote the brief, answered that they are no stop condition, and it went on.
+- The owner at 11:08: review complete, tab reorganisation approved (the condition of D-6: the candidate review no longer writes the sheet). Layout round: ChatGPT (Work mode, the 02 CityMETER project) from the brief `02-CityMETER__neighbourhood-registry-tab-layout-chatgpt-brief__v1__2026-11-25` (Drive, 03_OUTPUTS_AND_EXAMPLES), sent 11:20. It stopped once at its own check on nine display labels of links that still named old tabs (eight open by gid, one a PDF); Claude, who wrote the brief, answered that they are no stop condition, and it went on.
 - Read back by Claude (about 11:47) through the sheet's own read-only view: 33 tabs, their names, gids and order as the brief; `00_README` rows 2–36 equal to the brief, row 37 the document-check label; `06_DATA_DICTIONARY` 32 × 6 equal; `12_LAYER_RELEASES` the header only; the other 30 tabs keep their row counts. ChatGPT reported 11,134 formulas checked and 369 references in `04_SOURCE_CROSSWALK` updated by Sheets on the rename (its report, not counted here).
-- Ledger rows (NL-S1). The owner at 13:40 chose “ยืนยัน ไม่มีรอบอื่นเขียน”, asked whether any other round would write the sheet before this job reported; the sheet's last change was then the layout round's (11:36:33). Brief `02-CityMETER__neighbourhood-registry-layer-release-rows-chatgpt-brief__v1__2026-11-25` (Drive), built at `f72036b` from the live check above, sent 13:42. ChatGPT reported that its T0 passed and that it stopped, its Sheets tool not writing USER_ENTERED. Claude answered: write RAW, with F and Q as the numbers 46350 and 46351 formatted yyyy-mm-dd. It wrote `12_LAYER_RELEASES` A2:S5 (Drive last modified 13:47:04; its report: a batch update with updateCells and repeatCell) and reported reading 76 of 76 back.
+- Ledger rows (NL-S1). The owner at 13:40 chose confirmed no concurrent writes, asked whether any other round would write the sheet before this job reported; the sheet's last change was then the layout round's (11:36:33). Brief `02-CityMETER__neighbourhood-registry-layer-release-rows-chatgpt-brief__v1__2026-11-25` (Drive), built at `f72036b` from the live check above, sent 13:42. ChatGPT reported that its T0 passed and that it stopped, its Sheets tool not writing USER_ENTERED. Claude answered: write RAW, with F and Q as the numbers 46350 and 46351 formatted yyyy-mm-dd. It wrote `12_LAYER_RELEASES` A2:S5 (Drive last modified 13:47:04; its report: a batch update with updateCells and repeatCell) and reported reading 76 of 76 back.
 - Claude's read-back (about 13:50) through the sheet's read-only view, as the query endpoint the plan names (gviz) refused it: A1:S5 equal to the brief, 76 of 76 cells (NLR-001 `inside_counts` · NLR-002 `around_counts` · NLR-003 `venue_links` · NLR-004 `glance_levels`, all `serving_derivative`); F2 shows 2026-11-24, F3:F5 and Q2:Q5 show 2026-11-25, all right-aligned as numbers are (that they are date values is an inference; ChatGPT's read gives 46350 and 46351); the 33 tabs keep their row counts but `12_LAYER_RELEASES` (1 → 5 rows) — the other tabs were compared by row count only, and ChatGPT reports it wrote nothing else. The values written are the repository's own (its layer names, files, hashes and dates); no other cell of the registry is quoted here.
 
 ### Not done
@@ -1176,7 +1173,7 @@ Owner 2026-11-25 08:15 ICT, VERBATIM: “พี่ช่วยปรับ web d
 
 ## Release 0.3.0 — 24 พ.ย. 2569
 
-Owner 2026-11-24 08:15 ICT, VERBATIM: “ผมอยากให้ดูเรื่องขอบเขตย่าน โดยเฉพาะย่าน ท่องเที่ยวชายหาดเป็นตัวอย่าง ว่า ย่าน ป่าตอง กะตะ กะรน น่าจะคลุมพื้นที่อาคารมากกว่านี้มั้ย อย่างป่าตอง ทำไมไม่นับรวมทุกอาคารในป่าตองเลย อย่างกมลา เราจะเห็นบน basemap เป็นขอบเขตสีดำๆ เราใช้ขอบเขตนั้นมาช่วยกำหนดขอบเขตย่านด้วยได้มั้ย … อยาก apply กับที่อื่นๆ และย่านรูปแบบอื่นๆ ที่ relevant กันด้วยทั้ง dataset นี้”; 08:19 “อย่างป่าตองก็น่าได้ประมาณนี้มั้ย”; 10:12 “ลุยเลย” on a two-layer trial; 13:00, VERBATIM: “แทนขอบเดิมไปเลย เรียบง่ายกว่า” · “ใช้ชื่อป่าตอง” · “แบ่งเป็น 2 ย่าน” · “เลือกใช้แบบ B โดยมี A เป็นขอบนอกสุดอีกชั้นนึงกั้นไว้ไม่ให้เกิน ยกเว้นถ้ามีกรณีพิเศษให้มาถาม” · “ดูย่านอื่นๆทั่วประเทศด้วย ว่าสามารถ apply หลักเดียวกันได้มั้ย ติดตรงไหนให้มาถาม”. The two-layer trial was taken out unreleased (`ce7b1f7`). Built on main after 0.2.6 (`f730ccc`).
+Owner 2026-11-24 08:15 ICT: review building coverage in Patong, Kata and Karon, consider including every Patong building and using Kamala basemap boundaries, then assess applicability to similar areas and other relevant neighbourhood types nationwide; 08:19 ถามว่าขอบป่าตองควรใกล้เคียงตัวอย่างนี้ไหม; 10:12 อนุมัติให้ทดลองสองชั้น on a two-layer trial; 13:00: replace the previous boundary for simplicity · ให้เรียกว่าป่าตอง · ให้แยกออกเป็น 2 ย่าน · use B within outer limit A and ask before making exceptions · test the same rule nationwide and ask about obstacles. The two-layer trial was taken out unreleased (`ce7b1f7`). Built on main after 0.2.6 (`f730ccc`).
 
 ### Drawing (2026-11-24)
 
@@ -1190,20 +1187,20 @@ Owner 2026-11-24 08:15 ICT, VERBATIM: “ผมอยากให้ดูเร
 
 ### Owner's picks (2026-11-24, 14:47–15:11 and 17:00)
 
-- On options written after the drawing: the 45 → “ให้ผมติ๊กรายย่าน (แนะนำ)”; the 57 of a city's fabric → “คงขอบทะเบียนเดิม (แนะนำ)”; arms along roads and valleys → “คงแขนไว้ตามหลัก (แนะนำ)”. Written into `amendments/outline-rule-choices-2026-11-24.json` (apply 192, pending 45, keep 57), read by `amend --choices`.
-- 17:00 ICT, VERBATIM: “ผม update ใน google sheet ให้แล้วพร้อม หมายเหตุ พี่ช่วยศึกษาแล้วมาบอกหน่อยว่าจะปรับยังไงดี”. Read from the sheet (export of 17:2x): ใช้หลักใหม่ 386 rows, คงขอบเดิม 2 (พหลโยธิน 24, วัดเกต–เจริญเมือง), ดูอีกที 7 with notes (หน้านิคมลำพูน–บิ๊กซี, คานหาม–แยกทางเข้าโรจนะ, แบริ่ง–สุขุมวิท 107, ตลาดอินโดจีน–สำราญชายโขง, หอนาฬิกา–ไนท์บาซาร์เชียงราย, ปาย–ถนนคนเดิน, บ่อผุด–ฟิชเชอร์แมนวิลเลจ). Choices file: apply 192, applyTicked 37, pending 8, keep 58, unchanged 100. The 7 were redrawn in the page with his limits (industrial land use as light ground for the two by industrial estates; roads, a corridor and points for four) and shown to him as `02-CityMETER__outline-rule-owner-notes-adjusted__v1__2026-11-24.png`; four questions and the ลาดพร้าว conflict asked at 17:30.
-- 17:43 ICT, VERBATIM: “มุกดาหาร ทิศตะวันตกใช้ ไม่เกินโรงเรียนมุกดาลัยแทน” · “ย่านที่เหลือตามที่พี่เสนอได้เลย”. Drawn in the page: มุกดาหาร west of the school ground's west edge (about 810 rai), บ่อผุด with the strip along the whole OSM beach to roads 4169/4171 (about 510 rai); picture `02-CityMETER__outline-rule-owner-notes-round2__v1__2026-11-24.png` (Drive).
-- About 18:1x ICT, on two questions: industrial land for every place → “ใช้ทั้งประเทศ ฉลองกรุงคงขอบเดิม (แนะนำ)”; จอมเทียน → “100 เมตรเหนือถนนเทพประสิทธิ์” (drawn: about 2,455 rai, stopping by itself at 2 km, no neighbour's share).
+- On options written after the drawing: the 45 → let the owner decide individually on the 45 neighbourhoods; the 57 of a city's fabric → keep the registry outline; arms along roads and valleys → “คงแขนไว้ตามหลัก (แนะนำ)”. Written into `amendments/outline-rule-choices-2026-11-24.json` (apply 192, pending 45, keep 57), read by `amend --choices`.
+- 17:00 ICT: review the updated sheet and notes, then recommend changes. Read from the sheet (export of 17:2x): ใช้หลักใหม่ 386 rows, คงขอบเดิม 2 (พหลโยธิน 24, วัดเกต–เจริญเมือง), ดูอีกที 7 with notes (หน้านิคมลำพูน–บิ๊กซี, คานหาม–แยกทางเข้าโรจนะ, แบริ่ง–สุขุมวิท 107, ตลาดอินโดจีน–สำราญชายโขง, หอนาฬิกา–ไนท์บาซาร์เชียงราย, ปาย–ถนนคนเดิน, บ่อผุด–ฟิชเชอร์แมนวิลเลจ). Choices file: apply 192, applyTicked 37, pending 8, keep 58, unchanged 100. The 7 were redrawn in the page with his limits (industrial land use as light ground for the two by industrial estates; roads, a corridor and points for four) and shown to him as `02-CityMETER__outline-rule-owner-notes-adjusted__v1__2026-11-24.png`; four questions and the ลาดพร้าว conflict asked at 17:30.
+- 17:43 ICT: limit Mukdahan’s western extent to Mukdalai School · approved the proposed treatment for the remaining neighbourhoods. Drawn in the page: มุกดาหาร west of the school ground's west edge (about 810 rai), บ่อผุด with the strip along the whole OSM beach to roads 4169/4171 (about 510 rai); picture `02-CityMETER__outline-rule-owner-notes-round2__v1__2026-11-24.png` (Drive).
+- About 18:1x ICT, on two questions: industrial land for every place → apply the industrial land rule nationwide; preserve Chalong Krung’s existing boundary; จอมเทียน → “100 เมตรเหนือถนนเทพประสิทธิ์” (drawn: about 2,455 rai, stopping by itself at 2 km, no neighbour's share).
 - Drawing all 395 again with industrial land as light ground (19.3 min, no error): 373 identical to the reviewed drawing; 22 differ — 6 noted places on purpose, 15 by industrial land only (drawn again without it they match the reviewed drawing exactly), and จอมเทียน, whose reviewed drawing came from tiles not fully loaded (on complete tiles: 2,835 rai at 5 km, still touching the box).
 - The browser extension disconnected at 18:20 and came back with the page's state intact. Export of the 24 places whose drawing or shares changed, with every limit: 70,083 B, SHA-256 3121632c656efd5aabce7f9935a48b81b88db900d3d3b9902ef698396ef8db6e, gzip + base64 pasted into the owner's Drive sheet `02-CityMETER__outline-rule-redraw-export__v1__2026-11-24` and read back as CSV: SHA-256 matched. `amendments/outline-rule-2026-11-24-r2.json` (353,355 B, SHA-256 9d131d49…272c) is the reviewed drawing with those 24 replaced; review step: clean 196, split 40, city 49, runs-on 8, unchanged 102 (the reviewed drawing: 197 / 40 / 49 / 8 / 101 — ตลาดยิ่งรวย–สิรัชชา no longer grows).
 - On the registry bundle on his Mac he answered “Try again”: the request for his Downloads folder was refused by the session's automatic check, as before, and was not worked around; he was asked to add the folder in the Claude app (+ › Add folder) or attach the files.
-- 18:32 ICT, VERBATIM: “ผมไม่รู้อยุ่ไหน”: the bundle was found in his Drive; the Drive connector stops at 10 MB, so on his word (18:56, VERBATIM: “ทำเลย”) it was downloaded through his Chrome into his Downloads, which he connected to the session himself (20:15, “ต่อครับ”) and from which it was staged.
+- 18:32 ICT: the owner did not know the bundle’s location: the bundle was found in his Drive; the Drive connector stops at 10 MB, so on his word (18:56: approved proceeding immediately) it was downloaded through his Chrome into his Downloads, which he connected to the session himself (20:15, approved to continue) and from which it was staged.
 
 ### Amend and rebuild (2026-11-24, 20:15–20:45 ICT)
 
 - Inputs, each checked against release 0.2.6: the bundle `CityMETER • ทะเบียนย่าน ขอบเขต และหลักฐานล่าสุด.zip` (SHA-256 `f0a93400…3f6f`, as the release read it; its canonical outlines `9d1c1db7…2469`); the registry sheet exported through the Drive connector (`7fc44f7c…4dbc`, read 2026-11-24; aliases and roles as in the release; the 79 admitted codes read back again, `blockSha` `735033…`, the outline review negative exactly for the 37 drawn); the 16 demo clones at the release's commits (their dataset files' SHA-256 as in the release); the condominium research master exported the same way (`34feee42…43e1`, cells as in the release); the previous data release's outlines reproduce the release's 52 “new” marks.
 - `scripts/rule-outlines.py amend amendments/outline-rule-2026-11-24-r2.json … --choices …` (1 min 43 s): 235 outlines amended (apply 190, applyTicked 38, applyNoted 7; ตลาดยิ่งรวย–สิรัชชา gains nothing), 3 drawn but kept as the registry's on his word (ฉลองกรุง–ตลาดนครฉลองกรุง, พหลโยธิน 24, วัดเกต–เจริญเมือง). Each only adds area and overlaps no other outline (the script's checks); each names the pick it answers to (`choice`), the drawing it was read from (`drawing`, the one the choices name, by SHA-256; amend refuses another) and, for the 8 he wrote about, his own words (`owner_note_th`). 235 places: 35,626 → 105,377 ไร่. Largest now: ตลาดเมืองศรีสะเกษ–สถานีรถไฟ 692 → 6,633 ไร่, ตลาดโรงเกลือ–บ้านคลองลึก 375 → 5,626, อ่างศิลา 53 → 4,264 (all three ticked by him in the sheet).
-- `scripts/build-data.py` (31 s): `amendments/outline-amendments.geojson` `21272d28…c6e0`; 395 outlines, 206.63 km² (95.03 before); 178 files of `data/` change. The 160 places not redrawn keep their counts; their highlights, pairs and ranks move only where a redrawn neighbour moved the comparison; their display outlines are identical but one (พหลโยธิน 24, about 4 m² along an edge shared with a redrawn neighbour). Overview: 69% of the luxury points of sale (239 of 345) in 0.04% of the 77 provinces' area.
+- `scripts/build-data.py` (31 s): `amendments/outline-amendments.geojson` `4f585dff…c6e0`; 395 outlines, 206.63 km² (95.03 before); 178 files of `data/` change. The 160 places not redrawn keep their counts; their highlights, pairs and ranks move only where a redrawn neighbour moved the comparison; their display outlines are identical but one (พหลโยธิน 24, about 4 m² along an edge shared with a redrawn neighbour). Overview: 69% of the luxury points of sale (239 of 345) in 0.04% of the 77 provinces' area.
 - Docs brought to the shipped outlines and the new figures: `README.md`, `PRODUCT_STATEMENT.md`, `llms.txt`, `DATA_METHOD.md` §2 and §11, `handoff/PRODUCT_BRIEF.md`, `IMPLEMENTATION_PLAN.md`, `product-brief.json`, `implementation-plan.json` (the 0.3.0 trial layer they still described never shipped).
 
 ### Local
@@ -1214,27 +1211,27 @@ Owner 2026-11-24 08:15 ICT, VERBATIM: “ผมอยากให้ดูเร
 
 ### Preview (UTC, 2026-11-24)
 
-- At 13:55 the owner found ป่าตอง, จอมเทียน and บ่อผุด still on their old outlines (142, 905, 96 ไร่): the preview had last been assembled on 2026-11-20 17:41 with Commercial District `f730ccc` (0.2.6), as its `release.json` said; nothing had run it with the pull request's head. On his word (“ให้ผมรันเอง (แนะนำ)”) the publisher was attached to the session and run in preview mode (never production) with the override `{"commercialdistrict": "75da6cf005e0927dc115dec1ed2de3cef7942058"}`.
+- At 13:55 the owner found ป่าตอง, จอมเทียน and บ่อผุด still on their old outlines (142, 905, 96 ไร่): the preview had last been assembled on 2026-11-20 17:41 with Commercial District `f730ccc` (0.2.6), as its `release.json` said; nothing had run it with the pull request's head. On his word (the owner chose to run it personally) the publisher was attached to the session and run in preview mode (never production) with the override `{"commercialdistrict": "75da6cf005e0927dc115dec1ed2de3cef7942058"}`.
 - Run 45409052859 stopped at fetching the sources: HTTP 503 from montri-th.github.io/factory, not this release. Run 45409189636 (13:59:44–14:01): 18 sources, 17 from their latest GitHub Pages deployment and Commercial District `75da6cf` by override; release SHA-256 `27c8eb53…445e`; the demo family check passed on the built site and live (hub = 18, shell 0.6.4); 187 files uploaded, 11,371 already there; 114 / 114 live checks.
 - Chrome on preview.citymeter.pages.dev: cache tag `20261124-r3`; ป่าตอง 3,097 ไร่ (ที่พัก 653 แห่ง, the most of the 395), จอมเทียน 2,473 ไร่, บ่อผุด–ฟิชเชอร์แมนวิลเลจ 513 ไร่, each over the basemap with the record's outline line as written (with “และตามขอบที่เจ้าของกำหนด” for จอมเทียน and บ่อผุด).
 
 ### Live (UTC, 2026-11-24)
 
-- The owner at 21:49 ICT, VERBATIM: “merge and publish”. Pull request #23 merged as `8ab0a71` (main `f730ccc` was already inside the branch, so main is exactly what the preview showed, plus the record of the preview); GitHub Pages deployment of `8ab0a71` 14:50:14; `npm run verify:live` 803 ok, 0 failed (a first pass had two record shards at HTTP 503, both 200 and equal on the second).
+- The owner at 21:49 ICT: approved merging and publishing. Pull request #23 merged as `8ab0a71` (main `f730ccc` was already inside the branch, so main is exactly what the preview showed, plus the record of the preview); GitHub Pages deployment of `8ab0a71` 14:50:14; `npm run verify:live` 803 ok, 0 failed (a first pass had two record shards at HTTP 503, both 200 and equal on the second).
 - citymeter.pages.dev: run 45419112203 (14:53:18–14:54:35, publish on): 18 sources from their latest GitHub Pages deployments (Commercial District `8ab0a71`, shell 0.6.4); release SHA-256 `1ef2acc3…b5f2`; the demo family check passed on the built site and live (hub = 18); 2 files uploaded, 11,556 already there (the preview had sent the rest); 114 / 114 live checks.
 - Chrome on citymeter.pages.dev: `release.json` assembled 14:53:42 names `8ab0a71`, cache tag `20261124-r3`, data built 2026-11-24; ป่าตอง 3,097 ไร่, “ที่พัก 653 แห่ง — มากที่สุด จาก 395 ย่าน…”, the record's outline line as written. In two same-origin frames 393 px wide in one tab (389 px inside their border): จอมเทียน in English (“2,473 rai”, “… forest, field, water or industrial land and within limits the owner set …”) and บ่อผุด in Thai (“… และตามขอบที่เจ้าของกำหนด …”); no sideways scroll, no unfilled text. The frames fell back to the light map (two maps in one tab), which is the harness, not the release.
 - Not done: not walked on a phone.
 
 ### Registry sheet (2026-11-24, 21:57–22:03 ICT)
 
-- The owner at 21:57 ICT, VERBATIM: “เขียนบันทึกเลยครับ” (asked whether to note the 235 redrawn outlines in their registry rows as was done for นิมมาน–เมญ่า in 0.2.4).
+- The owner at 21:57 ICT: record the 235 redrawn boundaries now (asked whether to note the 235 redrawn outlines in their registry rows as was done for นิมมาน–เมญ่า in 0.2.4).
 - Tab «ชื่อกลาง», column G (สถานะขอบกลาง), the 235 rows whose code has a rule amendment: the note is inserted before the row's release tag, as in G109: “เจ้าของให้ปรับเพิ่ม 24 พ.ย. 2569 ตามหลักคลุมกลุ่มอาคาร: คลุมกลุ่มอาคารที่ต่อจากขอบเดิม ภายในพื้นที่ที่แผนที่ฐานไม่ได้ระบุเป็นป่า ทุ่ง น้ำ หรือพื้นที่อุตสาหกรรม[ แบ่งครึ่งทางกับย่านข้างเคียง][ ตามขอบที่เจ้าของกำหนด (…)] — <ไร่ของทะเบียน> → <ไร่ที่วาดใหม่> ไร่ (ขอบปรับใน montri-th/commercialdistrict amendments/outline-amendments.geojson) รอรับในรุ่นถัดไป”; the limits named for the 6 places that have them.
 - How: read A1:L511 through the sheet's own CSV query in the owner's Chrome; codes and column G equal this morning's export (SHA-256); the column built in the page from the amendments and checked against the block computed here (SHA-256 equal); one paste into G2:G511 through the Name Box (checked at G2 of «ชื่อกลาง» before pasting). Read back: G2:G511 equal to the expected block, 235 cells changed, no other cell of A1:L511 changed, nothing below row 511; G109 (นิมมาน–เมญ่า) as it was. Drive: modified 2026-11-24 15:02:56 UTC by the owner's account.
 - Not written: the bundle ZIP, other tabs, the registry's own outlines.
 
 ## Release 0.2.5 — 18 พ.ย. 2569
 
-Owner 2026-11-18 17:44 ICT, VERBATIM: “หน่วย เฮกตาร์ ไม่มีคนเข้าใจ ควรใช้เป็นไร่ หรือ ตารางกิโลเมตร จะเข้ากับบริบทไทยมากกว่า”; at 17:57 he chose “1” — release it as 0.2.5 through preview and live as before. Built on main after the 0.2.4 live record (`b4b579e`).
+Owner 2026-11-18 17:44 ICT: replace hectares with rai or square kilometres for Thai readers; at 17:57 he chose “1” — release it as 0.2.5 through preview and live as before. Built on main after the 0.2.4 live record (`b4b579e`).
 
 - Code: `js/model.js` (`rai`, `km2Text`, `RAI_M2` in place of `hectares`), `js/panel.js` (list line, area tile and its km² hover text, provenance, comparison head, table cell and header). Data, colours and the shell are unchanged.
 - Tests 165 / 165 (`tests/data.test.js`: the formats, no row printing 0 ไร่ or 0 km², no hectare left in the page's sources).
@@ -1254,7 +1251,7 @@ Owner 2026-11-18 17:44 ICT, VERBATIM: “หน่วย เฮกตาร์ �
 
 ## Release 0.2.4 — 18 พ.ย. 2569
 
-Owner 2026-11-18 17:05 ICT, VERBATIM: “ยอดเยี่ยม ระบบรางเงียบไปนิดครับ แทบมองไม่เห็น ปรับหน่อย / ขอปรับย่าน นิมมาน-เมญ่า เชียงใหม่ ควรรวม ศูนย์การค้า Maya, กาดรินคำ, วิทยาลัยสารพัดช่างเชียงใหม่เข้าเป็นส่วนหนึ่งของย่านนี้ด้วย”. Built on main after 0.2.3 (`bc3c730`).
+Owner 2026-11-18 17:05 ICT: brighten rail and extend Nimman–Maya to Maya, Rin Kham Market and Chiang Mai Polytechnic. Built on main after 0.2.3 (`bc3c730`).
 
 - Outline: `scripts/draw-outline-amendment.py` from the bundle's `canonical-boundaries.geojson` and the OpenStreetMap ways read through Overpass (osm_base 2026-11-18T10:08:51Z) → `amendments/outline-amendments.geojson`: CMN-TH-FB55C19EF1 265,550.82 → 308,121.72 m², one polygon, no hole, the registry outline wholly inside; Maya, Kad Rin Kham, the college campus and The Wall 0 % outside the display outline; no registry outline within 1.2 km; the lodging draft ช้างเผือก–เสริมสุข 13.36 m away (13.4 m from the registry outline), overlap 0.
 - Data: a rebuild with the 0.2.1 inputs and no amendment reproduced the shipped data byte for byte (only `rail.json` and `building-units/` are not the build's); with `--outline-amendments` only `neighborhoods.json`, `boundaries.geojson`, `build-report.json` and `records/CMN-TH-FB55C19EF1.json` change: six records inside (SC-015705, SC-015704, CAM-O-0e17daca5f3e17, f22dde57, POS-a75590100646, PHO-48d82bc21b7dc7d2), area 94.99 → 95.03 km², 147 other rows keep their counts with ranks or highlight strengths moved by the new peer.
@@ -1268,14 +1265,14 @@ Owner 2026-11-18 17:05 ICT, VERBATIM: “ยอดเยี่ยม ระบ�
 
 ### Live (UTC, 2026-11-18)
 
-- GitHub Pages (the owner's “Merge และ publish เลย”, answering the preview report; he also kept The Wall in the outline): pull request #18 merged as `83255fd`; deployment 7880840695 succeeded (created 10:39:09); `npm run verify:live` 799 ok, 0 failed.
+- GitHub Pages (the owner's approved immediate merge and publication, answering the preview report; he also kept The Wall in the outline): pull request #18 merged as `83255fd`; deployment 7880840695 succeeded (created 10:39:09); `npm run verify:live` 799 ok, 0 failed.
 - citymeter.pages.dev: run 44287626174 (10:40:31–10:41:24, publish on): 18 sources from the latest GitHub Pages deployments (Commercial District `83255fd`, shell 0.6.3), 114 / 114 live checks, the demo family check passed on the built site and live; 2 files uploaded, 9,961 already there from the preview.
 - The live site in the owner's Chrome (1,710 px wide, dark): cache tag `20261118-r5`; `?at=CMI&f.neighborhood=CMN-TH-FB55C19EF1` opens the extended outline in 3D at zoom 16.35 with Rincome night market and NightOut Market inside, the first highlight ศูนย์การค้าและตลาด 4 แห่ง (23rd of 395), the outline line, area tile and provenance as on the preview; rail ink `#C4CECA`, widths 1.4 / 2.2 / 3.2 / 4.6 px; Siam in English at zoom 15.62 with the 8 rail layers, the legend “Rail”, nothing left in Thai. Not walked at 393 px.
-- Registry sheet (the owner's “เขียนบันทึก”): tab ชื่อกลาง, row 109 (`A109` = CMN-TH-FB55C19EF1, checked in the Name Box before writing), column สถานะขอบกลาง (`G109`) only: the note goes before the outline version, as the sheet's other notes do — “ขอบร่างปิดตามแนวจริง — ไม่ทับย่านอื่น • เจ้าของขอปรับเพิ่ม 18 พ.ย. 2569: รวมเมญ่า กาดรินคำ The Wall และวิทยาลัยสารพัดช่างเชียงใหม่ ข้ามถนนห้วยแก้ว (ขอบปรับใน montri-th/commercialdistrict amendments/outline-amendments.geojson) รอรับในรุ่นถัดไป • 2026-11-15-context-2”. Pasted through the owner's Chrome (skill `edit-google-sheet-of-record`) and read back: the cell's SHA-256 matches the text written (265 characters), and of the tab's 511 lines only line 109 changed, in that one column.
+- Registry sheet (the owner's record the amendment): tab ชื่อกลาง, row 109 (`A109` = CMN-TH-FB55C19EF1, checked in the Name Box before writing), column สถานะขอบกลาง (`G109`) only: the note goes before the outline version, as the sheet's other notes do — “ขอบร่างปิดตามแนวจริง — ไม่ทับย่านอื่น • เจ้าของขอปรับเพิ่ม 18 พ.ย. 2569: รวมเมญ่า กาดรินคำ The Wall และวิทยาลัยสารพัดช่างเชียงใหม่ ข้ามถนนห้วยแก้ว (ขอบปรับใน montri-th/commercialdistrict amendments/outline-amendments.geojson) รอรับในรุ่นถัดไป • 2026-11-15-context-2”. Pasted through the owner's Chrome (skill `edit-google-sheet-of-record`) and read back: the cell's SHA-256 matches the text written (265 characters), and of the tab's 511 lines only line 109 changed, in that one column.
 
 ## Release 0.2.3 — 18 พ.ย. 2569
 
-Owner 2026-11-18 15:32 ICT, VERBATIM: “ในแผนที่อยากให้แสดง สถานีและแนวเส้นทางระบบรางเพิ่มเติม เพื่อให้เห็น context และการเชื่อมโยงรอบๆและระหว่างแต่ละย่านการค้า ใน visual อาจจะให้ quiet กว่าตัวย่านการค้าเล็กน้อย”; 15:43: “เวลาเลือกย่านควรต้อง zoom to fit ในแผนที่ด้วย”. Built on main after 0.2.2 (citymeter-shell 0.6.3, merged by the family sync at 07:57Z).
+Owner 2026-11-18 15:32 ICT: show rail stations and lines subtly around and between commercial districts to illustrate connections; 15:43: fit the map to the selected neighbourhood. Built on main after 0.2.2 (citymeter-shell 0.6.3, merged by the family sync at 07:57Z).
 
 - Rail data: `scripts/build-rail.py` from montri-th/transit @`ad857b0` → `data/rail.json` (104,660 bytes): 17 lines (10 in service, 7 under construction; 16 with an alignment), 305 station rows (195 · 106 · 4 not confirmed), 18 interchange groups, 176 national stops. `data/transit.json`, `data/rail-lines.geojson` and `data/layer-srt.json` are byte-identical at `25711bc` (the commit the dataset สถานีราง was built from) and `ad857b0`; `transit.json` SHA-256 `0916636a…bb18` equals the dataset's own (`tests/rail.test.js`).
 - Code: `js/rail.js` (new module, in the import map), `js/app.js` (rail load and install on every style; station tip; legend item; `fitNb` through the shell's `fitBuilding`; the phone sheet opens before the fit and is read at rest), `js/layers.js` (`framePoints`, `convexHull`, `FIT_*`), `index.html`, `styles.css`, `js/lang-en.js`; `js/panel.js` (the lodging provenance link points at §2a). Tests 160 / 160 (`tests/rail.test.js`, `tests/frame.test.js` new). LDS parity 130 ok, 0 failed (LDS 0.9.7 file SHA-256 `d3085cbc…2d96`).
@@ -1291,13 +1288,13 @@ Owner 2026-11-18 15:32 ICT, VERBATIM: “ในแผนที่อยากใ
 
 ### Live (UTC, 2026-11-18)
 
-- GitHub Pages (the owner's “Merge และ publish เลย”, answering the preview report): pull request #16 merged as `5daef49`; deployment 7879454269 succeeded (created 09:35:46); `npm run verify:live` 797 ok, 0 failed (the first pass had two 503s on `data/records/CMN-TH-CE586C2DBC.json` and `CMN-TH-X6FC536C3BF.json`; the rerun was clean).
+- GitHub Pages (the owner's approved immediate merge and publication, answering the preview report): pull request #16 merged as `5daef49`; deployment 7879454269 succeeded (created 09:35:46); `npm run verify:live` 797 ok, 0 failed (the first pass had two 503s on `data/records/CMN-TH-CE586C2DBC.json` and `CMN-TH-X6FC536C3BF.json`; the rerun was clean).
 - citymeter.pages.dev: run 44277784553 (09:38:14, publish on): 18 sources from the latest GitHub Pages deployments (Commercial District `5daef49`, shell 0.6.3), 9,962 files, 114 / 114 live checks, the demo family check passed on the built site and live; 2 files uploaded, 9,960 already there from the previews.
 - The live site in the owner's Chrome (1,720 px wide, dark): cache tag `20261118-r4`; `?f.neighborhood=CMN-TH-0001` opens Siam framed in 3D at zoom 15.79 with the 8 rail layers, the station names สนามกีฬาแห่งชาติ and สยาม, the basemap's `rail` and `transit` hidden and the rail credit first in the map's credits; in English, ตลาดพลู opens framed at zoom 16.49, the legend reads “Rail”, the credits read “Rail: CityMETER Transit 31 Oct 2026, from OTP GTFS (CC BY 4.0) and OpenStreetMap (ODbL)”, nothing left in Thai. Not walked on the live site at 393 px (the window kept its width); the phone framing was measured locally with the same map code (above).
 
 ## Release 0.2.1 — 18 พ.ย. 2569
 
-Owner 2026-11-18 14:08 ICT, VERBATIM, answering three questions of the 0.2.0 report: “1 publish / 2 update เป็นย่านในทะเบียน / 3 อัปโหลดไฟล์ใหม่ชื่อเดิมแล้วทิ้งไฟล์เก่า”; then, asked how many of the lodging screen's 79 new areas the registry should admit and how the demo should follow: “ทั้ง 79” and “ปรับและ publish เลย (แนะนำ)”.
+Owner 2026-11-18 14:08 ICT, answering three questions of the 0.2.0 report: publish, register the neighbourhood, replace the same-named file and discard its predecessor; then, asked how many of the lodging screen's 79 new areas the registry should admit and how the demo should follow: include all 79 and update and publish the demo immediately.
 
 - Registry (the sheet itself, through the owner's Chrome, skill `edit-google-sheet-of-record`): tab `ชื่อกลาง` rows 433–511 appended after its 431 rows — 79 rows × 12 columns (854 cells with a value): code `CMN-TH-<hex>` for the screen's `LP-NEW-<hex>` (no collision), name and province of the screen, name source “ร่างชื่อจากผลคัดย่านที่พัก”, the proposal id as linked source id, outline status (37 “ขอบร่างจากผลคัดย่านที่พัก — รอตรวจตามหลักเกณฑ์ขอบย่าน”, 9 of them with “ผลคัดยังพักไว้: หลักฐานบริการที่เชื่อมถึงยังไม่ครบ”; 42 “ยังพักไว้ — หลักฐานไม่พอปิดขอบ” with the screen's outline review), role “ที่พัก ท่องเที่ยว และวัฒนธรรม” where the screen found a lodging core (64) and “รอประเมินบทบาท” otherwise (15), status “รหัสย่านหลักใช้งาน”. The rows were built in the page from a compact spec and pasted as one block; read back through the sheet's own CSV query, their SHA-256 equals the local one (`52b7164e69d8242a…`, `meta.registry.admitted.rowsSha256`) and row 432 is unchanged; the sheet's table extended to row 511; no validation dialog. Tab `เริ่มที่นี่`: B40 (the lodging row) now ends “บริเวณใหม่ 79 แห่งรับเป็นรหัสกลางแล้ว 18 พ.ย. 2569 ดูแถว «รับย่านที่พักเข้าทะเบียน»” in place of “ยังไม่รับเป็นรหัสหรือขอบย่านใหม่”, and A50:B50 records the admission; both read back exactly. One go-to-range jump left L433 in an empty cell editor; Escape closed it and the read-back of L432:L434 was still exact. Not changed: the bundle ZIP in Drive (its GIS files keep 358 outlines until the registry's next release), the lodging tab and every other row.
 - Code: `scripts/build-data.py` (`--admitted`, `--admitted-on`; the build checks the admitted set is the screen's 79 new areas, the drawn 37 match, no code collides; `meta.lodging.admitted`, `admittedOn`, `aliases`; `meta.registry.admitted`; held codes with `screen: 'lodging'`; totals `codes` 449, `admitted` 79), `js/model.js` (`canonicalId`, the old id in the search, `scopePending` by `screen`), `js/app.js` (filter words; `f.neighborhood` and `cmp` through `canonicalId`), `js/panel.js` (outline line “รับเป็นรหัสกลาง 18 พ.ย. 2569 รอตรวจตามหลักเกณฑ์ขอบย่าน”, held lodging names, totals copy, “ย่านที่พักรับเข้าทะเบียน”), `index.html` (filter ย่านที่แสดง, legend title, help step, description), `js/lang-en.js`, `js/layers.js` (note only).
@@ -1308,11 +1305,11 @@ Owner 2026-11-18 14:08 ICT, VERBATIM, answering three questions of the 0.2.0 rep
 
 - Preview before merging: run 44260848564 stopped at its first step (an override named `montri-th/commercialdistrict`; the publisher takes the repository's own name); run 44260939066 (07:42:10–07:43:04, preview, override `commercialdistrict` → `dc27903`): 108 / 108 live checks, the family check passed before upload and live. The owner's Chrome, 07:43–07:45: a `release.json` fetched past the cache (assembled 07:42:34) names Commercial District `dc27903`, version 0.2.1, tag `20261118-r2`; the first open still showed the cached 0.2.0 page, the second stayed on its loading card for more than 20 s (console tracking not yet on), the next opened normally: `?neighborhood=LP-NEW-0FE7CF185C` became `?at=CMI&f.neighborhood=CMN-TH-0FE7CF185C`, the outline line reads “ขอบร่างจากผลคัดย่านที่พัก รับเป็นรหัสกลาง 18 พ.ย. 2569 รอตรวจตามหลักเกณฑ์ขอบย่าน ยังไม่ตรวจภาคสนาม”, both lodging areas of Chiang Mai draw dotted under their central codes; the national view says “ย่านที่พักรับเข้าทะเบียน 37 ย่าน ขอบร่างจากผลคัด รับเป็นรหัสกลาง 18 พ.ย. 2569” and ย่านที่แสดง (358 · 37 · 52); searching บางน้ำจืด lists “รหัสกลางจากผลคัดย่านที่พัก ยังพักการปิดขอบ”; no console error.
 - GitHub Pages: pull request #13 merged as `26f968f` (07:45:16); deployment succeeded 07:45:59; `npm run verify:live` 795 ok, 0 failed (the first pass had one 503 on `js/breadcrumb.js`; the file answered 200 with 1,359 bytes on a re-fetch and the rerun was clean).
-- citymeter.pages.dev (the owner's “ปรับและ publish เลย”): run 44261697746 (07:48:00–07:49:03, publish on): 17 sources, 9,571 files, release SHA-256 `8758c0eb…101a`; the family check passed before upload and on the live site (hub=17, shell 0.6.2, Commercial District `26f968f`); 2 files uploaded, 9,569 already there; 108 / 108 live checks. The owner's Chrome, 07:49–07:50: `release.json` (assembled 07:48:26) names Commercial District `26f968f`, version 0.2.1, tag `20261118-r2`, shell 0.6.2, and all 17 demos on shell 0.6.2; `?neighborhood=LP-NEW-0FE7CF185C` opens วัดเกต–เจริญเมือง as `CMN-TH-0FE7CF185C` with the address rewritten, the outline line above, its badges and three figures, and both lodging areas of Chiang Mai dotted under their central codes; English: no missing string, “37 lodging areas admitted to the registry · draft outlines from the screen, central codes since 18 Nov 2026”, filter “Show”; a 393 × 852 frame: no horizontal scroll, the figures in one column, nothing past 393 px; no console error.
+- citymeter.pages.dev (the owner's revise and publish immediately): run 44261697746 (07:48:00–07:49:03, publish on): 17 sources, 9,571 files, release SHA-256 `8758c0eb…101a`; the family check passed before upload and on the live site (hub=17, shell 0.6.2, Commercial District `26f968f`); 2 files uploaded, 9,569 already there; 108 / 108 live checks. The owner's Chrome, 07:49–07:50: `release.json` (assembled 07:48:26) names Commercial District `26f968f`, version 0.2.1, tag `20261118-r2`, shell 0.6.2, and all 17 demos on shell 0.6.2; `?neighborhood=LP-NEW-0FE7CF185C` opens วัดเกต–เจริญเมือง as `CMN-TH-0FE7CF185C` with the address rewritten, the outline line above, its badges and three figures, and both lodging areas of Chiang Mai dotted under their central codes; English: no missing string, “37 lodging areas admitted to the registry · draft outlines from the screen, central codes since 18 Nov 2026”, filter “Show”; a 393 × 852 frame: no horizontal scroll, the figures in one column, nothing past 393 px; no console error.
 
 ## Release 0.2.0 — 18 พ.ย. 2569
 
-Owner 2026-11-18 13:09 ICT, VERBATIM: “@[ไฟล์ส่งออกทะเบียน] เช็ค [ทะเบียนย่านกลาง] ว่ามีย่านใหม่อัพเดทมาเพิ่มอย่างไรบ้าง แล้ว ปรับ web demo ให้สอดคล้อง และส่งเสริม user's benefit ตาม product statement”. On the lodging screen's 268 proposals (asked: show none, the 189 on existing neighbourhoods, or the 79 new areas too): “2 และ update เป็นย่านในทะเบียน”. Download of the bundle through the owner's Chrome: “เอาเลย”.
+Owner 2026-11-18 13:09 ICT: check registry additions and adapt the demo to the stated user benefits. On the lodging screen's 268 proposals (asked: show none, the 189 on existing neighbourhoods, or the 79 new areas too): option 2 and inclusion as registered neighbourhoods. Download of the bundle through the owner's Chrome: approved to download the bundle.
 
 - Inputs: the owner's export of the registry sheet (release 2026-11-17-commercial-recovery-9, read 2026-11-18, export SHA-256 `6e233a5a…`); the bundle «CityMETER • ทะเบียนย่าน ขอบเขต และหลักฐานล่าสุด.zip» from Drive (102,984,550 bytes, modified 2026-11-18 05:56 UTC, SHA-256 `f0a93400…`), its outlines restored from the lossless literal with every SHA-256 of the recipe checked (`9d1c1db7…`); the 16 demo repositories at their `main` of 2026-11-18.
 - Registry against the data of 16 Nov (Observed fact): 370 codes, none added or removed; 15 held codes now closed (most renamed); 2 still held; 10 collections; the 343 outlines drawn before are the same shapes (131 re-serialised, area and intersection over union unchanged). Lodging screen: 268 proposals (193 supported, 75 held), 189 on existing codes, 79 new areas of which 37 have a review draft, none admitted as a central code; the 37 drafts overlap no registry outline (measured).
@@ -1326,11 +1323,11 @@ Owner 2026-11-18 13:09 ICT, VERBATIM: “@[ไฟล์ส่งออกทะ�
 - Preview before merging: run 44252982702 (06:39–06:40, preview, override `5c6924e`) to preview.citymeter.pages.dev; `release.json` names Commercial District `5c6924e`, version 0.2.0, tag `20261118-r1`. The owner's Chrome: the national view opens with “69% … อยู่ในย่าน 395 แห่ง … 0.018%” and “ย่านใหม่ในข้อมูลรุ่นนี้” (15 + 37); วัดเกต–เจริญเมือง (`LP-NEW-0FE7CF185C`) opens with its two badges, buildings inside its outline only, the screen's section (5 and 29 lodging places within 400 and 800 m, 1,016 rooms/units, the services, “ร่างบริเวณใหม่ รอตรวจชื่อและขอบ”) and its provenance; `?at=CMI&f.kind=lodging` keeps the 2 lodging areas of Chiang Mai, chips ย่านที่พักจากผลคัด and เชียงใหม่, filter count (2).
 - After the preview, one commit `7d3366c`: in the lodging figures a distance and its unit stay on one line (`nw()` round “400 ม.” and “800 ม.”). Checked locally (`npm test` 146 pass; the three labels whole; one column at 393 px); not on the preview.
 - GitHub Pages: pull request #11 merged as `213b73d` (06:42:44); deployment succeeded 06:43:22; `npm run verify:live` 795 ok, 0 failed (the first pass had one 503 on `js/shell/navigation.js`; the file answered 200 with 18,460 bytes on a re-fetch and the rerun was clean). The owner's Chrome on montri-th.github.io, 06:46–06:49: `?neighborhood=LP-NEW-0FE7CF185C` becomes `?at=CMI&f.neighborhood=LP-NEW-0FE7CF185C`, title “ย่านวัดเกต–เจริญเมือง · CityMETER”, every tag `20261118-r1`, the badges “ย่านที่พัก · ขอบร่างจากผลคัด” and “ใหม่ในรุ่นนี้”, the three figure labels each with “400 ม.” or “800 ม.” in one `.nowrap`, the status and the four-part provenance. At zoom 14.1 the layer `nb-line-lodging` draws both lodging areas of Chiang Mai (`LP-NEW-5CAEA7F9C8` ช้างเผือก–เสริมสุข and `LP-NEW-0FE7CF185C`) with dash 0.1/2 and round caps and `nb-line` only registry outlines; ช้างเผือก–เสริมสุข seen dotted on screen; the open neighbourhood's own outline is the solid selection line.
-- citymeter.pages.dev: the first production dispatch from the session (about 06:45) was refused by the session's permission check; the owner then answered, VERBATIM, “1 publish” (07:08). Run 44256714066 (07:09:47–07:10:47, publish on): 17 sources, 9,571 files, release SHA-256 `c6b58bd1…af7`; the family check passed before upload and on the live site (hub=17, shell 0.6.2, Commercial District `213b73d`); 5 files uploaded, 9,566 already there (the preview had uploaded the bytes of 0.2.0); 108 / 108 live checks. The owner's Chrome, 07:11–07:13: `release.json` (assembled 07:10:09) names Commercial District `213b73d`, version 0.2.0, tag `20261118-r1`, shell 0.6.2, and all 17 demos on shell 0.6.2; the national view reads “… อยู่ในย่าน 395 แห่ง ที่กินพื้นที่ 0.018% ของประเทศ” with “ย่านใหม่ในข้อมูลรุ่นนี้” and ประเภทย่าน (358 · 37 · 52); วัดเกต–เจริญเมือง from its address opens with its badges, the three figures with “400 ม.” and “800 ม.” whole, the status and the provenance, and both lodging areas of Chiang Mai on `nb-line-lodging`; English (`lang=en`): no missing string, the badges, figures, status and filter in English; a 393 × 852 frame: no horizontal scroll, the figures in one column, nothing of the lodging section past 393 px, the light theme's badge text rgb(95, 99, 90) on rgb(252, 252, 250) (inside the frame the map showed its lighter-map notice: a second map in the same tab); no console error.
+- citymeter.pages.dev: the first production dispatch from the session (about 06:45) was refused by the session's permission check; the owner then approved option 1 approved for publication (07:08). Run 44256714066 (07:09:47–07:10:47, publish on): 17 sources, 9,571 files, release SHA-256 `c6b58bd1…af7`; the family check passed before upload and on the live site (hub=17, shell 0.6.2, Commercial District `213b73d`); 5 files uploaded, 9,566 already there (the preview had uploaded the bytes of 0.2.0); 108 / 108 live checks. The owner's Chrome, 07:11–07:13: `release.json` (assembled 07:10:09) names Commercial District `213b73d`, version 0.2.0, tag `20261118-r1`, shell 0.6.2, and all 17 demos on shell 0.6.2; the national view reads “… อยู่ในย่าน 395 แห่ง ที่กินพื้นที่ 0.018% ของประเทศ” with “ย่านใหม่ในข้อมูลรุ่นนี้” and ประเภทย่าน (358 · 37 · 52); วัดเกต–เจริญเมือง from its address opens with its badges, the three figures with “400 ม.” and “800 ม.” whole, the status and the provenance, and both lodging areas of Chiang Mai on `nb-line-lodging`; English (`lang=en`): no missing string, the badges, figures, status and filter in English; a 393 × 852 frame: no horizontal scroll, the figures in one column, nothing of the lodging section past 393 px, the light theme's badge text rgb(95, 99, 90) on rgb(252, 252, 250) (inside the frame the map showed its lighter-map notice: a second map in the same tab); no console error.
 
 ## Release 0.1.4 — 16 พ.ย. 2569
 
-Owner 2026-11-16, looking at 0.1.3 on citymeter.pages.dev (23:27 and 23:28 ICT), VERBATIM: “เวลาคลิกย่าน ควรจะเห็น venue ที่ highlighted ก่อนมั้ย” and “กับอาคาร 3d ที่ขึ้นรอบๆผมว่ามันแปลกๆ”. Seen in Chrome on production at Siam before the change: the bar opened on “ทั้งหมด” (every pin alike, no names), and the focus tier rose as a square 2,645 m wide round the neighbourhood (the University rule of a campus's surroundings: max(1,000 m, half the outline's box + 800 m) from its centre; Siam's box is 1,045 × 725 m), wider than the neighbourhood itself.
+Owner 2026-11-16, looking at 0.1.3 on citymeter.pages.dev (23:27 and 23:28 ICT): should highlighted venues appear first when selecting a neighbourhood and surrounding 3D buildings look odd. Seen in Chrome on production at Siam before the change: the bar opened on “ทั้งหมด” (every pin alike, no names), and the focus tier rose as a square 2,645 m wide round the neighbourhood (the University rule of a campus's surroundings: max(1,000 m, half the outline's box + 800 m) from its centre; Siam's box is 1,045 × 725 m), wider than the neighbourhood itself.
 
 - Code: `js/records.js#resolveChosen` (new; the bar's “ทั้งหมด” is `ALL`, `f.show=all`), `js/app.js` (`selectNb` clears a pick made elsewhere, `setLens`, `chosenSet`, `subjectRegions` and `massingRegions`: the outline only, the camera's cell an anchor of the fade), `js/regions.js` (`siteContextRegions` and its two figures removed). No data changed.
 - Local (Chromium through Playwright, no basemap here): Siam opens with แบรนด์หรู pressed and five names beside its pins, no `f.show` in the address; choosing ร้านอาหาร writes `f.show=restaurant`; opening คลองสาน–ไอคอนสยาม from the panel returns to its own first highlight (แบรนด์หรู); “ทั้งหมด” writes `f.show=all` and stays after a reload; reading by Hotels (`m=hotel`) chooses the hotels; English reads the same; no page error. `npm test` 140 pass, 0 fail · `check:lds` 130 ok · ESLint clean on the changed files.
@@ -1343,7 +1340,7 @@ Owner 2026-11-16, looking at 0.1.3 on citymeter.pages.dev (23:27 and 23:28 ICT),
 
 ## Release 0.1.3 — 16 พ.ย. 2569
 
-Owner 2026-11-16 (20:55–20:57 ICT): “จุดในย่าน ตอนนี้คลิกไม่ได้ ช่วยทำให้ click ดูรายละเอียดที่เกี่ยวข้องได้หน่อย และควรแสดงจุด Condominium ด้วย / icon หมุดต่างๆตอนนี้ดูยากมาก สีสัญลักษณ์คล้ายกันเกินไปดูยากมาก มี design ที่ดีกว่านี้มั้ย / หรือ mouse hover ที่หมุดก็ควรมี popup ให้รู้ว่ามันคืออะไร ตอนนี้ใช้ยากมาก / เอา condo จาก dataset ใน registry ไง”. On a draft with a dataset glyph inside each pin (21:21): “icon ใน symbol ที่ทำอยู่ไม่ช่วยเท่าไรนะครับ”; asked for a direction, the owner chose **“เลือกดูทีละชุด (แนะนำ)”**.
+Owner 2026-11-16 (20:55–20:57 ICT): make neighbourhood points clickable for details, add condominiums from the registry dataset, distinguish pins with clearer colours and symbols, and identify each on hover. On a draft with a dataset glyph inside each pin (21:21): icons inside the symbols add little; asked for a direction, the owner chose **viewing one dataset at a time**.
 
 - Data: `data/records/` (343 shards, one per closed outline; the counts equal `rows[].c`), `data/condo/` (7,887 points in 227 cells of 0.1°; 328 held and 131 without a point not drawn); `data/points.json` retired. Every count, rank, highlight and pair unchanged from 0.1.2 (rows compared field by field; only the order of a row's pairs changed, now the highlights' order and the same on every run).
 - Code: `js/records.js` (new), `js/layers.js`, `js/map-layers.js#installRecordLabels`, `js/app.js`, `js/cues.js` (a second outline behind a pile, a dashed outline), `styles.css` §13. The glyph draft was removed before release.
@@ -1386,7 +1383,7 @@ Found on the live 0.1.0 (citymeter.pages.dev, the owner's Chrome, page 1710 × 8
 
 ## Release 0.1.0 — 16 พ.ย. 2569
 
-From the owner (16 Nov 2026): a demo of the central neighbourhood registry “ในลักษณะเดียวกับ demo web อื่นๆ”, comparing each neighbourhood with the records of every Land · Location · Living demo, published as part of citymeter.pages.dev under Location. Owner's answers the same day: the address `commercialdistrict`; publish the whole set (this repository, the dataset picker of every demo, the hub, the deploy system); the registry's internal fields cut from the public build (`DATA_METHOD.md` §10).
+From the owner (16 Nov 2026): a demo of the central neighbourhood registry in the style of the other demos, comparing each neighbourhood with the records of every Land · Location · Living demo, published as part of citymeter.pages.dev under Location. Owner's answers the same day: the address `commercialdistrict`; publish the whole set (this repository, the dataset picker of every demo, the hub, the deploy system); the registry's internal fields cut from the public build (`DATA_METHOD.md` §10).
 
 ### Local
 

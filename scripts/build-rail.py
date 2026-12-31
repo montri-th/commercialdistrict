@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Rail context of the map (0.2.3) — data/rail.json from the published data of CityMETER · Transit (montri-th/transit).
 
-Owner 2026-11-18 15:32, VERBATIM: “ในแผนที่อยากให้แสดง สถานีและแนวเส้นทางระบบรางเพิ่มเติม เพื่อให้เห็น context และการเชื่อมโยง
-รอบๆและระหว่างแต่ละย่านการค้า ใน visual อาจจะให้ quiet กว่าตัวย่านการค้าเล็กน้อย”.
+Owner 2026-11-18 15:32: map rail stations and routes around and between commercial districts to show connections; keep them slightly less prominent than districts.
 
 Copied as published. The stations are the file the dataset สถานีราง already counts (the same bytes, tests/rail.test.js);
 this context counts nothing — no share, rank, role or density reads it (DATA_METHOD.md §9b).

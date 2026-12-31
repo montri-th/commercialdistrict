@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """CityMETER · Commercial District — logos of the records and of the centres (release 0.5.1).
 
-    python3 -I scripts/build-logos.py --root <folder that holds the family's checkouts> --built-on YYYY-MM-DD
+    python3 -I scripts/build-logos.py --root <folder that holds the family's checkouts> --built-on YYYY-MM-DD [--add ids.txt --pinned <folder>]
 
-Owner 2026-11-26 06:14, VERBATIM: “เรื่องโลโก้นี้ ให้แสดงใน Commercial district ในลักษณะเดียวกับ venue ด้วย โดยเฉพาะ
-venue และ POI สำคัญ”. No logo is collected here: every file is one a demo of the family already ships, checked against
+(0.23.0) --add ids.txt: only the neighbourhoods named in the file (those a release adds) take their logos; every other shard,
+file and count of the report stays as released, and a mark the page already ships is used again, never written twice.
+--pinned: the demo files the records were built from (<dataset id>.json, SHA-256 as neighborhoods.json says), so a record keeps
+its brand id when its demo has moved on since; the marks themselves are always the family's of today.
+
+Owner 2026-11-26 06:14: display logos in Commercial District as in Venue, especially for key venues and POIs. No logo is collected here: every file is one a demo of the family already ships, checked against
 the SHA-256 of the record that ships it (the family's logo kit, scripts/logo-kit, the same bytes in every repository).
 A record takes a logo only by ids (DATA_METHOD.md §13):
   * a brand record (hotel, fitness, restaurant, grocery, camera, luxury, pharmacy, university): its key in its own
@@ -44,7 +48,15 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+PINNED = {}   # 'repo/path' → (file, commit): the demo files the records were built from, when --pinned names their folder
+
+
 def load(root, repo, path, used):
+    if f'{repo}/{path}' in PINNED:
+        full, commit = PINNED[f'{repo}/{path}']
+        raw = open(full, 'rb').read()
+        used[f'{repo}/{path}'] = {'commit': commit, 'sha256': sha(raw)}
+        return json.loads(raw)
     full = os.path.join(root, repo, path)
     raw = open(full, 'rb').read()
     used[f'{repo}/{path}'] = {'commit': kit.git_head(os.path.join(root, repo)), 'sha256': sha(raw)}
@@ -104,8 +116,12 @@ def display(raw, mime):
 class Out:
     """The files this demo ships, by the SHA-256 of the source file."""
 
-    def __init__(self):
+    def __init__(self, released=None):
         self.by_source, self.logos = {}, {}
+        if released is not None:
+            self.logos = dict(released['logos'])
+            self.by_source = {v['sourceSha256']: k for k, v in self.logos.items()}
+            return
         shutil.rmtree(os.path.join(ROOT, 'assets/logos'), ignore_errors=True)
         os.makedirs(os.path.join(ROOT, 'assets/logos'))
 
@@ -131,12 +147,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', required=True)
     ap.add_argument('--built-on', required=True)
+    ap.add_argument('--add', default='')
+    ap.add_argument('--pinned', default='')
     a = ap.parse_args()
+    released = json.load(open(os.path.join(ROOT, 'data/logos-report.json'), encoding='utf-8')) if a.add else None
+    adding = set(open(a.add, encoding='utf-8').read().split()) if a.add else None
     root = os.path.abspath(a.root)
     model = json.load(open(os.path.join(ROOT, 'data/neighborhoods.json'), encoding='utf-8'))
     ids = [d['id'] for d in model['datasets']]
     # (0.8.0) a counted-only dataset (a research register, parks, places of worship) has no records shard and no demo file
     pinned = {d['id']: d['source'] for d in model['datasets'] if not d.get('aggregate')}
+    for d, src in pinned.items():
+        f = os.path.join(a.pinned, f'{d}.json') if a.pinned else ''
+        if f and os.path.isfile(f) and sha(open(f, 'rb').read()) == src['sha256']:
+            PINNED[f'{src["repo"].split("/")[1]}/{src["file"]}'] = (f, src['commit'])
     used = {}
     pool = kit.build_pool(root)
     venues = kit.build_venue_pool(root)
@@ -147,7 +171,7 @@ def main():
     tlogos = load(root, 'transit', 'data/operator-logos.json', used)
     line_by, sys_by = {l['id']: l for l in tr['lines']}, {s['id']: s for s in tr['systems']}
     station_line = {s['id']: (s.get('lineIds') or [None])[0] for s in tr['stations']}
-    out = Out()
+    out = Out(released)
     counts = collections.defaultdict(collections.Counter)
 
     def file_logo(repo, rec, label, origin):
@@ -213,6 +237,8 @@ def main():
     around = json.load(open(os.path.join(ROOT, 'data/around.json'), encoding='utf-8'))
     shards = with_logo = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'data/records/*.json'))):
+        if adding is not None and os.path.basename(path)[:-5] not in adding:
+            continue
         rec = json.load(open(path, encoding='utf-8'))
         F = {f: i for i, f in enumerate(rec['fields'])}
         records, vmap = {}, {}
@@ -241,6 +267,22 @@ def main():
             f.write('\n')
         shards += 1
         with_logo += bool(records or vmap)
+    if released is not None:
+        if shards != len(adding):
+            sys.exit(f'{shards} of {len(adding)} neighbourhoods have a records shard')
+        merged = {k: collections.Counter(v) for k, v in released['counts'].items()}
+        for k, v in counts.items():
+            merged.setdefault(k, collections.Counter()).update(v)
+        fresh = [k for k in out.logos if k not in released['logos']]
+        report = dict(released, shards=released['shards'] + shards, shardsWithLogo=released['shardsWithLogo'] + with_logo, files=len(out.logos),
+                      counts={k: dict(sorted(v.items())) for k, v in sorted(merged.items())}, logos=dict(sorted(out.logos.items())),
+                      added={'on': a.built_on, 'neighbourhoods': shards, 'files': len(fresh), 'inputs': dict(sorted(used.items())),
+                             'counts': {k: dict(sorted(v.items())) for k, v in sorted(counts.items())}})
+        with open(os.path.join(ROOT, 'data/logos-report.json'), 'w', encoding='utf-8') as f:
+            json.dump(report, f, ensure_ascii=False, indent=1)
+            f.write('\n')
+        print(json.dumps({'added': shards, 'withLogo': with_logo, 'newFiles': len(fresh), 'files': len(out.logos), 'counts': report['added']['counts']}, ensure_ascii=False)[:3000])
+        return
     report = {'schemaVersion': 1, 'builtOn': a.built_on, 'kit': f'{kit.KIT} {kit.VERSION}',
               'rule': 'ids only: record key → the brand id its own demo gives → the logo that demo ships (kit own / same-id); centres by venue id (roles venue_specific, parent_complex); offices by Office ID; stations by line',
               'display': f'SVG and rasters ≤ {MAX_EDGE} px and ≤ {MAX_BYTES // 1024} KB keep their bytes; larger rasters → {TARGET_EDGE} px longest side WebP; plates {sorted(kit.LDS_PLATES)} on both themes',

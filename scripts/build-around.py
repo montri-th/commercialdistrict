@@ -4,7 +4,7 @@
     python3 -I scripts/build-around.py --sources <folder of the 16 pinned demo files> --shoppingcenter <clone of
         montri-th/shoppingcenter> [--repo .] [--out data] [--built-on YYYY-MM-DD] [--pilot <pilot cells.json>]
 
-Owner 2026-11-25 08:15, VERBATIM: “พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ” — the recommendations of the proposal
+Owner 2026-11-25 08:15: apply the recommended demo updates — the recommendations of the proposal
 02-CityMETER__commercialdistrict-neighbourhood-locale-insight-proposal__v1__2026-11-25 (handoff/around/), D-1 … D-9.
 
 Read only, except the files it writes. Inputs:
@@ -150,6 +150,8 @@ def main():
     ap.add_argument('--crossing-kinds', default='all', choices=('all', 'no-ferry'))
     ap.add_argument('--registry-points', default='', help='(0.8.0) the private points of the counted-only datasets (scripts/build-registry-points.py, scripts/build-parks.py)')
     ap.add_argument('--members', default='', help='(0.8.0) the private file of their keys inside each outline (scripts/build-data.py --members-out)')
+    ap.add_argument('--previous', default='', help="(0.23.0) data/around.json of the release this one adds neighbourhoods to: the counted-only datasets, whose private points are "
+                    'not at hand, keep its figures round every neighbourhood it has and stay uncounted round the new ones (rows[].later); every other figure is counted again and must equal its own')
     a = ap.parse_args()
     repo = os.path.abspath(a.repo)
     out = os.path.abspath(a.out or os.path.join(repo, 'data'))
@@ -169,7 +171,7 @@ def main():
     outl = {str(f['properties']['id']): shape(f['geometry']) for f in json.load(open(outl_path, encoding='utf-8'))['features']}
     if set(outl) != set(order):
         sys.exit('data/boundaries.geojson and data/neighborhoods.json do not hold the same neighbourhoods')
-    ref_order = [r['id'] for r in rows if r.get('kind') not in ('screen', 'review')]  # (0.8.0) the review's outlines join after the set, as the screen's did
+    ref_order = [r['id'] for r in rows if r.get('kind') not in ('screen', 'review', 'gathering')]  # (0.8.0) the review's outlines join after the set, as the screen's did
     if len(ref_order) != REFERENCE['n'] or sha256_text('\n'.join(ref_order)) != REFERENCE['codesSha256']:
         sys.exit(f"the outlines of the reference set {REFERENCE['id']} changed ({len(ref_order)} codes): a release must name the set it replaces (D-8)")
 
@@ -194,7 +196,40 @@ def main():
     # ---- (0.8.0) the counted-only datasets: their private points and the keys the data build counted inside
     pts, sources = {}, {}
     agg = [d for d in datasets if d.get('aggregate')]
-    if agg:
+    prev = json.load(open(a.previous, encoding='utf-8')) if a.previous else None
+    if prev:
+        gone = [i for i in prev['rows'] if i not in by_id]
+        if gone:
+            sys.exit(f'--previous has neighbourhoods this release has not: {gone[:3]}')
+        for d in agg:
+            sources[d['id']] = {'registry': d['source']['registry'], 'sha256': d['source']['sha256']}
+            if prev['meta']['sources'].get(d['id']) != sources[d['id']]:
+                sys.exit(f"{d['id']}: --previous was counted from another reading of the register")
+            path = os.path.join(a.registry_points, d['id'] + '.json') if a.registry_points else ''
+            new = [i for i in order if i not in prev['rows'] and d['id'] in by_id[i]['c']]
+            if not new:
+                continue
+            # (0.23.0) its points can be made again (parks, places of worship): counted inside the new outlines as drawn
+            R = json.load(open(path, encoding='utf-8'))
+            if R['meta']['records'] != d['records'] or len(R['points']) != d['located']:
+                sys.exit(f"{d['id']}: the points read {R['meta']['records']} / {len(R['points'])}, the data says {d['records']} / {d['located']}")
+            di = di_of[d['id']]
+            lon, lat = np.array([x[0] for x in R['points']], dtype=float), np.array([x[1] for x in R['points']], dtype=float)
+            pts[d['id']] = {'lon': lon, 'lat': lat, 'key': [(di, x[3], round(x[0], 6), round(x[1], 6)) for x in R['points']], 'raw': [x[3] for x in R['points']]}
+            for i in new:
+                x0, y0, x1, y1 = outl[i].bounds
+                near = np.nonzero((lon >= x0) & (lon <= x1) & (lat >= y0) & (lat <= y1))[0]
+                hits = near[shapely.intersects_xy(outl[i], lon[near], lat[near])] if len(near) else near
+                if len(hits) != by_id[i]['c'][d['id']]:
+                    sys.exit(f"{i} {d['id']}: {len(hits)} inside, rows[].c says {by_id[i]['c'][d['id']]}")
+                inside_keys[i] |= {pts[d['id']]['key'][k] for k in hits}
+    park_at = {}
+    if prev:
+        # the list of parks grows with the neighbourhoods near them: an earlier row's park keeps its OpenStreetMap id
+        was_parks = json.load(open(os.path.join(os.path.dirname(os.path.abspath(a.previous)), 'parks.json'), encoding='utf-8'))['parks']
+        now = {p_[5]: k for k, p_ in enumerate(json.load(open(os.path.join(repo, 'data', 'parks.json'), encoding='utf-8'))['parks'])}
+        park_at = {k: now[p_[5]] for k, p_ in enumerate(was_parks)}
+    if agg and not prev:
         if not (a.registry_points and a.members):
             sys.exit('the data holds counted-only datasets: pass --registry-points and --members')
         members = json.load(open(a.members, encoding='utf-8'))
@@ -233,7 +268,7 @@ def main():
         }
         sources[d['id']] = {'repo': d['source']['repo'], 'commit': d['source']['commit'], 'file': d['source']['file'], 'sha256': got}
 
-    # ---- the banks of the rivers (0.7.5, V7-09; owner 2026-11-27 06:51 on 400/800 m, VERBATIM “คิดด้วย”): optional
+    # ---- the banks of the rivers (0.7.5, V7-09; owner 2026-11-27 06:51 on 400/800 m: account for barriers at both 400 and 800 m): optional
     rivers = crossing_meta = None
     if a.crossing:
         spec_b = importlib.util.spec_from_file_location('banks', os.path.join(repo, 'scripts', 'crossing', 'banks.py'))
@@ -250,7 +285,7 @@ def main():
     # ---- surroundings of every outline
     around, rings = {}, {}
     parks_near = {}
-    moved = 0
+    moved = moved_new = 0
     # records whose side of the drawn line differs from the data build's membership (the 1.5 m simplification):
     # inside the drawn line but not counted inside (they are around, at 0 m) · counted inside but just outside the line
     in_line_not_counted, counted_off_line = 0, 0
@@ -266,6 +301,9 @@ def main():
         for d in datasets:
             if d['id'] not in r['c']:
                 continue  # out of scope: no key at all, never 0
+            if prev and d.get('aggregate') and i in prev['rows']:
+                a_[d['id']] = prev['rows'][i]['a'][d['id']]   # (0.23.0) as the release counted it
+                continue
             P = pts[d['id']]
             m = (P['lon'] >= minx - PAD_DEG) & (P['lon'] <= maxx + PAD_DEG) & (P['lat'] >= miny - PAD_DEG) & (P['lat'] <= maxy + PAD_DEG)
             idx = np.nonzero(m)[0]
@@ -287,6 +325,7 @@ def main():
             a_[d['id']] = [int(np.sum(outside & (dist <= RINGS[0]))), int(np.sum(outside & (dist <= RINGS[1])))]
             if bank is not None and a_[d['id']] != line:
                 moved += 1
+                moved_new += bool(prev) and i not in prev['rows']
             if d['id'] == 'park':
                 # (0.8.0) the parks whose squares are counted here: inside and within 800 m of the edge, by park
                 by_park = defaultdict(lambda: [0, 0])
@@ -297,12 +336,24 @@ def main():
                     by_park[int(pid)][0 if c_in else 1] += 1
                 if by_park:
                     parks_near[i] = sorted(([p_, v[0], v[1]] for p_, v in by_park.items()), key=lambda x: (-(x[1] + x[2]), x[0]))[:4]
+        if prev and i in prev['rows']:
+            if a_ != prev['rows'][i]['a']:
+                sys.exit(f'{i}: counted again, the surroundings are not those of --previous')
+            if prev['rows'][i].get('pk'):
+                parks_near[i] = [[park_at[p_[0]], *p_[1:]] for p_ in prev['rows'][i]['pk']]
         around[i] = a_
         ring = {}
         for k in RINGS:
             b = g.buffer(k, quad_segs=RING_QUAD_SEGS).simplify(RING_SIMPLIFY_M, preserve_topology=True)
             ring[str(k)] = rounded(project(b, inv))
         rings[i] = ring
+
+    if prev:
+        # the two tallies of the whole release: the earlier ones hold the counted-only datasets too, and a new outline is
+        # counted on the very line the map draws, so it adds nothing to the first pair
+        was = prev['meta']
+        moved = (was.get('crossing') or {}).get('datasetCountsMoved', 0) + moved_new
+        in_line_not_counted, counted_off_line = was['acrossTheDrawnLine']['insideTheLineNotCountedInside'], was['acrossTheDrawnLine']['countedInsideOffTheLine']
 
     # ---- the glance «ในย่านนี้»: values from data/neighborhoods.json, levels among the frozen reference set
     ds_by = {d['id']: d for d in datasets}
@@ -406,7 +457,9 @@ def main():
     try:
         sc_commit = subprocess.run(['git', '-C', a.shoppingcenter, 'rev-parse', 'HEAD'], check=True, capture_output=True, text=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
-        sc_commit = None
+        # (0.23.0) a folder of the files alone: the commit --previous names, when the file is the same
+        v_ = prev['meta']['venues'] if prev else {}
+        sc_commit = v_.get('commit') if v_.get('sha256') == sha256_file(sc_venues_path) else None
     meta = {
         'schema': SCHEMA, 'release': RELEASE, 'builtOn': a.built_on,
         'ringsM': list(RINGS),
@@ -448,7 +501,7 @@ def main():
         'parks': {'file': 'data/parks.json', 'field': 'pk', 'note': 'per neighbourhood, up to four parks whose 1-rai squares are counted inside or within 800 m of the edge (the same rule as `a`): [park index, squares inside, squares within 800 m]; a park is named, never added to another neighbourhood'},
         'rings': {'dir': 'rings', 'simplifyM': RING_SIMPLIFY_M, 'quadSegs': RING_QUAD_SEGS, 'note': 'display only: the line the map draws, the outline grown by the distance and simplified at 2 m, so it can sit a few metres off the exact distance; every count above is measured on the outline itself'},
         **({'crossing': {**crossing_meta, 'datasetCountsMoved': moved,
-                         'owner': '2026-11-27 06:51, VERBATIM: “ระยะ 400/800 ม. จะคิดเรื่องสิ่งกีดขวางด้วยไหม / คิดด้วย” (D-13)'}} if crossing_meta else {}),
+                         'owner': '2026-11-27 06:51: account for barriers at both 400 and 800 m (D-13)'}} if crossing_meta else {}),
     }
     rows_out = {}
     for i in order:

@@ -1,7 +1,7 @@
 /**
  * CityMETER · Commercial District — «ขอบเดินถึง» and the glance «ในย่านนี้» (0.4.0; pure: no DOM, no map).
  *
- * Owner 2026-11-25 08:15, VERBATIM: “พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ” — the recommended options D-1 … D-9 of the
+ * Owner 2026-11-25 08:15: apply the recommended demo updates — the recommended options D-1 … D-9 of the
  * proposal in handoff/around/ (plan.json, contracts.json).
  *
  * data/around.json (scripts/build-around.py, DATA_METHOD.md §12): per neighbourhood, for every dataset in scope, the

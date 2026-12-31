@@ -6,8 +6,7 @@ areas, the rivers, the major roads with a few names, the rail lines and the stat
     python3 -I scripts/build-context-map.py --repo . --osm <thailand-261124.osm.pbf> --out <file outside the repository>
         [--cache <file outside the repository>] [--only CMN-TH-…,…]
 
-Owner 2026-11-26 17:51 (VERBATIM): “แผนที่รัศมีควรจะมี โครงร่างถนน ทะเล ลำน้ำ กายภาพ ให้ดูแบบเดียวกับ shopping center
-ด้วยได้มั้ยครับ”; asked where the OpenStreetMap file should come from, he chose “ดึงจาก Mac ของผม (แนะนำ)”.
+Owner 2026-11-26 17:51: consider showing roads, sea, waterways and terrain on radius maps as in Shopping Center; asked where the OpenStreetMap file should come from, he chose retrieve the file from the owner’s Mac.
 
 As «รอบศูนย์นี้» draws them (montri-th/shoppingcenter scripts/build-residents-map.py @4bb7522: the road classes, the rail
 filter, waterway=river, SIMPLIFY_M, the label rules), from the very Geofabrik extract the Shopping Center page measures its

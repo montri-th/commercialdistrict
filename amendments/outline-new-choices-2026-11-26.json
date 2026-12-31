@@ -2,18 +2,18 @@
  "about": "The owner's answers of 2026-11-26 10:02 ICT on the outlines of the commercial screen's codes (DATA_METHOD.md §2d, release 0.5.2), read by scripts/rule-outlines.py revise. The questions were Claude's (chat, 2026-11-26 about 08:10 ICT, with the tick sheet 02-CityMETER__outline-rule-screen-check__v1__2026-11-26 and its 17 review images).",
  "owner": {
   "on": "2026-11-26T10:02:00+07:00",
-  "words_note": "VERBATIM, one line per answer as he numbered them",
-  "ticks_th": "1) ตามที่พี่แนะนำ",
-  "buildings_th": "2) ใช้ Building v4",
-  "keep_th": "3) ผมไม่เห็นรูปร่างพื้นที่ แต่อยากคงไว้ ควรรวมร้านค้าต่างรอบๆตลาดด้วย และควรเชื่อมโยงไปถึงตลาดไอยรา"
+  "words_note": "in short, one line per answer as he numbered them",
+  "ticks_th": "ข้อ 1 รับตามข้อเสนอ",
+  "buildings_th": "ข้อ 2 เลือก Building v4",
+  "keep_th": "ข้อ 3 คงย่าน รวมร้านรอบตลาดถึงไอยรา แม้ไม่เห็นขอบ"
  },
  "reviewed": {
   "file": "amendments/outline-new-2026-11-26.geojson",
   "release": "0.5.0",
-  "sha256": "85c65d023a3d890479d35429126e8db32e08b9ab3c5018c00405e1418f639f8a"
+  "sha256": "9dc844ccb1dc4a24809e6c939e4d85448ee73725e32ff81d0930cb004d14b538"
  },
  "ticks": {
-  "asked": "The 17 outlines of 0.5.0 that reach over 1 km from their reference point; Claude's recommendation per code, which answer 1 takes as given (Inference: “ตามที่พี่แนะนำ” = as recommended).",
+  "asked": "The 17 outlines of 0.5.0 that reach over 1 km from their reference point; Claude's recommendation per code, which answer 1 takes as given (Inference: he takes them as recommended).",
   "use": [
    "CMN-TH-15D76C3E9F",
    "CMN-TH-1A627C8E4D",

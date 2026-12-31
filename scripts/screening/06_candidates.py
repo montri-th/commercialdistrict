@@ -57,7 +57,7 @@ tied = pickle.load(open(WORK / 'regtied.pkl', 'rb'))
 TT = cKDTree(np.c_[utm.transform([t[3] for t in tied], [t[4] for t in tied])]) if tied else None
 POLY = pickle.load(open(WORK / 'layers.pkl', 'rb'))['polys_utm']; PT = STRtree(POLY)
 def grouping(i):
-    # three groups (owner 2026-11-25 01:04 “ใช้ 3 กองเลย”): A within 1 km of a point the registry ties to a central code (needs the
+    # three groups (owner 2026-11-25 01:04 use all 3 groups): A within 1 km of a point the registry ties to a central code (needs the
     # registry export), B within 2 km of an outline, C farther; B and C take a code when the review confirms a new neighbourhood
     p = Point(*S[i]); m = float(POLY[int(PT.nearest(p))].distance(p))
     t = None

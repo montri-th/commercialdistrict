@@ -1,5 +1,5 @@
 /**
- * 0.9.0 — who stands out, the price level and the neighbourhoods alike (owner 2026-11-29 00:41, items 1–3, VERBATIM in
+ * 0.9.0 — who stands out, the price level and the neighbourhoods alike (owner 2026-11-29 00:41, items 1–3 in
  * js/personas.js): data/profile.json pairs with the shipped data, every profile has its words, its evidence and its week,
  * the price level says what it rests on, the likeness reads mix · scale · price, and nothing is an icon grid.
  */
@@ -20,9 +20,11 @@ test('data/profile.json: its schema, every neighbourhood, built on the shipped f
   const raw = readJSON('data/profile.json');
   assert.equal(raw.meta.schema, 'citymeter-commercialdistrict-profile/1');
   assert.deepEqual(Object.keys(raw.rows).sort(), model.rows.map(r => r.id).sort());
-  assert.equal(raw.meta.sources.neighborhoods, sha256(readBytes('data/neighborhoods.json')), 'the inside counts it ships with');
-  assert.equal(raw.meta.sources.boundaries, sha256(readBytes('data/boundaries.geojson')), 'the outlines the map draws');
-  assert.equal(raw.meta.sources.around, sha256(readBytes('data/around.json')), 'the surroundings it read for parks and places of worship');
+  // (0.23.0) the neighbourhoods added since are read on the files of today; every earlier profile that can be counted again is as it was
+  if (raw.meta.added) assert.deepEqual(raw.meta.added.countedAgain, {sc: 907, pr: 907, pe: 907});
+  assert.equal((raw.meta.added || raw.meta).sources.neighborhoods, sha256(readBytes('data/neighborhoods.json')), 'the inside counts it ships with');
+  assert.equal((raw.meta.added || raw.meta).sources.boundaries, sha256(readBytes('data/boundaries.geojson')), 'the outlines the map draws');
+  assert.equal((raw.meta.added || raw.meta).sources.around, sha256(readBytes('data/around.json')), 'the surroundings it read for parks and places of worship');
   assert.equal(decodeProfile({meta: {schema: 'x'}, rows: {}}), null, 'another schema is not read');
 });
 
@@ -118,7 +120,7 @@ test('the price level: five steps in words, what it rests on with every reading�
     const dated = priceDetails(rec, p.meta, Object.fromEntries(Object.keys(rec.pr.c).map(k => [k, '1 ม.ค. 2569'])));
     assert.equal((dated.match(/1 ม\.ค\. 2569/g) || []).length, Object.keys(rec.pr.c).length, `${r.id}: one day a reading`);
   }
-  assert.equal(withLevel, 551, 'a level in 551 of 907 (0.10.3; 503 of 855 in 0.10.2, 493 of 843 in 0.10.1, 473 of 819 in 0.10.0, 465 of 811 in 0.9.1, 427 of 718 in 0.9.0)');
+  assert.equal(withLevel, 607, 'a level in 607 of 976 (0.23.0; 551 of 907 in 0.10.3, 503 of 855 in 0.10.2, 493 of 843 in 0.10.1, 473 of 819 in 0.10.0, 465 of 811 in 0.9.1, 427 of 718 in 0.9.0)');
 });
 
 test('the head reads in words: the price level and the people who stand out, each a button to its section', () => {

@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """CityMETER · Commercial District — the three levels of «ความเป็นย่าน» for every neighbourhood (0.7.10).
 
-Owner 2026-11-27 18:05 (VERBATIM): “และ x-y plot แสดงความเป็นย่าน แต่รอบนี้ควรเป็น น่าอยู่ น่าเที่ยว น่าค้าขาย ทำยังไงดีมี
-3 แกน”; on Claude's two questions he chose «คนอยู่ · ผู้มาเยือน · ศูนย์และตลาด (แนะนำ)» for the value of each axis and
-«สามเหลี่ยมระดับ (แนะนำ)» for the chart (D-V11 and D-V12 in handoff/visual/decisions.json; DATA_METHOD.md §18).
+Owner 2026-11-27 18:05: how should the XY plot show 3 axes of appeal for living, visiting and trading; on Claude's two questions he chose use residents, visitors, and centres and markets for the value of each axis and
+use a tiered triangle for the chart (D-V11 and D-V12 in handoff/visual/decisions.json; DATA_METHOD.md §18).
 
 Reads data/people/<id>.json (written only by scripts/build-people.py) and writes data/character.json: for every
 neighbourhood and every distance the tiles read (inside · 1 · 3 · 5 km from the edge), the levels the tiles of

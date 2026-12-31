@@ -159,9 +159,14 @@ export function decodeData(json, {english = null} = {}) {
   return {meta: json.meta || {}, datasets, dsById, rows, byId, pending, pendingById, roles, pairs: json.pairs || [], stations: json.stations || [], canonicalId};
 }
 
+/** (0.23.0) A dataset that a neighbourhood admitted between two data rounds is not counted for yet: neither a 0 nor outside the province. */
+export const isLater = (row, id) => Boolean(row?.later?.includes(id));
+/** Why a cell has no figure, in the page's language: the words for a dataset with no data in the province, or «not counted yet». */
+export const outWords = (c, th, en) => (c?.later ? (LANG === 'en' ? 'not counted yet' : 'ยังไม่ได้นับ') : LANG === 'en' ? en : th);
+
 /** The value of one dataset in one neighbourhood (EVID-05 state, count, density, ranks, measure). */
 export function cell(row, ds) {
-  if (!(ds.id in (row.c || {}))) return {state: 'out_of_scope'};
+  if (!(ds.id in (row.c || {}))) return isLater(row, ds.id) ? {state: 'out_of_scope', later: true} : {state: 'out_of_scope'};
   const count = row.c[ds.id];
   if (!count) return {state: 'measured_zero', count: 0, density: 0};
   const r = row.r?.[ds.id] || [];
@@ -204,7 +209,8 @@ export function pairsOf(row, model) {
  * first drawn since the outlines of 16 Nov 2026.
  */
 // (0.8.0) review: the outlines the registry's commercial outline review (round 4, 2026-11-28) delivered beyond release 0.7.10's
-export const KINDS = ['registry', 'lodging', 'screen', 'review', 'added'];
+// (0.23.0) gathering: places outside every outline of the registry where three kinds of business or more gather, admitted on 2026-12-31
+export const KINDS = ['registry', 'lodging', 'screen', 'review', 'gathering', 'added'];
 export const kindMatch = (r, kind) => !kind || (kind === 'added' ? Boolean(r.added) : (r.kind || 'registry') === kind);
 
 export function scopeRows(model, {province = '', search = '', kind = ''} = {}) {

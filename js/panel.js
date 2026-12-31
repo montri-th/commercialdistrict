@@ -20,7 +20,7 @@ import {LANG} from './shell/i18n.js';
 import {keepNames} from './lang.js';
 import {DEMOS, demoUrl} from './shell/datasets.js';
 import {demoHref} from './shell/header.js';
-import {PILLARS, PILLAR_SERIES, num, one, rai, km2Text, provinceName, dsName, dsUnit, dsUnitN} from './model.js';
+import {PILLARS, PILLAR_SERIES, num, one, rai, km2Text, provinceName, dsName, dsUnit, dsUnitN, isLater, outWords} from './model.js';
 import {cueMarkup} from './cues.js';
 import {actionBar} from './ask.js';
 import {logoPlate} from './logos.js';
@@ -221,7 +221,7 @@ function provincesSection(o) {
 }
 
 /** The kind and novelty of a row in a list or the table, as small words. */
-const kindWords = r => [r.kind === 'lodging' ? L('ย่านที่พัก', 'lodging area') : r.kind === 'screen' ? L('ผลคัดย่านการค้า', 'commercial screen') : r.kind === 'review' ? L('ผลตรวจขอบของทะเบียน', 'registry outline review') : '', r.added ? L('ใหม่', 'new') : ''].filter(Boolean).map(w => ` <small class="kind-word">${esc(w)}</small>`).join('');
+const kindWords = r => [r.kind === 'lodging' ? L('ย่านที่พัก', 'lodging area') : r.kind === 'screen' ? L('ผลคัดย่านการค้า', 'commercial screen') : r.kind === 'review' ? L('ผลตรวจขอบของทะเบียน', 'registry outline review') : r.kind === 'gathering' ? L('ธุรกิจเกาะกลุ่ม', 'business gathers') : '', r.added ? L('ใหม่', 'new') : ''].filter(Boolean).map(w => ` <small class="kind-word">${esc(w)}</small>`).join('');
 
 /** (0.8.0) The registry review's scope of an outline in words: the outline of a neighbourhood, a trading street, or a trading site only. */
 export const REVIEW_SCOPE = {outline: ['ขอบย่านที่ทะเบียนตรวจผ่าน', 'a neighbourhood outline the registry accepted'],
@@ -308,7 +308,7 @@ export function renderOverview(o, model, {fillOf = () => '', ctx = {}, around = 
 
 /** A dataset's value in one neighbourhood as a short phrase (state first). */
 export function cellText(c, ds) {
-  if (c.state === 'out_of_scope') return L('ไม่มีข้อมูลในจังหวัดนี้', 'no data in this province');
+  if (c.state === 'out_of_scope') return outWords(c, 'ไม่มีข้อมูลในจังหวัดนี้', 'no data in this province');
   if (c.state === 'measured_zero') return `0 ${dsUnit(ds)}`;
   return `${num(c.count)} ${dsUnitN(ds, c.count)}`;
 }
@@ -426,7 +426,7 @@ function aroundProvenance(r, model, around, distance, peopleMeta = null) {
   const dates = model.datasets.filter(ds => ds.id in (r.c || {})).map(dsDate).filter(Boolean).sort();
   const when = dates.length ? daySpan(dates[0], dates.at(-1)) : '';
   const dataset = meta ? L(`CityMETER Commercial District · ขอบเดินถึง รุ่น ${meta.release}`, `CityMETER Commercial District · walkable edge ${meta.release}`) : 'CityMETER Commercial District';
-  // (0.7.5) the around file says whether it counted across a river through the crossings (owner 2026-11-27 06:51: “คิดด้วย”)
+  // (0.7.5) the around file says whether it counted across a river through the crossings (owner 2026-11-27 06:51: account for barriers at both 400 and 800 m)
   const how = meta?.crossing ? L('อีกฝั่งแม่น้ำนับผ่านทางข้าม', 'across a river, through a crossing') : L('วัดเส้นตรง', 'straight line');
   const boundary = meta ? L(`${r.name} · ขอบร่าง ${rai(r.areaM2)} ไร่ และนอกขอบไม่เกิน ${num(reach)} ม. ${how}`, `${r.name} · draft outline ${rai(r.areaM2)} rai and up to ${num(reach)} m beyond it, ${how}`)
     : L(`${r.name} · ขอบร่าง ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline ${rai(r.areaM2)} rai`);
@@ -562,8 +562,8 @@ function aroundTable(d, model, around, {distance = 'in', fillOf = () => ''} = {}
     const sub = [esc(dsUnit(ds)), c.state === 'measured' ? nw(`${dens(c.density)} ${perKm2}`) : '', ...rank.map(w => nw(esc(w)))].filter(Boolean).join(' · ');
     const title = star ? L(`มีพิกัด ${num(ds.located)} จาก ${num(ds.records)} รายการ · ระบายสีย่านตาม${ds.nameTh}`, `${num(ds.located)} of ${num(ds.records)} records have a point · colour the neighbourhoods by ${dsName(ds)}`)
       : L(`ระบายสีย่านตาม${ds.nameTh}`, `Colour the neighbourhoods by ${dsName(ds)}`);
-    const head = `<th scope="row"><button type="button" class="around-ds" id="around-${esc(ds.id)}" data-action="set-lens" data-value="${esc(ds.id)}" title="${esc(title)}"><span class="around-name">${cueMarkup(PILLAR_SERIES[ds.group] || 9)}<span>${esc(dsName(ds))}${starMark}</span></span><small class="around-sub">${swatch}<span>${c.state === 'out_of_scope' ? esc(L('ไม่มีข้อมูลในจังหวัดนี้', 'no data in this province')) : sub}</span></small></button></th>`;
-    if (c.state === 'out_of_scope') return `<tr class="is-out_of_scope">${head}<td class="num is-out" colspan="${cols.length}">— ${esc(L('นอกขอบเขตข้อมูล', 'Out of scope'))}</td></tr>`;
+    const head = `<th scope="row"><button type="button" class="around-ds" id="around-${esc(ds.id)}" data-action="set-lens" data-value="${esc(ds.id)}" title="${esc(title)}"><span class="around-name">${cueMarkup(PILLAR_SERIES[ds.group] || 9)}<span>${esc(dsName(ds))}${starMark}</span></span><small class="around-sub">${swatch}<span>${c.state === 'out_of_scope' ? esc(outWords(c, 'ไม่มีข้อมูลในจังหวัดนี้', 'no data in this province')) : sub}</span></small></button></th>`;
+    if (c.state === 'out_of_scope') return `<tr class="is-out_of_scope">${head}<td class="num is-out" colspan="${cols.length}">— ${esc(outWords(c, 'นอกขอบเขตข้อมูล', 'Out of scope'))}</td></tr>`;
     return `<tr class="is-${c.state}">${head}<td class="num col-in data-number${c.count ? '' : ' is-zero'}">${num(c.count)}</td>${cols.slice(1).map(k => ringCell(x, k)).join('')}</tr>`;
   };
   // one row group per pillar, so each pillar's header heads its own rows only
@@ -638,13 +638,14 @@ export function kindBadges(r) {
   if (r.kind === 'lodging') out.push(`<span class="kind-badge is-lodging">${esc(L('ย่านที่พัก · ขอบร่างจากผลคัด', 'Lodging area · draft outline from the screen'))}</span>`);
   if (r.kind === 'screen') out.push(`<span class="kind-badge is-lodging">${esc(L('ผลคัดย่านการค้า · ขอบร่างตามหลักของเจ้าของ', 'Commercial screen · draft outline by the owner\'s rule'))}</span>`);
   if (r.kind === 'review') out.push(`<span class="kind-badge is-lodging">${esc(L(`ผลตรวจขอบของทะเบียน · ${reviewScope(r.review)}`, `Registry outline review · ${reviewScope(r.review)}`))}</span>`);
+  if (r.kind === 'gathering') out.push(`<span class="kind-badge is-lodging">${esc(L(`รับเข้าทะเบียน ${thaiDate(r.gathering?.on)} · ขอบร่าง`, `Admitted ${thaiDate(r.gathering?.on)} · draft outline`))}</span>`);
   if (r.revised) out.push(`<span class="kind-badge is-lodging">${esc(L('ขอบปรับตามผลตรวจของทะเบียน', 'Outline revised by the registry\'s review'))}</span>`);
   if (r.peer === false) out.push(`<span class="kind-badge">${esc(L('ไม่เทียบอันดับกับย่าน', 'Not ranked against neighbourhoods'))}</span>`);
-  if (r.added) out.push(`<span class="kind-badge is-added">${esc(L('ใหม่ในรุ่นนี้', 'New in this release'))}</span>`);
+  if (r.added) out.push(`<span class="kind-badge is-added">${esc(r.kind === 'gathering' ? L('ใหม่ในรุ่นนี้', 'New in this release') : L('ใหม่ตั้งแต่ 16 พ.ย. 2569', 'New since 16 Nov 2026'))}</span>`);
   return out.length ? `<p class="kind-badges">${out.join('')}</p>` : '';
 }
 
-/** (0.7.8) The owner's ticks of 2026-11-27 that changed a drawn outline (`row.screen.tick`); “use as drawn” says nothing. */
+/** (0.7.8) The owner's ticks of 2026-11-27 that changed a drawn outline (`row.screen.tick`); accepting the existing outline says nothing. */
 const TICK_TH = {trimArms: 'ตัดแขนแคบ', cut1km: 'ตัดเหลือในวง 1 กม. จากจุดอ้างอิง'};
 const TICK_EN = {trimArms: 'its narrow arms taken off', cut1km: 'cut to within 1 km of the reference point'};
 
@@ -653,16 +654,17 @@ function addedSection(o, model) {
   const t = model.meta.totals || {};
   if (o.province || o.searching || !t.added) return '';
   const added = model.rows.filter(r => r.added);
-  const reg = added.filter(r => r.kind === 'registry' || !r.kind), lod = added.filter(r => r.kind === 'lodging'), scr = added.filter(r => r.kind === 'screen'), rev = added.filter(r => r.kind === 'review');
+  const reg = added.filter(r => r.kind === 'registry' || !r.kind), lod = added.filter(r => r.kind === 'lodging'), scr = added.filter(r => r.kind === 'screen'), rev = added.filter(r => r.kind === 'review'), gat = added.filter(r => r.kind === 'gathering');
   const names = list => list.slice(0, 6).map(r => nbButton(r)).join(' · ') + (list.length > 6 ? ` <span class="hint">${esc(L(`และอีก ${num(list.length - 6)}`, `and ${num(list.length - 6)} more`))}</span>` : '');
   const since = EN ? model.meta.added?.sinceEn : model.meta.added?.since;
-  return section('history', L('ย่านใหม่ในข้อมูลรุ่นนี้', 'New neighbourhoods in this release'), esc(L(`${num(added.length)} ย่าน`, `${num(added.length)}`)),
+  return section('history', L('ย่านที่เพิ่มเข้ามา', 'Neighbourhoods added'), esc(L(`${num(added.length)} ย่าน`, `${num(added.length)}`)),
     `<ul class="plain-list added-list">
+      ${gat.length ? `<li><strong>${esc(L(`ย่านที่ธุรกิจเกาะกลุ่ม รับเข้าทะเบียน ${num(gat.length)} ย่าน`, `${num(gat.length)} neighbourhoods where business gathers, admitted to the registry`))}</strong> <span class="hint">${esc(L(`${thaiDate(model.meta.gathering?.on)} · ธุรกิจตั้งแต่ 3 ชนิดเกาะกลุ่ม ขอบเลาะตามอาคาร ชื่อรอคนในพื้นที่ตรวจ`, `${thaiDate(model.meta.gathering?.on)} · three kinds of business or more gather; outlines follow the buildings, names await people of the place`))}</span><br>${names(gat)}</li>` : ''}
       ${reg.length ? `<li><strong>${esc(L(`ขอบปิดใหม่ในทะเบียน ${num(reg.length)} ย่าน`, `${num(reg.length)} newly closed registry outlines`))}</strong>${since ? ` <span class="hint">${esc(L(`เทียบ${since}`, `against ${since}`))}</span>` : ''}<br>${names(reg)}</li>` : ''}
       ${lod.length ? `<li><strong>${esc(model.meta.lodging?.admitted ? L(`ย่านที่พักรับเข้าทะเบียน ${num(lod.length)} ย่าน`, `${num(lod.length)} lodging areas admitted to the registry`) : L(`ย่านที่พักจากผลคัด ${num(lod.length)} ย่าน`, `${num(lod.length)} lodging areas of the screen`))}</strong>${model.meta.lodging?.admitted ? ` <span class="hint">${esc(L(`ขอบร่างจากผลคัด รับเป็นรหัสกลาง ${thaiDate(model.meta.lodging.admittedOn)}`, `draft outlines from the screen, central codes since ${thaiDate(model.meta.lodging.admittedOn)}`))}</span>` : ''}<br>${names(lod)}</li>` : ''}
       ${scr.length ? `<li><strong>${esc(L(`ย่านจากผลคัดย่านการค้า ${num(scr.length)} ย่าน`, `${num(scr.length)} neighbourhoods of the commercial screen`))}</strong> <span class="hint">${esc(L(`รหัสกลางที่ทะเบียนรับ ${thaiDates(model.meta.screen?.admittedOn)} ขอบวาดตามหลักของเจ้าของ ${thaiDate(model.meta.screen?.outlinedOn)}`, `central codes admitted on ${thaiDates(model.meta.screen?.admittedOn)}, outlines drawn by the owner's rule on ${thaiDate(model.meta.screen?.outlinedOn)}`))}</span><br>${names(scr)}</li>` : ''}
       ${rev.length ? `<li><strong>${esc(L(`ย่านจากผลตรวจขอบย่านการค้าของทะเบียน ${num(rev.length)} ย่าน`, `${num(rev.length)} neighbourhoods of the registry's commercial outline review`))}</strong> <span class="hint">${esc(L(`รอบ 4 วันที่ ${thaiDate(model.meta.review?.on)} · ขอบเฉพาะตัวตลาดหรือแหล่งค้า ${num(rev.filter(r => r.review?.scope === 'site').length)} ย่าน ไม่เทียบอันดับกับย่าน`, `round 4, ${thaiDate(model.meta.review?.on)} · ${num(rev.filter(r => r.review?.scope === 'site').length)} outlines of a trading site only, not ranked against neighbourhoods`))}</span><br>${names(rev)}</li>` : ''}
-    </ul><div class="aha-actions"><button type="button" class="btn quiet" data-action="set-kind" data-value="added">${L('ดูย่านใหม่บนแผนที่', 'Show the new ones on the map')}</button>${rev.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="review">${L('ดูเฉพาะผลตรวจขอบของทะเบียน', 'Registry outline review only')}</button>` : ''}${scr.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="screen">${L('ดูเฉพาะผลคัดย่านการค้า', 'Commercial screen only')}</button>` : ''}${lod.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="lodging">${L('ดูเฉพาะย่านที่พัก', 'Lodging areas only')}</button>` : ''}</div>`);
+    </ul><div class="aha-actions">${gat.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="gathering">${L('ดูย่านใหม่ในรุ่นนี้', 'Show the ones new in this release')}</button>` : ''}<button type="button" class="btn quiet" data-action="set-kind" data-value="added">${L('ดูย่านที่เพิ่มทั้งหมดบนแผนที่', 'Show every added one on the map')}</button>${rev.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="review">${L('ดูเฉพาะผลตรวจขอบของทะเบียน', 'Registry outline review only')}</button>` : ''}${scr.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="screen">${L('ดูเฉพาะผลคัดย่านการค้า', 'Commercial screen only')}</button>` : ''}${lod.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="lodging">${L('ดูเฉพาะย่านที่พัก', 'Lodging areas only')}</button>` : ''}</div>`);
 }
 
 /**
@@ -730,7 +732,10 @@ function registryDetails(d, model) {
     : L('ขอบร่างจากผลคัดย่านที่พัก ทะเบียนยังไม่ออกรหัสกลาง ยังไม่ตรวจภาคสนาม', 'draft outline of the lodging screen; the registry has issued no central code; not yet walked'))
     : r.kind === 'screen' ? L(`ขอบร่างตามหลักที่เจ้าของกำหนด วาดจากจุดอ้างอิงของผลคัดย่านการค้า${r.screen?.cm ? ' ด้วยอาคาร CityMETER (Building V4)' : ''} ${thaiDate(r.screen?.on)}${TICK_TH[r.screen?.tick] ? ` ${TICK_TH[r.screen.tick]} ตามที่เจ้าของติ๊ก ${thaiDate(r.screen.tickedOn)}` : ''} ทะเบียนยังไม่รับขอบนี้ ยังไม่ตรวจภาคสนาม`, `draft outline drawn by the owner's rule from the commercial screen's reference point${r.screen?.cm ? ' with CityMETER Building V4' : ''} on ${thaiDate(r.screen?.on)}${TICK_EN[r.screen?.tick] ? `, ${TICK_EN[r.screen.tick]} as the owner ticked on ${thaiDate(r.screen.tickedOn)}` : ''}; not yet taken by the registry; not yet walked`)
     : r.kind === 'review' ? L(`ขอบจากผลตรวจขอบย่านการค้าของทะเบียน รอบ 4 วันที่ ${thaiDate(r.review?.on)} · ${reviewScope(r.review)}${r.review?.scopeTh ? ` — ${r.review.scopeTh}` : ''} · ทะเบียนยังไม่ออกเป็นรุ่นทางการ ยังไม่ตรวจภาคสนาม`, `outline of the registry's commercial outline review, round 4, ${thaiDate(r.review?.on)} · ${reviewScope(r.review)} · not yet an official release of the registry; not yet walked`)
+    : r.kind === 'gathering' ? L(`ขอบร่าง เลาะตามอาคารรอบจุดที่ธุรกิจตั้งแต่ ${num(model.meta.gathering?.least || 3)} ชนิดเกาะกลุ่ม ${r.gathering?.opened ? 'เดิมเป็นรหัสที่พักไว้โดยไม่มีขอบ เปิดใช้' : 'รับเข้าทะเบียน'} ${thaiDate(r.gathering?.on)}${r.gathering?.pieces > 1 ? ` เป็น ${num(r.gathering.pieces)} ผืน` : ''} · ยังไม่ตรวจภาคสนาม`, `draft outline along the buildings round the points where ${num(model.meta.gathering?.least || 3)} kinds of business or more gather; ${r.gathering?.opened ? 'a code the registry held without an outline, opened' : 'admitted to the registry'} on ${thaiDate(r.gathering?.on)}${r.gathering?.pieces > 1 ? `, in ${num(r.gathering.pieces)} pieces` : ''}; not yet walked`)
     : r.fieldVerified ? L('ตรวจภาคสนามแล้ว', 'field-checked') : L('ฉบับร่าง ยังไม่ตรวจภาคสนาม', 'draft, not yet walked'))}</dd>
+      ${r.gathering?.partOf && model.byId.get(r.gathering.partOf) ? `<dt>${L('ส่วนหนึ่งของย่าน', 'Part of')}</dt><dd><button type="button" class="link-button" data-action="select-nb" data-id="${esc(r.gathering.partOf)}">${esc(model.byId.get(r.gathering.partOf).name)}</button></dd>` : ''}
+      ${r.later?.length ? `<dt>${L('ยังไม่ได้นับ', 'Not counted yet')}</dt><dd>${esc(L(`${num(r.later.length)} ชุดข้อมูล (${r.later.map(id => dsName(model.dsById.get(id))).join(' · ')}) จะนับพร้อมทุกย่านในรอบข้อมูลถัดไป`, `${num(r.later.length)} datasets (${r.later.map(id => dsName(model.dsById.get(id))).join(' · ')}), counted with every neighbourhood in the next data round`))}</dd>` : ''}
       ${r.nameTh ? '<dt>English name</dt><dd>draft, not yet checked with people of the place</dd>' : ''}
       ${r.local ? `<dt>${L('ชื่อที่คนในพื้นที่เรียก', 'Local name')}</dt><dd translate="no">${esc(r.local)}</dd>` : ''}
       ${r.form && FORM_WORDS[r.form] ? `<dt>${L('รูปแบบการค้า', 'Form of trade')}</dt><dd>${esc(L(...FORM_WORDS[r.form]))}</dd>` : ''}
@@ -740,7 +745,7 @@ function registryDetails(d, model) {
 }
 
 /**
- * (0.9.0, owner 2026-11-29 item 3: “ส่วนลายมือย่านที่เป็น icon เยอะๆ คือผมดูไม่รู้เรื่องเลย”) The head reads in words: the price
+ * (0.9.0, owner 2026-11-29 item 3: the icon-heavy neighbourhood fingerprint is hard to understand) The head reads in words: the price
  * level with what it rests on (folded) and the people who stand out — in the place of the fingerprint of pictogram cells.
  */
 /** (0.10.0) The day of the data each price reading comes from (the dataset's own date; the condominium register's read day). */
@@ -774,15 +779,15 @@ export function renderNeighborhood(d, model, {inCompare = false, compareFull = f
   const cmp = inCompare
     ? `<button type="button" class="btn" data-action="cmp-remove" data-id="${esc(r.id)}" aria-pressed="true">${L('อยู่ในการเปรียบเทียบ', 'In the comparison')}</button>`
     : `<button type="button" class="btn primary" data-action="cmp-add" data-id="${esc(r.id)}"${compareFull ? ' disabled' : ''}>${L('เพิ่มในการเปรียบเทียบ', 'Add to the comparison')}</button>`;
-  const aha = `<section class="aha is-auto detail-head" aria-label="${L('ข้อค้นพบ', 'Finding')}"><p class="eyebrow">${esc(r.kind === 'lodging' ? L(`ย่านที่พัก · ${province}`, `Lodging area · ${province}`) : r.kind === 'screen' ? L(`ย่านจากผลคัดย่านการค้า · ${province}`, `Commercial screen · ${province}`) : r.kind === 'review' ? L(`ย่านจากผลตรวจขอบของทะเบียน · ${province}`, `Registry outline review · ${province}`) : L(`ย่าน · ${province}`, `Neighbourhood · ${province}`))}</p>
+  const aha = `<section class="aha is-auto detail-head" aria-label="${L('ข้อค้นพบ', 'Finding')}"><p class="eyebrow">${esc(r.kind === 'lodging' ? L(`ย่านที่พัก · ${province}`, `Lodging area · ${province}`) : r.kind === 'screen' ? L(`ย่านจากผลคัดย่านการค้า · ${province}`, `Commercial screen · ${province}`) : r.kind === 'review' ? L(`ย่านจากผลตรวจขอบของทะเบียน · ${province}`, `Registry outline review · ${province}`) : r.kind === 'gathering' ? L(`ย่านที่ธุรกิจเกาะกลุ่ม · ${province}`, `Where business gathers · ${province}`) : L(`ย่าน · ${province}`, `Neighbourhood · ${province}`))}</p>
     <h2 class="nb-title" tabindex="-1">${esc(r.name)}</h2>${r.nameTh ? `<p class="subarea-other" lang="th" translate="no">${esc(r.nameTh)}</p>` : ''}${kindBadges(r)}
     ${top ? `<p class="aha-lead">${L('เด่นเรื่อง', 'Stands out for')}</p><p class="hl-chips is-large">${names}</p>` : ''}
     ${headSummary(r, profile, profileState, model)}
     <div class="aha-actions">${cmp}</div></section>`;
   const metrics = `<section class="metrics compact" aria-label="${L('ตัวเลขของย่าน', 'Neighbourhood figures')}">
-    ${metricTile(rai(r.areaM2), L('ไร่', 'rai'), 'area', r.revised ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบจากผลตรวจของทะเบียน`, `${km2Text(r.km2)} km² per the outline of the registry's review`) : r.kind === 'lodging' && !am ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบร่างของผลคัดย่านที่พัก`, `${km2Text(r.km2)} km² per the lodging screen's draft outline`) : r.kind === 'screen' ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบร่างที่วาดตามหลักของเจ้าของ`, `${km2Text(r.km2)} km² per the draft outline drawn by the owner's rule`) : r.kind === 'review' || r.revised ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบจากผลตรวจของทะเบียน`, `${km2Text(r.km2)} km² per the outline of the registry's review`) : am ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบที่ปรับเพิ่ม ${thaiDate(am.on)}`, `${km2Text(r.km2)} km² per the outline extended on ${thaiDate(am.on)}`) : L(`${km2Text(r.km2)} ตร.กม. ตามทะเบียน`, `${km2Text(r.km2)} km² per the registry`))}
+    ${metricTile(rai(r.areaM2), L('ไร่', 'rai'), 'area', r.revised ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบจากผลตรวจของทะเบียน`, `${km2Text(r.km2)} km² per the outline of the registry's review`) : r.kind === 'lodging' && !am ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบร่างของผลคัดย่านที่พัก`, `${km2Text(r.km2)} km² per the lodging screen's draft outline`) : r.kind === 'screen' ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบร่างที่วาดตามหลักของเจ้าของ`, `${km2Text(r.km2)} km² per the draft outline drawn by the owner's rule`) : r.kind === 'gathering' ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบร่างที่เลาะตามอาคาร`, `${km2Text(r.km2)} km² per the draft outline along the buildings`) : r.kind === 'review' || r.revised ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบจากผลตรวจของทะเบียน`, `${km2Text(r.km2)} km² per the outline of the registry's review`) : am ? L(`${km2Text(r.km2)} ตร.กม. ตามขอบที่ปรับเพิ่ม ${thaiDate(am.on)}`, `${km2Text(r.km2)} km² per the outline extended on ${thaiDate(am.on)}`) : L(`${km2Text(r.km2)} ตร.กม. ตามทะเบียน`, `${km2Text(r.km2)} km² per the registry`))}
     ${metricTile(d.highlights.length, L('จุดเด่น', 'highlights'), 'rank')}
-    ${metricTile(Object.values(r.c || {}).filter(n => n > 0).length, L('ชุดที่มีในย่าน', 'datasets present'), 'dataset', L(`จาก ${num(Object.keys(r.c || {}).length)} ชุดที่มีข้อมูลในจังหวัด`, `of ${num(Object.keys(r.c || {}).length)} with data in the province`))}
+    ${metricTile(Object.values(r.c || {}).filter(n => n > 0).length, L('ชุดที่มีในย่าน', 'datasets present'), 'dataset', r.later?.length ? L(`จาก ${num(Object.keys(r.c || {}).length)} ชุดที่นับแล้ว อีก ${num(r.later.length)} ชุดนับรอบหน้า`, `of ${num(Object.keys(r.c || {}).length)} counted; ${num(r.later.length)} more in the next round`) : L(`จาก ${num(Object.keys(r.c || {}).length)} ชุดที่มีข้อมูลในจังหวัด`, `of ${num(Object.keys(r.c || {}).length)} with data in the province`))}
     ${metricTile(d.inProvince, L(`ย่านใน${province}`, `in ${province}`), 'province')}
   </section>`;
   const lodging = lodgingSection(r, model);
@@ -791,7 +796,7 @@ export function renderNeighborhood(d, model, {inCompare = false, compareFull = f
   const refN = around?.meta.referenceSet?.n || 395;
   const peopleHTML = peopleSection(r, people, peopleMeta, {reach, refN, state: people ? 'ready' : peopleState === 'error' ? 'error' : 'loading',
     prov: people ? peopleProvenance(r, model, peopleMeta, reach) : '', residentsHTML});
-  const mapHTML = people ? mapSection(r, people, peopleMeta, {tab: mapTab, reach, prov: tab => mapProvenance(r, model, peopleMeta, tab, {context: Boolean(people.map?.ctx)}), outOfScope: ids => model.datasets.filter(ds => ids.includes(ds.id) && !(ds.id in (r.c || {}))).map(ds => dsName(ds))}) : '';
+  const mapHTML = people ? mapSection(r, people, peopleMeta, {tab: mapTab, reach, prov: tab => mapProvenance(r, model, peopleMeta, tab, {context: Boolean(people.map?.ctx)}), outOfScope: ids => model.datasets.filter(ds => ids.includes(ds.id) && !(ds.id in (r.c || {})) && !isLater(r, ds.id)).map(ds => dsName(ds)), notYet: ids => model.datasets.filter(ds => ids.includes(ds.id) && isLater(r, ds.id)).map(ds => dsName(ds))}) : '';
   // (0.7.10) «ความเป็นย่าน» reads the tiles' levels against every neighbourhood (D-V11, D-V12) right under them; «ช่วงไหนน่าจะคึก»,
   // a hypothesis, follows the measured topic rows (D-V10), as the Shopping Center page puts its grid after what it counts
   const charHTML = characterSection(r, character, {reach, refN, state: character ? 'ready' : characterState === 'error' ? 'error' : 'loading',
@@ -806,7 +811,7 @@ export function renderNeighborhood(d, model, {inCompare = false, compareFull = f
     ${contextHTML}
     ${actionBar({kind: 'neighborhood', name: r.name, province, point: {lat: r.ref[1], lon: r.ref[0]}})}
     ${registryDetails(d, model)}
-    ${provenance(ctx, {boundary: r.revised ? L(`${r.name} · ขอบจากผลตรวจของทะเบียน ${thaiDate(r.revised.on)} ${rai(r.areaM2)} ไร่`, `${r.name} · outline of the registry's review, ${thaiDate(r.revised.on)}, ${rai(r.areaM2)} rai`) : r.kind === 'lodging' && !am ? L(`${r.name} · ขอบร่างของผลคัดย่านที่พัก ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline of the lodging screen ${rai(r.areaM2)} rai`) : r.kind === 'screen' ? L(`${r.name} · ขอบร่างตามหลักของเจ้าของ ${thaiDate(r.screen?.on)} จาก OpenStreetMap ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline by the owner's rule, ${thaiDate(r.screen?.on)}, from OpenStreetMap ${rai(r.areaM2)} rai`) : r.kind === 'review' || r.revised ? L(`${r.name} · ขอบจากผลตรวจของทะเบียน ${thaiDate((r.review || r.revised).on)} ${rai(r.areaM2)} ไร่`, `${r.name} · outline of the registry's review, ${thaiDate((r.review || r.revised).on)}, ${rai(r.areaM2)} rai`) : am ? L(`${r.name} · ขอบย่านฉบับร่าง ปรับเพิ่ม ${thaiDate(am.on)} จาก OpenStreetMap ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline extended on ${thaiDate(am.on)} from OpenStreetMap ${rai(r.areaM2)} rai`) : L(`${r.name} · ขอบย่านฉบับร่าง ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline ${rai(r.areaM2)} rai`)})}`;
+    ${provenance(ctx, {boundary: r.revised ? L(`${r.name} · ขอบจากผลตรวจของทะเบียน ${thaiDate(r.revised.on)} ${rai(r.areaM2)} ไร่`, `${r.name} · outline of the registry's review, ${thaiDate(r.revised.on)}, ${rai(r.areaM2)} rai`) : r.kind === 'lodging' && !am ? L(`${r.name} · ขอบร่างของผลคัดย่านที่พัก ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline of the lodging screen ${rai(r.areaM2)} rai`) : r.kind === 'screen' ? L(`${r.name} · ขอบร่างตามหลักของเจ้าของ ${thaiDate(r.screen?.on)} จาก OpenStreetMap ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline by the owner's rule, ${thaiDate(r.screen?.on)}, from OpenStreetMap ${rai(r.areaM2)} rai`) : r.kind === 'gathering' ? L(`${r.name} · ขอบร่างเลาะตามอาคาร ${thaiDate(r.gathering?.on)} จาก OpenStreetMap ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline along the buildings, ${thaiDate(r.gathering?.on)}, from OpenStreetMap ${rai(r.areaM2)} rai`) : r.kind === 'review' || r.revised ? L(`${r.name} · ขอบจากผลตรวจของทะเบียน ${thaiDate((r.review || r.revised).on)} ${rai(r.areaM2)} ไร่`, `${r.name} · outline of the registry's review, ${thaiDate((r.review || r.revised).on)}, ${rai(r.areaM2)} rai`) : am ? L(`${r.name} · ขอบย่านฉบับร่าง ปรับเพิ่ม ${thaiDate(am.on)} จาก OpenStreetMap ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline extended on ${thaiDate(am.on)} from OpenStreetMap ${rai(r.areaM2)} rai`) : L(`${r.name} · ขอบย่านฉบับร่าง ${rai(r.areaM2)} ไร่`, `${r.name} · draft outline ${rai(r.areaM2)} rai`)})}`;
 }
 
 /* ---------- compare ---------- */
@@ -823,7 +828,7 @@ export function renderCompare(c, model, {max = 4, around = null, ctx = {meta: mo
   const head = c.rows.map(r => `<th scope="col" class="cmp-col"><button type="button" class="link-button" data-action="select-nb" data-id="${esc(r.id)}">${esc(r.name)}</button><small>${esc(provinceName(r.province))} · ${nw(`${rai(r.areaM2)} ${L('ไร่', 'rai')}`)}</small><button type="button" class="cmp-remove" data-action="cmp-remove" data-id="${esc(r.id)}" aria-label="${esc(`${L('เอาออกจากการเปรียบเทียบ', 'Remove from the comparison')} · ${r.name}`)}">×</button></th>`).join('');
   const hlRow = `<tr class="cmp-hl"><th scope="row">${L('จุดเด่น', 'Highlights')}</th>${c.rows.map(r => `<td>${highlightChips(r, model) || '<span class="hint">—</span>'}</td>`).join('')}</tr>`;
   const body = c.groups.map(g => `<tr class="cmp-group"><th scope="rowgroup" colspan="${c.rows.length + 1}"><span class="eyebrow-cue">${cueMarkup(PILLAR_SERIES[g.pillar])}${esc(g.pillar.toUpperCase())}</span></th></tr>${g.items.map(x => `<tr><th scope="row">${dsLabel(x.ds)}<small>${esc(dsUnit(x.ds))} · ${perKm2}</small></th>${x.cells.map((cell, i) => {
-    if (cell.state === 'out_of_scope') return `<td class="is-out" title="${esc(L('ไม่มีข้อมูลชุดนี้ในจังหวัด', 'No data of this dataset in the province'))}"><span class="hint">—</span></td>`;
+    if (cell.state === 'out_of_scope') return `<td class="is-out" title="${esc(outWords(cell, 'ไม่มีข้อมูลชุดนี้ในจังหวัด', 'No data of this dataset in the province'))}"><span class="hint">—</span></td>`;
     const best = i === x.best;
     const w = x.max > 0 && cell.state === 'measured' ? Math.max(4, Math.round((cell.density / x.max) * 100)) : 0;
     return `<td class="${best ? 'is-best' : ''}${cell.state === 'measured_zero' ? ' is-zero' : ''}"><span class="cmp-count data-number">${num(cell.count)}</span><span class="cmp-density data-number">${cell.state === 'measured' ? dens(cell.density) : '0'}</span><span class="cmp-bar" aria-hidden="true"><span class="category-${PILLAR_SERIES[x.ds.group]}" style="width:${w}%"></span></span>${best && c.rows.length > 1 ? `<span class="sr-only">${L('แน่นที่สุดในกลุ่มที่เทียบ', 'densest of the compared')}</span>` : ''}</td>`;
@@ -847,7 +852,7 @@ export function renderCompare(c, model, {max = 4, around = null, ctx = {meta: mo
 /** One table row per neighbourhood: name, province, area, highlights, then each dataset's count (— out of scope). */
 export function tableRowHTML(r, model) {
   const cells = model.datasets.map(ds => {
-    if (!(ds.id in (r.c || {}))) return `<td class="num is-out" title="${esc(L('ไม่มีข้อมูลในจังหวัดนี้', 'No data in this province'))}">—</td>`;
+    if (!(ds.id in (r.c || {}))) return `<td class="num is-out" title="${esc(outWords({later: isLater(r, ds.id)}, 'ไม่มีข้อมูลในจังหวัดนี้', 'No data in this province'))}">—</td>`;
     const n = r.c[ds.id];
     return `<td class="num data-number${n ? '' : ' is-zero'}">${num(n)}</td>`;
   }).join('');

@@ -3,9 +3,7 @@
  * dataset bar of the map, the names beside the chosen set's pins, and the HTML of the hover tip, the record card and
  * the panel's list of names. Pure: no DOM access, no map.
  *
- * Owner 2026-11-16: “จุดในย่าน ตอนนี้คลิกไม่ได้ ช่วยทำให้ click ดูรายละเอียดที่เกี่ยวข้องได้หน่อย และควรแสดงจุด
- * Condominium ด้วย / icon หมุดต่างๆตอนนี้ดูยากมาก … / หรือ mouse hover ที่หมุดก็ควรมี popup ให้รู้ว่ามันคืออะไร /
- * เอา condo จาก dataset ใน registry ไง”, then “icon ใน symbol ที่ทำอยู่ไม่ช่วยเท่าไรนะครับ” and the choice
+ * Owner 2026-11-16: make points clickable for details; add condominiums from the registry dataset; distinguish pin icons more clearly and identify each in a hover popup, then icons inside the symbols add little and the choice
  * “เลือกดูทีละชุด”: a bar on the map names the sets in the neighbourhood; the chosen set's pins grow and carry their
  * names, the others turn into small neutral dots that still answer the pointer. Colours and shapes stay the pillars'
  * (LDS DATAVIZ-05): one set stands out at a time, so no two sets need telling apart by colour.
@@ -156,8 +154,7 @@ export function barSets(records, {highlights = [], condo = null} = {}) {
 }
 
 /**
- * The set the open neighbourhood shows (0.1.4; owner 2026-11-16 23:27, VERBATIM: “เวลาคลิกย่าน ควรจะเห็น venue ที่
- * highlighted ก่อนมั้ย”): the reader's own pick when the neighbourhood has it; “ทั้งหมด” (ALL) → none, every set alike;
+ * The set the open neighbourhood shows (0.1.4; owner 2026-11-16 23:27: consider showing highlighted venues first when a neighbourhood is selected): the reader's own pick when the neighbourhood has it; “ทั้งหมด” (ALL) → none, every set alike;
  * otherwise the dataset the map is read by (`m`) when the neighbourhood has it, else its first highlight with records.
  */
 export function resolveChosen(focus, {records = [], highlights = [], lens = '', condo = false} = {}) {

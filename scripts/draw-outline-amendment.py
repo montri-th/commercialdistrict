@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Owner amendment of one registry outline (0.2.4) — amendments/outline-amendments.geojson.
 
-Owner 2026-11-18 17:05, VERBATIM: “ขอปรับย่าน นิมมาน-เมญ่า เชียงใหม่ ควรรวม ศูนย์การค้า Maya, กาดรินคำ, วิทยาลัยสารพัดช่างเชียงใหม่
-เข้าเป็นส่วนหนึ่งของย่านนี้ด้วย”.
+Owner 2026-11-18 17:05: extend Chiang Mai’s Nimman–Maya district to include Maya shopping centre, Rin Kham Market and Chiang Mai Polytechnic College.
 
 CMN-TH-FB55C19EF1 นิมมาน–เมญ่า stopped at the south side of Huay Kaew Road; the three places stand across it. Drawn by the
 registry's own rules (หลักเกณฑ์ขอบย่าน, policy 2026-11-17-commercial-recovery-9, DATA_METHOD.md §2b):
@@ -32,7 +31,7 @@ from shapely.ops import transform, unary_union
 CODE, NAME = 'CMN-TH-FB55C19EF1', 'นิมมาน–เมญ่า'
 SITES = ['way/249154472', 'way/470067655', 'way/580288714', 'way/580288757']
 CLOSING_M, STRIP_M, BAY_M, CRACK_M = 25.0, 45.0, 10.0, 1.0
-WORDS = 'ขอปรับย่าน นิมมาน-เมญ่า เชียงใหม่ ควรรวม ศูนย์การค้า Maya, กาดรินคำ, วิทยาลัยสารพัดช่างเชียงใหม่เข้าเป็นส่วนหนึ่งของย่านนี้ด้วย'
+ASKED = 'ให้ขอบของนิมมาน–เมญ่าครอบเมญ่า กาดรินคำ และวิทยาลัยสารพัดช่างเชียงใหม่'  # what the owner asked for, in short
 
 
 def geometry_sha256(geometry):
@@ -66,7 +65,7 @@ def main():
         if g is not f and g.get('geometry'):
             assert transform(fwd, shape(g['geometry'])).intersection(am_m).area < 0.1, g['properties']['canonical_id']
     props = {
-        'canonical_id': CODE, 'name_th': NAME, 'amended_on': '2026-11-18', 'by': 'owner', 'owner_words_th': WORDS,
+        'canonical_id': CODE, 'name_th': NAME, 'amended_on': '2026-11-18', 'by': 'owner', 'asked_th': ASKED,
         'registry_geometry_sha256': geometry_sha256(f['geometry']), 'registry_area_m2': f['properties']['area_m2'],
         'area_m2': round(am_m.area, 2), 'added_m2': round(am_m.area - base.area, 2), 'metric_crs': 'EPSG:32647',
         'boundary_policy_version': '2026-11-17-commercial-recovery-9', 'rules': ['CONTEXT', 'WHOLE', 'CROSSING', 'BAY', 'OVERLAP'],

@@ -1,6 +1,5 @@
 /**
- * Rail context of the map (0.2.3; owner 2026-11-18 15:32, VERBATIM: “ในแผนที่อยากให้แสดง สถานีและแนวเส้นทางระบบรางเพิ่มเติม
- * เพื่อให้เห็น context และการเชื่อมโยงรอบๆและระหว่างแต่ละย่านการค้า ใน visual อาจจะให้ quiet กว่าตัวย่านการค้าเล็กน้อย”).
+ * Rail context of the map (0.2.3; owner 2026-11-18 15:32: map rail stations and routes around and between commercial districts to show connections; keep them slightly less prominent than districts).
  *
  * data/rail.json (scripts/build-rail.py): the urban rail lines and stations of CityMETER · Transit, and the stops of
  * conventional rail with scheduled trips nationwide, as that demo publishes them. The stations are the very file the
@@ -20,7 +19,7 @@
  * Lines from RAIL_MIN_ZOOM (the outlines' zoom), stations from STATION_MIN_ZOOM, names from NAME_MIN_ZOOM (stops from
  * STOP_NAME_MIN_ZOOM). A pointer resting on a station shows its name, its lines and a status other than in service.
  *
- * 0.2.4 (owner 2026-11-18 17:05, VERBATIM: “ระบบรางเงียบไปนิดครับ แทบมองไม่เห็น ปรับหน่อย”): the 0.2.3 ink (--text-muted)
+ * 0.2.4 (owner 2026-11-18 17:05: make barely visible rail lines easier to see): the 0.2.3 ink (--text-muted)
  * and widths (1–3.2 px) were lost among the basemap's roads. Now the darker neutral ink (--text-secondary, the ink of the
  * outlines' own line), lines in service RAIL_WIDTH px with a wider ground-coloured casing, the national railway and the
  * dots and squares a size up — still neutral and still under the outlines, whose data colours and wider edges lead.

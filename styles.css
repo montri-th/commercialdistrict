@@ -548,7 +548,7 @@ td small { display: block; color: var(--text-metadata); font-size: 12px; margin-
   .map-toolbar button#open-help { display: none; }
   .sheet-links { display: flex; justify-content: flex-end; align-items: center; gap: 18px; margin: 0 0 6px; font-size: 12px; }
   .sheet-links .link-button, .sheet-links .text-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 12px; }
-  /* Map dock (0.3.5, owner 2026-11-02 “ในมือถือ เหลือพื้นที่ map น้อยมาก ช่วยปรับปรุงด้วย”): the Aha line and the
+  /* Map dock (0.3.5, owner 2026-11-02 free up more mobile screen space for the map): the Aha line and the
      legend read as one compact card at the foot of the map. While the attribution is open (on load) the dock sits
      above it (--attrib-height, app.js); once it folds to its (i) button the dock drops to the tray and leaves the
      button its corner. */
@@ -581,15 +581,14 @@ td small { display: block; color: var(--text-metadata); font-size: 12px; margin-
   .crumbs.is-collapsible:not(.is-expanded) .crumb-ellipsis { display: inline-flex; }
   .crumbs.is-collapsible:not(.is-expanded) .crumb-ellipsis::before { content: none; padding: 0; }
   .map-aha .btn { min-height: 36px; font-size: 12px; padding: 4px 12px; }
-  /* The sheet (0.7.0, owner 2026-11-11 20:38: “เหลือพื้นที่ให้ดูแผนที่น้อยมาก info panel กินพื้นที่หน้าจอไปหมด แถมใน panel
-     ก็จัดวางข้อมูลโล่งๆ”): a stay, a building, a station or an area opens short (data-sheet="peek": its name, key facts
+  /* The sheet (0.7.0, owner 2026-11-11 20:38: the information panel crowds out the map despite leaving too much space between items): a stay, a building, a station or an area opens short (data-sheet="peek": its name, key facts
      and actions, nothing else), the grip or a swipe up opens the rest (full, 88 % of the screen), a swipe down closes;
      the overview opens at 56 % as before (half). Measured on Hotel at 393 × 659 with a stay open (โฮเทล โคลเวอร์ ป่าตอง):
      free map below the toolbar 194 px → 297 px. */
   .panel { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 56dvh; border-left: 0; border-top: 1px solid var(--border-default); border-radius: var(--radius-md) var(--radius-md) 0 0; transform: translateY(100%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s, max-height .2s ease; z-index: 12; padding-bottom: env(safe-area-inset-bottom); }
   .panel.is-open { transform: none; visibility: visible; transition: transform .2s ease, max-height .2s ease; }
   .panel[data-sheet="peek"] { max-height: 56dvh; }
-  /* University 0.1.4 (owner 2026-11-12 12:26 on a phone: “info panel บังแผนที่อีกแล้ว”): the sheet rests lower — a campus,
+  /* University 0.1.4 (owner 2026-11-12 12:26 on a phone: the information panel obscures the map again): the sheet rests lower — a campus,
      building or station at a third of the screen (its name, the students and the first facts; the logo and the rest
      wait in the open sheet), the overview at 42 %. */
   .panel[data-sheet="peek"] { max-height: 34dvh; }
@@ -857,7 +856,7 @@ td.num, th.num { text-align: right; }
 .size-key .size-step .cue-shape { width: 12px; height: 12px; flex-basis: 12px; }
 .learning-section .links { margin-top: 6px; }
 
-/* The phone card (0.7.0, owner 2026-11-11 20:38: “ใน panel ก็จัดวางข้อมูลโล่งๆ ควรจะจัดได้ดีกว่านี้มาก”): after every
+/* The phone card (0.7.0, owner 2026-11-11 20:38: make better use of empty panel space): after every
    base rule of the card, so these win. The head reads as one block — mark and name, the facts, the actions in one row
    — and the short sheet shows whole rows only. */
 @media (max-width: 760px) and (orientation: portrait) {
@@ -1112,7 +1111,7 @@ td.num, th.num { text-align: right; }
 }
 
 /* 13. Records of the open neighbourhood (0.1.3) ---------------------------
-   The dataset bar (one set at a time, owner 2026-11-16 “เลือกดูทีละชุด”), the chosen set's names beside its pins,
+   The dataset bar (one set at a time, owner 2026-11-16 show one dataset at a time), the chosen set's names beside its pins,
    the hover tip, the record card (docked under the bar on a phone) and the panel's list of names. */
 .focus-bar { position: absolute; left: 8px; right: 52px; top: 56px; z-index: 5; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; padding: 0 2px 4px; pointer-events: none; }
 .focus-bar[hidden] { display: none; }
@@ -1220,7 +1219,7 @@ td.num, th.num { text-align: right; }
   .lodging-figures { grid-template-columns: 1fr; }
 }
 
-/* 15. «ในย่านนี้» and «รอบย่านนี้» (0.4.0; owner 2026-11-25 08:15 “พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ”,
+/* 15. «ในย่านนี้» and «รอบย่านนี้» (0.4.0; owner 2026-11-25 08:15 ปรับเดโมตามข้อเสนอ,
    proposal D-1 … D-9, handoff/around/) ------------------------------------------------------------------------------
    D-5: with a neighbourhood open, the dataset heading (kept for screen readers), the search and the filters step aside
    and the back button shares the breadcrumb's row, as Shopping Center's venue panel; the glance then sits in the first
@@ -1469,7 +1468,7 @@ button.mx-who .mx-name { text-decoration: underline; text-underline-offset: 3px;
 .ov-name { min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
 .ov-row .pictogram { width: 18px; height: 18px; font-size: 18px; vertical-align: 0; }
 
-/* ---------- «ใครอยู่ตรงนี้» and the round maps (0.7.0; owner 2026-11-26 14:03, 2.4: “ตัวเล็ก ตัวเลขต่างไม่รู้ว่ามีความหมายอย่างไร”):
+/* ---------- «ใครอยู่ตรงนี้» and the round maps (0.7.0; owner 2026-11-26 14:03, 2.4: ตัวหนังสือเล็กและไม่ชัดว่าตัวเลขสื่ออะไร):
    sentences and numbers at 14 px or more, the figures at 24 px, the words of «รอบศูนย์นี้» ---------- */
 .people-section, .map-section { gap: 10px; }
 .people-switch, .pm-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1620,7 +1619,7 @@ button.mx-who .mx-name { text-decoration: underline; text-underline-offset: 3px;
 .chr-near-val .data-number { margin-right: 6px; }
 .chr-method-list { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
 
-/* ---------- «ช่วงไหนน่าจะคึก» (0.7.10; owner 2026-11-27 18:04, D-V10 “… ช่วยใช้ style เหมือน demo = shopping center”): the
+/* ---------- «ช่วงไหนน่าจะคึก» (0.7.10; owner 2026-11-27 18:04, D-V10 จัดรูปแบบตามเดโมศูนย์การค้า): the
    Shopping Center page's busy block (montri-th/shoppingcenter styles.css .busy-peak, .dp-grid, .dp-legend) — a hypothesis in
    neutral foundation tones, never a data colour; no level 0 (an area does not close); words at this panel's sizes ---------- */
 .prior-badge { margin-left: 6px; font-size: 13px; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px dashed var(--border-default); color: var(--text-secondary); white-space: nowrap; }

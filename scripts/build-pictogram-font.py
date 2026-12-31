@@ -18,7 +18,7 @@ payments, chain = account_tree and compare = compare_arrows. Hotel 0.2.0 adds
 sea = waves, elevation = landscape, relief = height and forest (owner 2026-11-01:
 icons instead of long text on the map). Hotel 0.3.1 adds rank = leaderboard,
 date = event, distance = straighten (straight line), construction and dataset =
-database (owner 2026-11-01, “เรื่องภาษา”: symbols, logos, icons and charts keep
+database (owner 2026-11-01, review language use: symbols, logos, icons and charts keep
 the text short). School 0.1.0 replaces the hotel roles (hotel, bed, groups as
 meeting rooms, payments as recorded price, account_tree as chain, local_mall)
 with school (records), students = groups, teacher = co_present, classroom =
@@ -66,7 +66,7 @@ GLYPHS = {
     'elevation': ('landscape', 0xE564),
     'relief': ('height', 0xEA16),
     'forest': ('forest', 0xEA99),
-    # Hotel 0.3.1 (owner 2026-11-01, “เรื่องภาษา … ใช้ symbol, logo, icon, charts มาช่วยทำให้ text กระชับ”): ranks,
+    # Hotel 0.3.1 (owner 2026-11-01, shorten copy with symbols, logos, icons and charts): ranks,
     # the date and the dataset of the provenance line, straight-line distances and stations under construction.
     'rank': ('leaderboard', 0xF20C),
     'date': ('event', 0xE878),
@@ -80,7 +80,7 @@ GLYPHS = {
     'language': ('translate', 0xE8E2),
     'arts': ('palette', 0xE40A),
     'child': ('child_care', 0xEB41),
-    # Commercial District 0.6.0 (owner 2026-11-26 11:43, “ทำตามที่เสนอให้ครบทุกข้อพร้อม publish”, D-V4 B of the visual-first
+    # Commercial District 0.6.0 (owner 2026-11-26 11:43, implement every proposal and publish, D-V4 B of the visual-first
     # panel proposal): one glyph per dataset beside its name — the glyphs Shopping Center's «รอบศูนย์นี้» gives the same
     # datasets, plus one of its own for each of the five shops (camera, fitness, grocery, pharmacy, restaurant) and for
     # industrial estates (a factory glyph already marks the factory registrations) — and the three axes อยู่ · เที่ยว · ค้าขาย.
@@ -101,8 +101,7 @@ GLYPHS = {
     'home': ('home', 0xE9B2),
     'luggage': ('luggage', 0xF235),
     'trade': ('payments', 0xEF63),
-    # Commercial District 0.8.0 (owner 2026-11-28 20:12, “… ให้ข้อมูลทั้ง 44 ชุดที่เชื่อมต่อกับ registry นำมาใช้อธิบาย locale insight
-    # ของแต่ละย่านได้มากที่สุด …”): one glyph for each dataset the page reads from then on — public parks, the registry's
+    # Commercial District 0.8.0 (owner 2026-11-28 20:12, draw on all 44 linked datasets wherever possible to explain each neighbourhood): one glyph for each dataset the page reads from then on — public parks, the registry's
     # research datasets without a demo web, Housing Estate and Tourism.
     'park': ('park', 0xEA63),
     'bank': ('savings', 0xE2EB),

@@ -1,6 +1,6 @@
 /**
  * Discovery (owner 2026-11-08: demos are not for search engines, but developers can reuse them) and the dataset group
- * (owner 2026-11-16: “ในหมวด Location”).
+ * (owner 2026-11-16: place it under Location).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';

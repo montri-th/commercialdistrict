@@ -72,14 +72,14 @@ The registry's lodging screen (`ย่านที่พัก 268`, revision `l
 cores from a lodging register of 30,730 records by walking 400 and 800 m on the path network from an assessment start
 point, with services reached on foot; 193 are supported by the model, 75 held. 189 proposals sit on existing codes; 79
 are new areas (`LP-NEW-…`). The registry has admitted none as a central code (`canonical_codes_admitted` 0; its rule:
-a walking context or a draft outline does not assign a neighbourhood). Owner 2026-11-18, VERBATIM: “2 และ update เป็นย่านในทะเบียน”
+a walking context or a draft outline does not assign a neighbourhood). Owner 2026-11-18: option 2 and inclusion as registered neighbourhoods
 — the 79 new areas are neighbourhoods of this demo: the 37 with a review draft are drawn (dotted outline) and counted,
 ranked and compared like the registry's outlines; the 42 without one are searchable only. Their area is the draft's
 `draft_area_m2`; 11 drafts carry none and are measured the same way (UTM 47N/48N; on the 106 drafts that carry it, the
 largest difference is 1.4 × 10⁻⁶ of the area). A start point at the shore that falls outside the simplified province
 outlines takes the screen's display province.
 
-(0.2.1) Owner 2026-11-18, VERBATIM: “update เป็นย่านในทะเบียน”, then, asked how many of the 79, “ทั้ง 79”. The same day
+(0.2.1) Owner 2026-11-18: include them as registered neighbourhoods, then, asked how many of the 79, include all 79. The same day
 the 79 new areas were added to the registry sheet itself, tab `ชื่อกลาง`, after its 431 rows (through the owner's
 browser, read back whole and checked by SHA-256, `meta.registry.admitted.rowsSha256`): code `CMN-TH-<hex>` for the
 screen's `LP-NEW-<hex>` (no collision with an existing code), the screen's name and province, name source
@@ -114,8 +114,7 @@ title — and the page says “ขอบย่านฉบับร่าง” 
 
 ## 2b. An outline extended on the owner's word (0.2.4)
 
-Owner 2026-11-18 17:05, VERBATIM: “ขอปรับย่าน นิมมาน-เมญ่า เชียงใหม่ ควรรวม ศูนย์การค้า Maya, กาดรินคำ,
-วิทยาลัยสารพัดช่างเชียงใหม่เข้าเป็นส่วนหนึ่งของย่านนี้ด้วย”.
+Owner 2026-11-18 17:05: extend Chiang Mai’s Nimman–Maya district to include Maya shopping centre, Rin Kham Market and Chiang Mai Polytechnic College.
 
 **Observed fact.** The registry's outline of `CMN-TH-FB55C19EF1` นิมมาน–เมญ่า (265,550.82 m²) stops at the south side
 of Huay Kaew Road; Maya, Kad Rin Kham and Chiang Mai Polytechnic College stand across it. `amendments/outline-amendments.geojson`
@@ -160,13 +159,10 @@ lies 184 m west of the extended outline and stays outside: that point is the Sch
 
 ## 2c. Outlines redrawn by the owner's rule (0.3.0)
 
-Owner 2026-11-24 08:15, VERBATIM: “ผมอยากให้ดูเรื่องขอบเขตย่าน โดยเฉพาะย่าน ท่องเที่ยวชายหาดเป็นตัวอย่าง ว่า ย่าน ป่าตอง กะตะ กะรน
-น่าจะคลุมพื้นที่อาคารมากกว่านี้มั้ย อย่างป่าตอง ทำไมไม่นับรวมทุกอาคารในป่าตองเลย อย่างกมลา เราจะเห็นบน basemap เป็นขอบเขตสีดำๆ
-เราใช้ขอบเขตนั้นมาช่วยกำหนดขอบเขตย่านด้วยได้มั้ย … อยาก apply กับที่อื่นๆ และย่านรูปแบบอื่นๆ ที่ relevant กันด้วยทั้ง dataset นี้”;
-08:19, with a sketch round the whole of the town: “อย่างป่าตองก็น่าได้ประมาณนี้มั้ย”. A two-layer trial followed (10:12
-“ลุยเลย”); at 13:00, on four questions, VERBATIM: “แทนขอบเดิมไปเลย เรียบง่ายกว่า” · “ใช้ชื่อป่าตอง” · “แบ่งเป็น 2 ย่าน” ·
-“เลือกใช้แบบ B โดยมี A เป็นขอบนอกสุดอีกชั้นนึงกั้นไว้ไม่ให้เกิน ยกเว้นถ้ามีกรณีพิเศษให้มาถาม” · “ดูย่านอื่นๆทั่วประเทศด้วย
-ว่าสามารถ apply หลักเดียวกันได้มั้ย ติดตรงไหนให้มาถาม”.
+Owner 2026-11-24 08:15: review building coverage in Patong, Kata and Karon; consider including all Patong buildings and using Kamala’s mapped boundary; assess similar areas and other relevant neighbourhood types across the dataset;
+08:19, with a sketch round the whole of the town: ถามว่าขอบป่าตองควรใกล้เคียงตัวอย่างนี้ไหม. A two-layer trial followed (10:12); at 13:00, on four questions: replace the previous boundary for simplicity · ให้เรียกว่าป่าตอง · ให้แยกออกเป็น 2 ย่าน ·
+option B with A as the outer bound, asking before any exception · look at the other neighbourhoods of the country for the same
+rule, and ask where it does not fit.
 
 **What changes.** One layer. Where the rule applies, the neighbourhood's outline is replaced by the redrawn one — an owner
 amendment as in §2b (`rule` set), checked and applied by the build the same way — so every count, density, share, rank,
@@ -239,10 +235,9 @@ the tiles. The distance to the sea (for the review only) is measured in the page
 
 ## 2d. Neighbourhoods of the commercial screen (0.5.0)
 
-Owner 2026-11-25 01:04, VERBATIM with the sheet's address left out: “ใช้ 3 กองเลย พี่สั่ง ChatGPT ให้ research ให้เลยครับ
-ให้ได้จำนวนย่านครบสมบูรณ์ที่สุด ในมาตรฐานที่ Yolk MCP นำไปใช้งานได้ด้วย แล้วบันทึกผลใน [the registry, tab ชื่อกลาง]”; 2026-11-26
-06:09, VERBATIM: “ลุยตามพี่แนะนำเลยครับทุกข้อ” on Claude's four next steps, among them “วาดขอบ 228 ย่านใหม่ตามหลักเกณฑ์ของพี่
-ขั้นนี้ทำให้ Yolk ใช้ย่านเหล่านี้ได้จริง” and “อัปเดตเว็บ”.
+Owner 2026-11-25 01:04: use all 3 groups; ask ChatGPT to research as many qualifying neighbourhoods as possible to downstream service standards; record results in the central names tab; 2026-11-26
+06:09: proceed with all four recommended steps on Claude's four next steps, among them the outlines of the 228 new
+neighbourhoods by the owner's rule and the update of the page.
 
 **The codes (Observed fact).** The registry admitted 228 codes from its commercial screen on 2026-11-25 and 26: tab
 `01_NEIGHBOURHOODS`, name source “ร่างชื่อจากผลคัดย่านการค้า” (`SCREEN_NAME_SOURCE`), each with its name, province and the
@@ -261,7 +256,7 @@ cells as §2c does, gives each shared area to one drawing (the first new code of
 every outline the build already draws and keeps the parts that touch the seed. The outline reaches at most 1 km from
 the reference point (the discrete Hausdorff distance in UTM from the 8 m seed): it is a neighbourhood of this demo
 (`kind: 'screen'`), drawn dotted like the lodging drafts, counted, ranked and compared like every other outline, marked
-new. Beyond 1 km it waits for the owner's tick, as on 2026-11-24 (“ให้ผมติ๊กรายย่าน”). The file:
+new. Beyond 1 km it waits for the owner's tick, as on 2026-11-24 (let the owner decide separately for each neighbourhood). The file:
 `amendments/outline-new-2026-11-26.geojson` (both drawings' SHA-256 in `drawing.exports`; derived from OpenStreetMap,
 ODbL). The two drawings sat beside it in `amendments/` until 0.7.8, when the owner had them deleted: their grids locate the
 reference points of the codes without an outline (§2f).
@@ -283,15 +278,14 @@ joining them. The registry sheet is not written: the outline status of these cod
 
 ## 2e. The owner's answers on those outlines (0.6.1)
 
-Owner 2026-11-26 10:02, VERBATIM, as he numbered them: “1) ตามที่พี่แนะนำ” · “2) ใช้ Building v4” · “3) ผมไม่เห็นรูปร่าง
-พื้นที่ แต่อยากคงไว้ ควรรวมร้านค้าต่างรอบๆตลาดด้วย และควรเชื่อมโยงไปถึงตลาดไอยรา” — on Claude's questions of about 08:10: the 17
+Owner 2026-11-26 10:02, by number: item 1 as recommended · item 2: adopt Building v4 · item 3 retains the area despite its unseen outline; include surrounding shops and connect to Iyara Market — on Claude's questions of about 08:10: the 17
 outlines over 1 km (with a recommendation per code, the tick sheet and its 17 images), drawing the codes the basemap left
 without buildings from CityMETER Building V4, and ย่านตลาดไท (withdraw it, correct its name and point, or keep it). His
 answers are kept in `amendments/outline-new-choices-2026-11-26.json` and read by `scripts/rule-outlines.py revise`, which
 writes `amendments/outline-new-2026-11-26-r2.geojson`; the file of 0.5.0 stays as it was, and every outline it applied
 keeps its geometry.
 
-**The 17 over 1 km (Owner-stated; Inference: “ตามที่พี่แนะนำ” takes Claude's recommendation for each).** 13 take their
+**The 17 over 1 km (Owner-stated; Inference: accept the recommended approach takes Claude's recommendation for each).** 13 take their
 outline as drawn and are neighbourhoods of the demo like the 56 of 0.5.0. Three take none (หางดง–ตลาดสดเทศบาล, ตลาดกองทุน,
 หลาดชุมทางทุ่งสง): searchable names. ชุมชนซอยพหลโยธิน 94 takes its outline less its narrow arms: the opening of 75 m of §2c
 (arms narrower than 150 m off), the opened part nearest its point along the drawing and the strip of the drawing that joins
@@ -323,8 +317,8 @@ reference point here is the market's OpenStreetMap point; the registry is not wr
 
 ## 2f. The owner's ticks on the outlines over 1 km (0.7.8)
 
-Owner 2026-11-27 10:44, VERBATIM: “1 แก้แล้วในช่องสีเหลือง / 2 รับ / 3 แก้ / 4 ลบ” — on Claude's four questions of 26 Nov
-(VERBATIM in `amendments/outline-new-choices-2026-11-27.json`, `owner.asked_th`): (1) the 66 outlines 0.6.1 left waiting,
+Owner 2026-11-27 10:44: item 1 corrected in yellow cells, 2 accepted, 3 revise, 4 delete — on Claude's four questions of 26 Nov
+(in `amendments/outline-new-choices-2026-11-27.json`, `owner.asked_th`): (1) the 66 outlines 0.6.1 left waiting,
 in the tab «ติ๊กขอบ V4 (0.6.1)» of the tick sheet with Claude's recommendation per code, his column in yellow and four
 pictures; (2) a new rule, an outline cut to the part within 1 km of its reference point; (3) ย่านตลาดไท's reference point
 in the registry set to the OpenStreetMap point its outline is drawn from; (4) the 0.5.0 drawing exports deleted from this
@@ -336,7 +330,7 @@ outline within 1 km of its point — use it as drawn; within 1 km once its narro
 take them off; else cut it to the part within 1 km. Two were written apart: ย่านตลาดไท, drawn on his words of 26 Nov, and
 ชุมชนซอยพหลโยธิน 94, already trimmed — use as drawn.
 
-**His ticks (Owner-stated).** “ตามข้อเสนอ” in 65 rows and “ไม่นับเป็นย่านการค้า ลบทิ้ง” in the row of ชุมชนซอยพหลโยธิน 94
+**His ticks (Owner-stated).** approved as proposed in 65 rows and remove it because it does not qualify as a commercial district in the row of ชุมชนซอยพหลโยธิน 94
 (CMN-TH-33E737E0D0); the column was read back at 10:55 (SHA-256 of the 66 rows in the file). Each code once: 13 used as
 drawn (ย่านตลาดไท among them; 1,015 to 1,580 m from their seeds, 13.32 km²), 11 with their narrow arms off (at most 985 m,
 6.16 km²), 41 cut to the part within 1,000 m of the reference point (`cut_within`: the drawing intersected with the circle
@@ -347,8 +341,7 @@ outlines, 85.07 km², 82 to 1,663 ไร่. Every one holds its point. The page
 
 **The code he took off (Owner-stated).** Not a commercial neighbourhood: neither drawn, listed nor searchable (the outline
 file's `removed`, with his words); `meta.screen.removedOwner` and `meta.totals.screenRemoved` count it so the registry's
-677 codes still add up on the page (“เจ้าของให้ไม่นับเป็นย่านการค้า 1”). On his answers the same morning (“บันทึกช่อง «พี่
-ตัดสิน» (แนะนำ)”, then “เลือก «ไม่ใช่ย่าน» (แนะนำ)”, that column taking four words only) the registry's review row
+677 codes still add up on the page (“เจ้าของให้ไม่นับเป็นย่านการค้า 1”). On his answers the same morning (record the decisions delegated to the assistant, then not a neighbourhood, as recommended, that column taking four words only) the registry's review row
 (05_REVIEW_QUEUE) carries «ไม่ใช่ย่าน» in «พี่ตัดสิน» and his words with the date at the end of «หมายเหตุ», written in his
 Chrome and read back about 11:55; the code stays in the registry.
 
@@ -368,8 +361,7 @@ screen's 228 codes, 88 have no outline and are searchable names, one is taken of
 
 ## 2g. The registry's national review of the outlines (0.8.0, 2026-11-28)
 
-Owner 2026-11-28 19:36, VERBATIM: “update web demo ของ commercial district แล้ว publish … ใช้ข้อมูลที่ปรับปรุงมาเพิ่ม by ChatGPT
-ใน sheet …”. The registry checked every principal code once more and delivered one outline set for the country,
+Owner 2026-11-28 19:36: update Commercial District with ChatGPT’s additions to the sheet; publish the demo. The registry checked every principal code once more and delivered one outline set for the country,
 `national-commercial-district-review.geojson` in `CityMETER-commercial-district-173-boundaries.zip` (SHA-256 `7d329907…`; its
 base geometry `0d369ccc…`), one feature per principal code. The build (`scripts/build-data.py --base … --review …`, the
 delivered mode) starts from the rows of 0.7.10 on their exact counting outlines and lets the review add or replace only
@@ -384,7 +376,7 @@ outlines, keeping every gate the review puts on its own:
   ตลาดโรงเกลือ–บ้านคลองลึก (5,626 → 366 ไร่, the market's own area). The page follows the registry's newer outline and says so;
   the amendment no longer describes these rows (`amended` is dropped). Reported to the owner as a conflict with his
   ticks of 24 Nov; one word from him restores an amendment.
-- **the owner's choice** (0.8.2) — owner 2026-11-29 01:29, VERBATIM: “1) คลองสานไอคอน ใช้ 426 rai, ตลาดโรงเกลือ ใช้ 5,626 ไร่”.
+- **the owner's choice** (0.8.2) — owner 2026-11-29 01:29: item 1 sets Khlong San Icon at 426 rai and Rong Kluea at 5,626.
   `amendments/review-overrides-2026-11-29.json`, read by `--review-overrides`: ตลาดโรงเกลือ–บ้านคลองลึก (`CMN-TH-80F188CDBB`)
   keeps the outline of 0.7.10, his rule's 5,626 ไร่ (`keepBase`: served as the base served it, `amended` again, a
   neighbourhood with peers, its people file the one of 0.7.10); คลองสาน–ไอคอนสยาม keeps the review's 426 ไร่ (`keepReview`);
@@ -392,7 +384,7 @@ outlines, keeping every gate the review puts on its own:
   `meta.review.ownerOverrides` names the file by its SHA-256. Change the file only on his word.
 - **r02** (0.9.1) — the review's second delivery of 2026-11-29 (`02-CityMETER__commercialdistrict-national-review__v2__2026-11-29.zip`,
   SHA-256 `368cc8df…`; its `national-commercial-district-review.geojson` `e62ac46e…`), made by ChatGPT from the brief on the
-  owner's answers in the review sheet (01:29, VERBATIM: “3) 168 ร่าง ผมตอบไปแล้วในชีท ตามข้อเสนอทุกข้อ”): of the 283 codes
+  owner's answers in the review sheet (01:29: item 3 confirms all 168 draft recommendations in the sheet): of the 283 codes
   held in 0.8.0, 93 are served with every gate open — 60 drafts used as drawn (13 of them a trading site's outline) and 33
   gated outlines cut to within 1 km of the reference point, keeping the piece joined to it — and 190 stay names (75 drafts
   he declined, 77 still gated, 38 without an outline). 811 outlines: the 718 of 0.9.0 unchanged, byte for byte, and 93 new
@@ -402,12 +394,12 @@ outlines, keeping every gate the review puts on its own:
   open keeps 28 Nov), so the 184 and the 6 redrawn keep 28 พ.ย. 2569 and the 93 read 29 พ.ย. 2569 (`meta.review.prior`).
 - **r11** (0.10.0) — the review's eleventh delivery of 2026-11-29 (`review-receipt.json` 10:58; its
   `national-commercial-district-review.geojson` `eaf16f9a…`, the zip `374ca5ef…`), drawn by ChatGPT on the owner's areas of
-  09:38 (VERBATIM in `AGENTS.md`): 819 outlines. 8 new codes — สี่พระยา, มเหสักข์, เจริญกรุง, รัชดาภิเษก–สุทธิสาร, วังหิน,
+  09:38 (in short in `AGENTS.md`): 819 outlines. 8 new codes — สี่พระยา, มเหสักข์, เจริญกรุง, รัชดาภิเษก–สุทธิสาร, วังหิน,
   สุขุมวิท 24–26, เจริญกรุง–วัดยานนาวา–ตรอกจันทน์, ตรอกจันทน์–สะพาน 3 (formula `CMN-TH-` + the first 10 hex of SHA-256 of
   `owner-2026-11-29:<key>`); เซนต์หลุยส์ and ซอยเฉลิมพระเกียรติ 21–บางละมุง drawn from held; สาทร–ช่องนนทรี (`CMN-TH-0011`, 287.7 →
   489.8 ไร่, both sides of สาทรเหนือ–สาทรใต้ from พระรามที่ 4 to เจริญกรุง, its neighbours' edges kept), โชคชัย 4 (1.4 → 143.8 ไร่,
   apart from วังหิน) and สุรวงศ์ (12.0 → 87.2 ไร่) drawn again — the owner's 10:55 kept `CMN-TH-0011`'s name and สุรศักดิ์ apart
-  (VERBATIM: “การเปลี่ยนชื่อเป็น «สาทร» ไม่เปลี่ยน / และการรวมสุรศักดิ์ร ไม่รวม”). Two codes are **merged** (state
+ : keep the name instead of Sathorn and leave Surasak separate). Two codes are **merged** (state
   `merged_into_other_code`, the code it went into in `merged_into`): ซอยลาดพร้าววังหิน 48–ลาดพร้าว into วังหิน and
   รัชดาภิเษก 17–ดินแดง into รัชดาภิเษก–สุทธิสาร. The build drops a merged row with its people, rings and logos files, counts it
   among the aliases (71), and its address opens the code it went into (`model.canonicalId`); the registry status
@@ -451,7 +443,7 @@ outlines, keeping every gate the review puts on its own:
   REVIEW codes — none is in `01_NEIGHBOURHOODS` or in r25. A proposal reaches the page once the owner admits it to the
   registry (a `CMN-TH-` code) and a delivery of the review carries it.
 - **r26–r28** (0.10.3) — the review's deliveries of 2026-11-29, 23:15–23:48 (r28: core zip `538e6be4…`, 1,092 features),
-  after the owner admitted the 66 proposals (22:52, “รับครับ”) and asked for PR #69 whole and the 16 cases of his proposals
+  after the owner admitted the 66 proposals (22:52, approved admission of all 66 proposals) and asked for PR #69 whole and the 16 cases of his proposals
   page (`AGENTS.md` keeps his words). **r26** wrote the 66 into `01_NEIGHBOURHOODS` (rows 1100–1165, the crosswalk
   371–436) with 3 codes of the cases (1166–1168: สุขุมวิท 47–49, ซอยวัดโพธิ์แมน, บิ๊กซีพระราม 2 สาขา 2–กรีนเวลท์) and drew
   36 of the 66 and 10 cases: สะพานเหลือง (case 2) is the 66's own code, สุขุมวิท 29–สวัสดี opens (its leftover gate
@@ -598,10 +590,10 @@ mix of this section is one of the three likenesses.
   release “ใหม่ในรุ่นนี้”. The filter ย่านที่แสดง (`f.kind`: registry = outlines by the registry's rules · lodging = draft
   outlines from the lodging screen · added; 0.2.1 words) narrows every view to one group.
 - The open neighbourhood shows its located records and its own buildings in 3D — inside its outline only (0.1.4; owner
-  2026-11-16 23:28: “กับอาคาร 3d ที่ขึ้นรอบๆผมว่ามันแปลกๆ”), CityMETER Building V4 where `data/building-units/` says so, else OpenStreetMap; round it
+  2026-11-16 23:28: surrounding 3D buildings look odd), CityMETER Building V4 where `data/building-units/` says so, else OpenStreetMap; round it
   the basemap's buildings stay quiet and fade with distance, as in the Hotel demo. Records (0.1.3, §9a): one pin per
   dataset and exact point in the pillar's colour and shape.
-- Choosing a neighbourhood fits the map to it (0.2.3; owner 2026-11-18 15:43: “เวลาเลือกย่านควรต้อง zoom to fit ในแผนที่ด้วย”):
+- Choosing a neighbourhood fits the map to it (0.2.3; owner 2026-11-18 15:43: fit the map to the selected neighbourhood):
   its own outline, a margin of 8 % of its size on each side, centred in the map that the toolbar, the dataset bar, the
   legend and a phone's sheet leave free and filling 94 % of it (the family's fit, `js/shell/camera.js#fitBuilding`),
   never narrower than 200 m and never closer than zoom 19. Until 0.2.2 the view framed a square of at least 880 m round
@@ -613,9 +605,7 @@ mix of this section is one of the three likenesses.
 
 ## 9a. Records of the open neighbourhood (0.1.3)
 
-Owner 2026-11-16: “จุดในย่าน ตอนนี้คลิกไม่ได้ ช่วยทำให้ click ดูรายละเอียดที่เกี่ยวข้องได้หน่อย และควรแสดงจุด
-Condominium ด้วย / icon หมุดต่างๆตอนนี้ดูยากมาก … / หรือ mouse hover ที่หมุดก็ควรมี popup ให้รู้ว่ามันคืออะไร / เอา condo
-จาก dataset ใน registry ไง”; on the first draft (a dataset glyph inside each pin) “icon ใน symbol ที่ทำอยู่ไม่ช่วยเท่าไรนะครับ”,
+Owner 2026-11-16: make points clickable for details; add condominiums from the registry dataset; distinguish pin icons more clearly and identify each in a hover popup; on the first draft (a dataset glyph inside each pin) icons inside the symbols add little,
 then the choice **“เลือกดูทีละชุด”**.
 
 - **Shards.** `data/records/<CMN-TH code>.json` holds, per neighbourhood, the records counted in it (§4): dataset, point,
@@ -625,7 +615,7 @@ then the choice **“เลือกดูทีละชุด”**.
   opens. The counts it holds equal `rows[].c` (`tests/data.test.js`).
 - **One set at a time.** A bar on the map names the sets in the open neighbourhood (its highlights first, then the
   pillar order; no number on it). A neighbourhood opens on its first highlight with records (0.1.4; owner 2026-11-16
-  23:27: “เวลาคลิกย่าน ควรจะเห็น venue ที่ highlighted ก่อนมั้ย”), or on the dataset the map is read by (`m`) when it has records there; a pick does not follow to the
+  23:27: should highlighted venues appear first when selecting a neighbourhood), or on the dataset the map is read by (`m`) when it has records there; a pick does not follow to the
   next neighbourhood. “ทั้งหมด” (`f.show=all`) draws every record alike, a centre above the rest (0.4.1); a chosen set (`f.show`) draws its pins larger with
   their names beside them (HTML, so Thai shapes correctly and every name is a keyboard target; a name never covers a pin
   of its set), every other record as a small neutral dot (`text.muted`, not a paler data colour). Reading a dataset
@@ -636,7 +626,7 @@ then the choice **“เลือกดูทีละชุด”**.
   record in its own demo (`<demo>/?e=<kind>:<key>`, the kinds each demo's address reads), Google Maps by name and Street
   View at the point, and dataset · source · date · boundary. Several records at a point open as a list of names by set.
   No tip, list or card shows a total across datasets. On a phone the card docks under the bar.
-- **Centres first (0.4.1, owner 2026-11-25 23:01 “ทำตามที่พี่เสนอเลยครับ”, D-11).** A shopping centre or market (the dataset whose
+- **Centres first (0.4.1, owner 2026-11-25 23:01 proceed as proposed, D-11).** A shopping centre or market (the dataset whose
   `item` is `venue`) is drawn above every other pin of its view (`symbol-sort-key` + `VENUE_LIFT` 0.5: in the all view
   2.5 against 2; with a set chosen the chosen pins stay above a quiet centre), so the pins of records its sources place
   at the centre's own point (a gym, a boutique, a camera shop) no longer hide it; in 0.4.0 data 68 of the 627 centres
@@ -660,8 +650,7 @@ then the choice **“เลือกดูทีละชุด”**.
 
 ## 9b. Rail context of the map (0.2.3)
 
-Owner 2026-11-18 15:32: “ในแผนที่อยากให้แสดง สถานีและแนวเส้นทางระบบรางเพิ่มเติม เพื่อให้เห็น context และการเชื่อมโยงรอบๆ
-และระหว่างแต่ละย่านการค้า ใน visual อาจจะให้ quiet กว่าตัวย่านการค้าเล็กน้อย”.
+Owner 2026-11-18 15:32: map rail stations and routes around and between commercial districts to show connections; keep them slightly less prominent than districts.
 
 - **What** (`data/rail.json`, `scripts/build-rail.py`): copied as published from CityMETER · Transit (montri-th/transit,
   its commit and the SHA-256 of each file in `meta.from`). Lines: `data/rail-lines.geojson`, the parts of each line and
@@ -684,7 +673,7 @@ Owner 2026-11-18 15:32: “ในแผนที่อยากให้แส�
   basemap's own rail and transit lines are hidden on this map: they drew the same lines a second time. Lines from zoom 9
   (the outlines' zoom), stations from 11, names from 14 (national stops from 12); lines and dots under the 3D buildings,
   squares and names above them under the basemap's labels.
-- **Legible (0.2.4).** Owner 2026-11-18 17:05, VERBATIM: “ระบบรางเงียบไปนิดครับ แทบมองไม่เห็น ปรับหน่อย”. 0.2.3 drew it in
+- **Legible (0.2.4).** Owner 2026-11-18 17:05: make barely visible rail lines easier to see. 0.2.3 drew it in
   `--text-muted` at 1–3.2 px, lost among the basemap's roads. Now `--text-secondary` (the ink of the outlines' own line;
   light #5F635A, dark #C4CECA): a line in service 1.4 px at zoom 9, 2.2 at 12, 3.2 at 15 and 4.6 at 18 on a casing
   about 2–3 px wider (`js/rail.js` `RAIL_WIDTH`), under construction 0.85 of it, the railway 0.9–2.8 px, stations
@@ -707,7 +696,7 @@ lodging areas and their central codes (0.2.1). Per record (0.1.3, `data/records/
 point, subgroup, the key and names its own public demo already publishes, its figure and a station's line. Per
 condominium point (`data/condo/`): point, project name, buildings, floors, appraisal P25 / P50 / P75 and the source's
 search area and province — not its production ids, observation ids, API addresses, pin roles or review notes, and not
-the research master's address. Not published (owner 2026-11-16, “ตัดออก”): the
+the research master's address. Not published (owner 2026-11-16, omit internal registry fields from publication): the
 registry's internal working fields — field questions and the segments still to walk, the registry's source ids, merge
 notes, outline policy versions and the bundle's review counts — nor the registry's address, its export, its evidence
 rows' text, reviewer notes or any person's name. Rail context (0.2.3, `data/rail.json`): per line its id, names and status;
@@ -798,7 +787,7 @@ changed with Python's string hashing before).
 
 ## 12. Surroundings «รอบย่านนี้» (on the page «ขอบเดินถึง» since 0.4.1) and the glance «ในย่านนี้» (0.4.0)
 
-(0.4.1, owner 2026-11-25 23:01 “ทำตามที่พี่เสนอเลยครับ”, D-10) The 400 m and 800 m from the outline's edge are named «ขอบเดินถึง» on
+(0.4.1, owner 2026-11-25 23:01 proceed as proposed, D-10) The 400 m and 800 m from the outline's edge are named «ขอบเดินถึง» on
 the page — a straight line from the edge (across a river through the crossings since 0.7.5, §17), not a walking route —
 so they are not read as the neighbourhood's service area.
 The service area, 1, 3 and 5 km from the edge for the figures of people, is round 2 (handoff/implementation-plan.json
@@ -807,7 +796,7 @@ such venue's at the same distance. Measured (data/rings, 0.4.0): the median outl
 4.26 km², the area of a circle of 1.16 km — about a venue's smallest circle (1 km, 3.1 km²), against 28.3 and 78.5 km²
 for 3 and 5 km. `data/around.json` (built for 0.4.0) still names the section «รอบย่านนี้» in its notes.
 
-Owner 2026-11-25 08:15, VERBATIM: “พี่ช่วยปรับ web demo ตามที่แนะนำเลยครับ” — the recommended options of decisions D-1 …
+Owner 2026-11-25 08:15: apply the recommended demo updates — the recommended options of decisions D-1 …
 D-9 of the proposal `02-CityMETER__commercialdistrict-neighbourhood-locale-insight-proposal__v1__2026-11-25`
 (`handoff/around/`: `decisions.json`, `contracts.json`, the plan byte for byte in `plan.json`).
 
@@ -890,7 +879,7 @@ method.
 
 ## 13. Logos of the records and of the centres (0.5.1, 2026-11-26)
 
-Owner 2026-11-26 06:14, VERBATIM: “เช็คหน่อยว่า โลโก้ขึ้นหรือยัง ใน web demo ทุกๆ dataset รวม transit ด้วย / เรื่องโลโก้นี้ ให้แสดงใน Commercial district ในลักษณะเดียวกับ venue ด้วย โดยเฉพาะ venue และ POI สำคัญ / แก้จุดที่แก้ง่ายก่อน / ติดตรงไหนให้ข้ามก่อน แล้วทำข้อเสนอปรับปรุงมาเป็นข้อๆเป็น .md”
+Owner 2026-11-26 06:14: check logos across demos including Transit, mirror venue logos in Commercial District for key venues and POIs, fix easy cases first and list deferred issues with recommendations in Markdown
 
 - No logo is collected here. Every file is one a demo of the family already ships, checked against the SHA-256 of the record that ships it, through the family's logo kit (`scripts/logo-kit`, citymeter-logos 1.1.0, the same bytes as in Shopping Center, Pharmacy, Fitness and Luxury Brands; `tests/test_logo_kit.py` comes with it).
 - Joined by ids only (`scripts/build-logos.py`): a record's key in its own demo → the brand id that demo gives it → the logo that demo's registry gives that id (the kit's own id or the same id in another dataset; never a name rewrite, never fuzzy) for Hotel, Fitness, Restaurants, Grocery, Camera Shops, Luxury Brands, Pharmacy and University; a shopping centre — and every centre «รอบย่านนี้» names — by its Shopping Center venue id through the kit's venue pool, roles `venue_specific` and `parent_complex` only (a shared department-store or chain banner is not a centre's own mark, so it is left out); an office by its Office ID (montri-th/office `data/office-logos.json`, 0.6.0); a station record by its line → the line's mark (montri-th/transit `data/operator-logos.json`, 0.4.0: a line in service whose GTFS names its operator). The source files are read at the commits recorded in `data/logos-report.json` (`inputs`); a brand file that differs from the one the records were built from (`neighborhoods.json` → `source.sha256`) is joined only where the key reads the same name (none differed on 2026-11-26).
@@ -910,7 +899,7 @@ node --test tests/logos.test.js
 
 ## 14. The visual-first panel: levels, the fingerprint, the axes and the matrix (0.6.0, 2026-11-26)
 
-Owner 2026-11-26 11:43, VERBATIM: “ทำตามที่เสนอให้ครบทุกข้อพร้อม publish” — every recommended option of the proposal
+Owner 2026-11-26 11:43: implement every proposal and publish — every recommended option of the proposal
 `02-CityMETER__commercialdistrict-visual-first-panel-proposal__v1__2026-11-26` (owner's words of 06:21 · 06:47 · 07:56 ·
 09:56 · 10:26 · 11:26 · 11:43, the decisions and Claude's reading in `handoff/visual/decisions.json`).
 
@@ -927,8 +916,7 @@ sales or demand.
 
 **Colour (D-V1d).** The level takes the LDS 0.9.7 `count` LUT, all 41 samples (`js/levels.js#levelFill`, index
 round(level × 40 / 100)), the same HEX on both themes, with a token outline and no opacity: an exception to DATAVIZ-02
-(which keeps `count` for totals) that the owner approved for these dots and cells only (2026-11-26 11:26, VERBATIM
-“ใช้ A ใน V1 แล้วทำ C ใน LDS รุ่นถัดไป”), until the next LDS release has a scale for a level within a declared group;
+(which keeps `count` for totals) that the owner approved for these dots and cells only (2026-11-26 11:26: option A now, option C in the next LDS release), until the next LDS release has a scale for a level within a declared group;
 then the dots and cells move to it. The map keeps `density.area` among the neighbourhoods in view (D-V1b), so a map
 colour and a dot can differ; the map key's title says so.
 
@@ -994,9 +982,8 @@ highlights 108 → 58, what comes together 93 → 108, the axes (the 0.4.0 table
 
 ## 15. «ใครอยู่ตรงนี้»: residents, people who come to work and study, overnight visitors (0.7.0, 2026-11-26)
 
-Owner 2026-11-26 14:03, VERBATIM (item 1): “คนอยู่ แบบจำลองยังไม่ถึงรอบข้อมูลรอรุ่นแบบจำลองผู้อยู่อาศัย (รอบ 2)
-ทำยังไงถึงจะเห็นปริมาณคน residents, visitors, commuters ได้ อยากได้วิธีง่ายๆตรงไปตรงมาไม่ซับซ้อนมาก ช่วยนำเสนอมาให้เลือกหน่อย”;
-his answers 14:31–14:40 (D-12 “A ตัวเลขทางการแบ่งลงย่าน (แนะนำ)”, D-13, D-14; every word in `handoff/around/decisions.json`).
+Owner 2026-11-26 14:03 (item 1): while awaiting resident model round 2, offer simple options for showing resident, visitor and commuter counts;
+his answers 14:31–14:40 (D-12 option A allocates official figures to neighbourhoods, D-13, D-14; every word in `handoff/around/decisions.json`).
 Files: `data/people/<id>.json` and `data/people/meta.json` from `scripts/build-people.py`; the residents from
 `scripts/residents/build-residents.py`, whose output (`--out`) and cache (`--cache`) stay outside the repository.
 
@@ -1019,8 +1006,7 @@ neighbourhood's reference point, from the edge, so a figure does not compare one
 «รอบศูนย์นี้». On the neighbourhood's bank they are straight lines; across a barrier river they go through the nearest
 crossing (§17, the Shopping Center page's D70 rule from the same OpenStreetMap file by its SHA-256, D-14), and the page
 says “วัดจากขอบย่าน อีกฝั่งแม่น้ำนับผ่านทางข้าม”. Expressways, rail lines and canals are not barriers, and no distance is a
-walking or driving time. The walk edges of 400 and 800 m («ขอบเดินถึง») take the same rule: owner 2026-11-27 06:51,
-VERBATIM “คิดด้วย”, under the question “ระยะ 400/800 ม. จะคิดเรื่องสิ่งกีดขวางด้วยไหม” (D-13; before it, an author
+walking or driving time. The walk edges of 400 and 800 m («ขอบเดินถึง») take the same rule: owner 2026-11-27 06:51: account for barriers at both 400 and 800 m (D-13; before it, an author
 judgement). From 0.7.0 to 0.7.4 every distance was a straight line from the edge.
 
 **คนอยู่ (modelled).** The method of «รอบศูนย์นี้» (variant A): production's `popCount` of each subdistrict, the civil
@@ -1082,10 +1068,8 @@ N/100” with the five steps of «รอบศูนย์นี้» (`levelOf`
 
 ## 16. The round maps and the topic rows of น่าอยู่ · น่าเที่ยว · น่าค้าขาย (0.7.0, 2026-11-26)
 
-Owner 2026-11-26 14:03, VERBATIM (items 2 and 2.4): “น่าอยู่ น่าเที่ยว น่าค้าขาย ผมว่าน่าจะคงคำไว้แบบนี้แล้วเรามาพยายามทำ
-ข้อมูลให้สามารถตอบความ "น่า" ให้ได้จริง เพิ่มเติมจากข้อมูลที่พี่ทำขึ้นมาแล้ว ให้เห็นทั้ง เชิงปริมาณ และ คุณภาพ” ·
-“charts ใน sidebar ตอนนี้ยังดูยากอยู่มาก ตัวเล็ก ตัวเลขต่างไม่รู้ว่ามีความหมายอย่างไร ยังไม่ consistent กับ venue locale
-insight เท่าที่ควร พวก heatmap กลมๆก็ไม่มี ทำยังไงจะมีได้และ relevant กับ case ของ commercial district นี้ด้วย”
+Owner 2026-11-26 14:03 (items 2 and 2.4): คงคำเดิมทั้งความน่าอยู่ ความน่าเที่ยว และความน่าค้าขาย; เพิ่มตัวเลขและข้อมูลเชิงคุณภาพรองรับแต่ละด้าน ·
+the charts of the panel are small, hard to read and unlike those of Venue Locale Insight, and the round heatmaps are missing
 (D-V6b in `handoff/visual/decisions.json`; D-16 in `handoff/around/decisions.json`).
 
 **The round maps (D-16, Claude's reading under his 14:03 words; his check pending).** As «รอบศูนย์นี้» draws them (D55,
@@ -1107,8 +1091,7 @@ map names the direction holding the most (eight directions from the reference po
 direction by distance band (inside · to 1 km · 1–3 km · 3–5 km) as the reading without the map; a band without places
 reads 0, and the datasets of the map that do not reach the province are named under it.
 
-**What a reader finds the way by (0.7.1, D-17).** Owner 2026-11-26 17:51, VERBATIM: “แผนที่รัศมีควรจะมี โครงร่างถนน ทะเล
-ลำน้ำ กายภาพ ให้ดูแบบเดียวกับ shopping center ด้วยได้มั้ยครับ”; on the file, “ดึงจาก Mac ของผม (แนะนำ)”. Every round map
+**What a reader finds the way by (0.7.1, D-17).** Owner 2026-11-26 17:51: consider showing roads, sea, waterways and terrain on radius maps as in Shopping Center; on the file, retrieve the file from the owner’s Mac. Every round map
 draws, from OpenStreetMap (`scripts/build-context-map.py`, embedded by `scripts/build-people.py --context` as `map.ctx`;
 the people meta keeps the source as `context`): the sea (the ground the coastline leaves on its right, never where the
 reference point stands) and water areas of 10,000 m² (6.25 ไร่) or more (natural=water, landuse=reservoir,
@@ -1158,11 +1141,10 @@ maps and the rows are 14 px; tags, keys and table heads 13 px; the provenance li
 
 ## 17. Across a river: distances through the crossings (0.7.5, 2026-11-27)
 
-Owner 2026-11-27 07:09, VERBATIM, with his screenshot of ปุณณวิถี's residents map: “คนอยู่ไม่น่าจะข้ามแม่น้ำจากบางกระเจ้า
-มาที่ปุณณวิถีได้นะครับ” — the straight line of 0.7.0–0.7.4 counted the people of Bang Krachao, across the Chao Phraya,
+Owner 2026-11-27 07:09: question whether residents can cross the river from Bang Kachao to Punnawithi — the straight line of 0.7.0–0.7.4 counted the people of Bang Krachao, across the Chao Phraya,
 within 3 and 5 km of ปุณณวิถี. The rule that answers it is the Shopping Center page's D70 (its DATA_METHOD §32), the one
 D-13 already asked for (1 · 3 · 5 km on 26 Nov 14:40; 400/800 m on 27 Nov 06:51, “คิดด้วย”). Ferries count as that page
-counts them: owner 2026-11-27, the option «นับเรือแบบหน้าศูนย์การค้า» in Claude's question, over «ไม่นับเรือ» (D-18 in
+counts them: owner 2026-11-27, the option count boats as Shopping Center does in Claude's question, over «ไม่นับเรือ» (D-18 in
 `handoff/around/decisions.json`).
 
 **The rule (Inference: a model of reach, not a route).** On the neighbourhood's bank, the straight line from the edge as
@@ -1227,7 +1209,7 @@ side only for 35 (on the other side no crossing in the window reaches that bank)
   1 % of the straight-line residents live across a river, a line names the river (nearest first, one name per river; a
   river OpenStreetMap names only in English keeps that name on the Thai page), that share and the crossing through which
   the distance of most of those still counted is measured — “วัดระยะผ่าน …”, a distance and never people the crossing
-  carries (owner 2026-11-27 08:57, VERBATIM “เรือขนได้ 16,000 คนเลยเหรอ”; the line read “ข้ามที่ …” before) — or the
+  carries (owner 2026-11-27 08:57 question whether boats really carry 16,000 people; the line read “ข้ามที่ …” before) — or the
   nearest crossing when none is counted at that distance; a fold sets the four figures through the crossings beside the
   straight ones (`st` in `data/people/<id>.json`: the straight figures at every distance where one differs; the fold
   reads 1, 3 and 5 km).
@@ -1235,9 +1217,7 @@ side only for 35 (on the other side no crossing in the window reaches that bank)
   count through the crossings, the distance of 15,494 of them measured through เรือข้ามฟากวัดบางน้ำผึ้งนอก - วัดบางนานอก
   (way 40346702) — how far they live by that way, not how many the ferry carries — so the figure is 451,583. Without ferries it would be 434,994 (built for the owner's question, not published).
 
-**Without ferries (D-19, owner 2026-11-29 00:41 and his answer «ไม่นับเรือ (แนะนำ)»; done in 0.9.1).** His item 4, VERBATIM: “heatmap
-แผนที่รอบย่านต้องคิดผลของแม่น้ำ, physical barrier ด้วย เคยทำใน dataset อื่นไปแล้วนี่ครับ ทำไมไม่จัดการให้เรียบร้อย บางกระเจ้าจะข้ามมาฝั่งนี้ได้
-ยังไง หรืออย่างน้อยๆก็ต้องอ้อมไกลมาก หรือพี่เห็นต่างช่วยอธิบายหน่อย”. The maps and figures already take the river (above); Bang
+**Without ferries (D-19, owner 2026-11-29 00:41 and his answer exclude boats; done in 0.9.1).** His item 4: apply existing river and physical barrier rules to neighbourhood heatmaps; account for long detours from Bang Kachao or explain why they are unnecessary. The maps and figures already take the river (above); Bang
 Krachao counted for ปุณณวิถี through its ferries (D-18). Without ferries the crossings are the bridges, tunnels, footways and
 metro lines (`--crossing-kinds no-ferry`, every builder): ปุณณวิถี's nearest crossings within 5 km are three ferries, so all of
 Bang Krachao falls beyond 5 km (434,994 residents within 5 km instead of 451,583). The rebuild — the rivers cache from the
@@ -1286,9 +1266,9 @@ agreement above.
 
 ## 18. «ความเป็นย่าน»: the three levels as one triangle (0.7.10, 2026-11-27)
 
-Owner 2026-11-27 18:05, VERBATIM: “และ x-y plot แสดงความเป็นย่าน แต่รอบนี้ควรเป็น น่าอยู่ น่าเที่ยว น่าค้าขาย ทำยังไงดีมี 3 แกน”;
-his answers to Claude's questions (received by 18:23): «คนอยู่ · ผู้มาเยือน · ศูนย์และตลาด (แนะนำ)» for the value of each
-axis (D-V11) and «สามเหลี่ยมระดับ (แนะนำ)» for the chart (D-V12; `handoff/visual/decisions.json`). The Shopping Center
+Owner 2026-11-27 18:05: how can the XY plot show 3 axes for living, visiting and trading;
+his answers to Claude's questions (received by 18:23): use residents, visitors, and centres and markets for the value of each
+axis (D-V11) and use a tiered triangle for the chart (D-V12; `handoff/visual/decisions.json`). The Shopping Center
 page places a centre on two ranks, people living and people working nearby, and names its quarter; this is the same
 reading on three corners.
 
@@ -1324,8 +1304,8 @@ location alike, and a higher level does not make a better location.
 
 ## 19. «ช่วงไหนน่าจะคึก»: the 7 × 24 grid of a neighbourhood (0.7.10, 2026-11-27)
 
-Owner 2026-11-27 18:04, VERBATIM: “และ side panel ยังขาด heatmap ใน 7x24 daypart”; his answer to Claude's question, VERBATIM:
-“เลือก 1 แต่ช่วยใช้ style เหมือน demo = shopping center” (D-V10). The proposal of 25 November left the grid out because no
+Owner 2026-11-27 18:04: the side panel lacks a 7×24 daypart heatmap; his answer to Claude's question:
+option 1 styled like Shopping Center (D-V10). The proposal of 25 November left the grid out because no
 hour of a neighbourhood is measured; that still holds — the family's datasets carry almost no opening hours — so the grid
 is a **Hypothesis**: a generated prior on observed and modelled figures, read relative to the neighbourhood's own busiest
 hour, never people, footfall, customers or sales (MBB §3.7).
@@ -1355,10 +1335,8 @@ and in those it calls quiet.
 
 ## 20. The registry's research datasets, parks and places of worship (0.8.0, 2026-11-28)
 
-Owner 2026-11-28 20:12, VERBATIM: “ในขอบเขต 800 เมตรของย่านศูนย์สิริกิติ ควรจะมีสวนเบญจกิตติ ถูกนับด้วย / Parks ขนาดใหญ่ขนาดนี้ควรมีผล
-กับความ "น่าอยู่" ของย่านมากๆ มากกว่า fitness เราจะมีวิธีปรับ logic อย่างไรให้ข้อมูลทั้ง 44 ชุดที่เชื่อมต่อกับ registry … นำมาใช้อธิบาย
-locale insight ของแต่ละย่านได้มากที่สุด แม้เป็น dataset ที่ยังไม่ได้สร้าง demo web ครับ … ขอให้ leverage ข้อมูลที่เรามีให้เต็มที่”;
-21:21, on downloading the temple register's tab through his Chrome: “ได้”.
+Owner 2026-11-28 20:12: count Benjakitti Park within 800 m of Queen Sirikit district; give large parks more influence on livability than gyms; explore using all 44 linked datasets for neighbourhood insights, including those without demos;
+21:21, on downloading the temple register's tab through his Chrome: approved.
 
 **Which datasets.** The 16 demos of 0.7.10, the two demos the family added since (Housing Estate: land-allocation permits
 at the point production draws; Tourism: attractions, kind 0 of its file), and 20 counted-only datasets: 18 research registers
@@ -1392,8 +1370,7 @@ is a candidate list for the register's owners, never a point of this page.
 **The exports of 29 November, 04:20 (0.9.1).** All 18 registers exported again after ChatGPT's readiness work and built
 with the readiness statuses of 0.9.0 (§22, item 5): cinemas and theatres 237 of 358 placed — 64 their own point (A: a point
 with its source, `published_point_cited` · `osm_element_matched` · `address_point_matched`) and 173 at the centre's point by
-its venue id (B: `host_venue_linked`, a branch the brand's official page puts in a centre; owner 2026-11-29 01:29, VERBATIM:
-“ใช้ได้ อนุญาต พี่สั่ง ChatGPT ไปแก้ชีทเลย ผมสั่งแก้ไปแล้วนะ ทำไมยังไม่หาย”), 121 not yet (115 the register still checks, 6
+its venue id (B: `host_venue_linked`, a branch the brand's official page puts in a centre; owner 2026-11-29 01:29: allowed, and to be put right in the sheet), 121 not yet (115 the register still checks, 6
 at a centre the pinned Shopping Center file has no point for); still under 90 %, so starred (D-4): counts and the records
 without a point, never a level or a highlight. A centre's point is not the cinema's door. Nail salons 50 of 132 (0.9.0's
 export placed 51). The 16 others give the same counts inside every outline of 0.9.0.
@@ -1423,8 +1400,7 @@ build's day (found by the registry's `30_DEMO_DATAVIZ_METHODS`, DV-25, 2026-11-2
 
 **Readiness.** The records each register still has to place, with why (no point · a host id without a point · a status the
 register does not accept · a pin outside Thailand · a pin in another province), are a private worklist built by
-`build-registry-points.py --worklist` for the registers' owners (the owner's 21:21 request: “… ปรับปรุงคุณภาพข้อมูลให้พร้อมใช้
-ทุกรายการด้วย ทุกชุดข้อมูลให้ครบถ้วน”). When a register adds points, rebuild with its new export; never write a point here.
+`build-registry-points.py --worklist` for the registers' owners (the owner's 21:21 request: improve every record across all datasets until complete and ready for use). When a register adds points, rebuild with its new export; never write a point here.
 
 **Reading them.** The topic rows (§16) read them where they belong: daily needs (banks, salons; pets, car services and IT
 services as other services), green (park ground, then gyms), shopping (fashion and beauty beside centres and luxury),
@@ -1433,9 +1409,7 @@ clinics, nails, cameras), businesses round it (banks with factories and estates)
 
 ## 21. «ใคร ใช้จ่ายกับอะไร และเมื่อไร»: the three groups side by side (0.8.0, 2026-11-28)
 
-Owner 2026-11-28 19:36, VERBATIM: “… ย่าการค้าควรเล่าได้ว่า น่าอยู่ น่าเที่ยว น่าค้าขายอย่างไร และสามารถนับจำนวน บอกพฤติกรรมการจับจ่าย
-ของ traffic ในพื้นที่ ซึ่งประกอบด้วย Resident + Visitor + Commuter (ถ้ายากไปยังไม่ทำ commuter ได้) ที่มีจังหวะที่ต่างกันใน daypart 7x24
-(day x hour)”. `js/groups.js`, after the round maps and before the highlights and the topic rows (`renderNeighborhood`). For
+Owner 2026-11-28 19:36: explain each district’s appeal for living, visiting and trading; show 7×24 day-by-hour counts and shopping patterns for residents, visitors and commuters; defer commuters if necessary. `js/groups.js`, after the round maps and before the highlights and the topic rows (`renderNeighborhood`). For
 each group, in the owner's order (D-V9): คนอยู่ · ผู้มาเยือน · คนมาทำงานและเรียน.
 
 - **How many** — the people file's own figure within 1 km of the edge (§15): residents (modelled), overnight visitors a year
@@ -1457,13 +1431,8 @@ The block ends with its own provenance line (the people files · the datasets ·
 <a id="profile"></a>
 ## 22. Who stands out, the price level and the neighbourhoods alike (0.9.0, 2026-11-29)
 
-Owner 2026-11-29 00:41, VERBATIM (items 1–3 of his message; item 4 is §17's ferries, item 5 the registers' new exports):
-“1) ย่านที่ส่วนผสมคล้ายกัน มันควรจะดูด้านขนาดด้วยนะ เช่น จำนวนคน ความถี่ และด้านคุณภาพ จำนวนเงิน ระดับราคา อย่างย่านศูนย์สิริกิติ์ กับ
-ตลาดเมืองนครนายก กุดป่องเลย เรืองราษฎร์ระนอง จำนวนคน กับ ระดับราคาของสินค้าในพื้นที่มันใกล้กันตรงไหน พี่มองด้านนี้บ้างสิ ระดับราคาของ
-โรงเรียน โรงแรม คอนโด บ้านจัดสรร etc พวกนี้ ควรจะใช้ infer ได้ / 2) ที่อยากให้ทำได้มากๆคือระบุ persona เด่นๆ ในย่าน ออกมาให้เห็นชัดว่าเป็นใคร
-ใน traffic แต่ละประเภท ทั้ง คนอยู่, ผู้มาเยือน, คนทำงาน_เรียน อยู่ในย่านช่วงไหน ว่าซื้ออะไรหรือมาทำอะไรในย่านบ้าง / 3) ส่วนลายมือย่านที่เป็น
-icon เยอะๆ คือผมดูไม่รู้เรื่องเลย ไม่รู้จะเข้าใจมันได้ยังไง ขนาดผมอยู่กับพี่ ทำเรื่องนี้มาเป็นเดือน ยังไม่เข้าใจ อย่าหวังว่า first-time user
-จะไม่งง”. One file, `data/profile.json` (schema `citymeter-commercialdistrict-profile/1`), written only by
+Owner 2026-11-29 00:41 (items 1–3 of his message; item 4 is §17's ferries, item 5 the registers' new exports):
+compare districts by headcount, frequency, spending and price levels inferred from schools, hotels and housing; profile residents, visitors and workers/students by time, purchases and purpose; simplify the icon-heavy district fingerprint for newcomers. One file, `data/profile.json` (schema `citymeter-commercialdistrict-profile/1`), written only by
 `scripts/build-profile.py` from the shipped data (`data/neighborhoods.json`, `data/boundaries.geojson`, `data/people/`,
 `data/around.json`, `data/condo/`), the pinned demo files and the private points of the counted-only registers (outside the
 repository, as §20); `js/personas.js` reads it, loaded once (`partial('profile')`: without it the three parts stay away and
@@ -1731,7 +1700,7 @@ At the owner's request of 25 Dec 2026 (09:27: point out opportunities, obstacles
 ## 29. English names of the neighbourhoods (0.21.3, 2026-12-26)
 
 - **What it shows:** on the English page a neighbourhood reads its English name everywhere (map, lists, breadcrumb, sentences, title), with the registry's Thai name under the heading of its panel. The search finds a neighbourhood by either name. The Thai page does not change and does not load the file.
-- **File:** `data/neighbourhood-names-en.json` (schema `commercialdistrict-names-en/1`): `names` neighbourhood id → English name, one for each of the 907 rows of `data/neighborhoods.json`, no two alike, none longer than 60 characters.
+- **File:** `data/neighbourhood-names-en.json` (schema `commercialdistrict-names-en/1`): `names` neighbourhood id → English name, one for each of the 976 rows of `data/neighborhoods.json` (907 before 0.23.0), no two alike, none longer than 60 characters.
 - **How a name is made:** the published English of the station, road, market or place in the name where there is one, common words in English (ตลาด = Market, หาด = Beach), otherwise the Royal Thai General System of Transcription. Two neighbourhoods of the same name carry their province in brackets.
 - **State:** draft. The names were written on 26 December 2026 in the research sheet of this demo and checked by script; nobody has checked them with people of the place, and the central registry itself stays in Thai. The panel says so under “Registry record and more figures”.
 - **What stays Thai:** other names, the 192 areas waiting for an outline and the registry's notes.
@@ -1741,16 +1710,43 @@ At the owner's request of 25 Dec 2026 (09:27: point out opportunities, obstacles
 
 `scripts/build-gatherings.py --admin <administrativearea>` lays the neighbourhoods of 25 kinds of business that CityMETER · Administrative Area draws from the points of each demo (`data/market/zones/<dataset>.json`, its DATA_METHOD, section 28) over the outlines of this page, and writes `data/gatherings.json` (`citymeter-gatherings/1`).
 
-- **A kind gathers in a neighbourhood** when a quarter of that kind's own neighbourhood lies inside the outline, or fills a quarter of it. The number beside a kind is its whole neighbourhood, the same number its own demo shows, and can reach beyond the outline. 556 of 907 neighbourhoods have at least one kind, 120 have three or more. The others say that none gathers by the rule, which is no judgement of the place, and name the nearest gatherings within 1 km of the outline, one of a kind and three at most (187 do). In a province where neither rule finds a place (Chai Nat, Chaiyaphum, Pattani), the page lists the largest gathering of each kind there instead.
+- **A kind gathers in a neighbourhood** when a quarter of that kind's own neighbourhood lies inside the outline, or fills a quarter of it. The number beside a kind is its whole neighbourhood, the same number its own demo shows, and can reach beyond the outline. 625 of 976 neighbourhoods have at least one kind, 189 have three or more (556 and 120 of 907 before the 69 of section 31 joined). The others say that none gathers by the rule, which is no judgement of the place, and name the nearest gatherings within 1 km of the outline, one of a kind and three at most (187 do). In a province where neither rule finds a place (Chai Nat, Chaiyaphum, Pattani), the page lists the largest gathering of each kind there instead.
 - **What they stand with** is what more than half of a kind's shops stand by: a centre, a market, a station, a street and so on, as Administrative Area reads it. The names are the places most of those shops share. Standing together is an observation from points. It is no cause, and the page says so.
 - **Since when** is the first and the latest opening year of the centres still open inside the outline (section 25), with how many years are known.
 - **Why here** gives one habit of the whole country: the share of a kind that stands that way against other businesses in the same districts. What brands and research say comes from the research sheet of 30 December 2026, each line with its page.
 - **Where it is heading** is the registered people of the subdistrict, or the district where a subdistrict is too small to read, from December 2018 to the latest month and as projected to December 2030, and rail stations under construction within 1 km.
 - **The order** is by the number of kinds, then by shops. It compares places within one set of 25 datasets, whose reach differs: single restaurants, for one, are registered in seven provinces only. It ranks no sales, no visitors and no land.
-- **Places the registry does not have.** Neighbourhoods of different kinds that overlap, with less than a quarter in any outline of the registry, make one place. 144 places hold three kinds or more: 75 are one centre or one market, which the registry's rules take for no neighbourhood, and 69 spread over several buildings. Each has a draft name, taken from what at least four in ten of its shops stand by, and a draft outline that follows the buildings. None is added to the registry: that is the registry owner's decision.
+- **Places the registry does not have.** Neighbourhoods of different kinds that overlap, with less than a quarter in any outline of the registry, make one place. 144 places held three kinds or more in 0.22.0: 75 are one centre or one market, which the registry's rules take for no neighbourhood, and 69 spread over several buildings. The 69 joined the registry on 31 December 2026 (section 31). The 75 stay on the page as places outside the registry, each with a draft name, taken from what at least four in ten of its shops stand by, and a draft outline that follows the buildings.
+
+## 31. The 69 neighbourhoods admitted where business gathers (0.23.0, 2026-12-31)
+
+At the owner's request of 31 December 2026 the 69 places of section 30 that spread over several buildings are neighbourhoods of the registry and of this page: 976 in all (907 before), 381.36 km².
+
+- **Codes.** 64 are new: `CMN-TH-` and the first ten hexadecimal digits of the SHA-256 of `gathering-2026-12-31:<zone>`. Five open a code the registry already held without an outline (Soi Ratchadaphisek 36–Chatuchak, Hua Takhe–Lat Krabang 17, Phatthanakan Road–Prawet, Soi Vibhavadi Rangsit 64–Lak Si, Soi Lat Phrao 130–Bang Kapi); those keep their names. Nine stand beside or round a smaller neighbourhood of the registry and say so.
+- **Names.** Looked up on public pages on 31 December 2026: two pages use the name for the place at 40, one or a near form of it at 29. They are drafts. Nobody local has checked them.
+- **Outlines.** `amendments/gathering-outlines-2026-12-31.geojson`: the ground of the neighbourhoods of its kinds (CityMETER · Administrative Area, DATA_METHOD section 28). Every shop is first tied to its building; the line then follows the building edges plus about 11 m. Ground a neighbourhood of the registry already had stays with it. 69 outlines, 9,803.7 rai, from 28 to 567 rai; three have more than one piece. Draft, from the base map, not walked. © OpenStreetMap contributors, ODbL 1.0.
+- **What is counted.** Records inside, from the same files and commits as every other neighbourhood; the surroundings, people, residents over time, prices, weeks, roads, stations and evidence cards by the same builders. The earlier 907 were made again beside them and came out the same.
+- **Not counted yet.** 18 registers of shops and services whose points this page holds as counts only (banks, optical shops, salons, nails, pets, car service, services, furniture, gold, clothes, beauty, sport, hobby, clinics, massage, playgrounds, cinemas, arts) were read on 28 and 29 November 2026 and have not been read again. For the 69 the page says “not counted yet”, which is neither zero nor “no data in this province”. The kinds that gather there come from the newer points of section 30. Every neighbourhood is counted again together in the next data round.
+- **Rank.** Counts and shares are ranked among 976 neighbourhoods now, so some highlights of the earlier ones moved: 1,260 cards in 587 neighbourhoods (1,137 in 525 before). The frozen reference set of 0.4.0 (395) stays, so the five-step levels round a neighbourhood do not move.
+- **On the page.** A dotted draft line on the map, “admitted 31 December 2026 · draft outline” beside the name, the filter “Admitted where business gathers”, and a section on how the place was found.
+- **Rebuild.** `scripts/admit-outlines.py` (`--self-test` works out the comparisons of the earlier release again and agrees with them), then the `--add` modes of `build-around.py`, `build-people.py`, `build-logos.py`, `build-profile.py` and `pack-hoods.py`, `build-place-history.py --later`, and the builders of sections 17 to 30.
+
+## 32. What is known about each name (0.23.0, 2026-12-31)
+
+`data/name-check.json` (schema `citymeter-name-check/1`) says for each of the 976 neighbourhoods what searches of public pages between 27 November and 31 December 2026 found about its name. The names were made in the research work; nobody local has been asked about any of them.
+
+- **State.** `confirmed` at 692: a page uses the name, or the market, road or place in it, at this spot. `changed` at 99: pages call the spot by another name, given in `found`. `unclear` at 185: nothing found settles it.
+- **How far.** `whole` is 1 only where the whole name was found. The whole name on a page of an agency, a university or journal, or a news house stands at 101 of the 976; the others rest on a part of the name, or on listings and travel pages, where a name can stand in an address only.
+- **What the found name is.** `what` reads it from the name itself: an area, a market, a road, a soi, a junction, a station, the coast, a temple, a centre, or a place.
+- **Use.** Say a name without the word “draft” only where `state` is `confirmed`, `whole` is 1 and `seen` is `agency`, `research` or `news`. Join on the code; a name is for searching. The name of no neighbourhood has been changed by this file.
+- **Rebuild.** `scripts/build-name-check.py --registry <export>` reads an export of the registry's sheet, which stays outside this repository together with the addresses of the pages; `tests/name-check.test.js` holds the counts and the words.
 
 ## Names, links and people round a point (release 0.22.0)
 
 - **A name typed.** The list under the search box is made in the browser from the data of this page (`js/find.js`) and from the names of provinces, districts and subdistricts of CityMETER · Administrative Area (`data/market/names.json`). A name written another way, on the other keyboard layout or with a word one or two keys off is still found; a guess stands apart under its own heading. A press opens the view the name means, and nothing in the data changes.
 - **People round a point.** About how many people live within a distance of a point comes from CityMETER · Resident: the registered people of November 2026, shared over the buildings that should be homes, in squares of about 180 m. It is an estimate, rounded to two figures. It says nothing about who passes by, who buys, or tenants and workers registered elsewhere.
-- **Kept places.** A place kept with «เก็บ» stays in the reader's own browser. Nothing is sent anywhere.
+- **Kept places.** A place kept with «เก็บ» stays in the reader's own browser; which place it is, is never sent.
+
+## Counting the use of the page (release 0.23.0)
+
+When the page is left, one line of numbers goes to citymeter.pages.dev itself: which page, its language, a small or a wide screen, opened from another page of the site, by a link or by itself, first time, again or often, the seconds it was on screen, and how many times something was opened, found by typing, shared, kept, compared or followed (`js/shell/tally.js` holds the whole list). There is no name of a place in it, no words typed, no address, no code for a reader or a device, and no cookie; nothing ties one line to another. The lines are kept for up to three months, and totals after that. A line under the answer says so and turns it off for that browser; a browser that asks not to be tracked is not counted, and neither is a copy of the page on another site.
