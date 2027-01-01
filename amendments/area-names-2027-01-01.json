@@ -3,6 +3,21 @@
 "readOn": "2027-01-01",
 "note": "The names people use for the areas of data/areas.json, searched one by one in pages of public bodies, the press, brands and OpenStreetMap; a name of grade A or B carries its source, one of grade C is the street or place on the map and stays a draft. Nobody from the area has checked them.",
 "names": {
+"Aw1mukyuu": {
+"verdict": "named_part",
+"kind": "beach",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "หาดกะตะ",
+"nameEn": "Kata Beach",
+"how": "u",
+"source": [
+"thailandtourismdirectory.go.th",
+"https://www.thailandtourismdirectory.go.th/attraction/2003"
+],
+"was": "Aw1mukyuy",
+"carriedOn": "2027-01-01"
+},
 "Aw1mukyuy": {
 "verdict": "named_part",
 "kind": "beach",
@@ -28,6 +43,21 @@
 "Phuket 101",
 "https://www.phuket101.net/the-gallery-hotel/"
 ]
+},
+"Aw1mum0w7": {
+"verdict": "part_of_registry",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ในหาน",
+"nameEn": "Nai Harn",
+"how": "u",
+"source": [
+"Phuket 101",
+"https://www.phuket101.net/the-gallery-hotel/"
+],
+"was": "Aw1mum0sj",
+"carriedOn": "2027-01-01"
 },
 "Aw1mumd45": {
 "verdict": "own_area",
@@ -78,6 +108,17 @@
 "nameEn": "Patak Road",
 "how": "s"
 },
+"Aw1musgv6": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนปฏัก",
+"nameEn": "Patak Road",
+"how": "s",
+"was": "Aw1musgv8",
+"carriedOn": "2027-01-01"
+},
 "Aw1musgv8": {
 "verdict": "street_only",
 "kind": "road",
@@ -99,6 +140,21 @@
 "wongnai.com",
 "https://www.wongnai.com/attractions/392421JY-karon-temple-market"
 ]
+},
+"Aw1musu70": {
+"verdict": "named_part",
+"kind": "market",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ตลาดวัดกะรน",
+"nameEn": "Karon Temple Market",
+"how": "u",
+"source": [
+"wongnai.com",
+"https://www.wongnai.com/attractions/392421JY-karon-temple-market"
+],
+"was": "Aw1musu6u",
+"carriedOn": "2027-01-01"
 },
 "Aw1musubj": {
 "verdict": "named_part",
@@ -134,6 +190,17 @@
 "name": "ถนนประชานุเคราะห์",
 "nameEn": "Prachanukhro Road",
 "how": "s"
+},
+"Aw1muudz4": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนประชานุเคราะห์",
+"nameEn": "Prachanukhro Road",
+"how": "s",
+"was": "Aw1muudz3",
+"carriedOn": "2027-01-01"
 },
 "Aw1muufgb": {
 "verdict": "street_only",
@@ -510,6 +577,17 @@
 "https://tiewnai.com/market/ao-nang-night-market-krabi/"
 ]
 },
+"Aw1qm8xu8": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ซอยอ่าวนาง 8",
+"nameEn": "Soi Ao Nang 8",
+"how": "s",
+"was": "Aw1qm8xud",
+"carriedOn": "2027-01-01"
+},
 "Aw1qm8xud": {
 "verdict": "street_only",
 "kind": "road",
@@ -553,6 +631,17 @@
 "name": "ซอยอ่าวนาง 2",
 "nameEn": "Soi Ao Nang 2",
 "how": "s"
+},
+"Aw1qm9p0h": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ซอยอ่าวนาง 2",
+"nameEn": "Soi Ao Nang 2",
+"how": "s",
+"was": "Aw1qm9p04",
+"carriedOn": "2027-01-01"
 },
 "Aw1qm9pum": {
 "verdict": "street_only",
@@ -1065,6 +1154,17 @@
 "nameEn": "Damnoen Kasem Road",
 "how": "s"
 },
+"Aw4ppd8h1": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนดำเนินเกษม",
+"nameEn": "Damnoen Kasem Road",
+"how": "s",
+"was": "Aw4ppd85c",
+"carriedOn": "2027-01-01"
+},
 "Aw4ppdmkz": {
 "verdict": "own_area",
 "kind": "road",
@@ -1073,6 +1173,17 @@
 "name": "ถนนเพชรเกษม",
 "nameEn": "Phet Kasem Road",
 "how": "s"
+},
+"Aw4ppdmtk": {
+"verdict": "own_area",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนเพชรเกษม",
+"nameEn": "Phet Kasem Road",
+"how": "s",
+"was": "Aw4ppdmkz",
+"carriedOn": "2027-01-01"
 },
 "Aw4qtncgr": {
 "verdict": "own_area",
@@ -2345,6 +2456,21 @@
 "name": "ถนนรามบุตรี",
 "nameEn": "Ram Buttri Road",
 "how": "s"
+},
+"Aw4rqqdfk": {
+"verdict": "own_area",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "พาต้าปิ่นเกล้า",
+"nameEn": "Pata Pinklao",
+"how": "u",
+"source": [
+"ไทยแลนด์ เยลโล่เพจเจส",
+"https://www.yellowpages.co.th/profile/%E0%B8%9E%E0%B8%B2%E0%B8%95%E0%B9%89%E0%B8%B2%E0%B8%9B%E0%B8%B4%E0%B9%88%E0%B8%99%E0%B9%80%E0%B8%81%E0%B8%A5%E0%B9%89%E0%B8%B2-%E0%B8%AB%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%AA%E0%B8%A3%E0%B8%A3%E0%B8%9E%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B8%84%E0%B9%89%E0%B8%B2-8T45HglwI"
+],
+"was": "Aw4rqqdfq",
+"carriedOn": "2027-01-01"
 },
 "Aw4rqqdfq": {
 "verdict": "own_area",
@@ -5447,6 +5573,17 @@
 "nameEn": "Ratchamankha Road",
 "how": "s"
 },
+"Aw5q6uev1": {
+"verdict": "street_only",
+"kind": "road",
+"grade": "C",
+"readOn": "2027-01-01",
+"name": "ถนนราชมรรคา",
+"nameEn": "Ratchamankha Road",
+"how": "s",
+"was": "Aw5q6ueds",
+"carriedOn": "2027-01-01"
+},
 "Aw5q6ugwp": {
 "verdict": "named_part",
 "kind": "landmark",
@@ -5459,6 +5596,21 @@
 "Chiang Mai Travel Hub",
 "https://www.chiangmaitravelhub.com/attractions/iron-bridge-chiang-mai"
 ]
+},
+"Aw5q6ukt0": {
+"verdict": "named_part",
+"kind": "landmark",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "วัดพระสิงห์",
+"nameEn": "Wat Phra Sing",
+"how": "u",
+"source": [
+"ถนนหนทางเจียงใหม่",
+"https://motdang.net/roads/th/roads/ratchadamnoen-road/"
+],
+"was": "Aw5q6ukt1",
+"carriedOn": "2027-01-01"
 },
 "Aw5q6ukt1": {
 "verdict": "named_part",
@@ -5649,6 +5801,21 @@
 "AmazingThailand.com",
 "https://amazingthailand.com/th/%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%84%E0%B8%99%E0%B9%80%E0%B8%94-%E0%B8%99%E0%B8%9B%E0%B8%B2%E0%B8%A2"
 ]
+},
+"Aw5qn0hj5": {
+"verdict": "same_name",
+"kind": "area",
+"grade": "A",
+"readOn": "2027-01-01",
+"name": "ถนนคนเดินปาย",
+"nameEn": "Pai Walking Street",
+"how": "u",
+"source": [
+"AmazingThailand.com",
+"https://amazingthailand.com/th/%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%84%E0%B8%99%E0%B9%80%E0%B8%94-%E0%B8%99%E0%B8%9B%E0%B8%B2%E0%B8%A2"
+],
+"was": "Aw5qn0h55",
+"carriedOn": "2027-01-01"
 },
 "Aw5qq5uze": {
 "verdict": "street_only",

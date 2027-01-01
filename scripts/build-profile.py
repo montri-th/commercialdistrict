@@ -47,7 +47,7 @@ from shapely.geometry import shape
 warnings.simplefilter('ignore')
 
 SCHEMA = 'citymeter-commercialdistrict-profile/1'
-RELEASE = '0.13.0'
+RELEASE = '0.25.0'
 NEAR = 800                    # the walkable edge «ขอบเดินถึง»: inside and within 800 m of the drawn outline
 PAD_DEG = 0.012               # candidate box round an outline (more than 800 m at every latitude of Thailand)
 SCALE_AT = '1000'             # «ใครอยู่ตรงนี้» reads 1 km by default; the scale reads the same figures
@@ -58,7 +58,7 @@ PRICE_ORDER = ('hotel', 'condo', 'rest', 'office', 'school', 'grocery', 'lux')
 PRICE_LEVEL_MIN = 2           # a level needs at least two readings
 # upmarket supermarket banners (the Grocery demo's own banners; Tops, Villa, Gourmet, Foodland, MaxValu, Don Don Donki,
 # UFM Fuji Super, Rimping) against the mass and wholesale ones (Lotus's, Big C, Makro, GO Wholesale)
-UPMARKET = {'Tops', 'Villa Market', 'Gourmet Market', 'Foodland', 'MaxValu', 'Don Don Donki', 'UFM Fuji Super', 'Rimping'}
+UPMARKET = {'Tops', 'Villa Market', 'Gourmet Market', 'Foodland', 'MaxValu', 'Don Don Donki', 'UFM Fuji Super', 'Rimping', 'เลมอนฟาร์ม', 'LOPIA', 'เดียร์ ทัมมี่'}
 REST_BUCKETS = ('UNDER_100', 'R100_300', 'R300_500', 'R500_1000', 'OVER_1000', 'UNSPECIFIED')
 # lodging price tiers on the recorded nightly price (baht): budget, mid, upper, luxury
 TIERS = (800, 2500, 5000)
@@ -187,8 +187,10 @@ def readers(bd, repos, datasets):
         elif d['id'] == 'restaurant':
             c = raw['cols']
             grid = 4194304
-            idx = []
+            idx, moved = [], {r[0] for r in raw.get('register') or []}          # (0.25.0) the branches of chains are a set of their own
             for i in range(len(c['key'])):
+                if i in moved:
+                    continue
                 lo = c['gx'][i] / grid * 360 - 180
                 la = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * c['gy'][i] / grid))))
                 if ok(lo, la):
@@ -208,13 +210,9 @@ def readers(bd, repos, datasets):
                 return None if lo is None and hi is None else ((lo or hi) + (hi or lo)) / 2
             extra['rent'] = [rent(i) for i in idx]
         elif d['id'] == 'grocery':
-            F = {k: i for i, k in enumerate(raw['fields'])}
-            brands = raw['brands']
-            idx = [r for r in raw['rows'] if ok(r[F['lon']], r[F['lat']])]
-            name = lambda r: brands[r[F['brand']]].get('name') if isinstance(r[F['brand']], int) and 0 <= r[F['brand']] < len(brands) else ''
-            types = [t['id'] for t in raw['types']]
-            extra['tier'] = ['up' if name(r) in UPMARKET else 'value' if name(r) == 'ถูกดี มีมาตรฐาน' else 'mass' for r in idx]
-            extra['type'] = [types[r[F['type']]] if isinstance(r[F['type']], int) and 0 <= r[F['type']] < len(types) else '' for r in idx]
+            shops = [r for r in bd.grocery_rows(raw, path)[0] if ok(r['lon'], r['lat'])]
+            extra['tier'] = ['up' if r['brandName'] in UPMARKET else 'value' if r['brandName'] == 'ถูกดี มีมาตรฐาน' else 'mass' for r in shops]
+            extra['type'] = [r['type'] for r in shops]
         if extra:
             for k, v in extra.items():
                 if len(v) != len(pts):
@@ -308,9 +306,10 @@ def personas(n, p):
         out['com'].append(('school', stu1, [p.get('stuN', [0, 0])[0], stu1]))
     if beds >= 200:
         out['com'].append(('medical', beds, [k('hospital'), round(beds)]))
-    shops = k('restaurant') + k('grocery')
+    eat = k('restaurant') if 'restaurant' in n['k'] else k('chain')          # the map of restaurants reaches seven provinces; the chains reach all
+    shops = eat + k('grocery')
     if malls >= 1 or shops >= 50:
-        out['com'].append(('retail', shops + 20 * malls + 5 * markets, [malls, markets, k('restaurant')]))
+        out['com'].append(('retail', shops + 20 * malls + 5 * markets, [malls, markets, eat]))
     return out
 
 
@@ -325,6 +324,7 @@ def main():
     ap.add_argument('--out', default=None)
     ap.add_argument('--built-on', default=date.today().isoformat())
     ap.add_argument('--add', default='')
+    ap.add_argument('--records', default='', help="rows read by CityMETER · Administrative Area's scripts/market/records.mjs: the kind of food of the branches of chains")
     a = ap.parse_args()
     new = set(open(a.add, encoding='utf-8').read().split()) if a.add else set()
     repo = os.path.abspath(a.repo)
@@ -332,6 +332,7 @@ def main():
     spec = importlib.util.spec_from_file_location('build_data', os.path.join(repo, 'scripts', 'build-data.py'))
     bd = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bd)
+    bd.RECORDS = a.records
 
     nb = json.load(open(os.path.join(repo, 'data', 'neighborhoods.json'), encoding='utf-8'))
     rows, datasets = nb['rows'], nb['datasets']
@@ -526,6 +527,8 @@ def main():
                 K = near[i]['k']
                 uses = []
                 for ds_, kind in USES.get(pid, []):
+                    if ds_ == 'restaurant' and ds_ not in K:
+                        ds_ = 'chain'
                     e = K.get(ds_)
                     if e is None:
                         continue  # out of the province's scope: never a 0
@@ -577,7 +580,7 @@ def main():
             continue
         cand = []
         for j in order:
-            if j == i or not ref[j]:
+            if j == i or not peer[j] or j in new:
                 continue
             m = mix(i, j)
             if m is None or m <= 0:

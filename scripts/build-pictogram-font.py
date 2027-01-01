@@ -95,6 +95,8 @@ GLYPHS = {
     'brand': ('diamond', 0xEAD5),
     'pharmacy': ('local_pharmacy', 0xE550),
     'restaurant': ('restaurant', 0xE56C),
+    # Commercial District 0.25.0: the branches of restaurant chains beside the restaurants of the map
+    'chain': ('fastfood', 0xE57A),
     'gov': ('account_balance', 0xE84F),
     'hospital': ('local_hospital', 0xE548),
     'university': ('history_edu', 0xEA3E),

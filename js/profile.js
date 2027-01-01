@@ -46,7 +46,7 @@ export function buildOverview(model, {rows, province = '', ds = null, pending = 
   const baseKm2 = province ? (p?.areaSqm || 0) / 1e6 : model.meta.totals?.thailandKm2 || 0;
   const shares = sharesOf(model, rows, province);
   // (0.8.0) a counted-only dataset that places under 90 % of its records leads no finding (its share is of a handful of points)
-  const ranked = shares.filter(s => s.inside > 0 && !(s.ds.aggregate && lowLocated(s.ds))).sort((a, b) => b.share - a.share || b.inside - a.inside);
+  const ranked = shares.filter(s => s.inside > 0 && !(s.ds.partial && lowLocated(s.ds))).sort((a, b) => b.share - a.share || b.inside - a.inside);
   const pairs = strongPairs(model).map(pair => ({...pair, rows: rows.filter(r => (r.pairs || []).some(([a, b]) => (a === pair.a && b === pair.b) || (a === pair.b && b === pair.a)))}));
   const lens = ds ? buildLens(model, rows, ds, province) : null;
   const byProvince = new Map();

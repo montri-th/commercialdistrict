@@ -14,7 +14,7 @@ export default {
     'ไม่เผยแพร่ชื่อบุคคล': "A person's name, not shown",
     // Page and header
     'ย่านไหนเด่นเรื่องอะไร และอะไรมาด้วยกัน': 'Which neighbourhood stands out for what, and what comes together',
-    'ย่านไหนเด่นเรื่องอะไร และอะไรมาด้วยกัน — ย่านกลาง 1,022 ย่านทั่วประเทศ เทียบกับ 38 ชุดข้อมูล CityMETER ทั้ง Land Location Living พร้อมคนอยู่ ผู้มาเยือน และคนมาทำงาน บนแผนที่ 3 มิติ': 'Which neighbourhood stands out for what, and what comes together: 1,022 central neighbourhoods nationwide against 38 CityMETER datasets across Land, Location and Living, with residents, visitors and people at work, on a 3D map',
+    'ย่านไหนเด่นเรื่องอะไร และอะไรมาด้วยกัน — ย่านกลาง 1,022 ย่านทั่วประเทศ เทียบกับ 39 ชุดข้อมูล CityMETER ทั้ง Land Location Living พร้อมคนอยู่ ผู้มาเยือน และคนมาทำงาน บนแผนที่ 3 มิติ': 'Which neighbourhood stands out for what, and what comes together: 1,022 central neighbourhoods nationwide against 39 CityMETER datasets across Land, Location and Living, with residents, visitors and people at work, on a 3D map',
     // Groups of neighbourhoods (0.2.0; outline words 0.2.1)
     'ย่านที่แสดง': 'Show',
     'ทุกย่าน': 'Every neighbourhood',
@@ -23,7 +23,6 @@ export default {
     'ขอบร่างจากผลคัดย่านการค้า': 'Draft outlines from the commercial screen',
     'ขอบจากผลตรวจของทะเบียน': 'Outlines of the registry\'s review',
     'ขอบร่างจากผลคัด': 'Draft outline from a screen',
-    'ใหม่ในรุ่นนี้': 'New in this release',
     'ย่านที่พัก': 'Lodging area',
     'ขอบร่างจากผลคัดย่านที่พักและผลคัดย่านการค้า ย่านเหล่านี้รับเป็นรหัสกลางของทะเบียนแล้ว ขอบยังรอตรวจ': 'Draft outline from the registry\'s lodging or commercial screen; these areas are central codes of the registry now, their outlines await checking',
     'ย่านไหนเด่นเรื่องอะไร และอะไรมาด้วยกัน — ย่านกลางทั่วประเทศเทียบกับชุดข้อมูล CityMETER': 'Which neighbourhood stands out for what, and what comes together: central neighbourhoods nationwide against CityMETER datasets',
@@ -98,7 +97,7 @@ export default {
     'อะไรมาด้วยกัน': 'What comes together',
     'คู่ชุดข้อมูลที่ขึ้นลงด้วยกันในย่านทั่วประเทศ (สหสัมพันธ์อันดับของความหนาแน่น) · ในย่าน: คู่ที่เด่นทั้งคู่ที่นี่ และบทบาทที่ทะเบียนเสนอเทียบกับข้อมูล': 'Pairs of datasets that rise and fall together across the neighbourhoods (rank correlation of density) · in a neighbourhood: the pairs that both stand out there, and the roles the registry proposes against the data',
     'ในย่าน': 'In a neighbourhood',
-    'เส้นจุด = ขอบร่างจากผลคัดของทะเบียน: ผลคัดย่านที่พัก และผลคัดย่านการค้าที่วาดตามหลักที่เจ้าของกำหนดจากจุดอ้างอิงของแต่ละรหัส ย่านเหล่านี้รับเป็นรหัสกลางแล้ว · ในหน้าย่านที่พัก: ที่พักและบริการที่เดินถึงใน 400 และ 800 ม. ตามแบบจำลองของทะเบียน · “ย่านที่แสดง” ในตัวกรองเลือกดูขอบตามหลักเกณฑ์ทะเบียน ขอบร่างจากผลคัดที่พัก ขอบร่างจากผลคัดย่านการค้า หรือย่านใหม่ในรุ่นนี้': 'Dotted outline = a draft outline from one of the registry\'s screens: the lodging screen, and the commercial screen, drawn by the rule the owner set from each code\'s reference point; these areas are central codes now · on a lodging area: the lodging places and services reached within 400 and 800 m in the registry\'s walking model · “Show” in the filters picks the outlines by the registry\'s rules, the draft outlines from the lodging screen, the draft outlines from the commercial screen or the new ones of this release',
+    'เส้นจุด = ขอบร่างจากผลคัดของทะเบียน: ผลคัดย่านที่พัก และผลคัดย่านการค้าที่วาดตามหลักที่เจ้าของกำหนดจากจุดอ้างอิงของแต่ละรหัส ย่านเหล่านี้รับเป็นรหัสกลางแล้ว · ในหน้าย่านที่พัก: ที่พักและบริการที่เดินถึงใน 400 และ 800 ม. ตามแบบจำลองของทะเบียน · “ย่านที่แสดง” ในตัวกรองเลือกดูขอบตามหลักเกณฑ์ทะเบียน ขอบร่างจากผลคัดที่พัก ขอบร่างจากผลคัดย่านการค้า หรือย่านที่ธุรกิจเกาะกลุ่ม': 'Dotted outline = a draft outline from one of the registry\'s screens: the lodging screen, and the commercial screen, drawn by the rule the owner set from each code\'s reference point; these areas are central codes now · on a lodging area: the lodging places and services reached within 400 and 800 m in the registry\'s walking model · “Show” in the filters picks the outlines by the registry\'s rules, the draft outlines from the lodging screen, the draft outlines from the commercial screen or those where business gathers',
     'ทุกชุดข้อมูลแยก Land · Location · Living พร้อมจำนวน ต่อ ตร.กม. และอันดับ · ซูมใกล้เห็นจุดของแต่ละชุดในขอบย่านและอาคาร 3 มิติ': 'Every dataset by Land · Location · Living, with its count, per km² and rank · zoom in to see each dataset’s records inside the outline and the 3D buildings',
     'เปรียบเทียบ': 'Compare',
     'เพิ่มย่านได้ถึง 4 ย่าน วางเทียบในแถบล่างของแผนที่ · วงกรอบ = แน่นที่สุดในกลุ่มที่เทียบ · “ย่านที่ส่วนผสมคล้ายกัน” ช่วยหาย่านมาเทียบ': 'Add up to 4 neighbourhoods, side by side in the strip under the map · ringed = densest of the compared · “Neighbourhoods with a similar mix” suggests what to compare',

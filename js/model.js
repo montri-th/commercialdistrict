@@ -94,7 +94,7 @@ export function highlightsOf(r, datasets, rules = {}, keep = () => true) {
     const n = r.c?.[d.id];
     // (0.8.0) a counted-only dataset that places under 90 % of its records offers no highlight even in the file (its
     // few points would make a share of the country's located records out of a handful)
-    if (!n || !keep(d) || (d.aggregate && lowLocated(d))) continue;
+    if (!n || !keep(d) || (d.partial && lowLocated(d))) continue;
     const [ci = 0, covn = 0, rr = null, peers = 0] = r.r?.[d.id] || [];
     const share = d.located ? n / d.located : 0, withAny = d.peers?.withAny ?? 0;
     let best = null;
@@ -162,11 +162,13 @@ export function decodeData(json, {english = null} = {}) {
 /** (0.23.0) A dataset that a neighbourhood admitted between two data rounds is not counted for yet: neither a 0 nor outside the province. */
 export const isLater = (row, id) => Boolean(row?.later?.includes(id));
 /** Why a cell has no figure, in the page's language: the words for a dataset with no data in the province, or «not counted yet». */
-export const outWords = (c, th, en) => (c?.later ? (LANG === 'en' ? 'not counted yet' : 'ยังไม่ได้นับ') : LANG === 'en' ? en : th);
+export const outWords = (c, th, en) => (c?.later ? (LANG === 'en' ? 'not counted yet' : 'ยังไม่ได้นับ') : c?.beyond ? (LANG === 'en' ? 'the map of this dataset does not reach here yet' : 'แผนที่ของชุดนี้ยังไปไม่ถึงที่นี่') : LANG === 'en' ? en : th);
+/** (0.25.0) A dataset drawn on one sheet of a map, not in whole provinces (`sheet`): the province has records of it, the sheet does not reach this neighbourhood. */
+export const isBeyond = (row, ds) => Boolean(ds?.sheet && !(ds.id in (row?.c || {})) && ds.byProvince?.[row?.province] > 0 && !isLater(row, ds.id));
 
 /** The value of one dataset in one neighbourhood (EVID-05 state, count, density, ranks, measure). */
 export function cell(row, ds) {
-  if (!(ds.id in (row.c || {}))) return isLater(row, ds.id) ? {state: 'out_of_scope', later: true} : {state: 'out_of_scope'};
+  if (!(ds.id in (row.c || {}))) return isLater(row, ds.id) ? {state: 'out_of_scope', later: true} : isBeyond(row, ds) ? {state: 'out_of_scope', beyond: true} : {state: 'out_of_scope'};
   const count = row.c[ds.id];
   if (!count) return {state: 'measured_zero', count: 0, density: 0};
   const r = row.r?.[ds.id] || [];
@@ -237,7 +239,7 @@ export function scopePending(model, {province = '', search = '', kind = ''} = {}
 export function nationalShares(model) {
   const t = model.meta.totals || {};
   // (0.8.0) a counted-only dataset that places under 90 % of its records leads no finding: 3 of 4 placed play places are not 75 % of a country's
-  const list = model.datasets.filter(d => d.located > 0 && !(d.aggregate && lowLocated(d))).map(d => ({ds: d, inside: d.inside, located: d.located, share: d.inside / d.located}))
+  const list = model.datasets.filter(d => d.located > 0 && !(d.partial && lowLocated(d))).map(d => ({ds: d, inside: d.inside, located: d.located, share: d.inside / d.located}))
     .sort((a, b) => b.share - a.share);
   return {areaKm2: t.areaKm2, thailandKm2: t.thailandKm2, areaShare: t.areaKm2 / t.thailandKm2, closed: t.outlined ?? t.closed, list};
 }

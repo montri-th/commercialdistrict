@@ -16,7 +16,9 @@ const SIAM = 'CMN-TH-0001';
 // The `e` kind each demo's own address opens a record with (its createCodec `items`, read 2026-11-16).
 const ITEM_KINDS = {hotel: 'hotel', industrialestate: 'estate', office: 'office', shoppingcenter: 'venue', camera: 'store', factory: 'factory',
   fitness: 'store', grocery: 'store', luxurybrands: 'store', pharmacy: 'store', restaurant: 'store', governmentoffice: 'office', hospital: 'facility',
-  school: 'school', transit: 'station', university: 'site', housingestate: 'record', tourism: 'attraction'};   // (0.8.0) the two demos added
+  school: 'school', transit: 'station', university: 'site', housingestate: 'record', tourism: 'attraction',   // (0.8.0) the two demos added
+  // (0.25.0) the shops, the places to learn and the chains have demos of their own
+  chain: 'outlet', arts: 'place', ...Object.fromEntries(['bank', 'salon', 'nail', 'pet', 'car', 'furniture', 'gold', 'apparel', 'beauty', 'sport', 'hobby', 'clinic', 'massage', 'playground', 'cinema'].map(k => [k, 'store']))};
 
 const strip = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 

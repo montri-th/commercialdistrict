@@ -51,19 +51,22 @@ from collections import Counter, defaultdict
 from datetime import date
 
 import openpyxl
-from shapely.geometry import shape, Point, mapping
+from shapely.geometry import shape, Point, box, mapping
 from shapely.strtree import STRtree
 from shapely.prepared import prep
 
 MIN_COUNT = 3          # records a neighbourhood needs before it is ranked for a dataset
 TOP_SHARE = 0.10       # the best tenth of the ranked peers is a highlight ("หนาแน่นอันดับต้น")
 MIN_PEERS = 10         # a rank highlight needs at least this many ranked peers
+# (0.25.0) a set drawn on one sheet of a map, [west, south, east, north], not in whole provinces: where the sheet does not reach there is no figure, never 0
+SHEETS = {'restaurant': (100.333, 13.482, 100.932, 13.959)}
 RARE_SHARE = 0.15      # present in at most this share of the covered neighbourhoods is a highlight ("มีไม่กี่ย่าน")
 NATIONAL_SHARE = 0.05  # holding at least this share of the dataset's located records is a highlight
 PAIR_MIN_BOTH = 8      # a co-location pair needs this many neighbourhoods holding both
 STRENGTH_MIN = 0.75    # a comparison counts as a strength from the top quarter of its peers
 MAX_HIGHLIGHTS = 4
 PAIR_MIN_RHO = 0.35
+PAIR_MAX_SAME = 0.1    # (0.25.0) two sets that hold the same shops (MR. D.I.Y. sells furniture and gifts) are no pair: at most this share of the smaller one
 
 TH_BOX = (97.0, 5.3, 106.0, 20.8)
 
@@ -87,8 +90,30 @@ DATASETS = [
     ('university', 'university', 'university', 'data/universities.json', 'University', 'มหาวิทยาลัย', 'Living', 'แห่ง', 'sites'),
     # (0.8.0) the two demos the family added after 0.1.0, as the dataset registry groups them (owner 2026-11-28 20:12)
     ('housingestate', 'housingestate', 'housingestate', 'data/records.json', 'Housing Estate', 'บ้านจัดสรร', 'Land', 'ใบอนุญาต', 'permits'),
-    ('tourism', 'tourism', 'tourism', 'data/tourism.json', 'Tourism', 'แหล่งท่องเที่ยว', 'Location', 'แห่ง', 'attractions'),
+    ('tourism', 'touristdestination', 'touristdestination', 'data/tourism.json', 'Tourism', 'แหล่งท่องเที่ยว', 'Location', 'แห่ง', 'attractions'),
+    # (0.25.0) the registers that were counted only until their demos were released: read from the demo, by the demo's own count rule
+    ('chain', 'restaurant', 'restaurant', 'data/chains.json', 'Chain restaurants', 'ร้านอาหารเครือ', 'Location', 'สาขา', 'branches'),
+    ('bank', 'bank', 'bank', 'data/shops.json', 'Banks', 'ธนาคาร', 'Location', 'สาขา', 'branches'),
+    ('salon', 'salonbarber', 'salonbarber', 'data/shops.json', 'Hair salons and barbers', 'ร้านทำผมและตัดผม', 'Location', 'ร้าน', 'shops'),
+    ('nail', 'nail', 'nail', 'data/shops.json', 'Nail salons', 'ร้านทำเล็บ', 'Location', 'ร้าน', 'salons'),
+    ('pet', 'pet', 'pet', 'data/shops.json', 'Pet shops and services', 'ร้านและบริการสัตว์เลี้ยง', 'Location', 'แห่ง', 'places'),
+    ('car', 'carservice', 'carservice', 'data/shops.json', 'Car services', 'บริการรถยนต์', 'Location', 'แห่ง', 'places'),
+    ('furniture', 'furniture', 'furniture', 'data/shops.json', 'Furniture, home and DIY', 'เฟอร์นิเจอร์ ของแต่งบ้าน และ DIY', 'Location', 'ร้าน', 'stores'),
+    ('gold', 'goldshops', 'goldshops', 'data/shops.json', 'Gold shops', 'ร้านทอง', 'Location', 'ร้าน', 'shops'),
+    ('apparel', 'apparel', 'apparel', 'data/shops.json', 'Apparel shops', 'ร้านเสื้อผ้า', 'Location', 'ร้าน', 'stores'),
+    ('beauty', 'beautystores', 'beautystores', 'data/shops.json', 'Beauty stores', 'ร้านเครื่องสำอางและความงาม', 'Location', 'จุดขาย', 'points of sale'),
+    ('sport', 'sportstores', 'sportstores', 'data/shops.json', 'Sport shops', 'ร้านกีฬา', 'Location', 'ร้าน', 'stores'),
+    ('hobby', 'hobbystores', 'hobbystores', 'data/shops.json', 'Gifts, books and hobbies', 'ร้านของขวัญ หนังสือ และงานอดิเรก', 'Location', 'ร้าน', 'stores'),
+    ('clinic', 'beautyclinic', 'beautyclinic', 'data/shops.json', 'Beauty clinics', 'คลินิกความงาม', 'Location', 'สาขา', 'branches'),
+    ('massage', 'massagespa', 'massagespa', 'data/shops.json', 'Massage, spa and onsen', 'นวด สปา และออนเซ็น', 'Location', 'แห่ง', 'places'),
+    ('playground', 'playground', 'playground', 'data/shops.json', 'Play and family entertainment', 'สนามเด็กเล่นและเกมเซ็นเตอร์', 'Location', 'แห่ง', 'places'),
+    ('cinema', 'cinematheatre', 'cinematheatre', 'data/shops.json', 'Cinemas and theatres', 'โรงภาพยนตร์และโรงละคร', 'Location', 'แห่ง', 'sites'),
+    ('arts', 'artsedutainment', 'artsedutainment', 'data/arts-edutainment.json', 'Museums, arts and learning', 'พิพิธภัณฑ์ ศิลปะ และแหล่งเรียนรู้', 'Living', 'แห่ง', 'places'),
 ]
+SHOPS = ('bank', 'salon', 'nail', 'pet', 'car', 'furniture', 'gold', 'apparel', 'beauty', 'sport', 'hobby', 'clinic', 'massage', 'playground', 'cinema')
+# The registers that hold a point for a part of their records only, and say of the rest in which province they are: under 90 %
+# placed such a set keeps its star and gives no highlight, no share and no level (rule D-4, DATA_METHOD.md §20)
+PARTIAL = (*SHOPS, 'arts', 'chain')
 
 # The `e` kind each demo's address opens a record with (the demo's own createCodec `items`, read 2026-11-16 at the
 # commits in commits.json): a record link is <demo>/?e=<kind>:<key>.
@@ -97,6 +122,7 @@ ITEM_KIND = {
     'factory': 'factory', 'fitness': 'store', 'grocery': 'store', 'luxurybrands': 'store', 'pharmacy': 'store',
     'restaurant': 'store', 'governmentoffice': 'office', 'hospital': 'facility', 'school': 'school', 'transit': 'station',
     'university': 'site', 'housingestate': 'record', 'tourism': 'attraction',
+    **{k: 'store' for k in SHOPS}, 'arts': 'place', 'chain': 'outlet',
 }
 
 # (0.8.0) The registry's research datasets that have no demo web yet, and public parks from OpenStreetMap — owner
@@ -106,8 +132,10 @@ ITEM_KIND = {
 # owner 21:21 approval to download the temple register on downloading its tab) and stay outside the repository: the masters' rights gate keeps their geometry from being redistributed,
 # so these datasets are counted (inside, kinds, coverage, ranks, highlights, pairs) but never written to the records
 # shards; data/around.json reads their inside membership from the private file --members-out (DATA_METHOD.md §20).
-AGGREGATE = ['park', 'bank', 'optical', 'salon', 'nail', 'pet', 'car', 'services', 'furniture', 'gold', 'apparel', 'beauty',
-             'sport', 'hobby', 'clinic', 'massage', 'playground', 'arts', 'cinema', 'temple']
+# (0.25.0) Sixteen of them have a demo now and are read from it like every other (DATASETS, above). Counted only, still: parks
+# and places of worship (OpenStreetMap), optical shops (their demo publishes its points packed, for its own map only:
+# scripts/build-demo-points.py reads them) and the services register, which has no demo.
+AGGREGATE = ['park', 'optical', 'services', 'temple']
 
 # Condominium display points (0.1.3, owner 2026-11-16 show condominium points from the dataset listed in the registry): the registry's condominium dataset (group Land), tab 07_PRODUCTION of its research master. Only the points the
 # source marks as observed in the production map and whose search area is not held for a conflict are drawn; held,
@@ -186,6 +214,109 @@ def txt(v):
 
 
 # ---------------------------------------------------------------------------------------------------------------- read
+def source_file(folder, d):
+    """The file of a dataset (a row of data/neighborhoods.json `datasets`) in a folder of the demos' clones, or in a flat folder of pinned
+    copies (<dataset id>.json; the estates and the permits in a folder of their own, with the file of their points beside them)."""
+    at = os.path.join(folder, d['source']['repo'].split('/')[-1], d['source']['file'])
+    if os.path.exists(at):
+        return at
+    return os.path.join(folder, {'industrialestate': 'industrialestate_dir/estates.json', 'housingestate': 'housingestate_dir/records.json'}.get(d['id'], f"{d['id']}.json"))
+
+
+def grocery_rows(d, path):
+    """The shops of the grocery page as that page builds them (its js/model.js): the map's rows, with the formats and shops its two
+    reviews added, the branches they moved, renamed or retired. Returns rows as {id, lon, lat, type, brand, name} and the types."""
+    F = {k: i for i, k in enumerate(d['fields'])}
+    name_of = {b['id']: txt(b.get('name')) for b in d['brands']}
+    types = list(d['types'])
+    rows = [{'id': r[F['id']], 'lon': r[F['lon']], 'lat': r[F['lat']], 'type': d['types'][r[F['type']]]['id'], 'brand': d['brands'][r[F['brand']]]['id'], 'name': txt(r[F['name']])} for r in d['rows']]
+    beside = lambda name: os.path.join(os.path.dirname(path), name)
+    load = lambda name: json.load(open(beside(name), encoding='utf-8')) if os.path.exists(beside(name)) else None
+    by = {r['id']: r for r in rows}
+    one, two = load('retail-refresh.json'), load('register-refresh.json')
+    if one:
+        for x in one['existing']:
+            if x['mapKey'] in by and x.get('brandId'):
+                by[x['mapKey']]['brand'] = x['brandId']
+        for b in one['brands']:
+            name_of[b['id']] = txt(b.get('name'))
+        rows += [{'id': x['key'], 'lon': x['longitude'], 'lat': x['latitude'], 'type': x['typeId'], 'brand': x['brandId'], 'name': txt(x['name'])} for x in one['supplemental']]
+    if two:
+        types += two['types']
+        name_of.update({b['id']: txt(b.get('name')) for b in two['brands']})
+        by = {r['id']: r for r in rows}
+        for x in two['moved']:
+            by[x['key']].update(lat=x['to'][0], lon=x['to'][1], name=txt(x.get('name')) or by[x['key']]['name'])
+        for x in two['rebanner']:
+            by[x['key']].update(brand=x['to'], name=txt(x.get('name')) or by[x['key']]['name'])
+        gone, G = set(two['retired']), {k: i for i, k in enumerate(two['fields'])}
+        rows = [r for r in rows if r['id'] not in gone]
+        rows += [{'id': r[G['key']], 'lon': r[G['lon']], 'lat': r[G['lat']], 'type': r[G['type']], 'brand': r[G['brand']], 'name': txt(r[G['name']])} for r in two['rows']]
+    for r in rows:
+        r['brandName'] = name_of.get(r['brand'], '')
+    return rows, types
+
+
+RECORDS = ''   # a folder of rows read by CityMETER · Administrative Area's scripts/market/records.mjs, when a build is given one
+
+
+def chain_groups(path):
+    """The kinds of food of the restaurant page (data/restaurants.json), beside the register of chains or in the copy beside a pinned file."""
+    for p in (os.path.join(os.path.dirname(path), 'restaurants.json'), path[:-5] + '.kinds.json'):
+        if os.path.exists(p):
+            return json.load(open(p, encoding='utf-8'))['groups']
+    sys.exit(f'{path}: the kinds of food are not beside it')
+
+
+def chain_kinds(path):
+    """What kind of food each branch of a chain sells, as the restaurant page works it out (its js/model.js deriveChainGroups)."""
+    p = os.path.join(RECORDS, 'restaurant.json') if RECORDS else ''
+    if not p or not os.path.exists(p):
+        return {}
+    c = json.load(open(p, encoding='utf-8'))['cols']
+    return {i: k for i, k, b in zip(c['id'], c['kind'], c['b']) if b == 'register'}
+
+
+def shop_kinds(path):
+    """The kinds a shop demo sorts its listings into, in its own words: its scripts/dataset.json, or the copy beside a pinned file."""
+    for p in (os.path.join(os.path.dirname(os.path.dirname(path)), 'scripts', 'dataset.json'), path[:-5] + '.kinds.json'):
+        if os.path.exists(p):
+            return json.load(open(p, encoding='utf-8'))['segments']
+    sys.exit(f'{path}: the kinds of this demo are not beside it')
+
+
+def shops_at(pts):
+    """The shops of a set by the 0.001 degree cell they stand in, each by the first letters of its name: to tell one shop listed in two sets."""
+    out = defaultdict(list)
+    for p in pts:
+        k = re.sub(r'[^0-9a-z\u0e00-\u0e7f]', '', (p[5] or '').casefold())[:6]
+        if k:
+            out[(round(p[0], 3), round(p[1], 3))].append(k)
+    return out
+
+
+def same_shops(A, B):
+    """How many shops of the smaller of two sets stand in the other one too, and its share."""
+    size = lambda S: sum(len(v) for v in S.values())
+    if size(A) > size(B):
+        A, B = B, A
+    n = 0
+    for (x, y), names in A.items():
+        near = {k for dx in (-.001, 0, .001) for dy in (-.001, 0, .001) for k in B.get((round(x + dx, 3), round(y + dy, 3)), ())}
+        n += sum(1 for k in names if k in near)
+    return n, (n / size(A) if size(A) else 0)
+
+
+def shop_name(r):
+    """The name a shop goes by here: its own, with the brand before it where the name alone does not say it (a branch is often called by its place)."""
+    name, brand = txt(r.get('name')), txt(r.get('brand'))
+    words = [w.strip() for w in brand.split(' / ') if w.strip()]
+    flat = lambda v: re.sub(r'[^0-9a-z\u0e00-\u0e7f]', '', v.casefold())
+    if not name or not words or any(flat(w) and flat(w) in flat(name) for w in words):
+        return name or (words[0] if words else '')
+    return f'{words[0]} {name}'
+
+
 def extract(ds_id, path):
     """Return (scope dict, subgroups, measure or None, dates, points [(lon, lat, subgroup, measure, key, name, nameEn, sub)]).
 
@@ -276,14 +407,14 @@ def extract(ds_id, path):
                 [{'id': g['id'], 'th': g['th'], 'en': g.get('en', '')} for g in d['groups']], None,
                 {'asOf': m.get('asOf'), 'checkedOn': m.get('checkedOn')}, pts)
     if ds_id == 'grocery':
-        F = {k: i for i, k in enumerate(d['fields'])}
-        brands = d['brands']
-        brand = lambda r: txt(brands[r[F['brand']]].get('name')) if isinstance(r[F['brand']], int) and 0 <= r[F['brand']] < len(brands) else ''
         # the branch name is the place (ถนนอัษฎางค์); the banner comes first, as people say it (7-Eleven ถนนอัษฎางค์)
-        pts = [(r[F['lon']], r[F['lat']], r[F['type']], None, r[F['id']], ' '.join(x for x in (brand(r), txt(r[F['name']])) if x), '', '')
-               for r in d['rows'] if ok(r[F['lon']], r[F['lat']])]
-        return ({'records': len(d['rows']), 'th': 'จุดร้านของ 17 แบรนด์ ตำแหน่งจาก vector tile ไม่ใช่การสำรวจ', 'en': 'store points of 17 banners, positions decoded from vector tiles, not surveyed'},
-                [{'id': t['id'], 'th': t['th'], 'en': t['en']} for t in d['types']], None, {'asOf': m.get('asOf')}, pts)
+        rows, types = grocery_rows(d, path)
+        gi = {x['id']: k for k, x in enumerate(types)}
+        said = lambda r: r['name'] if r['brandName'] and r['name'].casefold().startswith(r['brandName'].casefold()) else ' '.join(x for x in (r['brandName'], r['name']) if x)
+        pts = [(r['lon'], r['lat'], gi[r['type']], None, r['id'], said(r), '', '') for r in rows if ok(r['lon'], r['lat'])]
+        n = len({r['brand'] for r in rows})
+        return ({'records': len(rows), 'th': f'จุดร้านของ {n} แบรนด์ จากแผนที่ของ CityMETER และทะเบียนวิจัยที่ตรวจเพิ่ม ไม่ใช่การสำรวจ', 'en': f'store points of {n} banners, from the CityMETER map and the reviewed research register, not a survey'},
+                [{'id': x['id'], 'th': x['th'], 'en': x['en']} for x in types], None, {'asOf': m.get('asOf')}, pts)
     if ds_id == 'luxurybrands':
         th = {'luxury_designer': 'แฟชั่นแบรนด์หรู', 'beauty_fragrance': 'ความงามและน้ำหอม', 'watches': 'นาฬิกา', 'fine_jewelry': 'เครื่องประดับ',
               'premium_extension': 'แบรนด์พรีเมียม', 'upscale_streetwear': 'สตรีทแวร์ระดับบน', 'thai_designer': 'ดีไซเนอร์ไทย', 'curated_retailer': 'ร้านคัดสรรหลายแบรนด์'}
@@ -304,19 +435,42 @@ def extract(ds_id, path):
                 [{'id': g['id'], 'th': g['th'], 'en': g.get('en', '')} for g in d['groups']], None,
                 {'asOf': m.get('asOf'), 'checkedOn': m.get('checkedOn')}, pts)
     if ds_id == 'restaurant':
+        # (0.25.0) the restaurants of the CityMETER map, where its sheet reaches; a branch of a chain the register holds is counted there
+        # (`chain`) and left out here, as on the restaurant page
         c = d['cols']
         grid = 4194304
         unspec = next(i for i, g in enumerate(d['groups']) if g['id'] == 'unspecified')
-        pts = []
+        moved = {r[0] if isinstance(r, list) else r for r in d.get('register') or []}
+        pts, n = [], 0
         for i in range(len(c['key'])):
+            if i in moved:
+                continue
+            n += 1
             lon = c['gx'][i] / grid * 360 - 180
             lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * c['gy'][i] / grid))))
             t = c['type'][i]
             if ok(lon, lat):
                 pts.append((lon, lat, d['typeGroup'][t] if isinstance(t, int) and t >= 0 else unspec, None, c['key'][i], txt(c['name'][i]), '', ''))
-        return ({'records': len(c['key']), 'th': 'ทุกร้านในชุดข้อมูล ตำแหน่งแสดงผลจาก tile ไม่ใช่พิกัดสำรวจ', 'en': 'every restaurant row of the dataset; display positions from tiles, not surveyed points'},
+        return ({'records': n, 'th': 'ร้านในแผนที่ร้านอาหารของ CityMETER แผ่นเดียวรอบกรุงเทพฯ ที่คลุมเจ็ดจังหวัดไม่เต็มทุกจังหวัด ไม่รวมสาขาของร้านเครือที่อยู่ในชุดร้านอาหารเครือ ตำแหน่งแสดงผลจาก tile ไม่ใช่พิกัดสำรวจ', 'en': 'restaurants of the CityMETER map, one sheet round Bangkok that reaches into seven provinces, without the branches of chains counted in the set of chain restaurants; display positions decoded from tiles, not surveyed'},
                 [{'id': g['id'], 'th': g['th'], 'en': g.get('en', '')} for g in d['groups']], None,
                 {'asOf': m.get('asOf'), 'checkedOn': m.get('checkedOn')}, pts)
+    if ds_id == 'chain':
+        # (0.25.0) the branches of restaurant chains in every province: the register the restaurant page adds to its map, at the point the
+        # brand, another source or the place they are in gives; the kind of food as that page works it out (beside the file, or in its rows)
+        c, groups = d['cols'], chain_groups(path)
+        kind_of, gi = chain_kinds(path), {g['id']: k for k, g in enumerate(groups)}
+        pts, rest, by = [], Counter(), Counter()
+        for i in range(len(c['id'])):
+            how = c['geo'][i]
+            b = d['brands'][c['brand'][i]] if isinstance(c['brand'][i], int) and c['brand'][i] >= 0 else {}
+            if isinstance(how, int) and how >= 0 and ok(c['lon'][i], c['lat'][i]):
+                pts.append((c['lon'][i], c['lat'][i], gi.get(kind_of.get(c['id'][i]), gi['unspecified']), None, c['id'][i], shop_name({'name': c['name'][i], 'brand': b.get('name')}), '', ''))
+                by[m['geometry'][how]['id']] += 1
+            else:
+                p_ = c['prov'][i]
+                rest[d['provinces'][p_]['code'] if isinstance(p_, int) and p_ >= 0 else ''] += 1
+        return ({'records': len(c['id']), 'th': 'สาขาของร้านอาหารเครือในทะเบียนวิจัย รวมครัวเดลิเวอรีและรถเข็นที่แยกสถานะแล้ว ยังไม่ครบทุกสาขาของทุกแบรนด์', 'en': 'branches of restaurant chains in the research register, delivery kitchens and carts among them; not every branch of every brand', 'unplaced': rest, 'placedBy': dict(sorted(by.items()))},
+                [{'id': g['id'], 'th': g['th'], 'en': g.get('en', '')} for g in groups], None, {'asOf': m.get('checkedTo'), 'checkedOn': m.get('checkedTo')}, pts)
     if ds_id == 'governmentoffice':
         c = d['cols']
         types = d['types']
@@ -412,6 +566,37 @@ def extract(ds_id, path):
         return ({'records': len(rows_), 'th': 'แหล่งท่องเที่ยวรายแห่งของทะเบียนการท่องเที่ยว ไม่รวมกิจกรรมตามวันที่และชุมชนท่องเที่ยว', 'en': 'attractions of the tourism register, one per place; dated activities and tourism communities left out'},
                 [{'id': g['id'], 'th': g['th'], 'en': g['en']} for g in groups], None,
                 {'readOn': m.get('readOn'), 'checkedOn': m.get('checkedOn')}, pts)
+    if ds_id in SHOPS:
+        # (0.25.0) a shop demo: the listings that pass its own count rule, at the point it draws as verified — the shop's own, or
+        # that of the centre or the place it is in; the others are counted in their province (`unplaced`)
+        kinds = shop_kinds(path)
+        gi = {k['key']: n for n, k in enumerate(kinds)}
+        rows = [r for r in d['rows'] if r.get('cohort') == 'listed']
+        pts, rest, by = [], Counter(), Counter()
+        for r in rows:
+            if r.get('placed') in ('own', 'venue', 'host') and ok(r.get('longitude'), r.get('latitude')):
+                pts.append((r['longitude'], r['latitude'], gi.get(r.get('segment'), len(kinds) - 1), None, r['id'], shop_name(r), '', ''))
+                by[r['placed']] += 1
+            else:
+                rest[txt(r.get('province'))] += 1
+        return ({'records': len(rows), 'th': m['countRuleTh'], 'en': m['countRule'], 'unplaced': rest, 'placedBy': dict(sorted(by.items()))},
+                [{'id': k['key'], 'th': k['th'], 'en': k['en']} for k in kinds], None, {'asOf': m.get('asOf'), 'readOn': m.get('readOn')}, pts)
+    if ds_id == 'arts':
+        # (0.25.0) the places to learn that pass the register's count rule, at a point the register cites, matched or took from the place
+        # they are in; a point as a source gave it (`raw`) waits for a check
+        c, V = d['cols'], d['vocab']['point']
+        keep = [i for i in range(len(c['key'])) if d['kinds'][c['kind'][i]]['id'] == 'listed']
+        pts, rest, by = [], Counter(), Counter()
+        for i in keep:
+            how = V[c['point'][i]]
+            if how in ('own', 'cited', 'venue') and ok(c['lon'][i], c['lat'][i]):
+                pts.append((c['lon'][i], c['lat'][i], c['group'][i], None, c['key'][i], txt(c['name'][i]), '', ''))
+                by[how] += 1
+            else:
+                p_ = c['province'][i]
+                rest[d['provinces'][p_] if isinstance(p_, int) and 0 <= p_ < len(d['provinces']) else ''] += 1
+        return ({'records': len(keep), 'th': m['countRuleTh'], 'en': m['countRule'], 'unplaced': rest, 'placedBy': dict(sorted(by.items()))},
+                [{'id': g['id'], 'th': g['th'], 'en': g['en']} for g in d['groups']], None, {'asOf': m.get('asOf'), 'checkedOn': m.get('checkedOn')}, pts)
     raise SystemExit(f'unknown dataset {ds_id}')
 
 
@@ -1070,7 +1255,10 @@ def main():
     ap.add_argument('--registry-points', default='', help='(0.8.0) folder of the private points of scripts/build-registry-points.py and scripts/build-parks.py')
     ap.add_argument('--osm-file', default='', help="(0.8.2) the OpenStreetMap extract parks and places of worship were counted from (Geofabrik's thailand-YYMMDD.osm.pbf): its SHA-256 must be theirs; the page names the file's day as their date")
     ap.add_argument('--members-out', default='', help='(0.8.0) private file: the keys of those datasets inside each outline (read by scripts/build-around.py)')
+    ap.add_argument('--records', default='', help="(0.25.0) a folder of rows read by CityMETER · Administrative Area's scripts/market/records.mjs: the kind of food of the branches of chains")
     a = ap.parse_args()
+    global RECORDS
+    RECORDS = a.records
     if a.current and not a.current_outlines:
         sys.exit('--current needs --current-outlines')
     if not a.current and not (a.registry and a.mapshaper):
@@ -1200,13 +1388,17 @@ def main():
     # ----- datasets: extract, place in provinces (coverage) and in neighbourhoods
     datasets, per = [], {}
     inside_points = []
+    stands = {}   # dataset → shops_at, for the sets of shops
     records = defaultdict(list)  # neighbourhood index → [dataset, lon, lat, subgroup, key, name, nameEn, measure, sub]
     # (0.8.0) every dataset in the order of its group, Land · Location · Living, each group in its order of old (the demos,
     # then Housing Estate and Tourism, then parks and the registry's research datasets without a demo web, AGGREGATE): the
     # page reads them in this order (the fingerprint, the matrix, the tables). The counted-only ones are never written to
     # the shards; their points stay private and data/around.json reads their inside membership from --members-out.
     members = defaultdict(dict)
-    prov_by_th = {f['properties']['name']: f['properties']['id'] for f in prov['features']}
+    # a register names a province in Thai, in English or by its code
+    prov_by_th = {str(f['properties'][k]).strip().casefold(): f['properties']['id'] for f in prov['features'] for k in ('name', 'nameEn', 'id')}
+    prov_by_th.update({'กรุงเทพฯ': prov_by_th['กรุงเทพมหานคร'], 'กทม.': prov_by_th['กรุงเทพมหานคร'], 'bangkok metropolis': prov_by_th['กรุงเทพมหานคร']})
+    province_id = lambda label: prov_by_th.get(re.sub(r'^(จังหวัด|จ\.)\s*', '', str(label or '').strip()).casefold(), '-')
     GROUP_ORDER = {'Land': 0, 'Location': 1, 'Living': 2}
     agg_meta = {}
     cur_ds = {d['id']: d for d in X.current['datasets']} if a.current else {}
@@ -1231,14 +1423,24 @@ def main():
         for ds_id, A_ in agg_meta.items():
             if A_['meta'].get('osmSha256') and A_['meta']['osmSha256'] != osm_info['sha256']:
                 sys.exit(f'{ds_id} was counted from another OpenStreetMap file ({A_["meta"]["osmSha256"][:12]}…), not {osm_info["file"]}')
+    def by_province(rest):
+        out = Counter()
+        for label, n in rest.items():
+            out[province_id(label)] += n
+        return out
     specs = [(GROUP_ORDER[spec[6]], k, 'core', spec) for k, spec in enumerate(DATASETS)]
     specs += [(GROUP_ORDER[agg_meta[x]['meta']['group']], len(DATASETS) + k, 'agg', x) for k, x in enumerate(AGGREGATE) if x in agg_meta]
-    for _g, _k, kind_, spec in sorted(specs):
+    if cur_ds:                                     # the page reads its datasets in the order the release has them
+        place = {k: n for n, k in enumerate(cur_ds)}
+        specs = [(g, place.get(s[0] if kind == 'core' else s, 1000 + k), kind, s) for g, k, kind, s in specs]
+    for _g, _k, kind_, spec in sorted(specs, key=lambda s: s[:3]):
         if kind_ == 'core':
             di = len(datasets)
             (ds_id, path_, repo, rel, name, name_th, group, unit_th, unit_en) = spec
             file_path = os.path.join(a.repos, repo, rel)
             scope, subgroups, measure, dates, pts = extract(ds_id, file_path)
+            if group == 'Location':
+                stands[ds_id] = shops_at(pts)
             nsub = max(1, len(subgroups))
             counts = [0] * len(ids)
             sub = [[0] * nsub for _ in ids]
@@ -1267,11 +1469,16 @@ def main():
                 records[hit].append([di, round(lon, 6), round(lat, 6), s, str(key), nm, nm_en if nm_en != nm else '',
                                      round(mv) if mv is not None else None, sub_])
             per[ds_id] = {'counts': counts, 'sub': sub, 'msum': msum, 'mknown': mknown, 'covered': set(covered)}
+            if ds_id in SHEETS:
+                per[ds_id]['beyond'] = {i for i, f in enumerate(closed) if not box(*SHEETS[ds_id]).contains(shape(f['geometry']))}
             datasets.append({
                 'id': ds_id, 'path': path_, 'item': ITEM_KIND[ds_id], 'name': name, 'nameTh': name_th, 'group': group, 'unitTh': unit_th, 'unitEn': unit_en,
                 'scope': {'th': scope['th'], 'en': scope['en']}, 'records': scope['records'], 'located': len(pts), 'inside': sum(counts),
                 'neighbourhoodsWith': sum(1 for c in counts if c > 0),
-                'byProvince': dict(sorted(covered.items())), 'subgroups': subgroups, 'measure': measure, 'dates': {k: v for k, v in dates.items() if v},
+                'byProvince': dict(sorted(covered.items())),
+                **({'partial': True, 'unplaced': dict(sorted(by_province(scope['unplaced']).items())), 'placedBy': scope['placedBy']} if ds_id in PARTIAL else {}),
+                **({'sheet': list(SHEETS[ds_id])} if ds_id in SHEETS else {}),
+                'subgroups': subgroups, 'measure': measure, 'dates': {k: v for k, v in dates.items() if v},
                 'source': {'repo': f'montri-th/{repo}', 'file': rel, 'commit': commits[repo]['commit'], 'committed': commits[repo]['committed'],
                            'sha256': sha256_file(file_path)},
             })
@@ -1312,17 +1519,17 @@ def main():
             members[ds_id].setdefault(ids[hit], []).append(key)
         unplaced = Counter()
         for pth, n in R['unplaced'].items():
-            unplaced[prov_by_th.get(pth, '-')] += n
+            unplaced[province_id(pth)] += n
         per[ds_id] = {'counts': counts, 'sub': sub, 'msum': [0.0] * len(ids), 'mknown': [0] * len(ids), 'covered': set(covered)}
         datasets.append({
-            'id': ds_id, 'path': None, 'item': None, 'aggregate': True, 'name': M['en'], 'nameTh': M['th'], 'group': M['group'],
+            'id': ds_id, 'path': M.get('path'), 'item': None, 'aggregate': True, 'partial': True, 'name': M['en'], 'nameTh': M['th'], 'group': M['group'],
             'unitTh': M['unit'][0], 'unitEn': M['unit'][1], 'scope': {'th': M['ruleTh'], 'en': M['ruleEn']},
             'records': M['records'], 'located': len(R['points']), 'inside': sum(counts), 'neighbourhoodsWith': sum(1 for c in counts if c > 0),
             'byProvince': dict(sorted(covered.items())), 'unplaced': dict(sorted(unplaced.items())), 'placedBy': M.get('placedBy', {}),
             'subgroups': subgroups, 'measure': None,
             # (0.8.2) an OpenStreetMap dataset's date is the extract's day (dsDate reads asOf first)
-            'dates': {'asOf': osm_info['date'], 'builtOn': M['builtOn']} if osm_info and M.get('osmSha256') else {'builtOn': M['builtOn']},
-            'source': {'registry': M['registry'], 'tab': M.get('tab') or 'OpenStreetMap leisure=park', 'sha256': M.get('exportSha256') or M.get('osmSha256'),
+            'dates': {'asOf': osm_info['date'], 'builtOn': M['builtOn']} if osm_info and M.get('osmSha256') else {**({'asOf': M['asOf']} if M.get('asOf') else {}), 'builtOn': M['builtOn']},
+            'source': {'registry': M['registry'], 'tab': M.get('tab') or 'OpenStreetMap leisure=park', 'sha256': M.get('exportSha256') or M.get('osmSha256'), **(M.get('demo') or {}),
                        'builtOn': M['builtOn'], **({'osm': {'file': osm_info['file'], 'date': osm_info['date']}} if osm_info and M.get('osmSha256') else {})},
         })
         if osm_info and M.get('osmSha256'):
@@ -1338,10 +1545,11 @@ def main():
     # nobody's peer and has none (no rank, highlight or pair), so a market hall never tops a neighbourhood's density.
     peer = [not ('site' in ((f['properties'].get('_review') or {}).get('scope', ''), (f['properties'].get('_revised') or {}).get('scope', '')))
             for f in closed]
+    reached = lambda P, i: nprov[i] in P['covered'] and i not in P.get('beyond', ())     # its province holds the set, and its sheet of the map reaches it
     rank, crank, peers, rare = {}, {}, {}, {}
     for d in datasets:
         P = per[d['id']]
-        cov = [nprov[i] in P['covered'] and peer[i] for i in range(len(ids))]
+        cov = [reached(P, i) and peer[i] for i in range(len(ids))]
         elig = [i for i in range(len(ids)) if cov[i] and P['counts'][i] >= MIN_COUNT]
         dens = {i: P['counts'][i] / (area[i] / 1e6) for i in elig}
         rank[d['id']] = share_rank(elig, lambda i: dens[i])
@@ -1354,14 +1562,19 @@ def main():
         d['peers'] = {'covered': covn, 'withAny': withany, 'ranked': len(elig)}
 
     # ----- national co-location of datasets (Spearman on density, neighbourhoods covered by both)
-    pairs = []
+    pairs, same = [], []
     for x in range(len(datasets)):
         for y in range(x + 1, len(datasets)):
             A, B = datasets[x]['id'], datasets[y]['id']
-            idx = [i for i in range(len(ids)) if peer[i] and nprov[i] in per[A]['covered'] and nprov[i] in per[B]['covered']]
+            idx = [i for i in range(len(ids)) if peer[i] and reached(per[A], i) and reached(per[B], i)]
             both = sum(1 for i in idx if per[A]['counts'][i] > 0 and per[B]['counts'][i] > 0)
             if len(idx) < 30 or both < PAIR_MIN_BOTH:
                 continue
+            if A in stands and B in stands:
+                n_same, share_same = same_shops(stands[A], stands[B])
+                if share_same > PAIR_MAX_SAME:
+                    same.append({'a': A, 'b': B, 'n': n_same, 'share': round(share_same, 3)})
+                    continue
             va = [per[A]['counts'][i] / (area[i] / 1e6) for i in idx]
             vb = [per[B]['counts'][i] / (area[i] / 1e6) for i in idx]
             rho = spearman(va, vb)
@@ -1376,7 +1589,7 @@ def main():
         c, m, s, rk, hl = {}, {}, {}, {}, []
         for d in datasets:
             P = per[d['id']]
-            if nprov[i] not in P['covered']:
+            if not reached(P, i):
                 continue  # out of scope: no key at all
             n = P['counts'][i]
             c[d['id']] = n
@@ -1398,7 +1611,7 @@ def main():
                 continue
             # (0.8.0) a counted-only dataset that places under 90 % of its records offers none: its share of the country's
             # located records would be a share of a handful of points (js/model.js#highlightsOf does the same)
-            if d.get('aggregate') and d['records'] and d['located'] / d['records'] < 0.9:
+            if d.get('partial') and d['records'] and d['located'] / d['records'] < 0.9:
                 continue
             share = n / d['located'] if d['located'] else 0
             withany = rare[d['id']][0]
@@ -1441,8 +1654,12 @@ def main():
             # (0.9.0) the row as the current release has it, in its own key order; only the counted fields are new
             b = pr['_base']
             counted = ('bbox', 'c', 'm', 's', 'r', 'hl', 'pairs', 'peer')
-            out_rows.append({k: (row[k] if k in counted else b[k]) for k in b if k not in counted or k in row}
-                            | {k: row[k] for k in counted if k in row and k not in b})
+            fresh = {k: (row[k] if k in counted else b[k]) for k in b if k not in counted or k in row} | {k: row[k] for k in counted if k in row and k not in b}
+            if 'later' in fresh:                                  # the sets that waited for this round are counted now
+                fresh['later'] = [x for x in fresh['later'] if x not in per]
+                if not fresh['later']:
+                    del fresh['later']
+            out_rows.append(fresh)
             continue
         if a.base:
             # (0.8.0) a base row keeps what its release said of it; the review adds or replaces only the outline
@@ -1659,7 +1876,7 @@ def main():
                    'revision': ({k: revision.get(k) for k in ('policy_version', 'canonical_codes', 'closed_neighbourhoods', 'pending_without_closed_geometry', 'collection_codes')}
                                 | {'positive_area_overlap_pairs': next((v['positive_area_overlap_pairs'] for v in revision.values() if isinstance(v, dict) and 'positive_area_overlap_pairs' in v), None)}) if revision else None},
         'rules': {'minCount': MIN_COUNT, 'topShare': TOP_SHARE, 'strengthMin': STRENGTH_MIN, 'maxHighlights': MAX_HIGHLIGHTS, 'minPeers': MIN_PEERS, 'rareShare': RARE_SHARE, 'nationalShare': NATIONAL_SHARE,
-                  'pairMinBoth': PAIR_MIN_BOTH, 'pairMinRho': PAIR_MIN_RHO, 'density': 'records per km² of the outline: the registry area_m2, or the area of an owner-amended outline measured in UTM 47N (meta.amendments)'},
+                  'pairMinBoth': PAIR_MIN_BOTH, 'pairMinRho': PAIR_MIN_RHO, 'pairMaxSame': PAIR_MAX_SAME, 'pairsSame': sorted(same, key=lambda s: -s['share']), 'density': 'records per km² of the outline: the registry area_m2, or the area of an owner-amended outline measured in UTM 47N (meta.amendments)'},
         'totals': totals,
         'records': {'dir': 'records', 'fields': REC_FIELDS},
         'condo': condo_meta,
@@ -1676,10 +1893,19 @@ def main():
     if a.current:
         # (0.9.0) the release's own record of its registry, outlines and screens; the datasets are counted again
         cm = X.current['meta']
-        meta = {**cm, 'builtOn': meta['builtOn'], 'totals': totals, 'records': meta['records'], 'condo': condo_meta,
+        # the sets whose file is the one of the release before must count the same: how many cells do
+        still = [d['id'] for d in datasets if d['id'] in cur_ds and d['source']['sha256'] == cur_ds[d['id']]['source']['sha256']]
+        was = {r['id']: r['c'] for r in X.current['rows']}
+        cells = [(r['c'].get(k), was[r['id']].get(k)) for r in out_rows for k in still if k in r['c'] and k in was[r['id']]]
+        meta = {**cm, 'rules': {**cm['rules'], **{k: meta['rules'][k] for k in ('pairMaxSame', 'pairsSame')}}, 'builtOn': meta['builtOn'], 'totals': totals, 'records': meta['records'], 'condo': condo_meta,
                 'recount': {'on': meta['builtOn'], 'outlines': os.path.basename(a.current_outlines), 'outlinesSha256': sha256_file(a.current_outlines),
-                            'check': "the outlines reproduce the current release's counts of every dataset whose input did not change",
+                            'check': {'datasets': still, 'cells': len(cells), 'equal': sum(1 for x, y in cells if x == y),
+                                      'note': 'counts of the sets whose file did not change, against the release before: an outline is counted as the map draws it'},
                             'carried': sorted(carry)}}
+        if meta.get('gathering'):
+            meta['gathering'] = {**{k: v for k, v in meta['gathering'].items() if k != 'later'}, 'countsOf': meta['builtOn'],
+                                 'note': "places outside every outline of the registry where business gathers (at least three kinds of neighbourhoods, data/gatherings.json; or twenty places and a name people use, "
+                                         "DATA_METHOD.md §33), admitted at the owner's request; counted with every other neighbourhood in the round of " + meta['builtOn']}
     if a.base:
         E, bm = X.extra, X.extra['baseMeta']
         meta['registry'] = {**meta['registry'], 'admitted': (bm.get('registry') or {}).get('admitted'),
