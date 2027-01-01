@@ -1766,3 +1766,7 @@ At the owner's request of 31 December 2026 a commercial neighbourhood is read in
 ## Counting the use of the page (release 0.23.0)
 
 When the page is left, one line of numbers goes to citymeter.pages.dev itself: which page, its language, a small or a wide screen, opened from another page of the site, by a link or by itself, first time, again or often, the seconds it was on screen, and how many times something was opened, found by typing, shared, kept, compared or followed (`js/shell/tally.js` holds the whole list). There is no name of a place in it, no words typed, no address, no code for a reader or a device, and no cookie; nothing ties one line to another. The lines are kept for up to three months, and totals after that. A line under the answer says so and turns it off for that browser; a browser that asks not to be tracked is not counted, and neither is a copy of the page on another site.
+
+## Names of private persons (release 0.24.1)
+
+Eight rows in the lists of places of seven neighbourhoods read as in the demo they come from, without a private person's name. No outline, count or ranking changes. The rule is `scripts/person_names.py`; `scripts/withheld-names.json` says which fields it reads, the rows a reader found (by id) and the labels that only look like a person's, and `scripts/withhold-names.py` applies it again after a build (`--check` fails when a name came back).
