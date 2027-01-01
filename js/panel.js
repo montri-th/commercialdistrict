@@ -625,11 +625,11 @@ function aroundSection(d, model, around, {distance = 'in', fillOf = () => '', ve
 
 /* ---------- 0.2.0: kinds of neighbourhood, what is new, the lodging screen ---------- */
 
-/** The lodging screen's reading of a neighbourhood: status label (the registry's own words in Thai), held or not. */
+/** The lodging screen's reading of a neighbourhood: status label (the registry's own words in Thai, a space on either side of a number), held or not. */
 export function lodgingStatus(x, model) {
   if (!x) return null;
   const st = model.meta.lodging?.statuses?.[x.st];
-  return {code: x.st, held: String(x.st).startsWith('H'), label: st ? (EN ? st.en : st.th) : x.st};
+  return {code: x.st, held: String(x.st).startsWith('H'), label: st ? (EN ? st.en : st.th.replace(/([ก-๙])(?=\d)|(\d)(?=[ก-๙])/g, '$1$2 ')) : x.st};
 }
 
 /** Small words under the name: a lodging area of the screen, first drawn in this release. */
@@ -641,7 +641,7 @@ export function kindBadges(r) {
   if (r.kind === 'gathering') out.push(`<span class="kind-badge is-lodging">${esc(L(`รับเข้าทะเบียน ${thaiDate(r.gathering?.on)} · ขอบร่าง`, `Admitted ${thaiDate(r.gathering?.on)} · draft outline`))}</span>`);
   if (r.revised) out.push(`<span class="kind-badge is-lodging">${esc(L('ขอบปรับตามผลตรวจของทะเบียน', 'Outline revised by the registry\'s review'))}</span>`);
   if (r.peer === false) out.push(`<span class="kind-badge">${esc(L('ไม่เทียบอันดับกับย่าน', 'Not ranked against neighbourhoods'))}</span>`);
-  if (r.added) out.push(`<span class="kind-badge is-added">${esc(r.kind === 'gathering' ? L('ใหม่ในรุ่นนี้', 'New in this release') : L('ใหม่ตั้งแต่ 16 พ.ย. 2569', 'New since 16 Nov 2026'))}</span>`);
+  if (r.added) out.push(`<span class="kind-badge is-added">${esc(r.kind === 'gathering' ? L(`ใหม่ตั้งแต่ ${thaiDate(r.gathering?.on)}`, `New since ${thaiDate(r.gathering?.on)}`) : L('ใหม่ตั้งแต่ 16 พ.ย. 2569', 'New since 16 Nov 2026'))}</span>`);
   return out.length ? `<p class="kind-badges">${out.join('')}</p>` : '';
 }
 
@@ -664,7 +664,7 @@ function addedSection(o, model) {
       ${lod.length ? `<li><strong>${esc(model.meta.lodging?.admitted ? L(`ย่านที่พักรับเข้าทะเบียน ${num(lod.length)} ย่าน`, `${num(lod.length)} lodging areas admitted to the registry`) : L(`ย่านที่พักจากผลคัด ${num(lod.length)} ย่าน`, `${num(lod.length)} lodging areas of the screen`))}</strong>${model.meta.lodging?.admitted ? ` <span class="hint">${esc(L(`ขอบร่างจากผลคัด รับเป็นรหัสกลาง ${thaiDate(model.meta.lodging.admittedOn)}`, `draft outlines from the screen, central codes since ${thaiDate(model.meta.lodging.admittedOn)}`))}</span>` : ''}<br>${names(lod)}</li>` : ''}
       ${scr.length ? `<li><strong>${esc(L(`ย่านจากผลคัดย่านการค้า ${num(scr.length)} ย่าน`, `${num(scr.length)} neighbourhoods of the commercial screen`))}</strong> <span class="hint">${esc(L(`รหัสกลางที่ทะเบียนรับ ${thaiDates(model.meta.screen?.admittedOn)} ขอบวาดตามหลักของเจ้าของ ${thaiDate(model.meta.screen?.outlinedOn)}`, `central codes admitted on ${thaiDates(model.meta.screen?.admittedOn)}, outlines drawn by the owner's rule on ${thaiDate(model.meta.screen?.outlinedOn)}`))}</span><br>${names(scr)}</li>` : ''}
       ${rev.length ? `<li><strong>${esc(L(`ย่านจากผลตรวจขอบย่านการค้าของทะเบียน ${num(rev.length)} ย่าน`, `${num(rev.length)} neighbourhoods of the registry's commercial outline review`))}</strong> <span class="hint">${esc(L(`รอบ 4 วันที่ ${thaiDate(model.meta.review?.on)} · ขอบเฉพาะตัวตลาดหรือแหล่งค้า ${num(rev.filter(r => r.review?.scope === 'site').length)} ย่าน ไม่เทียบอันดับกับย่าน`, `round 4, ${thaiDate(model.meta.review?.on)} · ${num(rev.filter(r => r.review?.scope === 'site').length)} outlines of a trading site only, not ranked against neighbourhoods`))}</span><br>${names(rev)}</li>` : ''}
-    </ul><div class="aha-actions">${gat.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="gathering">${L('ดูย่านใหม่ในรุ่นนี้', 'Show the ones new in this release')}</button>` : ''}<button type="button" class="btn quiet" data-action="set-kind" data-value="added">${L('ดูย่านที่เพิ่มทั้งหมดบนแผนที่', 'Show every added one on the map')}</button>${rev.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="review">${L('ดูเฉพาะผลตรวจขอบของทะเบียน', 'Registry outline review only')}</button>` : ''}${scr.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="screen">${L('ดูเฉพาะผลคัดย่านการค้า', 'Commercial screen only')}</button>` : ''}${lod.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="lodging">${L('ดูเฉพาะย่านที่พัก', 'Lodging areas only')}</button>` : ''}</div>`);
+    </ul><div class="aha-actions">${gat.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="gathering">${L('ดูย่านที่ธุรกิจเกาะกลุ่ม', 'Show where business gathers')}</button>` : ''}<button type="button" class="btn quiet" data-action="set-kind" data-value="added">${L('ดูย่านที่เพิ่มทั้งหมดบนแผนที่', 'Show every added one on the map')}</button>${rev.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="review">${L('ดูเฉพาะผลตรวจขอบของทะเบียน', 'Registry outline review only')}</button>` : ''}${scr.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="screen">${L('ดูเฉพาะผลคัดย่านการค้า', 'Commercial screen only')}</button>` : ''}${lod.length ? `<button type="button" class="btn quiet" data-action="set-kind" data-value="lodging">${L('ดูเฉพาะย่านที่พัก', 'Lodging areas only')}</button>` : ''}</div>`);
 }
 
 /**

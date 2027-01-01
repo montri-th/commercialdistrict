@@ -145,7 +145,7 @@ const openPlace = () => (state.out && state.gather?.outById.get(state.out)) || n
 /** The words of a group filter (0.2.0; outline words 0.2.1, when the registry admitted the lodging areas). */
 const kindLabel = kind => ({registry: L('ขอบตามหลักเกณฑ์ทะเบียน', 'Outlines by the registry\'s rules'), lodging: L('ขอบร่างจากผลคัดที่พัก', 'Draft outlines from the lodging screen'),
   screen: L('ขอบร่างจากผลคัดย่านการค้า', 'Draft outlines from the commercial screen'), review: L('ขอบจากผลตรวจของทะเบียน', 'Outlines of the registry\'s review'),
-  gathering: L('ย่านที่ธุรกิจเกาะกลุ่ม ใหม่ในรุ่นนี้', 'Where business gathers, new in this release'), added: L('เพิ่มตั้งแต่ 16 พ.ย. 2569', 'Added since 16 Nov 2026')}[kind] || '');
+  gathering: L('ย่านที่ธุรกิจเกาะกลุ่ม เพิ่ม 31 ธ.ค. 2569', 'Where business gathers, added 31 Dec 2026'), added: L('เพิ่มตั้งแต่ 16 พ.ย. 2569', 'Added since 16 Nov 2026')}[kind] || '');
 const lensDs = () => (state.lens && state.model?.dsById.get(state.lens)) || null;
 const openRow = () => rowById(state.nb);
 const compareRows = () => state.compare.map(rowById).filter(Boolean);
