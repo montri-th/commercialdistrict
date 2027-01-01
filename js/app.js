@@ -47,7 +47,7 @@ import {decodeRail, installRailLayers, railTipHTML} from './rail.js';
 import {ringsBox, cameraSquare} from './regions.js';
 import {createBuildingUnitStore, cmTileUrl, CM_ATTRIBUTION} from './shell/building-units.js';
 import {presetFor, applyPreset, fitPitched, fitBuilding, CAMERA} from './shell/camera.js';
-import {guardRetainedTiles, guardElevationFreeze, mapBudget, budgetPixelRatio, watchContext} from './shell/maplibre-guard.js';
+import {guardRetainedTiles, guardElevationFreeze, mapBudget, budgetPixelRatio, watchContext, mapTrouble} from './shell/maplibre-guard.js';
 import {buildBreadcrumb, renderBreadcrumb, breadcrumbText, DATASET} from './breadcrumb.js';
 import {buildDensityRamp, classify, rampLegendHTML} from './scales.js';
 import {cueMarkup} from './cues.js';
@@ -1680,7 +1680,7 @@ async function startMap() {
   try { await loadMapLibrary(); el.hidden = true; initMap(); }
   catch (e) {
     el.hidden = false;
-    el.innerHTML = `<p>${L('โหลดแผนที่ไม่สำเร็จ ข้อมูลในแผงและตารางยังใช้งานได้', 'The map did not load; the panel and the table still work')}</p><p class="hint">${esc(e.message || '')}</p><button type="button" class="btn">${L('ลองโหลดแผนที่ใหม่', 'Try the map again')}</button>`;
+    el.innerHTML = `<p>${L('โหลดแผนที่ไม่สำเร็จ ข้อมูลในแผงและตารางยังใช้งานได้', 'The map did not load; the panel and the table still work')}</p><p class="hint">${esc(mapTrouble(e))}</p><button type="button" class="btn">${L('ลองโหลดแผนที่ใหม่', 'Try the map again')}</button>`;
     el.querySelector('button').onclick = event => { event.target.disabled = true; startMap(); };
     console.warn(e);
   }

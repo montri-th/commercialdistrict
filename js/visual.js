@@ -97,6 +97,7 @@ function keyWords(n, around) {
     n.edge ? {kinds: ['edge'], words: L(`เฉพาะขอบเดินถึง 800 ม. ${dsCount(n.edge)}`, `only within the 800 m walkable edge: ${dsCount(n.edge)}`)} : null,
     n.zero ? {kinds: ['zero'], words: around ? L(`ไม่พบ ${dsCount(n.zero)}`, `none: ${dsCount(n.zero)}`) : L(`ไม่พบในย่าน ${dsCount(n.zero)}`, `none inside: ${dsCount(n.zero)}`)} : null,
     n.out ? {kinds: ['out'], words: L(`ไม่มีข้อมูลในจังหวัด ${dsCount(n.out)}`, `no data in the province: ${dsCount(n.out)}`)} : null,
+    n.beyond ? {kinds: ['out'], words: L(`แผนที่ยังไปไม่ถึง ${dsCount(n.beyond)}`, `the map does not reach here: ${dsCount(n.beyond)}`)} : null,
     n.later ? {kinds: ['out'], words: L(`ยังไม่ได้นับ ${dsCount(n.later)}`, `not counted yet: ${dsCount(n.later)}`)} : null,
   ].filter(Boolean);
 }
@@ -211,11 +212,11 @@ function axisRow(x, {distance, hl, demo, edgeRow = false}) {
 export function axisCards(model, row, around, {distance = 'in', hl = new Set(), demoOf = () => null, topics = null} = {}) {
   const byId = new Map(cellsOf(model, row, around).map(x => [x.ds.id, x]));
   return AXES.map(a => {
-    const rows = [], edgeRows = [], none = [], out = [], later = [], lead = [];
+    const rows = [], edgeRows = [], none = [], out = [], beyond = [], later = [], lead = [];
     for (const id of a.datasets) {
       const x = byId.get(id);
       if (!x) continue;
-      if (x.kind === 'out') { (x.c?.later ? later : out).push(x); continue; }
+      if (x.kind === 'out') { (x.c?.later ? later : x.c?.beyond ? beyond : out).push(x); continue; }
       if (x.kind === 'edge' || x.kind === 'zero') {
         if (distance !== 'in' && reachOf(x, distance) > 0) edgeRows.push(axisRow(x, {distance, demo: demoOf(x.ds), edgeRow: true}));
         else none.push(x);
@@ -230,7 +231,7 @@ export function axisCards(model, row, around, {distance = 'in', hl = new Set(), 
     const leadLine = lead.length ? `<p class="ax-lead">${esc(L('ระดับสูง:', 'High level:'))} ${lead.map(x => esc(dsName(x.ds))).join(' · ')}</p>` : '';
     const list = rows.length || edgeRows.length ? `<ul class="ax-rows" aria-labelledby="ax-${a.id}-name">${rows.join('')}${edgeRows.length ? `<li class="ax-sub">${esc(L(`พบเฉพาะนอกขอบ ไม่เกิน ${num(+distance)} ม.`, `Only beyond the edge, within ${num(+distance)} m`))}</li>${edgeRows.join('')}` : ''}</ul>` : '';
     const noneLine = none.length ? `<p class="ax-line"><span class="ax-line-head">${esc(distance === 'in' ? L('ไม่พบในย่าน', 'None inside') : L(`ไม่พบในย่านและ${reachWords(distance)}`, `None inside or within ${reachWords(distance)}`))}</span> ${names(none)}</p>` : '';
-    const outLine = `${out.length ? `<p class="ax-line"><span class="ax-line-head">${esc(L('ไม่มีข้อมูลในจังหวัด', 'No data in the province'))}</span> ${names(out)}</p>` : ''}${later.length ? `<p class="ax-line"><span class="ax-line-head">${esc(L('ยังไม่ได้นับ', 'Not counted yet'))}</span> ${names(later)}</p>` : ''}`;
+    const outLine = `${out.length ? `<p class="ax-line"><span class="ax-line-head">${esc(L('ไม่มีข้อมูลในจังหวัด', 'No data in the province'))}</span> ${names(out)}</p>` : ''}${beyond.length ? `<p class="ax-line"><span class="ax-line-head">${esc(L('แผนที่ยังไปไม่ถึง', 'The map does not reach here'))}</span> ${names(beyond)}</p>` : ''}${later.length ? `<p class="ax-line"><span class="ax-line-head">${esc(L('ยังไม่ได้นับ', 'Not counted yet'))}</span> ${names(later)}</p>` : ''}`;
     // (0.7.0, D-V6b) the topics answer the axis's “น่า” first; the datasets with their levels fold beneath them
     if (topics) {
       const count = rows.length + edgeRows.length;

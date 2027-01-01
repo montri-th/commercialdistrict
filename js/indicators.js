@@ -10,7 +10,7 @@
  */
 import {LANG} from './shell/i18n.js';
 import {keepNames} from './lang.js';
-import {num, dsName, dsUnitN, lowLocated, isLater} from './model.js';
+import {num, dsName, dsUnitN, lowLocated, isLater, isBeyond} from './model.js';
 import {cellsOf} from './levels.js';
 import {aboutPeople, atLeastPeople} from './people.js';
 
@@ -60,7 +60,7 @@ export function topicsOf(axisId, {row, model, around, people = null, peopleMeta 
     // (0.8.0) a counted-only dataset with points for under 90 % of its records: where the register still has records
     // without a point in this province, none among the placed ones is not a 0 (the row says how many lack a point);
     // where every record of the province has its point, a 0 is a measured 0
-    const u = !v && star && ds(id)?.aggregate ? ds(id).unplaced?.[row.province] || 0 : 0;
+    const u = !v && star && ds(id)?.partial ? ds(id).unplaced?.[row.province] || 0 : 0;
     if (u > 0) return `${esc(L(th, en))}${star} ${nw(esc(L('ไม่พบในรายการที่มีพิกัด', 'none among the records with a point')))} (${esc(L('อีก', 'another'))} ${fig(u, dsUnitN(ds(id), u))} ${esc(L('ในจังหวัดยังไม่มีพิกัด', 'in the province lack a point'))})`;
     return `${esc(L(th, en))}${star} ${fig(v, dsUnitN(ds(id), v))}`;
   };
@@ -68,8 +68,8 @@ export function topicsOf(axisId, {row, model, around, people = null, peopleMeta 
   // the datasets of a row that do not reach the province, named
   const gap = ids => {
     const gone = ids.filter(id => model.dsById.has(id) && !(id in (row.c || {}))), named = list => list.map(id => dsName(ds(id))).join(' · ');
-    const out = gone.filter(id => !isLater(row, id)), later = gone.filter(id => isLater(row, id));
-    return [out.length ? esc(L(`ยังไม่มีข้อมูลในจังหวัดนี้: ${named(out)}`, `no data in this province yet: ${named(out)}`)) : '', later.length ? esc(L(`ยังไม่ได้นับ: ${named(later)}`, `not counted yet: ${named(later)}`)) : ''].filter(Boolean).join(' · ');
+    const beyond = gone.filter(id => isBeyond(row, ds(id))), out = gone.filter(id => !isLater(row, id) && !beyond.includes(id)), later = gone.filter(id => isLater(row, id));
+    return [out.length ? esc(L(`ยังไม่มีข้อมูลในจังหวัดนี้: ${named(out)}`, `no data in this province yet: ${named(out)}`)) : '', beyond.length ? esc(L(`แผนที่ยังไปไม่ถึงที่นี่: ${named(beyond)}`, `the map does not reach here yet: ${named(beyond)}`)) : '', later.length ? esc(L(`ยังไม่ได้นับ: ${named(later)}`, `not counted yet: ${named(later)}`)) : ''].filter(Boolean).join(' · ');
   };
   const small = parts => { const t = join(parts); return t ? `<br><small>${t}</small>` : ''; };
   // (0.23.0) a row whose only datasets are not counted yet in this neighbourhood says so, not that the province has none
@@ -114,8 +114,9 @@ export function topicsOf(axisId, {row, model, around, people = null, peopleMeta 
   };
 
   if (axisId === 'live') {
-    const eat = join([nd('restaurant', 'ร้านอาหาร', 'restaurants'), nd('grocery', 'ร้านของชำ', 'groceries')]);
-    const kinds = kindsInside(row, model, 'restaurant');
+    // (0.25.0) the map of restaurants is one sheet round Bangkok: the branches of chains stand beside it there, and for it everywhere else
+    const eat = join([nd('restaurant', 'ร้านอาหาร', 'restaurants'), nd('chain', 'ร้านอาหารเครือ', 'chain restaurants'), nd('grocery', 'ร้านของชำ', 'groceries')]);
+    const kinds = kindsInside(row, model, at('restaurant') == null ? 'chain' : 'restaurant');
     const eatQ = kinds && kinds[0] ? esc(L(`ร้านอาหาร ${num(kinds[0])} ประเภทจาก ${num(kinds[1])} ในย่าน`, `${num(kinds[0])} of ${num(kinds[1])} kinds of restaurant inside`)) : '';
     // (0.8.0) daily needs: banks and hair salons join; gyms leave for the green row (owner 2026-11-28: parks weigh more)
     const NEEDS = ['grocery', 'pharmacy', 'hospital', 'school', 'transit', 'governmentoffice', 'bank', 'salon'];
@@ -142,7 +143,7 @@ export function topicsOf(axisId, {row, model, around, people = null, peopleMeta 
       T('homes', 'housing', 'บ้านจัดสรร', 'Housing estates', homes, ['ยังไม่มีข้อมูลในจังหวัดนี้: ใบอนุญาตจัดสรรที่ดิน', 'no data in this province yet: land-allocation permits']),
       T('move', 'rail', 'การเดินทาง', 'Getting around', st != null ? `${nd('transit', 'สถานีราง', 'rail stations')} ${esc(where)}${small([esc(L('รถเมล์และเรือ: ยังไม่มีข้อมูล', 'buses and boats: no data yet'))])}` : '', ['ยังไม่มีข้อมูลระบบรางในจังหวัดนี้ · รถเมล์และเรือยังไม่มีข้อมูล', 'no rail data in this province yet · buses and boats: no data yet']),
       T('crowd', 'building', 'คนและความแน่น', 'People and crowding', resText, resWait('in').map((w, k) => `${k ? 'residents' : 'คนอยู่'}: ${w}`)),
-      T('lively', 'venue', 'ความคึกคัก', 'Liveliness', lively, !rest || rest.kind === 'out' ? ['ยังไม่มีข้อมูลในจังหวัดนี้: ร้านอาหาร', 'no data in this province yet: restaurants'] : ['ร้านอาหารในย่านน้อยกว่า 3 ร้าน จึงไม่จัดระดับ', 'fewer than 3 restaurants inside, so no level']),
+      T('lively', 'venue', 'ความคึกคัก', 'Liveliness', lively, rest?.c?.beyond ? ['แผนที่ร้านอาหารยังไปไม่ถึงที่นี่', 'the map of restaurants does not reach here yet'] : !rest || rest.kind === 'out' ? ['ยังไม่มีข้อมูลในจังหวัดนี้: ร้านอาหาร', 'no data in this province yet: restaurants'] : ['ร้านอาหารในย่านน้อยกว่า 3 ร้าน จึงไม่จัดระดับ', 'fewer than 3 restaurants inside, so no level']),
       T('air', 'forest', 'อากาศและความสงบ', 'Air and quiet', '', ['ยังไม่มีข้อมูล: PM2.5 (กรมควบคุมมลพิษ · AirBKK) และเสียง', 'no data yet: PM2.5 (Pollution Control Department · AirBKK) and noise']),
     ];
   }
@@ -157,6 +158,7 @@ export function topicsOf(axisId, {row, model, around, people = null, peopleMeta 
     const tk = row.s?.tourism, tds = ds('tourism');
     const tKinds = tk && tds?.subgroups ? tk.map((n, k) => (n > 0 ? `${esc(L(tds.subgroups[k].th, tds.subgroups[k].en))} ${num(n)}` : '')).filter(Boolean).join(' · ') : '';
     const bigParks = (around?.rows.get(row.id)?.pk || []).filter(x => (distance === 'in' ? x[1] > 0 : x[1] + x[2] > 0)).map(x => (model.parks || [])[x[0]]).filter(p => p && p[3] === 0);
+    keepNames(bigParks.slice(0, 2).filter(p => !p[1]).map(p => p[0]));   // (0.25.0) as the parks of น่าอยู่: a name the open map has only in Thai stays in Thai
     const sights = at('tourism') != null ? `${nd('tourism', 'แหล่งท่องเที่ยว', 'attractions')} ${esc(where)}${small([tKinds ? esc(L('ในย่าน: ', 'inside: ')) + tKinds : '',
       bigParks.length ? esc(L('สวนใหญ่ 50 ไร่ขึ้นไปที่นับ: ', 'large parks counted (50 rai or more): ')) + bigParks.slice(0, 2).map(p => nw(esc(EN && p[1] ? p[1] : p[0]))).join(' · ') : '',
       at('arts') != null ? nd('arts', 'พิพิธภัณฑ์และหอศิลป์', 'museums and galleries') : unplaced('arts') || gap(['arts'])])}` : '';
@@ -175,7 +177,7 @@ export function topicsOf(axisId, {row, model, around, people = null, peopleMeta 
     const tv = at('temple');
     // a measured 0 reads 0 (OpenStreetMap may not have mapped one yet: the provenance line names the source)
     const worship = tv == null ? '' : `${nd('temple', 'ศาสนสถาน', 'places of worship')} ${esc(where)}${small([tmKinds ? esc(L('ในย่าน: ', 'inside: ')) + tmKinds : '', monuments])}`;
-    const KINDS = ['hotel', 'tourism', 'shoppingcenter', 'restaurant', 'apparel', 'beauty', 'luxurybrands', 'massage', 'arts', 'cinema', 'playground', 'temple'];
+    const KINDS = ['hotel', 'tourism', 'shoppingcenter', 'restaurant', 'chain', 'apparel', 'beauty', 'luxurybrands', 'massage', 'arts', 'cinema', 'playground', 'temple'];
     const kindsCount = KINDS.filter(id => id in (row.c || {}));
     const presentK = kindsCount.filter(id => (at(id) || 0) > 0);
     return [

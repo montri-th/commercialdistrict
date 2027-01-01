@@ -17,7 +17,7 @@ Read only, except the files it writes. Inputs:
   shoppingcenter  a clone of montri-th/shoppingcenter: data/venues.json (its venue registry) and data/locale/meta.json
                   (the release of «รอบศูนย์นี้»). The centres that have the section are the ones it ranks: countable,
                   status supply, group mall · community · outlet, with a point (js/venue-locale.js inLocaleSet).
-                  Both files are checked against SC_PINNED.
+                  The registry must be the file data/neighborhoods.json counts the centres from.
 
 Outputs:
   data/around.json      per neighbourhood: for every dataset in scope, the located records outside its outline within
@@ -52,7 +52,7 @@ from shapely.ops import unary_union
 warnings.simplefilter('ignore')
 
 SCHEMA = 'citymeter-commercialdistrict-around/1'
-RELEASE = '0.13.0'   # the page's release, as data/people/meta.json (0.7.5: the around counts take the river rule)
+RELEASE = '0.25.0'   # the page's release, as data/people/meta.json (0.7.5: the around counts take the river rule; 0.25.0: every set counted again)
 # D-8: the reference set stays until a release names the one it replaces; a neighbourhood added later is ranked against
 # it. 0.5.0 adds the outlines of the registry's commercial screen (rows[].kind 'screen') and keeps the set of 0.4.0;
 # 0.6.1 adds the ones the owner's answers of 2026-11-26 10:02 outline, and keeps it too.
@@ -64,12 +64,6 @@ PAD_DEG = 0.012             # candidate box round an outline (more than 800 m at
 RING_SIMPLIFY_M = 2.0       # the drawn ring only: simplification of the buffer line
 RING_QUAD_SEGS = 8          # buffer resolution (segments per quarter circle)
 SC_GROUPS = ('mall', 'community', 'outlet')
-# montri-th/shoppingcenter @ 1c15945 (0.10.0; dfcc6cd until 0.9.1): the files that give the centres with a «รอบศูนย์นี้» page
-# (checked like the 16 sources), the same commit the data build counts the centres from
-SC_PINNED = {
-    'data/venues.json': 'ea22d6d7cc58e71592afc6656e3fa581365dc5532cf14d50fd889d87cfca2f7a',
-    'data/locale/meta.json': '36a1c012217022c74728f0fe127c8c3eb8af366cc400fb1fab4f7063cfb8b7dd',
-}
 
 
 def sha256_file(path):
@@ -252,9 +246,7 @@ def main():
     for d in datasets:
         if d.get('aggregate'):
             continue
-        path = (os.path.join(a.sources, 'industrialestate_dir', 'estates.json') if d['id'] == 'industrialestate'
-                else os.path.join(a.sources, 'housingestate_dir', 'records.json') if d['id'] == 'housingestate'   # (0.8.0) its points file sits beside it
-                else os.path.join(a.sources, d['id'] + '.json'))
+        path = bd.source_file(a.sources, d)
         got = sha256_file(path)
         if got != d['source']['sha256']:
             sys.exit(f"{d['id']}: {path} has SHA-256 {got}, data/neighborhoods.json pins {d['source']['sha256']}")
@@ -393,10 +385,9 @@ def main():
     # ---- centres with a «รอบศูนย์นี้» page, inside or near each outline (joined by id; names only to show them)
     sc_venues_path = os.path.join(a.shoppingcenter, 'data', 'venues.json')
     sc_meta_path = os.path.join(a.shoppingcenter, 'data', 'locale', 'meta.json')
-    for rel, want in SC_PINNED.items():
-        got = sha256_file(os.path.join(a.shoppingcenter, *rel.split('/')))
-        if got != want:
-            sys.exit(f'montri-th/shoppingcenter {rel} has SHA-256 {got}, this build pins {want} (1c15945)')
+    want = next(d['source']['sha256'] for d in datasets if d['id'] == 'shoppingcenter')
+    if sha256_file(sc_venues_path) != want:
+        sys.exit(f'{sc_venues_path} is not the file data/neighborhoods.json counts the centres from ({want[:12]}…)')
     sc_rows = json.load(open(sc_venues_path, encoding='utf-8'))['rows']
     sc_meta = json.load(open(sc_meta_path, encoding='utf-8'))
     venues = [v for v in sc_rows if v.get('countable') and v.get('status') == 'supply' and v.get('group') in SC_GROUPS

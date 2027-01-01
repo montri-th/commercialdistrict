@@ -300,14 +300,14 @@ export function peopleMethod(meta) {
 
 const MAP_CFG = {
   visit: {th: 'ที่ผู้มาเยือนใช้', en: 'Places visitors use', scale: ACTIVITY_SCALE, unit: ['แห่งต่อช่อง', 'places per cell'],
-    what: ['ที่พัก ศูนย์การค้าและตลาด ร้านของชำ ร้านอาหาร ร้านยา ฟิตเนส แบรนด์หรู และร้านกล้อง ต่อช่อง 250 × 250 ม.', 'stays, centres and markets, groceries, restaurants, pharmacies, fitness, luxury brands and camera shops per 250 × 250 m cell']},
+    what: ['ที่พัก ที่เที่ยว ศูนย์การค้าและตลาด ร้านอาหาร ร้านค้า ที่นวด โรงภาพยนตร์ ที่เล่น และพิพิธภัณฑ์ ต่อช่อง 250 × 250 ม.', 'stays, sights, centres and markets, places to eat, shops, massage, cinemas, places to play and museums per 250 × 250 m cell']},
   work: {th: 'ที่ทำงานและที่เรียน', en: 'Work and study', scale: COUNT_SCALE, unit: ['แห่งต่อช่อง', 'places per cell'],
     what: ['สำนักงาน หน่วยงานรัฐ โรงงาน นิคมอุตสาหกรรม มหาวิทยาลัย สถานพยาบาล และสถานศึกษา ต่อช่อง 250 × 250 ม.', 'offices, government offices, factories, industrial estates, universities, hospitals and schools per 250 × 250 m cell']},
   res: {th: 'คนอยู่', en: 'Living here', scale: DENSITY_SCALE, unit: ['คนต่อช่อง', 'people per cell'],
     what: ['คนในทะเบียนบ้าน (แบบจำลอง) ต่อช่อง 250 × 250 ม.', 'registered residents (modelled) per 250 × 250 m cell']},
 };
 // the datasets of each place map (scripts/build-people.py#MAP_GROUPS)
-const MAP_GROUP_IDS = {visit: ['hotel', 'shoppingcenter', 'grocery', 'restaurant', 'pharmacy', 'fitness', 'luxurybrands', 'camera'],
+const MAP_GROUP_IDS = {visit: ['hotel', 'tourism', 'shoppingcenter', 'restaurant', 'chain', 'grocery', 'pharmacy', 'fitness', 'luxurybrands', 'camera', 'apparel', 'beauty', 'sport', 'hobby', 'massage', 'cinema', 'playground', 'arts'],
   work: ['office', 'governmentoffice', 'factory', 'industrialestate', 'university', 'hospital', 'school']};
 const BAND_WORDS = [['ในย่าน', 'Inside'], ['ถึง 1 กม.', 'to 1 km'], ['1–3 กม.', '1–3 km'], ['3–5 กม.', '3–5 km']];
 export const DIRECTIONS = Object.freeze([['เหนือ', 'North'], ['ตะวันออกเฉียงเหนือ', 'Northeast'], ['ตะวันออก', 'East'], ['ตะวันออกเฉียงใต้', 'Southeast'],
@@ -580,7 +580,7 @@ function mapTable(sec, cfg, tab = '') {
 }
 
 /** «แผนที่รอบย่าน»: three tabs, the map of the chosen one, its legend and key, the top direction and the table. */
-export function mapSection(row, rec, meta, {tab = DEFAULT_MAP, prov = null, outOfScope = null, notYet = null, reach = DEFAULT_REACH} = {}) {
+export function mapSection(row, rec, meta, {tab = DEFAULT_MAP, prov = null, outOfScope = null, notYet = null, unreached = null, reach = DEFAULT_REACH} = {}) {
   if (!rec?.map) return '';
   const map = rec.map;
   const has = t => t !== 'res' || Array.isArray(map.res);
@@ -604,6 +604,7 @@ export function mapSection(row, rec, meta, {tab = DEFAULT_MAP, prov = null, outO
   const legend = ramp.levels.length ? `<div class="pm-legend"><span class="pm-legend-title">${esc(L(`${cfg.unit[0]} 250 × 250 ม. · สีเทียบเฉพาะในแผนที่นี้`, `${cfg.unit[1]}, 250 × 250 m · colours compare within this map only`))}</span>${rampLegendHTML(ramp)}</div>` : '';
   const lacking = res || !outOfScope ? [] : outOfScope(MAP_GROUP_IDS[current] || []);
   const later = res || !notYet ? [] : notYet(MAP_GROUP_IDS[current] || []);   // (0.23.0) counted in the next data round
+  const beyond = res || !unreached ? [] : unreached(MAP_GROUP_IDS[current] || []);   // (0.25.0) a dataset whose map does not reach here
   const rule = crossingRule(meta) && crossOf(map) ? reach : null;
   const hatched = rule != null && crossOutPath(map, rule);
   const R = REACHES.includes(String(reach)) && reach !== 'in' ? +reach : 5000;
@@ -611,7 +612,7 @@ export function mapSection(row, rec, meta, {tab = DEFAULT_MAP, prov = null, outO
   const what = res
     ? L(`${cfg.what[0]} · คนของอาคารที่อยู่ห่างขอบย่านไม่เกิน 5 กม. เส้นตรง รวมลงช่อง${across}`, `${cfg.what[1]} · the residents of buildings within 5 km of the edge, straight line, added per cell${across}`)
     : L(`${cfg.what[0]} · สถานที่ที่อยู่ห่างขอบย่านไม่เกิน 5 กม. เส้นตรง นับลงช่อง · ไม่ใช่จำนวนคนหรือจำนวนครั้งที่มา${across}`, `${cfg.what[1]} · places within 5 km of the edge, straight line, counted in cells · not people or visits${across}`);
-  const source = `<p class="hint pm-source">${esc(what)}${lacking.length ? `<br>${esc(L(`ไม่มีข้อมูลในจังหวัดนี้: ${lacking.join(' · ')}`, `no data in this province: ${lacking.join(' · ')}`))}` : ''}${later.length ? `<br>${esc(L(`ยังไม่ได้นับ: ${later.join(' · ')}`, `not counted yet: ${later.join(' · ')}`))}` : ''}</p>${typeof prov === 'function' ? prov(current) : ''}`;
+  const source = `<p class="hint pm-source">${esc(what)}${lacking.length ? `<br>${esc(L(`ไม่มีข้อมูลในจังหวัดนี้: ${lacking.join(' · ')}`, `no data in this province: ${lacking.join(' · ')}`))}` : ''}${beyond.length ? `<br>${esc(L(`แผนที่ยังไปไม่ถึงที่นี่: ${beyond.join(' · ')}`, `the map does not reach here yet: ${beyond.join(' · ')}`))}` : ''}${later.length ? `<br>${esc(L(`ยังไม่ได้นับ: ${later.join(' · ')}`, `not counted yet: ${later.join(' · ')}`))}` : ''}</p>${typeof prov === 'function' ? prov(current) : ''}`;
   return `<section class="panel-section map-section" id="nb-map" aria-labelledby="nb-map-title"><div class="section-heading"><h3 id="nb-map-title">${pic('maps')}${esc(L('แผนที่รอบย่าน ช่อง 250 ม.', 'Around the neighbourhood, 250 m cells'))} <span class="glance-tag">${esc(current === 'res' ? L('แบบจำลอง', 'modelled') : L('อนุมาน', 'inferred'))}</span></h3></div>
     ${tabs}<p class="pm-lead">${lead}</p>${mapSVG(row, map, current, {title, reach: rule})}${legend}${mapKey(map, rule)}${dir}${mapTable(sec, cfg, current)}${source}</section>`;
 }

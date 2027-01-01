@@ -15,6 +15,7 @@ import {ROOT, load, readJSON, hasPart} from './helpers.js';
 import {join} from 'node:path';
 import {decodeAround} from '../js/around.js';
 import {buildNeighborhood} from '../js/profile.js';
+import {isBeyond} from '../js/model.js';
 import {renderNeighborhood} from '../js/panel.js';
 import {REACHES, MAP_TABS, decodePeople, validReach, validMap, aboutPeople, levelOf, mapModel} from '../js/people.js';
 import {topicsOf, topicsHTML} from '../js/indicators.js';
@@ -167,7 +168,7 @@ test('D-V6b: every topic row says a number or why there is none — never a bare
   const {model} = load();
   const around = A();
   const meta = readJSON('data/people/meta.json');
-  const WAIT = /ยังไม่มีข้อมูล|รอข้อมูลรอบถัดไป|กำลังโหลด|น้อยกว่า 3 ร้าน|ยังไม่ได้นับ: /;
+  const WAIT = /ยังไม่มีข้อมูล|รอข้อมูลรอบถัดไป|กำลังโหลด|น้อยกว่า 3 ร้าน|ยังไม่ได้นับ: |แผนที่(ร้านอาหาร)?ยังไปไม่ถึงที่นี่/;
   // the datasets each row reads: one that does not reach the province is named on its row
   // (0.8.0) the rows of 0.8.0: daily needs take banks and salons (and name pets, cars and services), gyms sit under parks,
   // shopping reads fashion and beauty too, the chain shops have a row of their own, places of worship join the variety
@@ -188,8 +189,10 @@ test('D-V6b: every topic row says a number or why there is none — never a bare
             assert.match(text(t.text), /\d/, `${r.id} ${distance} ${axis} ${t.id}: a number`);
             assert.ok(!BARE.test(t.text), `${r.id} ${distance} ${axis} ${t.id}: a number without its unit`);
             // (0.23.0) a dataset not counted yet in a neighbourhood admitted between two rounds is named apart from one the province lacks
-            const later = out.filter(id => r.later?.includes(id));
-            if (out.length > later.length) assert.match(t.text, /ยังไม่มีข้อมูลในจังหวัดนี้/, `${r.id} ${distance} ${t.id}: ${out} not named`);
+            // (0.25.0) and a dataset whose map does not reach here is named apart from both
+            const later = out.filter(id => r.later?.includes(id)), beyond = out.filter(id => isBeyond(r, model.dsById.get(id)));
+            if (beyond.length) assert.match(t.text, /แผนที่ยังไปไม่ถึงที่นี่: /, `${r.id} ${distance} ${t.id}: ${beyond} not named`);
+            if (out.length > later.length + beyond.length) assert.match(t.text, /ยังไม่มีข้อมูลในจังหวัดนี้/, `${r.id} ${distance} ${t.id}: ${out} not named`);
             if (later.length) assert.match(t.text, /ยังไม่ได้นับ: /, `${r.id} ${distance} ${t.id}: ${later} not named`);
           } else {
             assert.match(t.wait[0], WAIT, `${r.id} ${distance} ${axis} ${t.id}: why there is none`);

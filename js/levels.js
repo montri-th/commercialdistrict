@@ -85,6 +85,6 @@ export const cellsOf = (model, row, around = null) => model.datasets.map(ds => c
 /** How many datasets stand in each state of the fingerprint's key: inside · only beyond the edge · none · no data. */
 export function cellCounts(cells) {
   const n = {in: 0, edge: 0, zero: 0, out: 0};
-  for (const x of cells) if (x.c?.later) n.later = (n.later || 0) + 1; else n[x.kind === 'ranked' || x.kind === 'few' || x.kind === 'starred' || x.kind === 'site' ? 'in' : x.kind]++;
+  for (const x of cells) if (x.c?.later) n.later = (n.later || 0) + 1; else if (x.c?.beyond) n.beyond = (n.beyond || 0) + 1; else n[x.kind === 'ranked' || x.kind === 'few' || x.kind === 'starred' || x.kind === 'site' ? 'in' : x.kind]++;
   return n;
 }

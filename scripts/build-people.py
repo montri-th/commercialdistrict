@@ -46,7 +46,7 @@ Rules (DATA_METHOD.md §15):
   * Levels: the mid-rank percentile among the reference set (scripts/build-around.py REFERENCE); a figure half or more of
     which comes from datasets located under 90 % takes no level (the rule of «รอบศูนย์นี้» §30), and is starred.
 """
-import argparse, hashlib, importlib.util, json, math, os, sys, warnings
+import argparse, hashlib, importlib.util, json, math, os, re, sys, warnings
 from collections import defaultdict
 from datetime import date
 
@@ -60,7 +60,7 @@ warnings.simplefilter('ignore')
 SCHEMA = 'citymeter-commercialdistrict-people/1'
 MAPS_SCHEMA = 'citymeter-commercialdistrict-maps/1'
 CONTEXT_SCHEMA = 'citymeter-commercialdistrict-context/1'
-RELEASE = '0.13.0'
+RELEASE = '0.25.0'
 SCALES = (400, 800, 1000, 3000, 5000)   # 400 · 800: the walkable edges, inside included, for the axis rows; 1 · 3 · 5 km: the service area (D-10)
 CELL_M = 250
 UNIT_M = 25                      # drawn lines in 25 m units (as «รอบศูนย์นี้»)
@@ -76,9 +76,10 @@ MOTS_SOURCE = {
     'url': 'https://www.nso.go.th/nsoweb/downloadFile/stat_main_nso/FgpN/file_th', 'year': 2024,
 }
 MOTS_ALIAS = {'ศรีสะเกษ': 'ศรีษะเกษ'}   # the table's spelling
-# The groups of the round maps, as «รอบศูนย์นี้» (visitors: stays and retail · work and study, stations not counted).
+# The groups of the round maps (visitors: stays, sights, places to eat, shops and leisure · work and study, stations not counted). Since
+# 0.25.0 the shops have demos of their own and count here; a shop two sets hold is one place: the later set of the list leaves it out.
 MAP_GROUPS = {
-    'visit': ('hotel', 'shoppingcenter', 'grocery', 'restaurant', 'pharmacy', 'fitness', 'luxurybrands', 'camera'),
+    'visit': ('hotel', 'tourism', 'shoppingcenter', 'restaurant', 'chain', 'grocery', 'pharmacy', 'fitness', 'luxurybrands', 'camera', 'apparel', 'beauty', 'sport', 'hobby', 'massage', 'cinema', 'playground', 'arts'),
     'work': ('office', 'governmentoffice', 'factory', 'industrialestate', 'university', 'hospital', 'school'),
 }
 # The parts of «คนมาทำงานและเรียน» that the sources record (dataset → its measure in scripts/build-data.py#extract).
@@ -235,9 +236,7 @@ def main():
     # (0.8.0) the counted-only datasets (their points stay private) take no part in the people figures or the maps
     core = [d for d in datasets if not d.get('aggregate')]
     for d in core:
-        path = (os.path.join(a.sources, 'industrialestate_dir', 'estates.json') if d['id'] == 'industrialestate'
-                else os.path.join(a.sources, 'housingestate_dir', 'records.json') if d['id'] == 'housingestate'
-                else os.path.join(a.sources, d['id'] + '.json'))
+        path = bd.source_file(a.sources, d)
         if sha256_file(path) != d['source']['sha256']:
             sys.exit(f"{d['id']}: {path} is not the file data/neighborhoods.json pins")
         scope, _sub, _measure, _dates, p = bd.extract(d['id'], path)
@@ -250,7 +249,22 @@ def main():
             'has': np.array([isinstance(x[3], (int, float)) and x[3] > 0 for x in p]),
             'id': [str(x[4]) for x in p],
             'key': [(di, str(x[4]), round(x[0], 6), round(x[1], 6)) for x in p],
+            'name': [re.sub(r'[^0-9a-z\u0e00-\u0e7f]', '', (x[5] or '').casefold())[:10] for x in p],
         }
+
+    # ---- one shop in two sets (a brand that sells clothes and sports goods) is one place on the map of visited places: the sets of
+    # shops are read in the order of the group, and a shop that stands in an earlier one, by name and within about 100 m, is left out
+    twice, stand = {}, defaultdict(set)
+    for ds_id in MAP_GROUPS['visit'][3:]:
+        P_, mark = pts[ds_id], []
+        cell = [(round(lo, 3), round(la, 3)) for lo, la in zip(P_['lon'], P_['lat'])]
+        for (x_, y_), name in zip(cell, P_['name']):
+            mark.append(bool(name) and any(name in stand.get((round(x_ + u, 3), round(y_ + v, 3)), ()) for u in (-.001, 0, .001) for v in (-.001, 0, .001)))
+        for c_, name in zip(cell, P_['name']):
+            if name:
+                stand[c_].add(name)
+        twice[ds_id] = np.array(mark, dtype=bool)
+    print('on the map of visited places once, though two sets hold them: ' + ' · '.join(f'{k} {int(v.sum())}' for k, v in twice.items() if v.sum()), file=sys.stderr)
 
     # ---- office model: the Shopping Center's own code and inputs (D-12 via «รอบศูนย์นี้» §26)
     if sha256_file(a.office) != OFFICE_PIN['sha256']:
@@ -264,7 +278,7 @@ def main():
         sys.exit(f'only {joined} of {len(P["id"])} located office records join the Office file by Office ID')
 
     # ---- universities: students of a university count where every site of it is
-    uni_file = json.load(open(os.path.join(a.sources, 'university.json'), encoding='utf-8'))
+    uni_file = json.load(open(bd.source_file(a.sources, ds_by['university']), encoding='utf-8'))
     sites, unis = uni_file['sites'], uni_file['universities']
     site_uni = {str(k): sites['uni'][n] for n, k in enumerate(sites['key'])}
     uni_sites = defaultdict(set)
@@ -507,6 +521,8 @@ def main():
                 if not len(idx):
                     continue
                 keep = straight <= 5000   # the map draws every place within 5 km in a straight line (0.7.5)
+                if grp == 'visit' and ds_id in twice:
+                    keep = keep & ~twice[ds_id][idx]
                 cx = np.floor(x[keep] / CELL_M).astype(int)
                 cy = np.floor(y[keep] / CELL_M).astype(int)
                 for a_, b_ in zip(cx, cy):
@@ -603,6 +619,12 @@ def main():
             for k_ in ('res', 'ctx'):
                 if k_ in prev[i]['map']:
                     maps[i][k_] = prev[i]['map'][k_]
+            # (0.25.0) a context drawn again for this neighbourhood takes the place of the earlier one
+            cx = (context or {}).get('rows', {}).get(i)
+            if cx is not None:
+                if context['meta']['frame'].get(i) != maps[i]['cell']:
+                    sys.exit(f'{i}: the context was drawn on another frame')
+                maps[i]['ctx'] = cx
         else:
             rg = (residents or {}).get('grid', {}).get(i)
             if rg is not None:
@@ -640,7 +662,9 @@ def main():
     if prev:
         pm = json.load(open(os.path.join(a.previous, 'meta.json'), encoding='utf-8'))
         base_r, base_c = pm.get('residents') or {}, pm.get('context') or {}
-        if residents_meta:
+        if not residents_meta:
+            residents_meta = base_r or None          # (0.25.0) nobody's residents were counted again: the figures and their source stay the release's
+        else:
             residents_meta = {**{k: v for k, v in base_r.items() if k not in ('frame', 'counts', 'responses', 'responseCount', 'builtOn')},
                               'frame': {**{i: base_r.get('frame', {}).get(i) for i in prev if base_r.get('frame', {}).get(i)}, **(residents_meta.get('frame') or {})},
                               'runs': [{'builtOn': base_r.get('builtOn'), 'neighbourhoods': len(prev), 'counts': base_r.get('counts'), 'responses': base_r.get('responses'), 'responseCount': base_r.get('responseCount')},
@@ -650,7 +674,9 @@ def main():
                               # (0.9.1) the crossing of this run; the carried neighbourhoods are equal by construction (checked above)
                               **({'crossing': residents_meta['crossing']} if residents_meta.get('crossing') else {}),
                               **({'carriedFromKinds': carried_check} if prev and carried_check else {})}
-        if context_meta:
+        if context_meta and all(i in context['rows'] for i in prev):
+            pass                                     # (0.25.0) drawn again for every neighbourhood: one run, its own source
+        elif context_meta:
             context_meta = {**{k: v for k, v in base_c.items()}, 'runs': [{'asOf': base_c.get('asOf'), 'neighbourhoods': len(prev)}, {'asOf': context_meta.get('asOf'), 'neighbourhoods': len(context.get('rows', {}))}]}
         elif base_c:
             context_meta = base_c

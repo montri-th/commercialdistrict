@@ -155,9 +155,9 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
    The glyph is decorative (aria-hidden); the text label carries the meaning. Hidden until the font loads. */
 @font-face {
   font-family: "LDS Material Symbols Rounded Pictogram";
-  src: url("assets/icons/material-pictogram-300.woff2?v=f825f423") format("woff2");
+  src: url("assets/icons/material-pictogram-300.woff2?v=0ed64761") format("woff2");
   font-style: normal; font-weight: 300; font-display: block;
-  unicode-range: U+E55B, U+E7F1, U+E72C, U+E65F, U+E56E, U+E0C8, U+EA40, U+E80C, U+F233, U+EAF0, U+EB4F, U+F1A9, U+EF63, U+EF76, U+EA19, U+E8E5, U+E97A, U+E615, U+E570, U+E915, U+E176, U+E564, U+EA16, U+EA99, U+F20C, U+E878, U+E41C, U+EA3C, U+F20E, U+E666, U+E745, U+E8E2, U+E40A, U+EB41, U+EFDF, U+EBB8, U+F1D0, U+E54C, U+E412, U+EBBC, U+EB43, U+E8CC, U+EAD5, U+E550, U+E56C, U+E84F, U+E548, U+EA3E, U+E9B2, U+F235, U+EF63, U+EA63, U+E2EB, U+F6EE, U+E14E, U+E764, U+E91D, U+EA56, U+E326, U+EFED, U+E8E0, U+EF7B, U+EF9D, U+EA26, U+E7C8, U+E0A7, U+EB4C, U+EA52, U+EA36, U+E404, U+EAB3, U+E58A, U+EF75;
+  unicode-range: U+E55B, U+E7F1, U+E72C, U+E65F, U+E56E, U+E0C8, U+EA40, U+E80C, U+F233, U+EAF0, U+EB4F, U+F1A9, U+EF63, U+EF76, U+EA19, U+E8E5, U+E97A, U+E615, U+E570, U+E915, U+E176, U+E564, U+EA16, U+EA99, U+F20C, U+E878, U+E41C, U+EA3C, U+F20E, U+E666, U+E745, U+E8E2, U+E40A, U+EB41, U+EFDF, U+EBB8, U+F1D0, U+E54C, U+E412, U+EBBC, U+EB43, U+E8CC, U+EAD5, U+E550, U+E56C, U+E57A, U+E84F, U+E548, U+EA3E, U+E9B2, U+F235, U+EF63, U+EA63, U+E2EB, U+F6EE, U+E14E, U+E764, U+E91D, U+EA56, U+E326, U+EFED, U+E8E0, U+EF7B, U+EF9D, U+EA26, U+E7C8, U+E0A7, U+EB4C, U+EA52, U+EA36, U+E404, U+EAB3, U+E58A, U+EF75;
 }
 .pictogram { display: inline-block; width: 20px; height: 20px; font: 300 20px/1 "LDS Material Symbols Rounded Pictogram"; font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24; letter-spacing: normal; text-transform: none; font-synthesis: none; vertical-align: -4px; visibility: hidden; color: var(--text-secondary); }
 .pictograms-ready .pictogram { visibility: visible; }

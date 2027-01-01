@@ -247,6 +247,25 @@ test('the cards keep a name of their own beside the data set that colours the ou
   assert.deepEqual(writes, ["state.model.dsById.has(id) ? id : ''", "state.model.dsById.has(p.get('metric')) ? p.get('metric') : ''"], 'state.lens only ever holds the id of a data set, or nothing');
 });
 
+test('what a neighbourhood leans on: one centre, a big shop that went, visitors — each from its own file, never added up (0.25.0)', {skip: fs.existsSync(path.join(ADMIN, 'data/market/coming.json')) ? false : 'Administrative Area is not checked out beside this repository'}, () => {
+  const admin = f => JSON.parse(fs.readFileSync(path.join(ADMIN, f), 'utf8')), rows = JSON.parse(read('data/neighborhoods.json')).rows, coming = admin('data/market/coming.json').rows, figures = admin('data/context/province-figures.json');
+  const visits = Object.fromEntries(Object.entries(admin('data/trend/visitors-year.json').areas).map(([c, v]) => [c, Object.fromEntries(v.map(p => [p[0], p[1]]))]));
+  const swings = (cs, name) => cs.filter(c => c[0] === 'visit-swing').map(c => { const v = figures.provinces[name].visPc, y = visits[name], low = ['2020', '2021', '2022'].sort((a, b) => y[a] - y[b])[0]; assert.ok(v[1] >= 80 && y[low] < y['2019'] / 2, name); assert.deepEqual([c[3], c[4], doc.labels[c[5]].en, c[6], doc.labels[c[2]].en], [v[2], y['2019'], low, y[low], v[0].toFixed(1)], name); return name; });
+  let one = 0, went = 0;
+  for (const row of rows) {
+    const cards = doc.places[row.id] || [];
+    for (const c of cards.filter(x => x[0] === 'one-centre')) {
+      one++; assert.ok(c[2].length >= 3, row.id);
+      for (const [key, n, all] of c[2]) { assert.ok(all >= 5 && n <= all && n / all >= 0.6, `${row.id} ${key}`); assert.equal(all, row.c[key.slice(3)], `${row.id} ${key}: the page’s own count`); }
+      assert.ok(JSON.parse(read(`data/hood/${row.id}.json`)).records.rows.some(r => `vc:${r[4]}` === c[1]), row.id);
+      const text = lensCardText(doc, c, 'en'); assert.match(text, /\d+ of \d+/); assert.doesNotMatch(lensCardText(doc, c, 'th'), /\{\d\}|undefined/);
+    }
+    for (const c of cards.filter(x => x[0] === 'draw-went')) for (const part of c[1].slice(3).split('+')) { const [id, tens] = part.split('/'), r = coming.find(x => x.id === id); went++; assert.ok(r && r.kind === 'centre' && ['closed', 'closing'].includes(r.state) && r.open >= '2025', id); assert.ok(Number(tens) <= 100, 'within 1 km of the outline'); }
+    swings(cards, row.province);
+  }
+  assert.ok(one >= 5 && went >= 5, `${one} lean on one centre, ${went} lost a big shop`);
+});
+
 test('one module in both demos', {skip: fs.existsSync(path.resolve(ROOT, '../shoppingcenter/js/lens-cards.js')) ? false : 'Shopping Center does not carry the module beside this repository'}, () => {
   for (const f of ['js/lens-cards.js', 'scripts/nearby-cards.mjs', 'scripts/build-nearby-proxies.mjs']) assert.equal(read(f), fs.readFileSync(path.resolve(ROOT, '../shoppingcenter', f), 'utf8'), f);
 });

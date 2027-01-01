@@ -20,7 +20,7 @@ import {LANG} from './shell/i18n.js';
 import {keepNames} from './lang.js';
 import {DEMOS, demoUrl} from './shell/datasets.js';
 import {demoHref} from './shell/header.js';
-import {PILLARS, PILLAR_SERIES, num, one, rai, km2Text, provinceName, dsName, dsUnit, dsUnitN, isLater, outWords} from './model.js';
+import {PILLARS, PILLAR_SERIES, num, one, rai, km2Text, provinceName, dsName, dsUnit, dsUnitN, isLater, isBeyond, outWords} from './model.js';
 import {cueMarkup} from './cues.js';
 import {actionBar} from './ask.js';
 import {logoPlate} from './logos.js';
@@ -485,7 +485,7 @@ function busyProvenance(r, model, meta) {
 }
 /** (0.9.0) «ใครคือคนหลักของย่าน» and the price level: data/profile.json, on the datasets and the people figures. */
 function personaProvenance(r, model, profile, meta) {
-  const ids = ['hotel', 'office', 'school', 'restaurant', 'grocery', 'luxurybrands', 'shoppingcenter', 'housingestate', 'hospital', 'university', 'governmentoffice', 'factory', 'tourism'];
+  const ids = ['hotel', 'office', 'school', 'restaurant', 'chain', 'grocery', 'luxurybrands', 'shoppingcenter', 'housingestate', 'hospital', 'university', 'governmentoffice', 'factory', 'tourism'];
   const dates = model.datasets.filter(ds => ids.includes(ds.id) && ds.id in (r.c || {})).map(dsDate).filter(Boolean).sort();
   const when = dates.length ? daySpan(dates[0], dates.at(-1)) : '';
   const pm = meta?.residents?.populationMonth;
@@ -500,7 +500,7 @@ function personaProvenance(r, model, profile, meta) {
       'CityMETER datasets (lodging and recorded prices, condominiums and appraisals, offices and rents, schools, restaurants, retail, luxury brands, centres and markets, housing estates, health, universities, government offices, factories, attractions) and the people figures of «who is here» · the profiles are this page’s inference, their hours a hypothesis') + osm,
     date, boundary: L(`${r.name} · ${near} · คนใน 1 กม. จากขอบ`, `${r.name} · ${near} · people within 1 km of the edge`), anchor: 'personas'});
 }
-const MAP_DS = {visit: ['hotel', 'shoppingcenter', 'grocery', 'restaurant', 'pharmacy', 'fitness', 'luxurybrands', 'camera'],
+const MAP_DS = {visit: ['hotel', 'tourism', 'shoppingcenter', 'restaurant', 'chain', 'grocery', 'pharmacy', 'fitness', 'luxurybrands', 'camera', 'apparel', 'beauty', 'sport', 'hobby', 'massage', 'cinema', 'playground', 'arts'],
   work: ['office', 'governmentoffice', 'factory', 'industrialestate', 'university', 'hospital', 'school']};
 function mapProvenance(r, model, meta, tab, {context = false} = {}) {
   const ids = MAP_DS[tab] || [];
@@ -796,7 +796,7 @@ export function renderNeighborhood(d, model, {inCompare = false, compareFull = f
   const refN = around?.meta.referenceSet?.n || 395;
   const peopleHTML = peopleSection(r, people, peopleMeta, {reach, refN, state: people ? 'ready' : peopleState === 'error' ? 'error' : 'loading',
     prov: people ? peopleProvenance(r, model, peopleMeta, reach) : '', residentsHTML});
-  const mapHTML = people ? mapSection(r, people, peopleMeta, {tab: mapTab, reach, prov: tab => mapProvenance(r, model, peopleMeta, tab, {context: Boolean(people.map?.ctx)}), outOfScope: ids => model.datasets.filter(ds => ids.includes(ds.id) && !(ds.id in (r.c || {})) && !isLater(r, ds.id)).map(ds => dsName(ds)), notYet: ids => model.datasets.filter(ds => ids.includes(ds.id) && isLater(r, ds.id)).map(ds => dsName(ds))}) : '';
+  const mapHTML = people ? mapSection(r, people, peopleMeta, {tab: mapTab, reach, prov: tab => mapProvenance(r, model, peopleMeta, tab, {context: Boolean(people.map?.ctx)}), outOfScope: ids => model.datasets.filter(ds => ids.includes(ds.id) && !(ds.id in (r.c || {})) && !isLater(r, ds.id) && !isBeyond(r, ds)).map(ds => dsName(ds)), notYet: ids => model.datasets.filter(ds => ids.includes(ds.id) && isLater(r, ds.id)).map(ds => dsName(ds)), unreached: ids => model.datasets.filter(ds => ids.includes(ds.id) && isBeyond(r, ds)).map(ds => dsName(ds))}) : '';
   // (0.7.10) «ความเป็นย่าน» reads the tiles' levels against every neighbourhood (D-V11, D-V12) right under them; «ช่วงไหนน่าจะคึก»,
   // a hypothesis, follows the measured topic rows (D-V10), as the Shopping Center page puts its grid after what it counts
   const charHTML = characterSection(r, character, {reach, refN, state: character ? 'ready' : characterState === 'error' ? 'error' : 'loading',
@@ -852,7 +852,7 @@ export function renderCompare(c, model, {max = 4, around = null, ctx = {meta: mo
 /** One table row per neighbourhood: name, province, area, highlights, then each dataset's count (— out of scope). */
 export function tableRowHTML(r, model) {
   const cells = model.datasets.map(ds => {
-    if (!(ds.id in (r.c || {}))) return `<td class="num is-out" title="${esc(outWords({later: isLater(r, ds.id)}, 'ไม่มีข้อมูลในจังหวัดนี้', 'No data in this province'))}">—</td>`;
+    if (!(ds.id in (r.c || {}))) return `<td class="num is-out" title="${esc(outWords({later: isLater(r, ds.id), beyond: isBeyond(r, ds)}, 'ไม่มีข้อมูลในจังหวัดนี้', 'No data in this province'))}">—</td>`;
     const n = r.c[ds.id];
     return `<td class="num data-number${n ? '' : ' is-zero'}">${num(n)}</td>`;
   }).join('');

@@ -54,7 +54,9 @@ test('a dataset that has no located record in a province is out of scope there (
     assert.ok(located <= ds.located && located >= ds.located * 0.98, `${ds.id}: ${located} of ${ds.located} located records fall in a province`);
     assert.ok(ds.located <= ds.records, ds.id);
     for (const r of model.rows) {
-      const covered = (ds.byProvince?.[r.province] || 0) > 0;
+      // (0.25.0) the map of restaurants is one sheet round Bangkok: where its edge leaves a neighbourhood out there is no figure, never a zero
+      const off = Boolean(ds.sheet) && !(ds.sheet[0] <= r.bbox[0] && ds.sheet[1] <= r.bbox[1] && r.bbox[2] <= ds.sheet[2] && r.bbox[3] <= ds.sheet[3]);
+      const covered = (ds.byProvince?.[r.province] || 0) > 0 && !off;
       // (0.23.0) a neighbourhood admitted between two rounds names the datasets it is not counted for yet
       if (r.later?.includes(ds.id)) {
         assert.ok(ds.aggregate && !(ds.id in r.c), `${ds.id} in ${r.id}`);
@@ -63,6 +65,7 @@ test('a dataset that has no located record in a province is out of scope there (
       }
       assert.equal(ds.id in r.c, covered, `${ds.id} in ${r.id}`);
       const c = cell(r, ds);
+      assert.equal(Boolean(c.beyond), off && (ds.byProvince?.[r.province] || 0) > 0, `${ds.id} in ${r.id}: the page says the map does not reach`);
       assert.equal(c.state, !covered ? 'out_of_scope' : r.c[ds.id] ? 'measured' : 'measured_zero');
     }
   }
@@ -152,10 +155,10 @@ test('metadata names the registry read, its export and the bundle by SHA-256, an
   assert.equal(m.bundle.revision.policy_version, '2026-11-17-commercial-recovery-9');
   assert.equal(m.bundle.revision.closed_neighbourhoods, 358);
   assert.equal(m.bundle.revision.positive_area_overlap_pairs, 0);
-  // (0.8.0) the 16 demos, Housing Estate and Tourism, parks and places of worship from OpenStreetMap (their registers have
-  // no point yet) and 18 research registers without a demo
-  assert.equal(model.datasets.length, 38);
-  assert.equal(model.datasets.filter(d => d.aggregate).length, 20);
+  // (0.25.0) 35 sets of demos whose records open there, and four the page only counts: parks and places of worship from
+  // OpenStreetMap, the optical shops (their points stay in their own demo) and the register of services (0.24.0: 18 and 20)
+  assert.equal(model.datasets.length, 39);
+  assert.deepEqual(model.datasets.filter(d => d.aggregate).map(d => d.id).sort(), ['optical', 'park', 'services', 'temple']);
   assert.deepEqual(model.datasets.filter(d => d.placedBy?.osm).map(d => d.id).sort(), ['park', 'temple']);
   for (const ds of model.datasets) {
     if (ds.aggregate) {

@@ -16,6 +16,9 @@ A record takes a logo only by ids (DATA_METHOD.md §13):
     id in another dataset of the family; never a name rewrite, never fuzzy);
   * a shopping centre and a centre «รอบย่านนี้» names: the Shopping Center venue id → the family's venue logo (kit
     VenuePool), roles venue_specific and parent_complex only (a shared department-store or chain banner is left out);
+  * (0.25.0) a branch of a restaurant chain or of a shop demo: its brand id → the mark that demo ships (a file, or a symbol of its
+    sprite, checked against the SHA-256 its registry gives) — for the MARKS brands with most records inside the outlines; every
+    asset is published twice, so the others show their name;
   * an office: its Office ID → montri-th/office data/office-logos.json;
   * a station record: its line → the line's mark in montri-th/transit data/operator-logos.json (a line in service whose
     GTFS names its operator; a line under construction takes none).
@@ -27,7 +30,7 @@ longest side as WebP (the original SHA-256 is kept). Plates: the family's (#FFFF
 Writes assets/logos/<sha256 20>.<ext>, data/logos/<neighbourhood id>.json (one per records shard, empty maps where a
 neighbourhood has no logo) and data/logos-report.json.
 """
-import argparse, collections, glob, hashlib, io, json, os, re, shutil, subprocess, sys
+import argparse, base64, collections, glob, hashlib, io, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'logo-kit'))
@@ -42,6 +45,11 @@ BRAND = {  # CD dataset id → the kit's dataset name for its brand ids
     'grocery': 'research.TH.grocery', 'camera': 'research.TH.camera', 'luxurybrands': 'research.TH.luxury',
     'university': 'research.TH.university',
 }
+
+
+SHOPS = {'bank': 'bank', 'salon': 'salonbarber', 'nail': 'nail', 'pet': 'pet', 'car': 'carservice', 'furniture': 'furniture', 'gold': 'goldshops', 'apparel': 'apparel', 'beauty': 'beautystores',
+         'sport': 'sportstores', 'hobby': 'hobbystores', 'clinic': 'beautyclinic', 'massage': 'massagespa', 'playground': 'playground', 'cinema': 'cinematheatre'}
+MARKS = 100
 
 
 def sha(data):
@@ -84,6 +92,56 @@ def brand_links(root, used):
     d = load(root, 'university', 'data/universities.json', used); s = d['sites']
     out['university'] = {s['key'][i]: (d['universities'][u]['key'], s['name'][i]) for i, u in enumerate(s['uni']) if isinstance(u, int) and u >= 0}
     return out
+
+
+def shop_brands(root, used):
+    """CD dataset id → {record key → brand id} of the shop demos and of the chains."""
+    out = {ds: {r['id']: r['brandId'] for r in load(root, repo, 'data/shops.json', used)['rows']} for ds, repo in SHOPS.items()}
+    d = load(root, 'restaurant', 'data/chains.json', used)
+    out['chain'] = {i: d['brands'][b]['id'] for i, b in zip(d['cols']['id'], d['cols']['brand']) if isinstance(b, int) and b >= 0}
+    return out
+
+
+DRAWN = 'symbol without one embedded image'
+
+
+class Marks:
+    """The mark a shop demo or the register of chains ships for a brand: (bytes, mime, plate), each checked against its SHA-256."""
+
+    def __init__(self, root, used):
+        self.root, self.used, self.of = root, used, {}
+
+    def read(self, ds):
+        if ds in self.of:
+            return self.of[ds]
+        out = {}
+        if ds == 'chain':
+            reg = {x['key']: x for x in load(self.root, 'restaurant', 'data/brand-logos.json', self.used)['assets']}
+            for b in load(self.root, 'restaurant', 'data/chains.json', self.used)['brands']:
+                x = reg.get(b.get('logo') or '')
+                if x:
+                    out[b['id']] = ('file', os.path.join(self.root, 'restaurant', x['file']), x['mime'], x['background'], x['sha256'])
+        else:
+            repo = SHOPS[ds]
+            d = load(self.root, repo, 'data/brand-logos.json', self.used)
+            symbols = {}
+            for name in {b['file'] for b in d['brands'] if b.get('spriteId')}:
+                text = open(os.path.join(self.root, repo, name), encoding='utf-8').read()
+                symbols.update(re.findall(r'<symbol id="([^"]+)"[^>]*>(.*?)</symbol>', text, re.S))
+            for b in d['brands']:
+                m = re.search(r'href="data:([^;"]+);base64,([^"]+)"', symbols.get(b.get('spriteId') or '', ''))
+                if m:                                       # a mark kept as drawing (SVG) inside the sprite is no file of its own: its name stands
+                    out[b['id']] = ('bytes', m.group(2), m.group(1), b['background'], b['renditionSHA256'])
+        self.of[ds] = out
+        return out
+
+    def get(self, ds, brand):
+        hit = self.read(ds).get(brand)
+        if not hit:
+            return None
+        kind, src, mime, plate, want = hit
+        raw = open(src, 'rb').read() if kind == 'file' else base64.b64decode(src)
+        return (raw, mime, plate) if sha(raw) == want else None
 
 
 def display(raw, mime):
@@ -191,7 +249,35 @@ def main():
         raw = open(os.path.join(root, f['repo'], f['path']), 'rb').read()
         return out.add(raw, f['mime'], f['background'], '', f'montri-th/{f["repo"]} venue logo ({link["role"]})'), link['role']
 
+    # the brands of the shops and of the chains with most records inside the outlines, those with a mark: the same bytes count once
+    shops, marks = shop_brands(root, used), Marks(root, used)
+    often = collections.Counter()
+    for path in glob.glob(os.path.join(ROOT, 'data/records/*.json')):
+        doc = json.load(open(path, encoding='utf-8'))
+        F_ = {f: i for i, f in enumerate(doc['fields'])}
+        for r in doc['rows']:
+            ds_ = ids[r[F_['dataset']]]
+            if ds_ in shops:
+                brand = shops[ds_].get(str(r[F_['key']]))
+                if brand in marks.read(ds_):
+                    often[(marks.read(ds_)[brand][4], ds_, brand)] += 1
+    by_mark = collections.Counter()
+    for (digest_, _ds, _b), n_ in often.items():
+        by_mark[digest_] += n_
+    shown = {digest_ for digest_, _ in sorted(by_mark.items(), key=lambda x: (-x[1], x[0]))[:MARKS]}
+
     def record_logo(ds, key, name):
+        if ds in shops:
+            brand = shops[ds].get(key)
+            hit = marks.read(ds).get(brand)
+            if not hit:
+                return None, 'brand without logo'
+            if hit[4] not in shown:
+                return None, 'mark of a smaller brand'
+            got = marks.get(ds, brand)
+            if not got:
+                return None, 'sha256 differs'
+            return out.add(got[0], got[1], got[2], '', f"montri-th/{'restaurant' if ds == 'chain' else SHOPS[ds]} brand logo"), 'own'
         if ds in BRAND or ds == 'pharmacy':
             hit = links[ds].get(key)
             if not hit:
@@ -288,7 +374,9 @@ def main():
               'display': f'SVG and rasters ≤ {MAX_EDGE} px and ≤ {MAX_BYTES // 1024} KB keep their bytes; larger rasters → {TARGET_EDGE} px longest side WebP; plates {sorted(kit.LDS_PLATES)} on both themes',
               'inputs': dict(sorted(used.items())), 'pool': {k: v for k, v in pool.summary().items() if k != 'issues'},
               'venuePool': {k: v for k, v in venues.summary().items() if k != 'issues'},
-              'issues': pool.issues + venues.issues, 'shards': shards, 'shardsWithLogo': with_logo, 'files': len(out.logos),
+              # (0.25.0) a mark its demo draws as letters inside the sprite is no file of its own: counted, no fault of the source
+              'drawnMarks': sum(1 for x in pool.issues if x['reason'] == DRAWN),
+              'issues': [x for x in pool.issues + venues.issues if x['reason'] != DRAWN], 'shards': shards, 'shardsWithLogo': with_logo, 'files': len(out.logos),
               'counts': {k: dict(sorted(v.items())) for k, v in sorted(counts.items())},
               'logos': dict(sorted(out.logos.items())),
               'rights': 'เครื่องหมายเป็นของเจ้าของแต่ละราย การแสดงเพื่อระบุแบรนด์หรือสถานที่ไม่ใช่ใบอนุญาตเครื่องหมายการค้า'}

@@ -29,7 +29,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const flag = k => args.includes(k);
 const opt = (k, d = '') => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
-const ADMIN = path.resolve(ROOT, opt('--admin', '../administrativearea'));
+const ADMIN = path.resolve(ROOT, opt('--admin', '../administrativearea')), SHOPPING = path.resolve(ROOT, opt('--shopping', '../shoppingcenter'));
 const OUT = path.join(ROOT, 'data/lens-cards.json');
 process.chdir(ROOT);
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -44,7 +44,7 @@ const {provinceLeads, validProvinceFigures} = await import('../js/province-conte
 const {withoutLate} = await import('./late-figures.mjs');
 const {decodeData, setProvinces} = await import('../js/model.js');
 const {PRICE_WORDS, priceStep} = await import('../js/personas.js');
-const {nearbyRules, aheadRules, peerRules, incomeRules, tightRules, accessRules, floodRules} = await import('./nearby-cards.mjs');
+const {nearbyRules, aheadRules, peerRules, incomeRules, tightRules, swingRules, wentRules, metresToArea, accessRules, floodRules} = await import('./nearby-cards.mjs');
 const {ADMIN_UNITS_SCHEMA} = await import('../js/admin-units.js');
 
 /* ---------- the fixed rule (DATA_METHOD §28) ---------- */
@@ -152,6 +152,30 @@ const PEERS = peerRules(market, {label});
 // Administrative Area's own files: household income and spending of the province, flooding of the unit that holds the neighbourhood's reference point, else of its district or its province
 const householdIncome = readJSON(path.join(ADMIN, 'data/trend/household-income.json')), INCOME = incomeRules(householdIncome, {label}), TIGHT = tightRules(householdIncome, readJSON(path.join(ADMIN, 'data/trend/household-spending.json')));
 const FLOOD = floodRules(readJSON(path.join(ADMIN, 'data/context/flood.json')), {label});
+// (0.25.0) what the neighbourhood leans on: visitors, a big shop that went, one centre
+const SWING = swingRules(readJSON(path.join(ADMIN, 'data/trend/visitors-year.json')), figures, {label, gate: {th: ' และผู้เข้าพักในย่านและไม่เกิน 1 กม. อยู่ในหนึ่งในห้าบนสุดของชุดอ้างอิง', en: ', and guests staying in the neighbourhood and within 1 km are in the top fifth of the reference set'}});
+const WENT = wentRules(readJSON(path.join(ADMIN, 'data/market/coming.json')), {label, words: {id: 'draw-went', lens: 'risk', reach: {th: 'ในย่านหรือห่างขอบย่านไม่เกิน 1 กม. ', en: 'in the neighbourhood or within 1 km of its outline'}, basis: {th: 'ระยะเส้นตรงจากขอบย่าน', en: 'straight-line distance from the outline'},
+  next: {th: 'คนที่เคยมาเพราะที่นั่นอาจไม่ผ่านมาอีก หรืออาจมองหาร้านใหม่ในย่าน ดูหน้างานว่าที่เดิมเปลี่ยนเป็นอะไรและคนเดินเปลี่ยนไปแค่ไหน', en: 'People who came for it may stop passing, or look for other shops here: see on site what its place became and how the footfall changed'}}});
+const outlines = Object.fromEntries(readJSON('data/boundaries.geojson').features.map(f => [f.properties.id, f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates.flat() : f.geometry.coordinates]));
+const wentNear = id => (outlines[id] ? WENT.cardsAt(r => { const m = metresToArea(r.lon, r.lat, outlines[id]); return m <= 1000 ? m : null; }) : []);
+const centresFile = path.join(SHOPPING, 'data/venue-buildings.geojson'), checkedCentres = new Map();      // the checked outlines of the centres (CityMETER Shopping Center)
+for (const f of readJSON(centresFile).features) for (const v of f.properties.venue_ids) checkedCentres.set(v, [...(checkedCentres.get(v) || []), ...(f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates.map(p => p[0]) : [f.geometry.coordinates[0]])]);
+const LEAN = {sets: new Set('apparel bank beautyclinic beautystores camera carservice fitness furniture goldshops grocery hobbystores luxurybrands massagespa nail opticalshops pet pharmacy playground restaurant salonbarber sportstores'.split(' ')), least: 5, share: 0.6, kinds: 3, metres: 5};
+/** The one centre whose checked building holds most of the shops of three kinds or more: [rule, centre, [[kind, inside, all], …]] or nothing. Kinds are never added up. */
+function leansOn(hood) {
+  const by = new Map();
+  for (const [d, lon, lat] of hood.records.rows) if (LEAN.sets.has(hoods.datasets[d]?.id)) by.set(d, [...(by.get(d) || []), [lon, lat]]);
+  const sets = [...by].filter(([, at]) => at.length >= LEAN.least), found = [];
+  if (sets.length < LEAN.kinds) return [];
+  for (const r of hood.records.rows) {
+    const rings = hoods.datasets[r[0]]?.id === 'shoppingcenter' && checkedCentres.get(r[4]);
+    if (!rings) continue;
+    const held = sets.map(([d, at]) => [d, at.filter(([lon, lat]) => rings.some(ring => metresToArea(lon, lat, [ring]) <= LEAN.metres)).length, at.length]).filter(([, n, all]) => n / all >= LEAN.share);
+    if (held.length >= LEAN.kinds) found.push([r, held]);
+  }
+  const best = found.sort((a, b) => b[1].length - a[1].length || b[1][0][1] - a[1][0][1])[0];
+  return best ? [['one-centre', label(`vc:${best[0][4]}`, best[0][5], best[0][6] || null), best[1].sort((a, b) => b[1] - a[1]).map(([d, n, all]) => { const x = hoods.datasets[d], key = label(`lk:${x.id}`, x.nameTh, x.name); label.unit(key, x.unitTh, x.unitEn); return [key, n, all]; })]] : [];
+}
 // CityMETER Road Accessibility: how much of the 3 km circle can drive to the middle place of the neighbourhood, among the neighbourhoods of the register
 const ACCESS = accessRules(nearby.access, Object.entries(nearby.places).filter(([, x]) => x.a).map(([id, x]) => [id, x.a]), {label, groups: () => ({th: 'ย่านในทะเบียน', en: 'neighbourhoods of the register'}), words: {point: false, boundary: {th: 'ขอบเขต: วงรัศมี 3 กม. รอบทุกจุดกว้างราว 380 ม. ที่มีถนนในขอบย่าน แล้วใช้ค่ากลาง', en: 'boundary: the circle of 3 km round every place of about 380 m with a road inside the outline, the middle value taken'}}});
 const thisHood = label('this:hood', 'ย่าน', 'the neighbourhood');
@@ -265,6 +289,13 @@ const RULES = [
   N.rules['biz-thin'],
   TIGHT.rules.tight,
   N.rules.zone,
+  {id: 'one-centre', lens: 'risk', state: 'derived', args: ['label', 'list'],
+    th: 'ร้านของย่านนี้รวมอยู่ในศูนย์เดียว คือ {0} ในอาคารนั้นมี {1}', en: 'The shops of this neighbourhood gather in one centre, {0}; its building holds {1}',
+    basis: {th: `จุดของแต่ละชุดในย่านที่อยู่ในขอบอาคารของศูนย์ เผื่อ ${LEAN.metres} ม. · ขอบอาคารที่ตรวจแล้วของ CityMETER Shopping Center (${checkedCentres.size} ศูนย์) © ผู้ร่วมสร้าง OpenStreetMap · แต่ละชุดนับแยก ไม่รวมกัน`, en: `points of each dataset in the neighbourhood that stand in the centre’s building, ${LEAN.metres} m to spare; checked outlines of CityMETER Shopping Center (${checkedCentres.size} centres), © OpenStreetMap contributors; datasets are counted apart and never added up`},
+    when: {th: `ชุดร้านอย่างน้อย ${LEAN.kinds} ชุดที่มีในย่านตั้งแต่ ${LEAN.least} แห่ง อยู่ในศูนย์เดียวกันชุดละ ${LEAN.share * 100}% ขึ้นไป`, en: `${LEAN.kinds} kinds of shop or more, each with ${LEAN.least} places or more in the neighbourhood, have ${LEAN.share * 100}% or more of them in the same centre`},
+    next: {th: 'ถ้าศูนย์นี้ปรับโฉม เปลี่ยนผู้เช่า หรือปิดบางส่วน ทั้งย่านจะเปลี่ยนตาม ตรวจแผนของศูนย์ และร้านนอกศูนย์ที่มีลูกค้าของตัวเอง', en: 'If the centre refits, changes tenants or closes in part, the neighbourhood changes with it: check its plans, and the shops outside it that have customers of their own'}},
+  WENT.rules['draw-went'],
+  SWING.rules['visit-swing'],
   FLOOD.rules['flood-seen'],
   {id: 'hist-down', lens: 'risk', state: 'derived', args: ['label', 'pct', 'label', 'int', 'int', 'label'],
     th: '{0} ในย่าน ลดลง {1} ({2}: {3} → {4} {5})', en: '{0} in the neighbourhood: down {1} ({2}: {3} → {4} {5})',
@@ -317,7 +348,7 @@ function provinceOf(code) {
     const list = (xs, lang) => xs.map(({m, v}) => `${lang === 'en' ? m.en : m.th} ${figText(m, v[0], lang)} (${lang === 'en' ? m.periodEn : m.period} · ${lang === 'en' ? `rank ${v[2]} of ${v[3]}` : `อันดับ ${v[2]} จาก ${v[3]}`})`).join(' · ');
     if (up.length) out.push(['prov-up', name, label(`pu:${code}`, list(up, 'th'), list(up, 'en'))]);
     if (down.length) out.push(['prov-down', name, label(`pd:${code}`, list(down, 'th'), list(down, 'en'))]);
-    out.push(...INCOME.cardsOf(code, name), ...TIGHT.cardsOf(code, name));
+    out.push(...INCOME.cardsOf(code, name), ...TIGHT.cardsOf(code, name), ...SWING.cardsOf(code, name));
   }
   provinceCards.set(code, out);
   return out;
@@ -414,7 +445,7 @@ for (const row of hoods.rows) {
   cards.push(...peers.filter(c => c[0] === 'peers-many'), ...firms.filter(c => c[0] === 'biz-thin'), ...province.filter(c => c[0] === 'tight'));
   const unit = admin.units[admin.hoods[id]];
   const wet = FLOOD.cardsOfPlace([[unit?.[0], () => unitLabel(unit)], [names ? hd.map[id] : '', () => districtLabel(hd.map[id])], [provinces[row.province] ? row.province : '', () => provinceLabel(row.province)]]);
-  cards.push(...pick('zone'), ...wet, ...history.filter(c => c[0] === 'hist-down'), ...pick('road-down'), ...inside.filter(c => c[0] === 'inres-down'), ...district.filter(c => c[0] !== 'dist-pop-up'), ...ahead.filter(c => c[0].endsWith('-down')), ...firms.filter(c => c[0] === 'biz-down' || c[0] === 'biz-closed'), ...province.filter(c => c[0] === 'inc-down'), ...province.filter(c => c[0] === 'prov-down'));
+  cards.push(...pick('zone'), ...leansOn(hood), ...wentNear(id), ...(lv('gst') >= HIGH ? province.filter(c => c[0] === 'visit-swing') : []), ...wet, ...history.filter(c => c[0] === 'hist-down'), ...pick('road-down'), ...inside.filter(c => c[0] === 'inres-down'), ...district.filter(c => c[0] !== 'dist-pop-up'), ...ahead.filter(c => c[0].endsWith('-down')), ...firms.filter(c => c[0] === 'biz-down' || c[0] === 'biz-closed'), ...province.filter(c => c[0] === 'inc-down'), ...province.filter(c => c[0] === 'prov-down'));
   places[id] = cards;
   for (const c of cards) count[c[0]] = (count[c[0]] || 0) + 1;
 }
@@ -443,6 +474,7 @@ const doc = {
     neighbourhoods: hoods.meta.builtOn, people: pmeta.release, reference: pmeta.levels.reference.id, residentsTrend: rmeta.builtOn, placeHistory: hmeta.builtOn,
     provinceFigures: {builtOn: figures.builtOn, sha256: sha(figuresFile)},
     projection: AHEAD.source, market: PEERS.source, householdIncome: INCOME.source, householdSpending: TIGHT.source, floodHistory: FLOOD.source, adminUnits: sha('data/admin-units.json'),
+    visitsByYear: SWING.source, coming: WENT.source, centres: sha(centresFile),
     profile: profile.meta.builtOn, around: around.meta.builtOn, nearby: {builtOn: nearby.builtOn, sha256: sha('data/nearby-proxies.json')},
     populationPacks: {files: packFiles.length, sha256: crypto.createHash('sha256').update(packFiles.map(f => `${f}:${sha(path.join(ADMIN, 'data/trend/population-pack', f))}`).join('\n')).digest('hex')},
   },

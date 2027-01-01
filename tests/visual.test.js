@@ -27,7 +27,8 @@ import {decodeProfile} from '../js/personas.js';
 
 const A = () => decodeAround(readJSON('data/around.json'));
 const ctx = () => ({meta: load().model.meta, datasetCount: load().model.datasets.length});
-const STARRED = ['factory', 'fitness', 'hospital', 'industrialestate', 'office', 'pharmacy', 'school'];
+// (0.25.0) every set with points for under 90 % of its records
+const STARRED = ['arts', 'beauty', 'car', 'chain', 'cinema', 'clinic', 'factory', 'fitness', 'furniture', 'gold', 'hobby', 'hospital', 'industrialestate', 'massage', 'nail', 'office', 'pet', 'pharmacy', 'playground', 'salon', 'school', 'university'];
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 test('D-V2: the build’s highlight rule, ported, gives the file’s own highlights and pairs for every row; the page keeps only complete datasets', () => {
@@ -44,11 +45,11 @@ test('D-V2: the build’s highlight rule, ported, gives the file’s own highlig
     assert.equal(r.strong, r.hl.filter(h => h.p >= 0.9).length);
   }
   const n = f => model.rows.reduce((s, r) => s + f(r), 0);
-  assert.equal(n(r => r.hlBuild.length), 1514); // 0.24.0: 46 neighbourhoods along commercial streets and at places people name, everyone ranked among 1,022 (1,423 in 0.23.0); 0.23.0: 69 neighbourhoods admitted where business gathers, everyone ranked among 976 (1,261 in 0.22.0); 0.10.3: the review's r28, 907 outlines (44 of the 66 proposals the owner admitted, PR #69, 10 of the 16 cases) (1173 in 0.10.2); 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (1165 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn) (1086 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (1059 in 0.9.1); 0.9.1: 811 outlines (966 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline (962 in 0.8.0); 0.8.0: 718 outlines, 38 datasets (938 with 37; 775 for 534 in 0.7.8, 639 on the 469 of 0.6.1, 599 on the 451 of 0.6.0)
-  assert.equal(n(r => r.hl.length), 1338, '1514 less the starred, plus the complete ones the cap of four had cut (0.24.0; 1260 in 0.23.0; 1137 in 0.10.3, 1041 in 0.10.2, 1035 in 0.10.1, 963 in 0.10.0, 944 in 0.9.1, 877 in 0.8.2, 873 in 0.8.0, 842 with 37 datasets; 649 in 0.7.8; 485 + 75 = 560 in 0.6.1; 459 + 70 = 529 in 0.6.0)');
-  assert.equal(model.rows.filter(r => r.hl.length).length, 629); // 0.24.0 (587 in 0.23.0); 0.23.0 (525 in 0.22.0); 0.10.3: r28 (481 in 0.10.2); 0.10.2: r25 (476 in 0.10.1); 0.10.1: r22 (423 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (414 in 0.9.1); 0.9.1: 811 outlines (371 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline (370 in 0.8.0); 0.8.0 (368 with 37 datasets; 329 in 0.7.8, 271 in 0.6.1, 255 in 0.6.0)
+  assert.equal(n(r => r.hlBuild.length), 1767); // 0.25.0: every set counted again from the demos (1,514 in 0.24.0); 0.24.0: 46 neighbourhoods along commercial streets and at places people name, everyone ranked among 1,022 (1,423 in 0.23.0); 0.23.0: 69 neighbourhoods admitted where business gathers, everyone ranked among 976 (1,261 in 0.22.0); 0.10.3: the review's r28, 907 outlines (44 of the 66 proposals the owner admitted, PR #69, 10 of the 16 cases) (1173 in 0.10.2); 0.10.2: the review's r25, 855 outlines (12 outlines along trading streets opened in r24–r25) (1165 in 0.10.1); 0.10.1: the review's r22, 843 outlines (119 single-market outlines widened along their streets, 24 held codes drawn) (1086 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (1059 in 0.9.1); 0.9.1: 811 outlines (966 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline (962 in 0.8.0); 0.8.0: 718 outlines, 38 datasets (938 with 37; 775 for 534 in 0.7.8, 639 on the 469 of 0.6.1, 599 on the 451 of 0.6.0)
+  assert.equal(n(r => r.hl.length), 1613, '1767 less the starred, plus the complete ones the cap of four had cut (0.25.0; 1338 in 0.24.0; 1260 in 0.23.0; 1137 in 0.10.3, 1041 in 0.10.2, 1035 in 0.10.1, 963 in 0.10.0, 944 in 0.9.1, 877 in 0.8.2, 873 in 0.8.0, 842 with 37 datasets; 649 in 0.7.8; 485 + 75 = 560 in 0.6.1; 459 + 70 = 529 in 0.6.0)');
+  assert.equal(model.rows.filter(r => r.hl.length).length, 659); // 0.25.0: every set counted again from the demos (629 in 0.24.0); 0.24.0 (587 in 0.23.0); 0.23.0 (525 in 0.22.0); 0.10.3: r28 (481 in 0.10.2); 0.10.2: r25 (476 in 0.10.1); 0.10.1: r22 (423 in 0.10.0); 0.10.0: the review's r11, 819 outlines (8 new codes for the owner's areas, 2 held codes drawn, 2 merged into new ones) (414 in 0.9.1); 0.9.1: 811 outlines (371 in 0.8.2); 0.8.2: ตลาดโรงเกลือ back on the owner's rule outline (370 in 0.8.0); 0.8.0 (368 with 37 datasets; 329 in 0.7.8, 271 in 0.6.1, 255 in 0.6.0)
   const siam = model.rows.find(r => r.name === 'สยาม');
-  assert.deepEqual(siam.hl.map(h => h.d), ['luxurybrands', 'camera', 'furniture', 'governmentoffice']);   // 0.8.0: furniture, a research register placed for 91 %, before transit
+  assert.deepEqual(siam.hl.map(h => h.d), ['luxurybrands', 'camera', 'sport', 'apparel']);   // 0.25.0: the shops counted from their demos, sport and apparel placed for over 90 % (furniture and government offices in 0.24.0); 0.8.0: furniture, a research register placed for 91 %, before transit
 });
 
 test('D-V1: one level per dataset and neighbourhood — the mean of two mid-rank levels among the neighbourhoods with ≥ 3 records', () => {
@@ -81,7 +82,7 @@ test('D-V1: one level per dataset and neighbourhood — the mean of two mid-rank
   const siam = model.rows.find(r => r.name === 'สยาม');
   const lux = cellOf(model, siam, model.dsById.get('luxurybrands'));
   assert.equal(lux.kind, 'ranked');
-  assert.equal(lux.n, 12); // 0.23.0: one more, Pattaya Klang (11 in 0.22.0); 0.8.0: one more neighbourhood of the registry's review holds 3 or more (10 in 0.6.1, 9 on the 451 of 0.6.0)
+  assert.equal(lux.n, 28); // 0.25.0: the Luxury Brands demo of today, 801 points (12 in 0.24.0); 0.23.0: one more, Pattaya Klang (11 in 0.22.0); 0.8.0: one more neighbourhood of the registry's review holds 3 or more (10 in 0.6.1, 9 on the 451 of 0.6.0)
   assert.equal(lux.countRank, 1);
 });
 
@@ -138,7 +139,7 @@ test('every neighbourhood: the head in words, the highlight cards and the axes k
         } else if (x.kind === 'out') {
           assert.ok(!row, `${r.id} ${x.ds.id}: no row out of scope`);
           const card = axes.match(new RegExp(`<section class="ax-card" data-axis="${axisOf(x.ds.id).id}"[\\s\\S]*?</section>`))[0];
-          const line = card.match(x.c.later ? /<p class="ax-line"><span class="ax-line-head">ยังไม่ได้นับ<\/span>([\s\S]*?)<\/p>/ : /<p class="ax-line"><span class="ax-line-head">ไม่มีข้อมูลในจังหวัด<\/span>([\s\S]*?)<\/p>/);
+          const line = card.match(x.c.later ? /<p class="ax-line"><span class="ax-line-head">ยังไม่ได้นับ<\/span>([\s\S]*?)<\/p>/ : x.c.beyond ? /<p class="ax-line"><span class="ax-line-head">แผนที่ยังไปไม่ถึง<\/span>([\s\S]*?)<\/p>/ : /<p class="ax-line"><span class="ax-line-head">ไม่มีข้อมูลในจังหวัด<\/span>([\s\S]*?)<\/p>/);
           assert.ok(line && text(line[1]).includes(x.ds.nameTh), `${r.id} ${x.ds.id}: named on the line of no data, never 0`);
         } else if (distance === 'in' || !a) assert.ok(!row, `${r.id} ${x.ds.id}: none inside, named on the line`);
         else {
@@ -188,7 +189,7 @@ test('the highlight cards: one per highlight of a complete dataset, in order, ea
       cards++;
     });
   }
-  assert.equal(cards, 1338, 'the highlights of D-V2 (0.24.0; 1260 in 0.23.0; 1137 in 0.10.3, 1041 in 0.10.2, 1035 in 0.10.1, 963 in 0.10.0, 944 in 0.9.1, 877 in 0.8.2, 873 in 0.8.0, 842 with 37 datasets; 649 in 0.7.8, 560 in 0.6.1, 529 in 0.6.0)');
+  assert.equal(cards, 1613, 'the highlights of D-V2 (0.25.0; 1338 in 0.24.0; 1260 in 0.23.0; 1137 in 0.10.3, 1041 in 0.10.2, 1035 in 0.10.1, 963 in 0.10.0, 944 in 0.9.1, 877 in 0.8.2, 873 in 0.8.0, 842 with 37 datasets; 649 in 0.7.8, 560 in 0.6.1, 529 in 0.6.0)');
 });
 
 test('what comes together: a role’s evidence stays visible, ✓ by its datasets, ○ by what the data shows (DATA_METHOD §7)', () => {

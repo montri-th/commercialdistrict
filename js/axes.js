@@ -18,6 +18,8 @@ export const DS_ICON = Object.freeze({
   housingestate: 'housing', tourism: 'tour', park: 'park', bank: 'bank', optical: 'optical', salon: 'salon', nail: 'nail', pet: 'pet',
   car: 'car', services: 'services', furniture: 'furniture', gold: 'gold', apparel: 'apparel', beauty: 'beauty', sport: 'sport', hobby: 'hobby',
   clinic: 'clinic', massage: 'massage', playground: 'playground', arts: 'museum', cinema: 'cinema', temple: 'temple',
+  // (0.25.0) the branches of restaurant chains, in every province: a place to eat, told apart by its name
+  chain: 'chain',
 });
 export const dsIcon = ds => DS_ICON[ds?.id || ds] || 'dataset';
 
@@ -28,20 +30,20 @@ export const AXES = Object.freeze([
     datasets: ['park', 'grocery', 'pharmacy', 'hospital', 'school', 'transit', 'governmentoffice', 'bank', 'salon', 'services', 'pet', 'car', 'housingestate', 'fitness'],
     pending: [
       {th: 'รถเมล์และเรือ', en: 'Buses and boats', source: ['ข้อมูลเส้นทางแบบเปิดของผู้ให้บริการ (GTFS)', 'operators’ open route data (GTFS)']},
-      {th: 'น้ำท่วมซ้ำซาก', en: 'Repeated flooding', source: ['GISTDA', 'GISTDA']},
+      // the district's years of flooding are under «ความเสี่ยง» where the rule holds; inside a neighbourhood's own line there is no figure yet
+      {th: 'น้ำท่วมซ้ำซากรายย่าน', en: 'Repeated flooding by neighbourhood', source: ['GISTDA · ระดับอำเภออยู่ในส่วนความเสี่ยง', 'GISTDA · by district under Risks']},
       {th: 'PM2.5', en: 'PM2.5', source: ['กรมควบคุมมลพิษ (Air4Thai) · กรุงเทพมหานคร (AirBKK)', 'Pollution Control Department (Air4Thai) · Bangkok (AirBKK)']},
     ]},
   {id: 'visit', th: 'น่าเที่ยว', en: 'Worth visiting', icon: 'luggage', meaning: ['ของให้เที่ยวหลายแบบ', 'Many kinds of things to do'],
-    datasets: ['hotel', 'tourism', 'shoppingcenter', 'restaurant', 'apparel', 'beauty', 'luxurybrands', 'massage', 'arts', 'cinema', 'playground', 'temple'],
+    datasets: ['hotel', 'tourism', 'shoppingcenter', 'restaurant', 'chain', 'apparel', 'beauty', 'luxurybrands', 'massage', 'arts', 'cinema', 'playground', 'temple'],
     pending: [
       {th: 'ที่พักแบบบ้าน', en: 'Home stays', source: ['Inside Airbnb', 'Inside Airbnb']},
-      {th: 'พิกัดโรงภาพยนตร์และโรงละคร', en: 'Points of cinemas and theatres', source: ['ทะเบียนวิจัย CityMETER (มีรายชื่อ ยังไม่มีพิกัด)', 'CityMETER research register (listed, no points yet)']},
       {th: 'โบราณสถาน', en: 'Historic sites', source: ['กรมศิลปากร', 'Fine Arts Department']},
     ]},
   {id: 'trade', th: 'น่าค้าขาย', en: 'Good for trade', icon: 'trade', meaning: ['ผู้ซื้อ กำลังจ่าย และกิจการรอบตัว', 'Buyers, spending and businesses around'],
     datasets: ['office', 'university', 'factory', 'industrialestate', 'gold', 'optical', 'sport', 'hobby', 'furniture', 'clinic', 'nail', 'camera'],
     pending: [
-      {th: 'กิจการเปิด–ปิด', en: 'Businesses opened and closed', source: ['กรมพัฒนาธุรกิจการค้า', 'Department of Business Development']},
+      {th: 'กิจการเปิด–ปิดรายย่าน', en: 'Businesses opened and closed by neighbourhood', source: ['กรมพัฒนาธุรกิจการค้า · ระดับอำเภออยู่ในส่วนโอกาสและความเสี่ยง', 'Department of Business Development · by district under Opportunities and Risks']},
       {th: 'ผู้โดยสารรายสถานี', en: 'Passengers by station', source: ['กรมการขนส่งทางราง', 'Department of Rail Transport']},
       {th: 'ราคาประเมินที่ดิน', en: 'Appraised land prices', source: ['กรมธนารักษ์', 'Treasury Department']},
     ]},

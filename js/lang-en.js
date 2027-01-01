@@ -14,7 +14,7 @@ export default {
     'ไม่เผยแพร่ชื่อบุคคล': "A person's name, not shown",
     // Page and header
     'ย่านไหนเด่นเรื่องอะไร และอะไรมาด้วยกัน': 'Which neighbourhood stands out for what, and what comes together',
-    'ย่านไหนเด่นเรื่องอะไร และอะไรมาด้วยกัน — ย่านกลาง 1,022 ย่านทั่วประเทศ เทียบกับ 38 ชุดข้อมูล CityMETER ทั้ง Land Location Living พร้อมคนอยู่ ผู้มาเยือน และคนมาทำงาน บนแผนที่ 3 มิติ': 'Which neighbourhood stands out for what, and what comes together: 1,022 central neighbourhoods nationwide against 38 CityMETER datasets across Land, Location and Living, with residents, visitors and people at work, on a 3D map',
+    'ย่านไหนเด่นเรื่องอะไร และอะไรมาด้วยกัน — ย่านกลาง 1,022 ย่านทั่วประเทศ เทียบกับ 39 ชุดข้อมูล CityMETER ทั้ง Land Location Living พร้อมคนอยู่ ผู้มาเยือน และคนมาทำงาน บนแผนที่ 3 มิติ': 'Which neighbourhood stands out for what, and what comes together: 1,022 central neighbourhoods nationwide against 39 CityMETER datasets across Land, Location and Living, with residents, visitors and people at work, on a 3D map',
     // Groups of neighbourhoods (0.2.0; outline words 0.2.1)
     'ย่านที่แสดง': 'Show',
     'ทุกย่าน': 'Every neighbourhood',

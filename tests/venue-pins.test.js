@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './helpers.js';
-import {decodeRecords, spotsOf, labelItems, tipHTML} from '../js/records.js';
+import {byDataset, decodeRecords, spotsOf, labelItems, tipHTML} from '../js/records.js';
 import {poiCollection, VENUE_LIFT, isVenue} from '../js/layers.js';
 
 const metres = (a, b) => Math.hypot((a[0] - b[0]) * 111320 * Math.cos(((a[1] + b[1]) / 2) * Math.PI / 180), (a[1] - b[1]) * 110540);
@@ -61,5 +61,9 @@ test('a centre stays on top with another set chosen only among the quiet dots; t
   const tip = tipHTML(here).replace(/<[^>]+>/g, ' ');
   assert.match(tip, /ตรงนี้มีหลายชุดซ้อนกัน/);
   assert.ok(!/\d+\s*(รายการ|ชุด)/.test(tip), 'no count in the tip');
-  for (const g of here) assert.ok(tip.includes(g.items[0].name), g.ds.id);
+  // (0.25.0) a centre of today holds shops of many sets: the tip names the first four and says there are others
+  const order = byDataset(here.flatMap(g => g.items));
+  assert.ok(order.length > 4);
+  for (const g of order.slice(0, 4)) assert.ok(tip.includes(g.items[0].name.replace(/&/g, '&amp;')), g.ds.id);
+  assert.match(tip, /และชุดอื่น/);
 });
