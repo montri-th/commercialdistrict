@@ -1,5 +1,7 @@
 # CityMETER Commercial District — verification
 
+**Release 0.24.1 (2027-01-01, cache tag `20270101-r3`):** Eight rows in the lists of places of seven neighbourhoods read as in the demo they come from, without a private person's name. No outline, count or ranking changes. This demo's own tests pass.
+
 **Release 0.24.0 (2027-01-01, cache tag `20270101-r2`):** a commercial neighbourhood is read in three levels. A wide neighbourhood tells the places of shops inside it, numbered on the map (176 in 66 neighbourhoods); 471 places outside every outline are drawn as proposals; 46 along commercial streets joined the registry with draft outlines, 1,022 in all (`data/areas.json`, DATA_METHOD section 33). This demo's own tests pass.
 
 The earlier 976 against the release before: people files, packs, weeks, roads and nearby evidence equal in every one; the profile and the character counted again and equal; ranks and highlights worked out again among 1,022. The 46: every one holds at least twenty places, has a province, a district and a subdistrict, and every outline holds its reference point. A code the registry held whose outline comes this way leaves the counts of codes without one, and a second batch between two data rounds adds to the first where the page says «not counted yet».
